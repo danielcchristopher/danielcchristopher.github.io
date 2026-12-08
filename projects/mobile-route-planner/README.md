@@ -4,9 +4,7 @@ An independent prototype inspired by a Kwik Fit interview assessment. It is not 
 
 ## Public evidence boundary
 
-[Open the interactive HTML demo](https://danielcchristopher.github.io/demos/MobileRoutePlanner.html) or download `public/demos/MobileRoutePlanner.html`.
-
-The demo uses letter labels for technicians and postcode district locations. It contains no customer names, full addresses or contact details. The original assessment files are not included.
+[Try the illustrative four visit comparison](https://danielcchristopher.github.io/projects/mobile-route-planner/#planning-demo). The original demo address remains available and links to this example. The four visits illustrate how the three approaches work. The private assessment records are excluded from the public demo.
 
 ## Comparison design
 
@@ -16,7 +14,7 @@ The original prototype compares three approaches:
 2. A better sequence that keeps each technician's assigned work.
 3. A redistribution of visits between the available technicians.
 
-The interface includes postcode district exploration, route replay, comparisons by day and a technician view. The optimisation is described in the prototype as solved with Google OR Tools; its interface uses MapLibre GL and deck.gl.
+The original interface included postcode district exploration, route replay, comparisons by day and a technician view. The optimisation is described in the prototype as solved with Google OR Tools; its interface uses MapLibre GL and deck.gl.
 
 ## Shared modelling assumptions
 

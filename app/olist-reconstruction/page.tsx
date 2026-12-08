@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
+import { ProjectVisual } from "@/components/project-visual";
 import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
 import { NativeLink } from "@/components/native-link";
@@ -26,27 +27,29 @@ export default function OlistReconstructionPage() {
           <NativeLink href="/work" className="portfolio-text-link">
             ← All projects
           </NativeLink>
-          <div>
-            <p className="portfolio-eyebrow">
-              Interactive analysis · MSc team project data
-            </p>
-            <EditorialTitle text="Olist, revisited." />
-            <p className="study-question">
-              Explore orders and delivery timing.
-            </p>
-            <p className="study-result">
-              I rebuilt the analysis in Python from our team’s cleaned workbook.
-              Explore purchase periods, delivery timing, categories and customer
-              geography below.
-            </p>
-            <p className="study-scope">
-              <strong>My part.</strong> The original Power BI work was a team
-              project. This Python rebuild and interactive dashboard are my
-              independent follow on work.
-            </p>
-            <NativeLink className="portfolio-text-link" href="/powerbi">
-              View the original MSc team project case study ↗
-            </NativeLink>
+          <div className="olist-opening">
+            <div>
+              <p className="portfolio-eyebrow">
+                Interactive analysis · MSc team project data
+              </p>
+              <EditorialTitle text="Olist, revisited." />
+              <p className="study-question">
+                Explore orders and delivery timing.
+              </p>
+              <p className="study-result">
+                Our MSc team cleaned 98,582 ecommerce orders and built the original Power BI report.
+              </p>
+              <p className="study-scope">
+                <strong>My contribution.</strong> I independently rebuilt the analysis in Python so you can explore delivery timing, categories and customer geography.
+              </p>
+              <nav className="campaign-jump" aria-label="Quick links to Olist evidence">
+                <a className="portfolio-button" href="#olist-findings-title">Explore the findings ↓</a>
+                <NativeLink className="portfolio-text-link" href="/powerbi">
+                  View the original team case ↗
+                </NativeLink>
+              </nav>
+            </div>
+            <ProjectVisual kind="olist" priority />
           </div>
         </section>
         <section

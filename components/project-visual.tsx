@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FirstCommuteArtwork, SpiegelruhArtwork } from "@/components/campaign-creative";
 import type { ProjectVisualKind } from "@/lib/portfolio-projects";
 import { publicPath } from "@/lib/paths";
 
@@ -120,10 +121,23 @@ const outlines: Partial<
 export function ProjectVisual({
   kind,
   priority = false,
+  compact = false,
 }: {
   kind: ProjectVisualKind;
   priority?: boolean;
+  compact?: boolean;
 }) {
+  if (kind === "first-commute" || kind === "spiegelruh") {
+    return (
+      <figure className="evidence-preview evidence-preview--creative">
+        {kind === "first-commute" ? <FirstCommuteArtwork variant="first_ride" /> : <SpiegelruhArtwork />}
+        <figcaption>
+          <strong>{kind === "first-commute" ? "Paid social mockup" : "German landing page concept"}</strong>
+          {!compact && <span>Original concept creative</span>}
+        </figcaption>
+      </figure>
+    );
+  }
   const original = originals[kind];
   if (original)
     return (
@@ -142,7 +156,7 @@ export function ProjectVisual({
         </div>
         <figcaption>
           <strong>{original.label}</strong>
-          <span>{original.note}</span>
+          {!compact && <span>{original.note}</span>}
         </figcaption>
       </figure>
     );
@@ -153,7 +167,7 @@ export function ProjectVisual({
           <svg
             viewBox="0 0 640 390"
             role="img"
-            aria-label="A new illustration of the proposal structure. A Jenga style stack connects a small business audience, the creative idea, video and social formats. It is not original campaign artwork."
+            aria-label="A reconstruction of the proposal structure. A Jenga style stack connects a small business audience, the creative idea, video and social formats."
           >
             <text x="30" y="42" className="campaign-small">
               MAILCHIMP / CONTENT PROPOSAL
@@ -204,7 +218,7 @@ export function ProjectVisual({
           </svg>
         </div>
         <figcaption>
-          <strong>Illustration of the proposal structure</strong>
+          <strong>Reconstruction of the proposal structure</strong>
           <span>Team coursework · original campaign assets not published</span>
         </figcaption>
       </figure>

@@ -94,7 +94,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
               </p>
               <span className="operational-basis">{project.basis}</span>
               <div className="operational-hero-actions">
-                {project.demo ? (
+                {isRoute && project.demo ? (
                   <NativeLink
                     className="portfolio-button"
                     href={project.demo}
@@ -104,16 +104,21 @@ export default async function OperationalProjectPage({ params }: PageProps) {
                     Explore the live demo ↗
                   </NativeLink>
                 ) : (
-                  <a className="portfolio-button" href="#project-overview">
-                    Explore the approach ↓
+                  <a className="portfolio-button" href="#planning-demo">
+                    Try the illustrative comparison ↓
                   </a>
                 )}
                 <a className="portfolio-text-link" href="#project-evidence">
                   Methods & evidence ↓
                 </a>
               </div>
+              {isRoute && (
+                <p className="visual-project-scope">
+                  The demo includes a route schematic and run sheet. For a static view, see the comparison on this page or play the recording.
+                </p>
+              )}
             </div>
-            <div className="visual-project-preview">
+            <div className="visual-project-preview" id={isRoute ? undefined : "planning-demo"}>
               {isRoute ? (
                 <RouteDemoVideo />
               ) : (
@@ -124,7 +129,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
           <p className="visual-project-scope">
             {isRoute
               ? "Independent demonstration for Kinaxia using simulated orders, costs and timings. No actual business results are claimed."
-              : "Inspired by a Kwik Fit interview assessment. The demo uses technician labels and postcode districts, with no customer names or full addresses. This is not an official Kwik Fit product."}
+              : "Independent follow on from a Kwik Fit interview assessment. The public demo uses four illustrative visits. The assessment records stay private."}
           </p>
         </section>
         <section

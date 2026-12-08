@@ -41,7 +41,7 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding-top: 82px;
   background: var(--background);
   color: var(--label);
   -webkit-text-size-adjust: 100%;
@@ -5445,7 +5445,14 @@ dialog.command-overlay { background: transparent; }
 .olist-dash__panel select { width: 100%; min-height: 44px; padding: .55rem .7rem; font: inherit; font-size: .86rem; border: 1px solid var(--separator); border-radius: 0; background: var(--background); color: var(--label); }
 .olist-dash__trend { display: flex; align-items: stretch; gap: .35rem; width: 100%; min-height: 290px; padding-block: 1rem; overflow-x: auto; }
 .olist-dash__trenditem { display: flex; flex: 1 0 40px; flex-direction: column; align-items: center; gap: .5rem; min-width: 40px; font-variant-numeric: tabular-nums; }
-.olist-dash__trenditem:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.olist-dash__trend:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.olist-dash__trend-table { margin-top: 12px; }
+.olist-dash__trend-table summary { padding: 12px 0; }
+.olist-dash__table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.olist-dash__table caption { color: var(--secondary-label); text-align: left; padding-bottom: 8px; }
+.olist-dash__table th, .olist-dash__table td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--separator); }
+.olist-dash__table th:first-child { text-align: left; }
+.olist-dash__table td { white-space: nowrap; }
 .olist-dash__trendvalue { height: 1.7rem; align-self: center; font-size: .72rem; white-space: nowrap; color: var(--secondary-label); }
 .olist-dash__trendtrack { position: relative; display: flex; flex: 1; align-items: flex-end; justify-content: center; width: 100%; min-height: 170px; border-bottom: 1px solid var(--separator); }
 .olist-dash__trendtrack > span { display: block; width: min(80%, 2rem); min-height: 0; background: var(--label); }

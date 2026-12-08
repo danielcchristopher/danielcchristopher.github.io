@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { publicPath } from "@/lib/paths";
 
 export function pageMetadata(
   title: string,
@@ -6,20 +7,22 @@ export function pageMetadata(
   path: string,
   image = { url: "/og-daniel-christopher.png", alt: "Daniel Christopher’s portfolio" },
 ): Metadata {
+  const canonical = publicPath(path);
+  const imagePath = publicPath(image.url);
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical },
     openGraph: {
       title: `${title} | Daniel Christopher`,
       description,
-      url: path,
+      url: canonical,
       type: "website",
       siteName: "Daniel Christopher",
       locale: "en_GB",
       images: [
         {
-          url: image.url,
+          url: imagePath,
           width: 1200,
           height: 630,
           alt: image.alt,
@@ -30,7 +33,7 @@ export function pageMetadata(
       card: "summary_large_image",
       title: `${title} | Daniel Christopher`,
       description,
-      images: [image.url],
+      images: [imagePath],
     },
   };
 }

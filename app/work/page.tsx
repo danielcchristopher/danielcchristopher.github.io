@@ -19,14 +19,13 @@ export default function WorkPage() {
       <SiteHeader />
       <main id="main-content" className="projects-page">
         <section className="shell portfolio-page-intro">
-          <p className="portfolio-eyebrow">The collection</p>
           <EditorialTitle text="Projects." />
-          <p>Digital builds, marketing campaigns, research and analysis, all in one place.</p>
+          <p>Marketing campaigns, customer research, analytics and working demos.</p>
         </section>
         <section
           className="shell portfolio-projects"
           id="projects"
-          aria-label="Browse projects"
+          aria-labelledby="browse-title"
         >
           <ProjectGallery />
         </section>

@@ -54,8 +54,8 @@ export default function DissertationPage() {
 
       <main id="main-content">
         <section className="shell study-header research-intro">
-          <NativeLink href="/work" className="portfolio-text-link">
-            ← All projects
+          <NativeLink href="/work/?interest=marketing#projects" className="portfolio-text-link">
+            ← Marketing work
           </NativeLink>
           <div className="study-opening">
             <div>
@@ -65,17 +65,23 @@ export default function DissertationPage() {
               <EditorialTitle text="Personalisation and loyalty." />
               <p className="study-question">Where does trust fit?</p>
               <p className="study-result">
-                My individual MSc dissertation examined the relationship using
-                139 eligible survey responses. Trust remained material in the
-                joint loyalty model. The findings show associations, not proof
-                of causation.
+                I designed a survey and analysed 139 eligible responses from UK online shoppers. The pattern was consistent with an association between personalisation and loyalty through trust. A survey like this cannot establish cause and effect.
               </p>
-              <a href="#research-results" className="portfolio-button">
-                Inspect the results ↓
-              </a>
+              <nav className="campaign-jump" aria-label="Quick links to dissertation evidence">
+                <a href="#research-results" className="portfolio-button">See the aggregate results ↓</a>
+                <a href="#research-recommendation" className="portfolio-text-link">Read the recommendation ↓</a>
+              </nav>
             </div>
             <ProjectVisual kind="trust" priority />
           </div>
+        </section>
+
+        <section className="shell campaign-section research-recommendation" aria-labelledby="research-recommendation">
+          <p className="portfolio-eyebrow">Customer insight · Recommendation</p>
+          <h2 id="research-recommendation">Explain why a product is recommended.</h2>
+          <p>
+            Start with a short “Why am I seeing this?” explanation and an easy way to change recommendations. Try it with a small group first, then measure trust and actual repeat purchases before rolling it out.
+          </p>
         </section>
 
         <section className="research-question">

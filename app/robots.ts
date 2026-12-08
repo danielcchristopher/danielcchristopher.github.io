@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { publicPath } from '@/lib/paths';
 
 export const dynamic = 'force-static';
 
@@ -8,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://danielcchristopher.github.io/sitemap.xml',
+    sitemap: `https://danielcchristopher.github.io${publicPath('/sitemap.xml')}`,
   };
 }

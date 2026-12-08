@@ -18,11 +18,14 @@ export type ProjectVisualKind =
   | "powerbi"
   | "decision"
   | "peaky"
-  | "bakery";
+  | "bakery"
+  | "first-commute"
+  | "spiegelruh";
 export type PortfolioProject = {
   id: string;
   title: string;
   category: ProjectCategory;
+  alsoIn?: ProjectCategory;
   summary: string;
   basis: string;
   href: string;
@@ -31,6 +34,24 @@ export type PortfolioProject = {
 };
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    id: "first-commute",
+    title: "First Commute",
+    category: "Marketing",
+    summary: "Two social ads, an email and a mobile booking demo for a beginner cycling workshop.",
+    basis: "Independent campaign concept · fictional cycling studio",
+    href: "/first-commute",
+    visual: "first-commute",
+  },
+  {
+    id: "spiegelruh",
+    title: "Spiegelruh",
+    category: "Marketing",
+    summary: "A German creator launch with original copy and a sample attribution report.",
+    basis: "Independent launch concept · fictional brand and synthetic data",
+    href: "/spiegelruh",
+    visual: "spiegelruh",
+  },
   {
     id: "route",
     title: "Route & Margin",
@@ -46,11 +67,31 @@ export const portfolioProjects: PortfolioProject[] = [
     id: "bakery",
     title: "Cotton & Crumb",
     category: "Digital builds",
-    summary:
-      "A bakery brand and website with a working preorder system and no backend.",
+    alsoIn: "Marketing",
+    summary: "A social post and welcome email leading into a working bakery preorder demo.",
     basis: "Independent design and build · fictional business",
     href: "/cotton-and-crumb",
     visual: "bakery",
+    featured: true,
+  },
+  {
+    id: "olist",
+    title: "Olist, revisited",
+    category: "Research and analysis",
+    summary: "Explore delivery timing, product categories and customer geography.",
+    basis: "Independent Python rebuild · our MSc team cleaned 98,582 orders and built the original Power BI report",
+    href: "/olist-reconstruction",
+    visual: "olist",
+  },
+  {
+    id: "trust",
+    title: "Personalisation, trust & loyalty",
+    category: "Research and analysis",
+    alsoIn: "Marketing",
+    summary: "Customer insight on what UK shoppers’ responses suggest about trust and loyalty.",
+    basis: "Individual MSc dissertation · 139 responses",
+    href: "/dissertation",
+    visual: "trust",
     featured: true,
   },
   {
@@ -70,19 +111,9 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Digital builds",
     summary:
       "Compare visit sequences, territories and the distribution of work.",
-    basis: "Independent prototype · private assessment data",
+    basis: "Independent prototype · illustrative public demo",
     href: "/projects/mobile-route-planner",
     visual: "planner",
-    featured: true,
-  },
-  {
-    id: "trust",
-    title: "Personalisation, trust & loyalty",
-    category: "Research and analysis",
-    summary: "Exploring the role of trust in UK online shopping.",
-    basis: "Individual MSc dissertation · 139 responses",
-    href: "/research-case",
-    visual: "trust",
     featured: true,
   },
   {
@@ -123,15 +154,6 @@ export const portfolioProjects: PortfolioProject[] = [
     basis: "Four person team · campaign proposal",
     href: "/bcu#peaky-blinders",
     visual: "peaky",
-  },
-  {
-    id: "olist",
-    title: "Olist, revisited",
-    category: "Research and analysis",
-    summary: "Explore orders, delivery timing and product categories.",
-    basis: "Independent follow on · cleaned team data",
-    href: "/olist-reconstruction",
-    visual: "olist",
   },
   {
     id: "sql",

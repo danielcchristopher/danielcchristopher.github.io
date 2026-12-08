@@ -15,6 +15,12 @@ type StateMetric = 'late' | 'orders';
 const fmtInt = new Intl.NumberFormat('en-GB');
 const fmtDec = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
 const fmtAmount = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
+const fmtReal = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const trendLabels = {
+  orders: 'Distinct orders',
+  late: 'Delivery after estimate',
+  itemValue: 'Listed item value',
+} satisfies Record<TrendMetric, string>;
 const fmtMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const fmtShortMonth = new Intl.DateTimeFormat('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' });
 const stateNames: Record<string, string> = {
@@ -151,8 +157,8 @@ export function OlistReconstructionDashboard() {
               </select>
             </label>
           </div>
-          <div className="olist-dash__trend" role="group"
-            aria-label={`Monthly ${trendMetric === 'orders' ? 'distinct orders' : trendMetric === 'late' ? 'delivery after estimate rates' : 'listed item value'} comparison for ${period === 'all' ? 'all available periods' : period}. Each bar has an accessible label with exact figures.`}>
+          <div className="olist-dash__trend" role="region" tabIndex={0}
+            aria-label={`Monthly ${trendLabels[trendMetric].toLowerCase()} comparison for ${period === 'all' ? 'all available periods' : period}. Exact values are in the monthly figures table.`}>
             {trend.map(({month,value,orders,late,eligible}) => {
               const label = value === null ? 'n/a' :
                 trendMetric === 'late' ? `${fmtDec.format(value)}%` :
@@ -171,6 +177,31 @@ export function OlistReconstructionDashboard() {
               );
             })}
           </div>
+          <details className="portfolio-disclosure olist-dash__trend-table">
+            <summary>Read exact monthly figures</summary>
+            <div>
+              <table className="olist-dash__table">
+                <caption>{trendLabels[trendMetric]} by purchase month · {period === 'all' ? 'All data' : period}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col">{trendLabels[trendMetric]}</th>
+                    {trendMetric === 'late' && <th scope="col">Late / eligible</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {trend.map(({ month, value, late, eligible }) => (
+                    <tr key={month}>
+                      <th scope="row">{fmtMonth.format(monthDate(month))}</th>
+                      <td>{value === null ? 'n/a' : trendMetric === 'late' ? readableRate(value) :
+                        trendMetric === 'itemValue' ? `R$${fmtReal.format(value)}` : fmtInt.format(value)}</td>
+                      {trendMetric === 'late' && <td>{fmtInt.format(late)} / {fmtInt.format(eligible)}</td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
           {trendMetric === 'late' && <p className="olist-dash__legend"><span aria-hidden="true" />Striped bars show months above the period’s overall after estimate rate ({readableRate(lateRate)}).</p>}
           <p className="olist-dash__footnote">A month is assigned by purchase date. The data begin and end with sparsely populated months; do not treat those edges as full trading periods. Delivery comparisons use only delivered orders with both delivery and estimated dates, and monthly rates are not shown for months with fewer than {MIN_RATED_DELIVERIES} eligible deliveries.</p>
         </section>

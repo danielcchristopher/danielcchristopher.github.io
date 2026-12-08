@@ -1,46 +1,37 @@
 import Image from "next/image";
 import { NativeLink } from "@/components/native-link";
+import { ProjectVisual } from "@/components/project-visual";
+import { portfolioProjects } from "@/lib/portfolio-projects";
 import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
 import { publicPath } from "@/lib/paths";
+import "./plain-home.css";
 
 const selectedWork = [
   {
-    title: "Olist online orders dashboard",
-    href: "/powerbi",
-    summary: "Cleaned 98,582 ecommerce orders and built a Power BI dashboard on delivery, sellers and customer satisfaction.",
-    tools: ["Power BI", "DAX", "Excel"],
-    ownership: "Four person MSc team project",
-  },
-  {
     title: "Gym membership churn",
     href: "/churn",
-    summary: "Compared three models to predict which members would leave. The best was right 95.6% of the time.",
+    summary: "Compared three models to predict which members would leave. The best had 95.6% validation accuracy.",
     tools: ["SAS Enterprise Miner"],
     ownership: "Individual MSc project",
   },
   {
     title: "Merchant database",
     href: "/sql",
-    summary: "Found delivery fees missing for 99.7% of 1,000 merchant records, then designed a six table SQL database.",
+    summary: "Our team found delivery fees missing for 99.7% of 1,000 merchant records and designed a six table database. I shared the report, modelling and SQL work.",
     tools: ["SQL", "ERD"],
     ownership: "Four person MSc team project",
   },
   {
     title: "Loan affordability",
     href: "/credit-risk",
-    summary: "Checked 44,986 loan records for a Nationwide case study, then built a regression model to see what drives affordability.",
+    summary: "Our team checked 44,986 public loan records and modelled a loan to income ratio for a Nationwide case study.",
     tools: ["SPSS", "Regression"],
     ownership: "Four person MSc team project",
   },
-  {
-    title: "Cotton & Crumb",
-    href: "/cotton-and-crumb",
-    summary: "A bakery brand and website for a made up business, with an online preorder system for collection slots.",
-    tools: ["Branding", "Website"],
-    ownership: "Individual project",
-  },
 ];
+
+const featured = portfolioProjects.filter(({ id }) => id === "first-commute" || id === "olist");
 
 const toolkit = [
   "SQL",
@@ -76,48 +67,61 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content" className="portfolio-home plain-home">
         <section className="shell plain-intro" aria-labelledby="plain-intro-title">
-          <Image
-            src={publicPath("/daniel-portrait.webp")}
-            alt=""
-            width={88}
-            height={106}
-            priority
-          />
-          <div>
-            <h1 id="plain-intro-title">Daniel Christopher</h1>
-            <p>
-              MSc Business Analytics (Merit) and BA Digital Marketing graduate in
-              Manchester, looking for my first full time role in business,
-              data, marketing or operations. Native German speaker.
-            </p>
-            <ul className="plain-actions">
-              <li>
-                <a className="portfolio-button" href={publicPath("/Daniel Christopher CV.pdf")}>
-                  Download my CV
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/daniel-christopher-3a42a0254">LinkedIn</a>
-              </li>
-              <li>
-                <a href="mailto:dccchidera@gmail.com">dccchidera@gmail.com</a>
-              </li>
-            </ul>
+          <div className="plain-intro-heading">
+            <Image
+              src={publicPath("/daniel-portrait-small.webp")}
+              alt=""
+              width={66}
+              height={82}
+            />
+            <div>
+              <h1 id="plain-intro-title">Daniel Christopher</h1>
+              <p>Manchester, UK · Native German speaker</p>
+            </div>
           </div>
+          <p className="plain-positioning">Digital marketing, backed by analytics.</p>
+          <p className="plain-intro-qualifications">
+            BA (Hons) Digital Marketing · MSc Business Analytics (Merit)
+          </p>
+          <ul className="plain-actions">
+            <li>
+              <NativeLink className="portfolio-button" href="/work/?interest=marketing#projects">
+                Marketing work
+              </NativeLink>
+            </li>
+            <li>
+              <NativeLink className="portfolio-button plain-secondary-button" href="/work/?interest=research#projects">
+                Analytics work
+              </NativeLink>
+            </li>
+            <li>
+              <NativeLink className="portfolio-text-link" href="/cv">View CV ↗</NativeLink>
+            </li>
+          </ul>
         </section>
 
         <section className="shell plain-section" aria-labelledby="selected-work-title">
           <h2 id="selected-work-title">Selected work</h2>
-          <p className="plain-lede">
-            Mostly from my MSc, where my modules covered business statistics and
-            data modelling, decision making and data visualisation, and AI and
-            machine learning.
-          </p>
-          <ul className="plain-cards">
+          <div className="home-evidence">
+            {featured.map((project) => (
+              <article className="home-evidence-card" key={project.id} data-visual={project.visual}>
+                <h3>
+                  <NativeLink href={project.href}>
+                    {project.title}<span aria-hidden="true">↗</span>
+                  </NativeLink>
+                </h3>
+                <ProjectVisual kind={project.visual} compact />
+                <p>{project.summary}</p>
+                <small>{project.basis}</small>
+              </article>
+            ))}
+          </div>
+          <h3 id="further-work-title">More analytics work</h3>
+          <ul className="plain-cards" aria-labelledby="further-work-title">
             {selectedWork.map((project) => (
               <li key={project.href}>
                 <NativeLink href={project.href}>
-                  <h3>{project.title}</h3>
+                  <h4>{project.title}</h4>
                   <p>{project.summary}</p>
                   <ul className="plain-tags" aria-label="Tools used">
                     {project.tools.map((tool) => (

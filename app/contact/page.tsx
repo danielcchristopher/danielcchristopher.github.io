@@ -1,5 +1,4 @@
 import { EditorialTitle } from "@/components/editorial-title";
-import { publicPath } from "@/lib/paths";
 import { pageMetadata } from "@/lib/page-metadata";
 import { CopyEmail } from "@/components/copy-email";
 import { NativeLink } from "@/components/native-link";
@@ -22,8 +21,8 @@ export default function ContactPage() {
           <p className="portfolio-eyebrow">Contact</p>
           <EditorialTitle text="Get in touch." />
           <p>
-            I’m open to analyst, digital marketing and related opportunities.
-            Have a role, project or idea in mind?
+            I’m based in Manchester and open to digital marketing and analytics
+            opportunities. I’m a native German speaker.
           </p>
         </section>
         <section className="shell contact-options">
@@ -71,15 +70,12 @@ export default function ContactPage() {
                 danielcchristopher <span aria-hidden="true">↗</span>
               </strong>
             </a>
-            <a
-              href={publicPath("/Daniel%20Christopher%20CV.pdf")}
-              download="Daniel Christopher CV.pdf"
-            >
+            <NativeLink href="/cv">
               <span>CV</span>
               <strong>
-                Download my CV <span aria-hidden="true">↓</span>
+                View CV <span aria-hidden="true">↗</span>
               </strong>
-            </a>
+            </NativeLink>
           </div>
         </section>
         <div className="shell contact-next">

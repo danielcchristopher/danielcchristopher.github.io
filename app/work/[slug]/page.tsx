@@ -110,6 +110,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <EditorialTitle text={project.name} />
               <p className="study-question">{summary.headline}</p>
               <p className="study-result">{summary.result}</p>
+              <p className="study-contribution" id="project-contribution">
+                <strong>My contribution.</strong> {project.contribution}
+              </p>
               <a className="portfolio-button" href="#evidence">
                 Results and evidence ↓
               </a>
@@ -284,7 +287,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <span aria-hidden="true">+</span>
               </summary>
               <div>
-                <p>{project.contribution}</p>
+                <a className="portfolio-text-link" href="#project-contribution">Review my contribution ↑</a>
                 <ul className="operational-tools">
                   {project.tools.map((tool) => (
                     <li key={tool}>{tool}</li>

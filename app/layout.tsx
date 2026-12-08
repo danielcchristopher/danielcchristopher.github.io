@@ -12,7 +12,7 @@ import "./operational-projects.css";
 import "./portfolio.css";
 import "./folio-cover.css";
 import "./home-clarity.css";
-import "./plain-home.css";
+import "./marketing.css";
 
 const manrope = localFont({
   src: "../public/fonts/manrope-variable.woff2",
@@ -31,16 +31,18 @@ const newsreader = localFont({
 
 const siteUrl = "https://danielcchristopher.github.io";
 
+const siteDescription =
+  "Digital marketing backed by analytics. Campaigns, customer research and analytics projects by Daniel Christopher, a native German speaker based in Manchester.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Daniel Christopher | Portfolio",
     template: "%s | Daniel Christopher",
   },
-  description:
-    "Data, insight and marketing projects by Daniel Christopher, an MSc Business Analytics (Merit) and BA Digital Marketing graduate in Manchester.",
+  description: siteDescription,
   alternates: {
-    canonical: "/",
+    canonical: publicPath("/"),
   },
   robots: {
     index: true,
@@ -51,27 +53,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Daniel Christopher | Portfolio",
-    description:
-      "Data, insight and marketing projects by Daniel Christopher, an MSc Business Analytics (Merit) and BA Digital Marketing graduate in Manchester.",
+    description: siteDescription,
     type: "website",
-    url: siteUrl,
+    url: `${siteUrl}${publicPath("/")}`,
     siteName: "Daniel Christopher",
     locale: "en_GB",
     images: [
       {
-        url: `${siteUrl}/og-daniel-christopher.png`,
+        url: `${siteUrl}${publicPath("/og-daniel-christopher.png")}`,
         width: 1200,
         height: 630,
-        alt: "Daniel Christopher’s portfolio",
+        alt: "Daniel Christopher · Digital marketing backed by analytics",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Daniel Christopher | Portfolio",
-    description:
-      "Data, insight and marketing projects by Daniel Christopher, an MSc Business Analytics (Merit) and BA Digital Marketing graduate in Manchester.",
-    images: [`${siteUrl}/og-daniel-christopher.png`],
+    description: siteDescription,
+    images: [`${siteUrl}${publicPath("/og-daniel-christopher.png")}`],
   },
 };
 
@@ -79,7 +79,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Daniel Christopher",
-  url: siteUrl,
+  url: `${siteUrl}${publicPath("/")}`,
   sameAs: ["https://www.linkedin.com/in/daniel-christopher-3a42a0254"],
   address: {
     "@type": "PostalAddress",

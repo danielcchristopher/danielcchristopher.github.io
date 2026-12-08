@@ -27,42 +27,41 @@ export default function ProfilePage() {
               I’m <em>Daniel.</em>
             </h1>
             <p className="about-lead">
-              I grew up in Germany and now live in Manchester. My interests
-              connect customer research, marketing and making useful digital
-              tools.
+              I’m a native German speaker based in Manchester. I use customer
+              research to develop campaign ideas and analytics to work out
+              what to test and measure.
             </p>
             <p>
-              I studied Digital Marketing at Birmingham City University before
-              completing my Business Analytics MSc in Manchester. This portfolio
-              brings my independent projects and coursework together.
+              My BA (Hons) in Digital Marketing is from Birmingham City University.
+              I completed my MSc in Business Analytics with Merit at Manchester
+              Metropolitan University.
             </p>
             <div className="portfolio-inline-actions">
               <NativeLink href="/work" className="portfolio-button">
                 Explore my projects ↗
               </NativeLink>
-              <a
-                href={publicPath("/Daniel%20Christopher%20CV.pdf")}
-                download="Daniel Christopher CV.pdf"
-                className="portfolio-text-link"
-              >
-                Download CV ↓
-              </a>
+              <NativeLink href="/cv" className="portfolio-text-link">
+                View CV ↗
+              </NativeLink>
             </div>
             <ul className="about-facts">
               <li>Manchester, UK</li>
-              <li>English & German</li>
+              <li>Native German speaker</li>
               <li>Full UK right to work</li>
             </ul>
           </div>
           <figure>
-            <Image
-              src={publicPath("/daniel-portrait.webp")}
-              alt="Daniel Christopher wearing a black suit on a staircase"
-              width={1000}
-              height={1500}
-              sizes="(max-width: 760px) 220px, 330px"
-              priority
-            />
+            <picture>
+              <source type="image/webp" srcSet={`${publicPath("/daniel-portrait-small.webp")} 192w, ${publicPath("/daniel-portrait-medium.webp")} 320w, ${publicPath("/daniel-portrait.webp")} 1000w`} sizes="(max-width: 760px) 104px, 310px" />
+              <Image
+                src={publicPath("/daniel-portrait.webp")}
+                alt="Daniel Christopher wearing a black suit on a staircase"
+                width={1000}
+                height={1500}
+                sizes="(max-width: 760px) 104px, 310px"
+                loading="eager"
+              />
+            </picture>
             <figcaption>Daniel Christopher · Manchester</figcaption>
           </figure>
         </section>
@@ -106,7 +105,7 @@ export default function ProfilePage() {
           </div>
         </section>
         <section className="shell about-detail">
-          <details className="portfolio-disclosure" id="background" open>
+          <details className="portfolio-disclosure" id="background">
             <summary>
               <span>
                 <strong>My story and experience</strong>

@@ -1,26 +1,43 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NativeLink } from "@/components/native-link";
 import { ThemeSwitch } from "@/components/theme-switch";
+import { portfolioProjects } from "@/lib/portfolio-projects";
 
 const navigation = [
   { label: "Projects", href: "/work", detail: "Apps, campaigns and research" },
   { label: "About", href: "/profile", detail: "My background and experience" },
   { label: "Contact", href: "/contact", detail: "Email, LinkedIn and CV" },
 ];
+const projectPaths = new Set([
+  ...portfolioProjects.map(({ href }) => href.split("#")[0]),
+  "/research",
+  "/research-case",
+]);
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else dialog.current?.close();
-  }, [open]);
+  function openMenu() {
+    const menu = dialog.current;
+    if (!menu || menu.open) return;
+    menu.showModal();
+    setOpen(true);
+  }
+
+  function closeMenu() {
+    dialog.current?.close();
+  }
+  const currentPath = pathname?.replace(/\/$/, "");
+  const insideProjects = !!currentPath &&
+    (projectPaths.has(currentPath) || currentPath.startsWith("/work/"));
+
   function current(href: string) {
-    const p = pathname?.replace(/\/$/, "");
-    if (href === "/work") return !!p && p !== "/profile" && p !== "/contact";
-    return p === href;
+    if (currentPath === href) return "page";
+    if (href === "/work" && insideProjects) return "location";
+    return undefined;
   }
   return (
     <>
@@ -43,7 +60,7 @@ export function SiteHeader() {
               <NativeLink
                 key={n.href}
                 href={n.href}
-                aria-current={current(n.href) ? "page" : undefined}
+                aria-current={current(n.href)}
               >
                 {n.label}
               </NativeLink>
@@ -56,7 +73,7 @@ export function SiteHeader() {
               className="portfolio-menu-trigger"
               aria-expanded={open}
               aria-controls="site-menu"
-              onClick={() => setOpen(!open)}
+              onClick={openMenu}
             >
               Menu
             </button>
@@ -68,12 +85,13 @@ export function SiteHeader() {
         id="site-menu"
         ref={dialog}
         aria-label="Main menu"
-        onCancel={() => setOpen(false)}
-        onClose={() => setOpen(false)}
+        onClose={(event) => {
+          if (!event.currentTarget.open) setOpen(false);
+        }}
       >
         <div className="portfolio-menu-top">
           <span>Daniel Christopher</span>
-          <button type="button" onClick={() => setOpen(false)}>
+          <button type="button" onClick={closeMenu}>
             Close menu <span aria-hidden="true">×</span>
           </button>
         </div>
@@ -82,8 +100,8 @@ export function SiteHeader() {
             <NativeLink
               key={n.href}
               href={n.href}
-              aria-current={current(n.href) ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              aria-current={current(n.href)}
+              onClick={closeMenu}
             >
               <span className="menu-number">0{i + 1}</span>
               <span>
@@ -94,7 +112,7 @@ export function SiteHeader() {
             </NativeLink>
           ))}
         </nav>
-        <p>Manchester, UK · English & German</p>
+        <p>Manchester, UK · Native German speaker</p>
       </dialog>
     </>
   );
