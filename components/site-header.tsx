@@ -2,13 +2,15 @@
 import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NativeLink } from "@/components/native-link";
+import { SiteEffects } from "@/components/site-effects";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { portfolioProjects } from "@/lib/portfolio-projects";
 
 const navigation = [
   { label: "Projects", href: "/work", detail: "Apps, campaigns and research" },
   { label: "About", href: "/profile", detail: "My background and experience" },
-  { label: "Contact", href: "/contact", detail: "Email, LinkedIn and CV" },
+  { label: "Contact", href: "/contact", detail: "Email and LinkedIn" },
+  { label: "CV", href: "/cv", detail: "One page PDF" },
 ];
 const projectPaths = new Set([
   ...portfolioProjects.map(({ href }) => href.split("#")[0]),
@@ -41,6 +43,7 @@ export function SiteHeader() {
   }
   return (
     <>
+      <SiteEffects />
       <header className="portfolio-header">
         <div className="shell portfolio-header-inner">
           <NativeLink
@@ -48,11 +51,8 @@ export function SiteHeader() {
             className="portfolio-wordmark"
             aria-label="Daniel Christopher home"
           >
-            <span className="portfolio-monogram" aria-hidden="true">
-              dc.
-            </span>
             <span className="portfolio-wordmark-copy">
-              Daniel Christopher<small>Portfolio</small>
+              Daniel Christopher
             </span>
           </NativeLink>
           <nav className="portfolio-desktop-nav" aria-label="Main navigation">
@@ -67,6 +67,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="portfolio-header-actions">
+            <NativeLink href="/cv" className="portfolio-mobile-cv portfolio-text-link" aria-current={current("/cv")}>CV</NativeLink>
             <ThemeSwitch />
             <button
               type="button"
@@ -96,14 +97,13 @@ export function SiteHeader() {
           </button>
         </div>
         <nav aria-label="Mobile navigation">
-          {navigation.map((n, i) => (
+          {navigation.map((n) => (
             <NativeLink
               key={n.href}
               href={n.href}
               aria-current={current(n.href)}
               onClick={closeMenu}
             >
-              <span className="menu-number">0{i + 1}</span>
               <span>
                 <strong>{n.label}</strong>
                 <small>{n.detail}</small>

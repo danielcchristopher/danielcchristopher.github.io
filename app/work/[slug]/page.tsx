@@ -1,4 +1,4 @@
-import { EditorialTitle } from "@/components/editorial-title";
+import { CaseOpening, NextCase } from "@/components/case-opening";
 import { ModelExplorer } from "@/components/model-explorer";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -82,7 +82,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const project = getCase(slug);
   if (!project) notFound();
   const position = cases.findIndex((item) => item.slug === slug);
-  const previousProject = cases[(position - 1 + cases.length) % cases.length];
   const nextProject = cases[(position + 1) % cases.length];
   const visual: Record<string, ProjectVisualKind> = {
     "loan-affordability": "loans",
@@ -100,25 +99,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
       </a>
       <SiteHeader />
       <main id="main-content" className="study-page">
-        <section className="shell study-header">
-          <NativeLink href="/work" className="portfolio-text-link">
-            ← All projects
-          </NativeLink>
-          <div className="study-opening">
-            <div>
-              <p className="portfolio-eyebrow">{project.label}</p>
-              <EditorialTitle text={project.name} />
-              <p className="study-question">{summary.headline}</p>
-              <p className="study-result">{summary.result}</p>
-              <p className="study-contribution" id="project-contribution">
-                <strong>My contribution.</strong> {project.contribution}
-              </p>
-              <a className="portfolio-button" href="#evidence">
-                Results and evidence ↓
-              </a>
-            </div>
-            <ProjectVisual kind={visual[slug]} priority />
-          </div>
+        <CaseOpening
+          back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
+          category={project.label}
+          title={project.name}
+          brief={summary.headline}
+          artwork={<ProjectVisual kind={visual[slug]} priority />}
+          action={{ href: "#evidence", label: "Results and evidence ↓" }}
+          contribution={<>
+            <p className="study-result">{summary.result}</p>
+            <p id="project-contribution"><strong>My contribution.</strong> {project.contribution}</p>
+          </>}
+        />
+        <section className="shell case-facts" aria-label="Project facts">
           <dl className="study-facts">
             {project.facts.map((fact) => (
               <div key={fact.label}>
@@ -297,16 +290,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </details>
           </div>
         </div>
-        <nav className="shell study-pagination" aria-label="More projects">
-          <NativeLink href={casePath(previousProject.slug)}>
-            <span>← Previous project</span>
-            <strong>{previousProject.name}</strong>
-          </NativeLink>
-          <NativeLink href={casePath(nextProject.slug)}>
-            <span>Next project →</span>
-            <strong>{nextProject.name}</strong>
-          </NativeLink>
-        </nav>
+        {slug === "customer-intelligence" ? (
+          <NextCase href="/olist-reconstruction" title="Olist, revisited" />
+        ) : (
+          <NextCase href={casePath(nextProject.slug)} title={nextProject.name} />
+        )}
       </main>
       <PageFooter />
     </>

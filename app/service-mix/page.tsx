@@ -1,8 +1,7 @@
-import { EditorialTitle } from "@/components/editorial-title";
+import { CaseOpening, NextCase } from "@/components/case-opening";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
-import { NativeLink } from "@/components/native-link";
 import { ProjectVisual } from "@/components/project-visual";
 export const metadata = pageMetadata(
   "Restaurant service mix",
@@ -17,36 +16,18 @@ export default function ServiceMixPage() {
       </a>
       <SiteHeader />
       <main id="main-content">
-        <section className="shell study-header">
-          <NativeLink href="/work" className="portfolio-text-link">
-            ← All projects
-          </NativeLink>
-          <div className="study-opening">
-            <div>
-              <p className="portfolio-eyebrow">
-                Independent public data analysis · Python
-              </p>
-              <EditorialTitle text="Restaurant service mix." />
-              <p className="study-question">
-                How do lunch and dinner bills differ?
-              </p>
-              <p className="study-result">
-                I compared 244 public example bills. The mean bill per cover was
-                7.32 for lunch and 8.11 for dinner. These sample differences do
-                not establish profitability or justify a staffing change.
-              </p>
-              <a className="portfolio-button" href="#evidence">
-                Inspect the comparison ↓
-              </a>
-            </div>
-            <ProjectVisual kind="service" priority />
-          </div>
-          <p className="study-scope">
-            Public Plotly educational sample, not transactions collected by me.
-            Currency, margins and achieved business outcomes are not
-            established.
-          </p>
-        </section>
+        <CaseOpening
+          back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
+          category="Independent public data analysis · Python"
+          title={<>Restaurant <em>service mix.</em></>}
+          brief="How do lunch and dinner bills differ?"
+          artwork={<ProjectVisual kind="service" priority />}
+          action={{ href: "#evidence", label: "Inspect the comparison ↓" }}
+          contribution={<>
+            <p>I compared 244 public example bills. The mean bill per cover was 7.32 for lunch and 8.11 for dinner. These sample differences do not establish profitability or justify a staffing change.</p>
+            <p>Public Plotly educational sample, not transactions collected by me. Currency, margins and achieved business outcomes are not established.</p>
+          </>}
+        />
         <section className="shell portfolio-analysis-body" id="evidence">
           <h2>The comparison, with sample sizes.</h2>
           <div
@@ -123,10 +104,8 @@ export default function ServiceMixPage() {
               information.
             </p>
           </section>
-          <NativeLink href="/work" className="portfolio-text-link">
-            Explore another project ↗
-          </NativeLink>
         </section>
+        <NextCase href="/olist-reconstruction" title="Olist, revisited" />
       </main>
       <PageFooter />
     </>

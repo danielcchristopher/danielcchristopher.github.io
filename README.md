@@ -27,19 +27,28 @@ repository name as the base path for a project site.
 
 ## Current presentation
 
-The main portfolio layouts and shared interaction states live in `app/portfolio.css`.
-The personal cover and selected project compositions use `app/folio-cover.css`,
-with the selectable project preview in `components/portfolio-cover.tsx`.
-Shared page titles use `components/editorial-title.tsx`. The pointer light and
-anchor behaviour live in `components/site-effects.tsx`. Shared title, preview
-frame and footer styles have one owner in `app/portfolio.css`.
-Marketing narratives use `app/bcu.css`. Original analytical charts retain their
-existing component styles. The former entry page stylesheet has been replaced.
+The shared portfolio shell, cover framing and interaction styles live in
+`app/portfolio.css`. The homepage composition uses `app/plain-home.css`.
+The blue gradient theme, pointer light and scroll progress line are part of
+the portfolio’s visual identity. Barlow Semi Condensed sets shared headings,
+with IBM Plex Sans for body text and navigation. The pointer light follows the visitor’s
+motion and pointer preferences.
 
-Project browsing is driven by `lib/portfolio-projects.ts`. Actual output,
-reported results and factual outlines are distinguished in
-`components/project-visual.tsx`. Do not replace unavailable original evidence
-with an invented screenshot. The route planner assessment records remain private.
+### Project cover standard
+
+- Give each cover one job. A visitor should be able to see what was made,
+  what was found or what decision the work supported before opening the case.
+- Lead with the most relevant visual. Use a real photograph or a readable
+  piece of the working project when available. For analysis, draw the finding
+  or method from documented evidence and use only the labels needed to read it.
+- Name the source and scope in the caption. Label generated concept art,
+  reconstructed figures, simulated data and coursework. Keep original
+  evidence available in the case wherever it can be published. Route planner
+  assessment records stay private.
+- Reuse `ProjectVisual` and `EvidenceFrame` across the homepage, project grid
+  and case openings. Check that the visual reads at 390px, fits at 320px and
+  works in both themes. Make interactive previews respond to touch and
+  keyboard input.
 
 The review and verification record is in
 `docs/portfolio-audit-2026-11-07.md`.

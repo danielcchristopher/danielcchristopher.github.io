@@ -1,32 +1,8 @@
 "use client";
 import { useState } from "react";
-const approaches = [
-  {
-    label: "Recorded order",
-    lanes: [
-      ["A", "C"],
-      ["B", "D"],
-    ],
-    meaning: "Start with the recorded sequence for each technician.",
-  },
-  {
-    label: "Resequenced",
-    lanes: [
-      ["C", "A"],
-      ["D", "B"],
-    ],
-    meaning: "Keep the assigned work and compare a different visit order.",
-  },
-  {
-    label: "Reshared",
-    lanes: [
-      ["A", "B"],
-      ["C", "D"],
-    ],
-    meaning:
-      "Change which technician serves each visit, then consider the sequence.",
-  },
-];
+import { planningApproaches } from "@/lib/planning-example";
+
+const approaches = Object.values(planningApproaches);
 export function PlanningComparison() {
   const [active, setActive] = useState(0);
   const plan = approaches[active];

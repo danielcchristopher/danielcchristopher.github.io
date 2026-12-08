@@ -63,11 +63,6 @@
   max-width: 100ch;
   margin: 23px 0;
 }
-.marketing-project > p:not(.portfolio-eyebrow) {
-  max-width: 75ch;
-  line-height: 1.8;
-  color: var(--secondary-label);
-}
 .marketing-evidence-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;

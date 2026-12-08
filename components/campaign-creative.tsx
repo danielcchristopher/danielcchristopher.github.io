@@ -12,14 +12,32 @@ const commuteAds = {
   },
 } as const;
 
+export function GablePhoto({ decorative = false, eager = false }: { decorative?: boolean; eager?: boolean }) {
+  return (
+    <picture>
+      <source media="(max-width: 600px)" srcSet={publicPath("/campaigns/gable-commute-small.webp")} />
+      <Image
+        src={publicPath("/campaigns/gable-commute.webp")}
+        alt={decorative ? "" : "A cyclist in a green jacket riding along a city street"}
+        width={1440}
+        height={960}
+        loading={eager ? "eager" : "lazy"}
+      />
+    </picture>
+  );
+}
+
 export function FirstCommuteArtwork({ variant }: { variant: keyof typeof commuteAds }) {
   const ad = commuteAds[variant];
 
   return (
     <div className={`campaign-art campaign-art--first-commute campaign-art--${variant}`}>
-      <span>Gable Cycle Studio</span>
-      <strong>{ad.headline}</strong>
-      <p>{ad.line}</p>
+      {variant === "first_ride" && <GablePhoto decorative />}
+      <div className="campaign-art-copy">
+        <span>Gable Cycle Studio</span>
+        <strong>{ad.headline}</strong>
+        <p>{ad.line}</p>
+      </div>
     </div>
   );
 }

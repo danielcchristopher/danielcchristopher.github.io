@@ -1,26 +1,11 @@
 import { FirstCommuteArtwork } from "@/components/campaign-creative";
-import { EditorialTitle } from "@/components/editorial-title";
+import { ProjectVisual } from "@/components/project-visual";
+import { CaseOpening, NextCase } from "@/components/case-opening";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
 import { pageMetadata } from "@/lib/page-metadata";
-
-const demoPath = "/first-commute/demo/";
-
-const socialAds = [
-  {
-    id: "first_ride",
-    label: "Instagram Stories · the first ride",
-    copy: "Thinking about cycling to work? Bring a route you’re considering to Gable’s beginner workshop and leave with a plan for your first ride.",
-    cta: "See how it works",
-  },
-  {
-    id: "questions",
-    label: "Instagram feed · the practical checklist",
-    copy: "Where can I lock up? What goes in my work bag? We’ll walk through the practical bits before your first ride to work.",
-    cta: "Explore workshop sessions",
-  },
-] as const;
+import { demoPath, firstCommuteAdLink, socialAds } from "@/lib/first-commute";
 
 export const metadata = pageMetadata(
   "First Commute at Gable Cycle Studio",
@@ -35,28 +20,15 @@ export default function FirstCommutePage() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader />
       <main id="main-content" className="marketing-case">
-        <header className="shell portfolio-page-intro campaign-opening">
-          <div>
-            <NativeLink href="/work/?interest=marketing#projects" className="portfolio-text-link">← Marketing work</NativeLink>
-            <p className="portfolio-eyebrow">Independent campaign concept · Fictional Manchester cycling studio</p>
-            <EditorialTitle text="First Commute." />
-            <p>
-              The brief I set for Gable Cycle Studio was to get Manchester apprentices aged 18 to 24 who have access to a bike but rarely cycle to work to start booking a beginner workshop.
-            </p>
-            <p>
-              I chose the audience, wrote two ads and an email, built the mobile booking demo and set out how I’d measure booking starts.
-            </p>
-            <nav className="campaign-jump" aria-label="Quick links to First Commute work">
-              <NativeLink className="portfolio-button" href={demoPath}>Try the booking demo</NativeLink>
-              <a href="#social-ads" className="portfolio-text-link">See the ads ↓</a>
-              <a href="#campaign-plan" className="portfolio-text-link">Measurement plan ↓</a>
-            </nav>
-          </div>
-          <figure className="campaign-opening-visual">
-            <FirstCommuteArtwork variant="first_ride" />
-            <figcaption>First Commute · Instagram Stories creative</figcaption>
-          </figure>
-        </header>
+        <CaseOpening
+          back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
+          category="Independent campaign concept · fictional Manchester cycling studio"
+          title={<>First <em>Commute.</em></>}
+          brief="A campaign to help Manchester apprentices plan their first ride to work."
+          artwork={<ProjectVisual kind="first-commute" priority />}
+          action={{ href: demoPath, label: "Try the booking journey" }}
+          contribution="I chose the audience, wrote two ads and an email, built the mobile booking journey and set out how I’d measure booking starts."
+        />
 
         <section className="shell campaign-section" id="social-ads" aria-labelledby="first-commute-social">
           <h2 id="first-commute-social">Two ways into the same landing page</h2>
@@ -69,12 +41,13 @@ export default function FirstCommutePage() {
                   <FirstCommuteArtwork variant={ad.id} />
                 </div>
                 <p>{ad.copy}</p>
-                <NativeLink className="portfolio-text-link" href={`${demoPath}?utm_source=instagram&utm_medium=paid_social&utm_campaign=first_commute&utm_content=${ad.id}`}>
+                <NativeLink className="portfolio-text-link" href={firstCommuteAdLink(ad.id)}>
                   {ad.cta} <span aria-hidden="true">↗</span>
                 </NativeLink>
               </article>
             ))}
           </div>
+          <p className="campaign-note">Street photograph by <a className="portfolio-text-link" href="https://www.pexels.com/photo/urban-cyclist-riding-on-city-street-29253481/">Matheus Bertelli on Pexels</a>.</p>
         </section>
 
         <section className="shell campaign-section" id="email" aria-labelledby="first-commute-email">
@@ -112,15 +85,16 @@ export default function FirstCommutePage() {
             <dt>Message</dt>
             <dd>Bring a route or a question and leave with a plan for your first commute. Both ads land on the same page so the test compares the creative concepts.</dd>
             <dt>Journey</dt>
-            <dd>Paid Story or feed ad → tagged landing page → “Start demo booking” → choose a sample session. The email provides another route for people who already asked for workshop updates.</dd>
+            <dd>Paid Story or feed ad → tagged landing page → choose a workshop time → review the booking → see the confirmation and what to do next. The email provides another route for people who already asked for workshop updates.</dd>
             <dt>Pilot</dt>
             <dd>Run a two week pilot ahead of the next workshop series. Give both ads the same audience, placement, budget and schedule, using matching crops for the test. Adapt the better performing concept for other placements afterwards.</dd>
             <dt>Measurement</dt>
-            <dd>Count one booking start per tagged landing session at the first opening of the slot picker. Divide starts by tagged landing sessions. Compare outbound click rate and cost per start by creative. In a pilot, also count confirmed bookings per start. The demo records no events.</dd>
+            <dd>Count one booking start per tagged landing session when someone first selects a workshop time. Divide starts by tagged landing sessions. Compare outbound click rate and cost per start by creative. In a pilot, also count confirmed bookings per start. The demo records no events.</dd>
             <dt>If people click and stall</dt>
             <dd>Compare outbound clicks with mobile landing sessions and check the slot picker loads. If sessions arrive and starts stay low, randomly split comparable visitors between the existing page and one with a reassurance line beside the button: “You can come without your bike. Bring a route idea or just a question.” Keep the creative, placement, slots and button fixed. Compare starts per landing session and check confirmed bookings per start.</dd>
           </dl>
         </section>
+        <NextCase href="/spiegelruh" title="Spiegelruh" />
       </main>
       <PageFooter />
     </>

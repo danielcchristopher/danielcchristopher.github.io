@@ -1,11 +1,12 @@
+import { GablePhoto } from "@/components/campaign-creative";
 import { CommuteSlotPreview } from "@/components/commute-slot-preview";
 import { NativeLink } from "@/components/native-link";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = {
   ...pageMetadata(
-    "First Commute workshop booking demo",
-    "Try the mobile workshop booking journey for fictional Manchester cycling studio Gable.",
+    "First Commute workshop",
+    "Explore the Gable Cycle Studio workshop and see how the booking journey works.",
     "/first-commute/demo/",
   ),
   robots: { index: false, follow: true },
@@ -17,24 +18,22 @@ export default function FirstCommuteDemoPage() {
       <div className="first-commute-demo-inner">
         <header className="first-commute-demo-header">
           <strong>Gable Cycle Studio</strong>
-          <span>Fictional campaign demo</span>
+          <NativeLink href="/first-commute#social-ads" className="first-commute-demo-back">← Back to the campaign</NativeLink>
         </header>
         <section className="first-commute-demo-opening" aria-labelledby="first-commute-demo-title">
-          <p className="first-commute-demo-kicker">First Commute · Beginner workshop</p>
-          <h1 id="first-commute-demo-title">Plan your first ride to work.</h1>
-          <p>
-            In a 25 minute workshop in Manchester, map a route you could try, work out where to lock up and decide what to carry.
-          </p>
+          <div>
+            <p className="first-commute-demo-kicker">First Commute · Beginner workshop</p>
+            <h1 id="first-commute-demo-title">Plan your first ride to work.</h1>
+            <p>Bring a route or a question. In 25 minutes, work out where to ride, where to lock up and what to carry.</p>
+            <a className="first-commute-demo-button" href="#workshop-sessions">Choose a workshop time ↓</a>
+          </div>
+          <GablePhoto eager />
         </section>
-        <section className="first-commute-demo-steps" aria-labelledby="first-commute-steps">
-          <h2 id="first-commute-steps">Preview a workshop booking</h2>
-          <p id="first-commute-demo-note">The sample sessions are for this demo. There’s no form or real reservation.</p>
-          <details className="first-commute-demo-action">
-            <summary aria-describedby="first-commute-demo-note">Start demo booking</summary>
-            <CommuteSlotPreview />
-          </details>
+        <section className="first-commute-demo-steps" id="workshop-sessions" aria-labelledby="first-commute-steps">
+          <h2 id="first-commute-steps"><span id="first-commute-demo-note">Book a workshop</span></h2>
+          <p className="gable-booking-intro">Try a sample booking. It takes three steps and requires no contact details.</p>
+          <CommuteSlotPreview />
         </section>
-        <NativeLink href="/first-commute#social-ads" className="first-commute-demo-back">← Back to the campaign</NativeLink>
       </div>
     </main>
   );

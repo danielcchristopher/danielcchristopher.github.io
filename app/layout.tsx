@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { SiteEffects } from "@/components/site-effects";
 import { publicPath } from "@/lib/paths";
 import "./globals.css";
 import "./bcu.css";
@@ -14,19 +13,27 @@ import "./folio-cover.css";
 import "./home-clarity.css";
 import "./marketing.css";
 
-const manrope = localFont({
-  src: "../public/fonts/manrope-variable.woff2",
-  weight: "200 800",
+const plex = localFont({
+  src: "../public/fonts/ibm-plex-sans-variable.woff2",
+  weight: "400 700",
   style: "normal",
   variable: "--font-grotesk",
   display: "swap",
 });
-const newsreader = localFont({
-  src: "../public/fonts/newsreader-italic.woff2",
-  weight: "400",
-  style: "italic",
-  variable: "--font-editorial",
+const barlow = localFont({
+  src: "../public/fonts/barlow-semi-condensed-700.woff2",
+  weight: "700",
+  style: "normal",
+  variable: "--font-display",
   display: "swap",
+});
+const manrope = localFont({
+  src: "../public/fonts/manrope-variable.woff2",
+  weight: "200 800",
+  style: "normal",
+  variable: "--font-brand",
+  display: "swap",
+  preload: false,
 });
 
 const siteUrl = "https://danielcchristopher.github.io";
@@ -117,7 +124,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${newsreader.variable}`}
+      className={`${plex.variable} ${barlow.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -132,7 +139,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <SiteEffects />
         {children}
       </body>
     </html>

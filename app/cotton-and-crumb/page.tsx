@@ -1,5 +1,6 @@
+import { ProjectVisual } from "@/components/project-visual";
 import { BakeryArtwork } from "@/components/campaign-creative";
-import { EditorialTitle } from "@/components/editorial-title";
+import { CaseOpening, NextCase } from "@/components/case-opening";
 import { pageMetadata } from "@/lib/page-metadata";
 import { publicPath } from "@/lib/paths";
 import { SiteHeader } from "@/components/site-header";
@@ -24,29 +25,18 @@ export default function CottonAndCrumbPage() {
       </a>
       <SiteHeader />
       <main id="main-content" className="marketing-case">
-        <header className="shell portfolio-page-intro campaign-opening">
-          <div>
-            <NativeLink href="/work/?interest=marketing#projects" className="portfolio-text-link">← Marketing work</NativeLink>
-            <p className="portfolio-eyebrow">Independent project · Fictional Manchester bakery</p>
-            <EditorialTitle text="Cotton & Crumb." />
-            <p>
-              The brief was to give people near New Islington a simple way to reserve Saturday sourdough and know where and when to collect it.
-            </p>
-            <p>
-              I created the brand and built the preorder journey. I added a finished social post, a welcome email and a plan to measure where customers might get stuck.
-            </p>
-            <nav className="campaign-jump" aria-label="Quick links to Cotton &amp; Crumb work">
-              <NativeLink className="portfolio-button" href={preorder} aria-describedby="preorder-demo-note">Try the preorder demo</NativeLink>
-              <a className="portfolio-text-link" href="#bakery-assets">See the campaign ↓</a>
-              <a className="portfolio-text-link" href="#bakery-measurement">Measurement plan ↓</a>
-            </nav>
+        <CaseOpening
+          back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
+          category="Independent project · fictional Manchester bakery"
+          title={<>Cotton <em>&amp; Crumb.</em></>}
+          brief="A social post, welcome email and preorder journey for Saturday sourdough in New Islington."
+          artwork={<ProjectVisual kind="bakery" priority />}
+          action={{ href: preorder, label: "Try the preorder demo", describedBy: "preorder-demo-note" }}
+          contribution={<>
+            <p>I created the brand and built the preorder journey. I added a finished social post, a welcome email and a plan to measure where customers might get stuck.</p>
             <p className="campaign-note" id="preorder-demo-note">Use fictional details. Demo reservations stay in your browser.</p>
-          </div>
-          <figure className="campaign-opening-visual">
-            <BakeryArtwork />
-            <figcaption>Saturday sourdough · Instagram post creative</figcaption>
-          </figure>
-        </header>
+          </>}
+        />
 
         <section className="shell campaign-section" aria-labelledby="bakery-assets">
           <h2 id="bakery-assets">From the first post to the bakery counter</h2>
@@ -197,6 +187,7 @@ export default function CottonAndCrumbPage() {
             Discuss a digital or marketing project ↗
           </NativeLink>
         </section>
+        <NextCase href="/dissertation" title="Personalisation, trust & loyalty" />
       </main>
       <PageFooter />
     </>

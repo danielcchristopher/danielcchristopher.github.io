@@ -27,7 +27,7 @@ export default function ContactPage() {
         </section>
         <section className="shell contact-options">
           <div className="contact-email-card">
-            <span className="portfolio-eyebrow">Email</span>
+            <h2>Email</h2>
             <a
               href="mailto:dccchidera@gmail.com"
               className="contact-email-address"
@@ -55,7 +55,7 @@ export default function ContactPage() {
               target="_blank"
               rel="noreferrer"
             >
-              <span>LinkedIn</span>
+              <span className="portfolio-eyebrow">LinkedIn</span>
               <strong>
                 Daniel Christopher <span aria-hidden="true">↗</span>
               </strong>
@@ -65,13 +65,13 @@ export default function ContactPage() {
               target="_blank"
               rel="noreferrer"
             >
-              <span>GitHub</span>
+              <span className="portfolio-eyebrow">GitHub</span>
               <strong>
                 danielcchristopher <span aria-hidden="true">↗</span>
               </strong>
             </a>
             <NativeLink href="/cv">
-              <span>CV</span>
+              <span className="portfolio-eyebrow">CV</span>
               <strong>
                 View CV <span aria-hidden="true">↗</span>
               </strong>

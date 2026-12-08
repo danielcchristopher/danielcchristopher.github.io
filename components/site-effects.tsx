@@ -1,136 +1,93 @@
 "use client";
+
 import { useEffect, useRef } from "react";
 
 export function SiteEffects() {
   const spotlight = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const light = spotlight.current;
     if (!light) return;
-    const root = document.documentElement;
+
     const preference = matchMedia(
       "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
     let frame = 0;
     let x = 0;
     let y = 0;
-    const hide = () => {
-      if (frame) cancelAnimationFrame(frame);
+
+    function hide() {
+      cancelAnimationFrame(frame);
       frame = 0;
-      delete light.dataset.active;
-    };
-    const resetLight = () => {
-      hide();
-      root.style.removeProperty("--light-x");
-      root.style.removeProperty("--light-y");
-    };
-    const move = (event: PointerEvent) => {
-      if (
-        !preference.matches ||
-        document.hidden ||
-        event.pointerType === "touch"
-      )
-        return;
+      if (light) delete light.dataset.active;
+    }
+
+    function move(event: PointerEvent) {
+      if (!light || !preference.matches || document.hidden || event.pointerType === "touch") return;
       x = event.clientX;
       y = event.clientY;
       if (frame) return;
       frame = requestAnimationFrame(() => {
         light.style.setProperty("--spotlight-x", `${x}px`);
         light.style.setProperty("--spotlight-y", `${y}px`);
-        root.style.setProperty("--light-x", `${(x / innerWidth) * 100}%`);
-        root.style.setProperty("--light-y", `${(y / innerHeight) * 100}%`);
         light.dataset.active = "true";
         frame = 0;
       });
-    };
-    const leave = (event: PointerEvent) => {
+    }
+
+    function leave(event: PointerEvent) {
       if (!event.relatedTarget) hide();
-    };
-    const visibility = () => {
-      if (document.hidden) hide();
-    };
+    }
+
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerout", leave);
-    document.addEventListener("visibilitychange", visibility);
+    document.addEventListener("visibilitychange", hide);
     window.addEventListener("blur", hide);
-    preference.addEventListener("change", resetLight);
+    preference.addEventListener("change", hide);
+
     return () => {
-      resetLight();
+      hide();
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerout", leave);
-      document.removeEventListener("visibilitychange", visibility);
+      document.removeEventListener("visibilitychange", hide);
       window.removeEventListener("blur", hide);
-      preference.removeEventListener("change", resetLight);
+      preference.removeEventListener("change", hide);
     };
   }, []);
+
   useEffect(() => {
+    const line = progress.current;
+    if (!line) return;
+
     let frame = 0;
-    const revealTarget = (hash: string) => {
-      let target: HTMLElement | null;
-      try {
-        target = document.getElementById(decodeURIComponent(hash.slice(1)));
-      } catch {
-        return;
-      }
-      if (!target) return;
-      let ancestor: HTMLElement | null = target;
-      while (ancestor) {
-        if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
-        ancestor = ancestor.parentElement;
-      }
-      requestAnimationFrame(() => target?.scrollIntoView({ block: "start" }));
-    };
-    const revealHash = () => {
-      if (location.hash) revealTarget(location.hash);
-    };
-    const revealAnchor = (event: MouseEvent) => {
-      if (
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey ||
-        event.defaultPrevented
-      )
-        return;
-      const link =
-        event.target instanceof Element
-          ? event.target.closest<HTMLAnchorElement>('a[href^="#"]')
-          : null;
-      if (link) revealTarget(link.getAttribute("href") ?? "");
-    };
-    const navigation = performance.getEntriesByType("navigation")[0] as
-      | PerformanceNavigationTiming
-      | undefined;
-    if (navigation?.type !== "back_forward") revealHash();
-    const progress = () => {
-      if (frame) return;
+    function update() {
+      if (!line || frame) return;
       frame = requestAnimationFrame(() => {
         const available = document.documentElement.scrollHeight - innerHeight;
-        document.documentElement.style.setProperty(
-          "--scroll-progress",
-          String(available > 0 ? Math.min(1, scrollY / available) : 0),
-        );
+        const ratio = available > 0 ? Math.max(0, Math.min(1, scrollY / available)) : 0;
+        line.style.setProperty("--scroll-progress", String(ratio));
         frame = 0;
       });
-    };
-    progress();
-    window.addEventListener("scroll", progress, { passive: true });
-    window.addEventListener("resize", progress);
-    window.addEventListener("hashchange", revealHash);
-    document.addEventListener("click", revealAnchor);
+    }
+
+    const pageSize = new ResizeObserver(update);
+    pageSize.observe(document.body);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", progress);
-      window.removeEventListener("resize", progress);
-      window.removeEventListener("hashchange", revealHash);
-      document.removeEventListener("click", revealAnchor);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      pageSize.disconnect();
     };
   }, []);
+
   return (
     <>
-      <div className="scroll-progress" aria-hidden="true">
-        <span />
-      </div>
+      <div ref={progress} className="scroll-progress" aria-hidden="true"><span /></div>
       <div ref={spotlight} className="cursor-spotlight" aria-hidden="true" />
     </>
   );

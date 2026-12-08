@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
 import { NativeLink } from "@/components/native-link";
 import { OlistReconstructionDashboard } from "@/components/olist-reconstruction-dashboard";
-import { EditorialTitle } from "@/components/editorial-title";
+import { CaseOpening, NextCase } from "@/components/case-opening";
 
 export const metadata: Metadata = {
   ...pageMetadata(
@@ -23,35 +23,15 @@ export default function OlistReconstructionPage() {
       </a>
       <SiteHeader />
       <main id="main-content">
-        <section className="shell portfolio-page-intro analysis-intro">
-          <NativeLink href="/work" className="portfolio-text-link">
-            ← All projects
-          </NativeLink>
-          <div className="olist-opening">
-            <div>
-              <p className="portfolio-eyebrow">
-                Interactive analysis · MSc team project data
-              </p>
-              <EditorialTitle text="Olist, revisited." />
-              <p className="study-question">
-                Explore orders and delivery timing.
-              </p>
-              <p className="study-result">
-                Our MSc team cleaned 98,582 ecommerce orders and built the original Power BI report.
-              </p>
-              <p className="study-scope">
-                <strong>My contribution.</strong> I independently rebuilt the analysis in Python so you can explore delivery timing, categories and customer geography.
-              </p>
-              <nav className="campaign-jump" aria-label="Quick links to Olist evidence">
-                <a className="portfolio-button" href="#olist-findings-title">Explore the findings ↓</a>
-                <NativeLink className="portfolio-text-link" href="/powerbi">
-                  View the original team case ↗
-                </NativeLink>
-              </nav>
-            </div>
-            <ProjectVisual kind="olist" priority />
-          </div>
-        </section>
+        <CaseOpening
+          back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
+          category="Independent rebuild · MSc team project data"
+          title={<>Olist, <em>revisited.</em></>}
+          brief="An independent Python rebuild of an ecommerce dashboard covering 98,582 orders."
+          artwork={<ProjectVisual kind="olist" />}
+          action={{ href: "#olist-findings-title", label: "Explore the findings ↓" }}
+          contribution="Our MSc team cleaned 98,582 orders and built the original Power BI report. I independently rebuilt the analysis so you can explore delivery timing, categories and customer geography."
+        />
         <section
           className="shell olist-reconstruction"
           aria-label="Interactive Olist analysis"
@@ -78,10 +58,11 @@ export default function OlistReconstructionPage() {
               Inspect the reproducible Python analysis and tests ↗
             </a>
           </p>
-          <NativeLink className="arrow-link" href="/work">
-            Back to selected work ↗
+          <NativeLink className="portfolio-text-link" href="/powerbi">
+            View the original team case ↗
           </NativeLink>
         </section>
+        <NextCase href="/dissertation" title="Personalisation, trust & loyalty" />
       </main>
       <PageFooter />
     </>

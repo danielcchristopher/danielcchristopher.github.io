@@ -14,17 +14,17 @@ export default function NotFound() {
       <main id="main-content">
         <section className="shell portfolio-page-intro">
           <div>
-            <p className="portfolio-eyebrow">404 · Page not found</p>
+            <p className="portfolio-eyebrow">404</p>
             <EditorialTitle text="Page not found." />
             <p>
               The address may have changed. Return to the projects or the
               portfolio home page.
             </p>
-            <div className="profile-links">
-              <NativeLink className="arrow-link" href="/">
+            <div className="portfolio-inline-actions">
+              <NativeLink className="portfolio-button" href="/">
                 Portfolio home
               </NativeLink>
-              <NativeLink className="arrow-link" href="/work">
+              <NativeLink className="portfolio-text-link" href="/work">
                 View projects
               </NativeLink>
             </div>

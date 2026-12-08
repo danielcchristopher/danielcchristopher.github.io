@@ -90,6 +90,13 @@ export default function BcuPage() {
                 <ProjectVisual kind={visual[project.id]} />
               </div>
               <p className="marketing-scope">{scope[project.id]}</p>
+              {project.id === "peaky-blinders" && (
+                <p className="campaign-note">
+                  <a className="portfolio-text-link" href="https://commons.wikimedia.org/wiki/File:Birmingham_city_centre_canal_during_rainstorm.jpg">Birmingham City Centre Canal During Rainstorm by Chris McKenna</a>
+                  {" · cropped · "}
+                  <a className="portfolio-text-link" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                </p>
+              )}
               <details className="portfolio-disclosure">
                 <summary>
                   <span>

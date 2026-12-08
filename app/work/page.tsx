@@ -1,4 +1,3 @@
-import { EditorialTitle } from "@/components/editorial-title";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -19,8 +18,8 @@ export default function WorkPage() {
       <SiteHeader />
       <main id="main-content" className="projects-page">
         <section className="shell portfolio-page-intro">
-          <EditorialTitle text="Projects." />
-          <p>Marketing campaigns, customer research, analytics and working demos.</p>
+          <h1 className="portfolio-title">Projects</h1>
+          <p>Marketing, analytics and digital builds.</p>
         </section>
         <section
           className="shell portfolio-projects"

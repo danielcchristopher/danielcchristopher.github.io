@@ -1,6 +1,7 @@
+import { ProjectVisual } from "@/components/project-visual";
+import { EvidenceFrame } from "@/components/evidence-frame";
 import { SpiegelruhArtwork } from "@/components/campaign-creative";
-import { EditorialTitle } from "@/components/editorial-title";
-import { NativeLink } from "@/components/native-link";
+import { CaseOpening, NextCase } from "@/components/case-opening";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -64,28 +65,15 @@ export default function SpiegelruhPage() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader />
       <main id="main-content" className="marketing-case">
-        <header className="shell portfolio-page-intro campaign-opening">
-          <div>
-            <NativeLink href="/work/?interest=marketing#projects" className="portfolio-text-link">← Marketing work</NativeLink>
-            <p className="portfolio-eyebrow">Independent launch concept · Fictional brand</p>
-            <EditorialTitle text="Spiegelruh." />
-            <p>
-              The brief was to launch a compact, lighted makeup mirror in Germany for people who get ready in small or dimly lit spaces.
-            </p>
-            <p>
-              I chose three creator angles, wrote the campaign in German and built a sample report to decide who should get a second brief.
-            </p>
-            <nav className="campaign-jump" aria-label="Quick links to Spiegelruh work">
-              <a href="#spiegelruh-hero" className="portfolio-button">See the German creative ↓</a>
-              <a href="#spiegelruh-script" className="portfolio-text-link">Video script ↓</a>
-              <a href="#spiegelruh-report" className="portfolio-text-link">Example report ↓</a>
-            </nav>
-          </div>
-          <figure className="campaign-opening-visual">
-            <SpiegelruhArtwork landing />
-            <figcaption>German landing page hero · Product illustration</figcaption>
-          </figure>
-        </header>
+        <CaseOpening
+          back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
+          category="Independent launch concept · fictional brand"
+          title={<em>Spiegelruh.</em>}
+          brief="A German creator campaign for a compact makeup mirror, made for small or dimly lit spaces."
+          artwork={<ProjectVisual kind="spiegelruh" priority />}
+          action={{ href: "#spiegelruh-hero", label: "See the German creative ↓" }}
+          contribution="I chose three creator angles, wrote the campaign in German and built a sample report to decide who should get a second brief."
+        />
 
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-creator">
           <h2 id="spiegelruh-creator">Drei Creator für den Start</h2>
@@ -160,12 +148,9 @@ export default function SpiegelruhPage() {
 
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-hero">
           <h2 id="spiegelruh-hero">Entwurf für die Produktseite</h2>
-          <figure className="spiegelruh-landing">
+          <EvidenceFrame caption="Aufklappen, Licht einstellen, fertig machen. Danach lässt sich der Spiegel wieder zuklappen und wegräumen." variant="creative">
             <SpiegelruhArtwork landing />
-            <figcaption>
-              <p>Aufklappen, Licht einstellen, fertig machen. Danach lässt sich der Spiegel wieder zuklappen und wegräumen.</p>
-            </figcaption>
-          </figure>
+          </EvidenceFrame>
         </section>
 
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-report">
@@ -205,6 +190,7 @@ export default function SpiegelruhPage() {
             <dd>Für Mara und Jule dieselbe Plattform, Platzierung, Zielgruppe, Laufzeit und dasselbe Budget wählen. Den Link, die Produktseite, den Preis und den Aufruf unverändert lassen. Dann lässt sich die Wirkung der beiden Videos besser vergleichen. Soll nur der Aufruf getestet werden, dafür zwei Fassungen desselben Reels verwenden.</dd>
           </dl>
         </section>
+        <NextCase href="/cotton-and-crumb" title="Cotton & Crumb" />
       </main>
       <PageFooter />
     </>

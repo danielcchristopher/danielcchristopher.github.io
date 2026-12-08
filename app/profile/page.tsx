@@ -23,7 +23,7 @@ export default function ProfilePage() {
         <section className="shell about-opening" id="about">
           <div>
             <p className="portfolio-eyebrow">About</p>
-            <h1>
+            <h1 className="portfolio-title">
               I’m <em>Daniel.</em>
             </h1>
             <p className="about-lead">
@@ -51,7 +51,7 @@ export default function ProfilePage() {
             </ul>
           </div>
           <figure>
-            <picture>
+            <picture className="editorial-portrait">
               <source type="image/webp" srcSet={`${publicPath("/daniel-portrait-small.webp")} 192w, ${publicPath("/daniel-portrait-medium.webp")} 320w, ${publicPath("/daniel-portrait.webp")} 1000w`} sizes="(max-width: 760px) 104px, 310px" />
               <Image
                 src={publicPath("/daniel-portrait.webp")}
@@ -171,15 +171,15 @@ export default function ProfilePage() {
                 <div>
                   <h3>Digital and marketing</h3>
                   <p>
-                    Next.js, React, TypeScript, GA4 training, audience research
-                    and content planning.
+                    Next.js, React, TypeScript, audience research, content planning,
+                    GA4, HubSpot CRM, Mailchimp, Google Ads (basic), Shopify and Canva.
                   </p>
                 </div>
                 <div>
                   <h3>Research and analysis</h3>
                   <p>
                     SPSS, Qualtrics, SAS Enterprise Miner, SQL, Excel, Power BI
-                    and Python.
+                    Python (Pandas) and Microsoft Office.
                   </p>
                 </div>
               </div>

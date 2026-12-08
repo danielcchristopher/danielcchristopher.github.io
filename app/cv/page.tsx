@@ -24,7 +24,7 @@ export default function CvPage() {
       <main id="main-content" className="cv-page">
         <section className="shell portfolio-page-intro">
           <p className="portfolio-eyebrow">Curriculum vitae</p>
-          <h1>
+          <h1 className="portfolio-title">
             My <em>CV.</em>
           </h1>
           <p>

@@ -1,8 +1,9 @@
+import { OriginalProjectFigures } from "@/components/original-project-figures";
 import { pageMetadata } from "@/lib/page-metadata";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
-import { EditorialTitle } from "@/components/editorial-title";
+import { CaseOpening, NextCase } from "@/components/case-opening";
 import { ProjectVisual } from "@/components/project-visual";
 
 export const metadata = pageMetadata(
@@ -53,28 +54,15 @@ export default function DissertationPage() {
       <SiteHeader />
 
       <main id="main-content">
-        <section className="shell study-header research-intro">
-          <NativeLink href="/work/?interest=marketing#projects" className="portfolio-text-link">
-            ← Marketing work
-          </NativeLink>
-          <div className="study-opening">
-            <div>
-              <p className="portfolio-eyebrow">
-                MSc dissertation · individual research · submitted August 2026
-              </p>
-              <EditorialTitle text="Personalisation and loyalty." />
-              <p className="study-question">Where does trust fit?</p>
-              <p className="study-result">
-                I designed a survey and analysed 139 eligible responses from UK online shoppers. The pattern was consistent with an association between personalisation and loyalty through trust. A survey like this cannot establish cause and effect.
-              </p>
-              <nav className="campaign-jump" aria-label="Quick links to dissertation evidence">
-                <a href="#research-results" className="portfolio-button">See the aggregate results ↓</a>
-                <a href="#research-recommendation" className="portfolio-text-link">Read the recommendation ↓</a>
-              </nav>
-            </div>
-            <ProjectVisual kind="trust" priority />
-          </div>
-        </section>
+        <CaseOpening
+          back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
+          category="MSc dissertation · individual research"
+          title={<>Personalisation <em>and loyalty.</em></>}
+          brief="Where does trust fit in the relationship between personalisation and loyalty?"
+          artwork={<ProjectVisual kind="trust" priority />}
+          action={{ href: "#research-results", label: "See the aggregate results ↓" }}
+          contribution="I designed a survey and analysed 139 eligible responses from UK online shoppers. The pattern was consistent with an association through trust. The survey cannot establish cause and effect."
+        />
 
         <section className="shell campaign-section research-recommendation" aria-labelledby="research-recommendation">
           <p className="portfolio-eyebrow">Customer insight · Recommendation</p>
@@ -169,6 +157,10 @@ export default function DissertationPage() {
           </div>
         </section>
 
+        <div className="shell">
+          <OriginalProjectFigures slug="customer-intelligence" />
+        </div>
+
         <section className="research-standards">
           <div className="shell standards-grid">
             <article data-reveal>
@@ -239,6 +231,7 @@ export default function DissertationPage() {
             </div>
           </div>
         </section>
+        <NextCase href="/olist-reconstruction" title="Olist, revisited" />
       </main>
 
       <PageFooter />

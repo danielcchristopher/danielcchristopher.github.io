@@ -1,4 +1,4 @@
-import { EditorialTitle } from "@/components/editorial-title";
+import { CaseOpening, NextCase } from "@/components/case-opening";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NativeLink } from "@/components/native-link";
@@ -75,63 +75,26 @@ export default async function OperationalProjectPage({ params }: PageProps) {
       </a>
       <SiteHeader />
       <main id="main-content" className="visual-project-page">
-        <section className="visual-project-hero shell">
-          <NativeLink className="operational-back" href="/work">
-            ← All projects
-          </NativeLink>
-          <div className="visual-project-opening">
-            <div>
-              <p className="overline">
-                {isRoute
-                  ? "Independent dispatch prototype"
-                  : "Independent planning prototype"}
-              </p>
-              <EditorialTitle text={project.name} />
-              <p className="visual-project-lead">
-                {isRoute
-                  ? "One vehicle fault. Four dispatch plans. A decision you can explore."
-                  : "Compare visit order and the distribution of work."}
-              </p>
-              <span className="operational-basis">{project.basis}</span>
-              <div className="operational-hero-actions">
-                {isRoute && project.demo ? (
-                  <NativeLink
-                    className="portfolio-button"
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Explore the live demo ↗
-                  </NativeLink>
-                ) : (
-                  <a className="portfolio-button" href="#planning-demo">
-                    Try the illustrative comparison ↓
-                  </a>
-                )}
-                <a className="portfolio-text-link" href="#project-evidence">
-                  Methods & evidence ↓
-                </a>
-              </div>
-              {isRoute && (
-                <p className="visual-project-scope">
-                  The demo includes a route schematic and run sheet. For a static view, see the comparison on this page or play the recording.
-                </p>
-              )}
-            </div>
-            <div className="visual-project-preview" id={isRoute ? undefined : "planning-demo"}>
-              {isRoute ? (
-                <RouteDemoVideo />
-              ) : (
-                <PlanningComparison />
-              )}
-            </div>
-          </div>
-          <p className="visual-project-scope">
-            {isRoute
+        <CaseOpening
+          back={{ href: "/work/?interest=digital#projects", label: "Digital builds" }}
+          category={isRoute ? "Independent dispatch prototype" : "Independent planning prototype"}
+          title={project.name}
+          brief={isRoute
+            ? "One vehicle fault. Four dispatch plans. A decision you can explore."
+            : "Compare visit order and the distribution of work."}
+          artwork={isRoute ? <RouteDemoVideo /> : <div id="planning-demo"><PlanningComparison /></div>}
+          action={isRoute && project.demo
+            ? { href: project.demo, label: "Explore the live demo ↗", newTab: true }
+            : { href: "#planning-demo", label: "Try the illustrative comparison ↑" }}
+          contribution={<>
+            <p>{project.basis}</p>
+            <p>{isRoute
               ? "Independent demonstration for Kinaxia using simulated orders, costs and timings. No actual business results are claimed."
-              : "Independent follow on from a Kwik Fit interview assessment. The public demo uses four illustrative visits. The assessment records stay private."}
-          </p>
-        </section>
+              : "Independent follow on from a Kwik Fit interview assessment. The public demo uses four illustrative visits. The assessment records stay private."}</p>
+            {isRoute && <p>The demo includes a route schematic and run sheet. For a static view, see the comparison on this page or play the recording.</p>}
+            <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence ↓</a>
+          </>}
+        />
         <section
           className="visual-project-overview shell"
           id="project-overview"
@@ -325,17 +288,8 @@ export default async function OperationalProjectPage({ params }: PageProps) {
               )}
             </div>
           </details>
-          <nav
-            className="operational-more"
-            aria-label="More independent projects"
-          >
-            <NativeLink href={`/projects/${other.slug}`}>
-              <span>Explore another project</span>
-              <strong>{other.name} ↗</strong>
-            </NativeLink>
-            <NativeLink href="/work">Back to all projects →</NativeLink>
-          </nav>
         </section>
+        <NextCase href={`/projects/${other.slug}`} title={other.name} />
       </main>
       <PageFooter />
     </>

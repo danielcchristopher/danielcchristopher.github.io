@@ -75,14 +75,6 @@
 .cover-artifact:focus-visible .cover-artifact-inner {
   transform: translateY(-3px);
 }
-.cover-artifact .evidence-media {
-  max-height: 360px;
-}
-.cover-artifact .evidence-preview {
-  box-shadow: 0 18px 40px #0a175066;
-  border-radius: 6px;
-  overflow: hidden;
-}
 .cover-project-copy > p:first-child {
   font-size: 11px;
   font-weight: 600;
@@ -316,91 +308,11 @@
 }
 
 /* Work page: an even grid instead of a long zigzag. */
-.project-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 54px 32px;
-}
-.project-grid .project-tile,
-.project-grid .project-tile:nth-child(n) {
-  grid-column: auto;
-  margin-top: 0;
-}
-.project-tile-link {
-  display: flex;
-  flex-direction: column;
-}
-.project-tile-heading h3 {
-  font-size: clamp(21px, 1.8vw, 26px);
-  margin: 7px 0 16px;
-}
-.project-tile-link > .evidence-preview {
-  padding: 16px;
-  border-radius: 6px;
-}
-.project-tile-link > .evidence-preview .evidence-media {
-  aspect-ratio: 16 / 11;
-  min-height: 0;
-  max-height: none;
-  overflow: hidden;
-}
-.project-tile-copy p {
-  font-size: 13.5px;
-  margin-bottom: 10px;
-}
-@media (max-width: 1000px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 640px) {
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-}
 .folio-proof {
   margin-top: 8px;
 }
-.visual-project-preview .cover-video {
-  box-shadow: 0 18px 40px #1a294533;
-}
 
 /* CV page. */
-.cv-page .portfolio-page-intro h1 {
-  font-size: clamp(48px, 7vw, 96px);
-  letter-spacing: -0.05em;
-  font-weight: 500;
-  margin: 10px 0 18px;
-}
-.cv-page .portfolio-page-intro h1 em {
-  font-family: var(--font-editorial), Georgia, serif;
-  font-weight: 400;
-}
-.cv-page .portfolio-inline-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 22px;
-  margin-top: 26px;
-}
-.cv-pages {
-  padding-block: 12px clamp(32px, 6vw, 76px);
-}
-.cv-pages figcaption {
-  margin-bottom: .55rem;
-  color: var(--secondary-label);
-}
-.cv-pages picture {
-  display: block;
-  width: min(100%, 560px);
-  border: 1px solid var(--separator);
-  background: #fff;
-  box-shadow: 0 18px 40px #1a294526;
-}
-.cv-pages img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 
 /* Toolkit. */
 .folio-toolkit-more a {

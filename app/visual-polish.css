@@ -48,7 +48,6 @@ a.contact-row:hover { background: color-mix(in srgb, var(--accent) 5%, var(--bac
 .hero-method li { border-bottom: 1px solid color-mix(in srgb, var(--accent) 26%, var(--separator)); padding-bottom: .55rem; }
 .hero-method li > span { color: var(--link); font-variant-numeric: tabular-nums; }
 .site-header { box-shadow: 0 1px 0 var(--separator), 0 8px 30px color-mix(in srgb, var(--label) 4%, transparent); }
-.scroll-progress > span { background: linear-gradient(90deg, var(--accent), #7c9fff, #8ce5de); box-shadow: 0 0 12px #80aaff66; }
 .chapter-top { border-bottom-color: var(--separator); }
 .chapter-top > span:first-child { font-variant-numeric: tabular-nums; color: var(--link); }
 .chapter.ink { background: radial-gradient(ellipse at 90% 45%, #17253d 0%, transparent 58%), #070707; }

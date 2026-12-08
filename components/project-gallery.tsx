@@ -1,23 +1,18 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { NativeLink } from "@/components/native-link";
 import { ProjectVisual } from "@/components/project-visual";
-import { PortfolioIcon } from "@/components/portfolio-icon";
 import {
   portfolioProjects,
   type PortfolioProject,
 } from "@/lib/portfolio-projects";
 
 const categories = [
-  { key: "", label: "All projects", title: "All projects", match: undefined, icon: undefined },
-  { key: "digital", label: "Digital builds", title: "Digital builds", match: "Digital builds", icon: "build" },
-  { key: "marketing", label: "Marketing", title: "Marketing projects", match: "Marketing", icon: "marketing" },
-  { key: "research", label: "Research & analysis", title: "Analytics projects", match: "Research and analysis", icon: "research" },
+  { key: "", label: "All projects", match: undefined },
+  { key: "marketing", label: "Marketing", match: "Marketing" },
+  { key: "research", label: "Analytics", match: "Research and analysis" },
+  { key: "digital", label: "Digital builds", match: "Digital builds" },
 ] as const;
-
-const featuredMarketing = portfolioProjects.filter(({ id }) =>
-  ["first-commute", "spiegelruh", "bakery", "trust"].includes(id),
-);
 
 const subscribe = (callback: () => void) => {
   window.addEventListener("popstate", callback);
@@ -52,16 +47,15 @@ export function ProjectTile({
         className="project-tile-link"
         aria-label={`Explore ${project.title}`}
       >
+        <ProjectVisual kind={project.visual} priority={priority} compact />
         <div className="project-tile-heading">
-          <span className="project-kind">{project.category}</span>
+          <span className="project-kind">{project.category === "Research and analysis" ? "Analytics" : project.category}</span>
           <h3>
             {project.title}
             <span aria-hidden="true">↗</span>
           </h3>
         </div>
-        <ProjectVisual kind={project.visual} priority={priority} compact />
         <div className="project-tile-copy">
-          <p>{project.summary}</p>
           <small>{project.basis}</small>
         </div>
       </NativeLink>
@@ -74,6 +68,8 @@ export function ProjectGallery() {
   const selected = categories.find(({ key }) => key === params.get("interest")) ?? categories[0];
   const category = selected.match;
   const query = params.get("q") ?? "";
+  const [searchChoice, setSearchChoice] = useState<boolean | null>(null);
+  const searchOpen = searchChoice ?? Boolean(query);
   const projects = portfolioProjects.filter(
     (p) =>
       (!category || p.category === category || p.alsoIn === category) &&
@@ -90,16 +86,7 @@ export function ProjectGallery() {
   }
   return (
     <>
-      <h2 className="project-browse-title" id="browse-title">{selected.title}</h2>
-      {(!category || selected.key === "marketing") && (
-        <nav className="project-fast-links" aria-label="Selected marketing work">
-          <ul>
-            {featuredMarketing.map(({ id, href, title }) => (
-              <li key={id}><NativeLink href={href}>{id === "trust" ? "Customer insight dissertation" : title}<span aria-hidden="true">↗</span></NativeLink></li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <h2 className="project-browse-title" id="browse-title">{selected.label}</h2>
       <noscript>
         <style>{".project-controls,.project-result-count{display:none}"}</style>
         <p>The full project collection is below. Filtering and search require JavaScript.</p>
@@ -117,25 +104,33 @@ export function ProjectGallery() {
               aria-pressed={selected.key === c.key}
               onClick={() => updateBrowse("interest", c.key)}
             >
-              {c.icon && <PortfolioIcon kind={c.icon} />}{" "}
               {c.label}
             </button>
           ))}
         </div>
-        <label className="project-search">
-          <span>Find a project</span>
+        <button
+          className="portfolio-text-link project-search-trigger"
+          type="button"
+          aria-controls="project-search"
+          aria-expanded={searchOpen}
+          onClick={() => setSearchChoice(!searchOpen)}
+        >
+          {searchOpen ? "Hide search" : "Search projects"}
+        </button>
+      </div>
+      <div className="project-search-panel" id="project-search" hidden={!searchOpen}>
+        <label>
+          <span>Project or topic</span>
           <input
             type="search"
-            aria-label="Find a project"
             value={query}
             onChange={(e) => updateBrowse("q", e.target.value)}
-            placeholder="Search a project or topic"
+            placeholder="Search projects"
           />
         </label>
       </div>
       <p className="project-result-count" role="status">
         {projects.length} {projects.length === 1 ? "project" : "projects"}
-        {category ? ` · ${category}` : ""}
       </p>
       <div className="project-grid">
         {projects.map((p, i) => (

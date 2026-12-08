@@ -5,9 +5,6 @@ export function PageFooter() {
     <footer className="page-footer">
       <div className="shell page-footer-inner">
         <div className="page-footer-invitation">
-          <span className="portfolio-eyebrow">
-            A project, a role or a question
-          </span>
           <h2>
             Get in <em>touch.</em>
           </h2>
