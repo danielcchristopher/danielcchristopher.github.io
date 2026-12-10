@@ -432,7 +432,7 @@
     }
   }
 
-  /* Entrance: a short sweep of birds across the screen on first arrival */
+  /* Entrance: the logo ring draws itself, then a small flock lifts off it towards the hero photo */
   if (root.classList.contains('entering')) {
     const layer = document.createElement('div');
     layer.className = 'entrance';
@@ -445,41 +445,133 @@
     const w = innerWidth, h = innerHeight;
     canvas.width = w * ratio; canvas.height = h * ratio;
     context.scale(ratio, ratio);
-    const ink = getComputedStyle(root).getPropertyValue('--ink').trim() || '#0f2233';
-    const total = w < 720 ? 320 : 700;
-    const birds = Array.from({ length: total }, () => ({
-      lane: Math.random(), offset: (Math.random() - .5) * .5, phase: Math.random() * Math.PI * 2, size: .8 + Math.random() * 1.2
-    }));
-    const duration = 1500;
-    let begin = 0, done = false;
+    const css = getComputedStyle(root);
+    const ink = css.getPropertyValue('--ink').trim() || '#0f2233';
+    const brand = css.getPropertyValue('--brand').trim() || '#e2602a';
+    const cx = w / 2, cy = h / 2;
+    const radius = Math.max(16, Math.min(w, h) * .028);
+    const stroke = radius * .42;
+    const target = document.querySelector('.photo');
+    const aim = target ? target.getBoundingClientRect() : { left: w * .6, top: h * .3, width: w * .3, height: h * .3 };
+    const goal = { x: aim.left + aim.width * .45, y: Math.min(aim.top + aim.height * .35, h * .85) };
+    const flockSize = w < 720 ? 70 : 120;
+    const flock = Array.from({ length: flockSize }, (_, i) => {
+      const angle = (i / flockSize) * Math.PI * 2 + Math.random() * .4;
+      return {
+        angle,
+        spread: (Math.random() - .5) * 60,
+        lag: Math.random() * .25,
+        size: .9 + Math.random() * 1.1,
+        bend: (Math.random() - .5) * 120
+      };
+    });
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const DRAW = 520, HOLD = 140, FLY = 900;
+    let begin = 0, revealed = false, done = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      root.classList.remove('entering');
+      layer.classList.add('is-leaving');
+    };
     const finish = () => {
       if (done) return;
       done = true;
-      root.classList.remove('entering');
-      layer.classList.add('is-leaving');
-      setTimeout(() => layer.remove(), 520);
+      reveal();
+      setTimeout(() => layer.remove(), 650);
     };
-    const skip = () => finish();
-    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(type => addEventListener(type, skip, { once: true, passive: true }));
-    function draw(now) {
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(type => addEventListener(type, finish, { once: true, passive: true }));
+    function frame(now) {
       if (done) return;
       if (!begin) begin = now;
-      const t = Math.min(1, (now - begin) / duration);
+      const t = now - begin;
       context.clearRect(0, 0, w, h);
-      context.fillStyle = ink;
-      for (const bird of birds) {
-        const progress = t * 1.5 - .25 + bird.offset * .6;
-        const x = -60 + progress * (w + 120);
-        const centre = h * (.62 - .3 * progress) + Math.sin(progress * 5 + bird.lane * 2) * h * .06;
-        const y = centre + (bird.lane - .5) * h * .22 * (1 + .6 * Math.sin(progress * 3 + bird.phase));
-        context.globalAlpha = .75;
-        context.fillRect(x, y, bird.size * 1.6, bird.size * 1.6);
+      const drawT = ease(Math.min(1, t / DRAW));
+      const start = -Math.PI * .7;
+      const flyT = Math.max(0, Math.min(1, (t - DRAW - HOLD) / FLY));
+      const ringFade = 1 - Math.min(1, flyT * 2.2);
+      if (ringFade > 0) {
+        context.globalAlpha = ringFade;
+        context.lineWidth = stroke;
+        context.lineCap = 'round';
+        context.strokeStyle = ink;
+        context.beginPath();
+        context.arc(cx, cy, radius, start, start + Math.PI * 2 * drawT * .78);
+        context.stroke();
+        if (drawT > .78) {
+          context.strokeStyle = brand;
+          context.beginPath();
+          context.arc(cx, cy, radius, start + Math.PI * 2 * .78, start + Math.PI * 2 * drawT);
+          context.stroke();
+        }
+        context.globalAlpha = 1;
       }
-      context.globalAlpha = 1;
-      if (t > .55) finish();
-      requestAnimationFrame(draw);
+      if (flyT > 0) {
+        context.fillStyle = ink;
+        for (const bird of flock) {
+          const local = easeInOut(Math.max(0, Math.min(1, (flyT - bird.lag) / (1 - bird.lag))));
+          const sx = cx + Math.cos(bird.angle) * radius, sy = cy + Math.sin(bird.angle) * radius;
+          const mx = (sx + goal.x) / 2 + bird.bend, my = Math.min(sy, goal.y) - h * .12 + bird.spread;
+          const x = (1 - local) * (1 - local) * sx + 2 * (1 - local) * local * mx + local * local * (goal.x + bird.spread);
+          const y = (1 - local) * (1 - local) * sy + 2 * (1 - local) * local * my + local * local * (goal.y + bird.spread * .4);
+          context.globalAlpha = .85 * (1 - Math.max(0, local - .75) * 4);
+          const size = bird.size * (1.6 - local * .6);
+          context.fillRect(x - size / 2, y - size / 2, size, size);
+        }
+        context.globalAlpha = 1;
+      }
+      if (flyT > .15) reveal();
+      if (flyT >= 1) { finish(); return; }
+      requestAnimationFrame(frame);
     }
-    requestAnimationFrame(draw);
+    requestAnimationFrame(frame);
+  }
+
+  /* Switching: the stage line draws and each stage lights as you pass it */
+  const timeline = document.querySelector('[data-timeline]');
+  if (timeline) {
+    const stages = [...timeline.children];
+    timeline.classList.add('is-tracking');
+    const light = () => {
+      const line = innerHeight * .62;
+      const box = timeline.getBoundingClientRect();
+      timeline.style.setProperty('--line-progress', Math.max(0, Math.min(1, (line - box.top) / box.height)).toFixed(3));
+      stages.forEach(stage => stage.classList.toggle('is-lit', still || stage.getBoundingClientRect().top + 30 < line));
+    };
+    let lightFrame = 0;
+    addEventListener('scroll', () => { if (!lightFrame) lightFrame = requestAnimationFrame(() => { lightFrame = 0; light(); }); }, { passive: true });
+    addEventListener('resize', light);
+    light();
+  }
+
+  /* For members: the phone plays through a payment arriving */
+  const phoneStage = document.querySelector('.phone-stage');
+  if (phoneStage && !still && 'IntersectionObserver' in window) {
+    const balance = phoneStage.querySelector('[data-count]');
+    const finalValue = parseFloat(balance.dataset.count);
+    const money = value => '£' + value.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    balance.textContent = money(finalValue - 50);
+    const play = () => {
+      phoneStage.classList.add('is-playing');
+      setTimeout(() => {
+        const begin = performance.now();
+        const tick = now => {
+          const t = Math.min(1, (now - begin) / 900);
+          balance.textContent = money(finalValue - 50 + 50 * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, 1400);
+      setTimeout(() => phoneStage.classList.add('is-toasting'), 2600);
+      setTimeout(() => phoneStage.classList.remove('is-toasting'), 6800);
+    };
+    const seenPhone = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      seenPhone.disconnect();
+      play();
+    }, { threshold: .45 });
+    seenPhone.observe(phoneStage);
   }
 
   /* Plan links mark their row */

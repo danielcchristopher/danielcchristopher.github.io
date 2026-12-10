@@ -381,9 +381,9 @@ html.motion.entering :is(.hero-copy > *, .hero-visual, .hero-app) { animation-pl
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 .chip.is-changing { animation: chip-change 600ms ease; }
 @keyframes chip-change { 0% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: none; } }
-.entrance { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: var(--bg); transition: opacity 500ms ease; }
+.entrance { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: color-mix(in srgb, var(--bg) 100%, transparent); transition: background-color 600ms ease; }
 .entrance canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.entrance.is-leaving { opacity: 0; }
+.entrance.is-leaving { background: color-mix(in srgb, var(--bg) 0%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -756,3 +756,81 @@ html.motion .process.is-in li:hover, html.motion .columns.is-in article:hover { 
   @view-transition { navigation: none; }
   .dock { transition: none; }
 }
+
+/* ===== Platform: small product screens that play when a tab opens ===== */
+.mini { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); font-size: 13.5px; }
+.mini small { color: var(--ink-3); font-size: 12.5px; font-weight: 600; }
+.mini-steps { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 12.5px; font-weight: 600; }
+.mini-track { height: 6px; margin: 10px 0 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.mini-track i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--ok); transform-origin: 0 50%; animation: mini-fill 1400ms 200ms cubic-bezier(.3, .7, .2, 1) backwards; }
+@keyframes mini-fill { from { transform: scaleX(.05); } }
+.capability-panel .mini-note { margin-top: 0; color: var(--ink-2); font-size: 13.5px; animation: rise 500ms 1500ms cubic-bezier(.2, .7, .2, 1) backwards; }
+.mini-balance { display: flex; align-items: baseline; justify-content: space-between; }
+.mini-balance b { font-size: 20px; letter-spacing: -.01em; }
+.capability-panel .mini-rows { display: grid; gap: 0; margin-top: 10px; list-style: none; }
+.capability-panel .mini-rows li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.mini-rows .in { color: var(--ok); font-weight: 650; }
+.mini-rows li.is-new { animation: row-in 700ms 350ms cubic-bezier(.2, .7, .2, 1) backwards; }
+.mini-save { display: flex; align-items: center; gap: 16px; }
+.mini-ring { position: relative; display: grid; place-items: center; flex: none; width: 64px; height: 64px; }
+.mini-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.mini-ring circle { fill: none; stroke: var(--line); stroke-width: 5; }
+.mini-ring circle.fill { stroke: var(--ok); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 67.9; animation: ring-fill 1400ms 200ms cubic-bezier(.3, .7, .2, 1) backwards; }
+@keyframes ring-fill { from { stroke-dashoffset: 113.1; } }
+.mini-ring span { font-size: 13px; font-weight: 700; }
+.mini-loan { display: grid; gap: 4px; justify-items: start; }
+.mini-loan .chip { animation: rise 500ms 900ms cubic-bezier(.2, .7, .2, 1) backwards; }
+.mini-bars { display: flex; align-items: end; gap: 8px; height: 70px; margin-top: 10px; }
+.mini-bars i { flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px; background: color-mix(in srgb, var(--brand) 70%, var(--ink) 10%); transform-origin: 50% 100%; animation: bar-grow 900ms cubic-bezier(.3, .7, .2, 1) backwards; }
+.mini-bars i:nth-child(2) { animation-delay: 80ms; } .mini-bars i:nth-child(3) { animation-delay: 160ms; }
+.mini-bars i:nth-child(4) { animation-delay: 240ms; } .mini-bars i:nth-child(5) { animation-delay: 320ms; } .mini-bars i:nth-child(6) { animation-delay: 400ms; }
+@keyframes bar-grow { from { transform: scaleY(.05); } }
+@media (min-width: 721px) { .capability-panels { min-height: 330px; } }
+
+/* ===== Switching: the stages draw a line and light up as you pass them ===== */
+.plan-timeline { position: relative; }
+@media (min-width: 721px) {
+  .plan-timeline li { padding-left: 34px; position: relative; }
+  .plan-timeline::before, .plan-timeline::after { content: ""; position: absolute; left: 6px; top: 34px; bottom: 34px; width: 2px; border-radius: 2px; }
+  .plan-timeline::before { background: var(--line); }
+  .plan-timeline::after { background: var(--brand); transform: scaleY(var(--line-progress, 0)); transform-origin: 50% 0; }
+  .plan-timeline li > h3::before { content: ""; position: absolute; left: 0; top: 30px; width: 14px; height: 14px; border: 2px solid var(--line); border-radius: 50%; background: var(--bg); transition: border-color 400ms ease, background-color 400ms ease, transform 400ms cubic-bezier(.2, .7, .2, 1); z-index: 1; }
+  .plan-timeline li.is-lit > h3::before { border-color: var(--brand); background: var(--brand); transform: scale(1.1); }
+}
+html.motion .plan-timeline.is-tracking li:not(.is-lit) :is(h3, p) { color: var(--ink-3); }
+
+/* ===== For members: the app on a phone ===== */
+.facts-light { margin-top: 28px; }
+.phone-stage { display: grid; place-items: center; padding: 20px 0; }
+.phone { width: min(300px, 82vw); padding: 10px; border-radius: 42px; background: #0b1520; box-shadow: var(--shadow), inset 0 0 0 1.5px #2a3a48; }
+.phone-screen { position: relative; overflow: hidden; min-height: 540px; padding: 26px 18px 18px; border-radius: 33px; background: var(--bg); color: var(--ink); font-size: 13px; }
+.phone-top { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.phone-top .brand-mark { width: 16px; height: 16px; border-width: 3px; }
+.phone-balance { margin-top: 22px; }
+.phone-balance small, .phone-pot small { color: var(--ink-3); font-size: 12px; font-weight: 600; }
+.phone-balance b { display: block; margin-top: 2px; font-size: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.phone-pot { margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }
+.phone-pot b { display: block; font-size: 16px; }
+.phone-pot b span { color: var(--ink-2); font-size: 12.5px; font-weight: 500; }
+.phone-pot .track { display: block; height: 6px; margin-top: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.phone-pot .track i { display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--ok); transform-origin: 0 50%; }
+.phone-label { margin-top: 20px; color: var(--ink-3); font-size: 12px; font-weight: 650; }
+.phone-list { list-style: none; margin-top: 6px; }
+.phone-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+.phone-list li span:first-child { display: grid; line-height: 1.3; }
+.phone-list small { color: var(--ink-3); font-size: 11.5px; }
+.phone-list .in { color: var(--ok); font-weight: 650; }
+.phone-toast { --glass-bezel: 14; --glass-refraction: 18; --lg-blur: 10px; position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 16px; opacity: 0; transform: translateY(-16px); transition: opacity 400ms ease, transform 600ms cubic-bezier(.2, .8, .2, 1.15); }
+.phone-toast .brand-mark { flex: none; width: 18px; height: 18px; border-width: 3.5px; }
+.phone-toast span:last-child { display: grid; line-height: 1.3; }
+.phone-toast small { color: var(--ink-2); font-size: 11.5px; }
+html.motion .phone-stage.is-playing .phone-pot .track i { animation: fill-in 1500ms 300ms cubic-bezier(.3, .7, .2, 1) backwards; }
+html.motion .phone-stage:not(.is-playing) .phone-list li.is-new { opacity: 0; }
+html.motion .phone-stage.is-playing .phone-list li.is-new { animation: row-in 700ms 1300ms cubic-bezier(.2, .7, .2, 1) backwards; }
+.phone-stage.is-toasting .phone-toast { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mini *, .mini-ring circle.fill { animation: none !important; }
+  .phone-toast { transition: none; }
+}
+.capability-panel .mini-rows li { padding-left: 0; }
+.capability-panel .mini-rows li::before { content: none; }
