@@ -456,100 +456,73 @@
     } else sky.classList.add('is-in');
   }
 
-  /* Entrance: the logo ring draws itself, then a small flock lifts off it towards the hero photo */
+  /* Entrance: the logo draws itself in the middle of the screen, then glides into its place in the header as the page appears */
+  if (root.classList.contains('entering') && scrollY > 8) root.classList.remove('entering');
   if (root.classList.contains('entering')) {
-    const layer = document.createElement('div');
-    layer.className = 'entrance';
-    layer.setAttribute('aria-hidden', 'true');
-    const canvas = document.createElement('canvas');
-    layer.append(canvas);
-    document.body.append(layer);
-    const context = canvas.getContext('2d');
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    const w = innerWidth, h = innerHeight;
-    canvas.width = w * ratio; canvas.height = h * ratio;
-    context.scale(ratio, ratio);
-    const css = getComputedStyle(root);
-    const ink = css.getPropertyValue('--ink').trim() || '#0f2233';
-    const brand = css.getPropertyValue('--brand').trim() || '#e2602a';
-    const cx = w / 2, cy = h / 2;
-    const radius = Math.max(16, Math.min(w, h) * .028);
-    const stroke = radius * .42;
-    const target = document.querySelector('.photo');
-    const aim = target ? target.getBoundingClientRect() : { left: w * .6, top: h * .3, width: w * .3, height: h * .3 };
-    const goal = { x: aim.left + aim.width * .45, y: Math.min(aim.top + aim.height * .35, h * .85) };
-    const flockSize = w < 720 ? 70 : 120;
-    const flock = Array.from({ length: flockSize }, (_, i) => {
-      const angle = (i / flockSize) * Math.PI * 2 + Math.random() * .4;
-      return {
-        angle,
-        spread: (Math.random() - .5) * 60,
-        lag: Math.random() * .25,
-        size: .9 + Math.random() * 1.1,
-        bend: (Math.random() - .5) * 120
-      };
-    });
-    const ease = t => 1 - Math.pow(1 - t, 3);
-    const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const DRAW = 520, HOLD = 140, FLY = 900;
-    let begin = 0, revealed = false, done = false;
-    const reveal = () => {
-      if (revealed) return;
-      revealed = true;
-      root.classList.remove('entering');
-      layer.classList.add('is-leaving');
+    const brandLink = document.querySelector('.site-header .brand');
+    const cover = document.createElement('div');
+    cover.className = 'entrance';
+    cover.setAttribute('aria-hidden', 'true');
+    const lockup = document.createElement('div');
+    lockup.className = 'entrance-lockup';
+    lockup.setAttribute('aria-hidden', 'true');
+    lockup.innerHTML = '<svg class="entrance-mark" viewBox="0 0 20 20"><circle class="entrance-ring" cx="10" cy="10" r="8" pathLength="100"/><circle class="entrance-arc" cx="10" cy="10" r="8" pathLength="100"/></svg>'
+      + '<span class="entrance-words"><span class="entrance-word"><span>Murmuration</span></span> <span class="entrance-word"><span>Solutions</span></span></span>';
+    const natural = brandLink ? brandLink.getBoundingClientRect().width : 200;
+    const scale = Math.max(1.5, Math.min(2.8, innerWidth * .74 / (natural || 200)));
+    lockup.style.setProperty('--s', scale.toFixed(3));
+    document.body.append(cover, lockup);
+    root.classList.add('intro-brand');
+    const place = () => {
+      const box = lockup.getBoundingClientRect();
+      lockup.style.left = (innerWidth - box.width) / 2 + 'px';
+      lockup.style.top = (innerHeight - box.height) / 2 + 'px';
     };
-    const finish = () => {
+    place();
+    const timers = [];
+    let done = false;
+    const curve = 'cubic-bezier(.65, 0, .25, 1)';
+    const cleanUp = () => {
+      root.classList.remove('entering', 'intro-brand', 'intro-crossfade');
+      cover.remove();
+      lockup.remove();
+    };
+    const finish = skipped => {
       if (done) return;
       done = true;
-      reveal();
-      setTimeout(() => layer.remove(), 650);
+      timers.forEach(clearTimeout);
+      skipEvents.forEach(type => removeEventListener(type, skip));
+      if (!skipped) { cleanUp(); return; }
+      root.classList.add('intro-crossfade');
+      root.classList.remove('entering', 'intro-brand');
+      [cover, lockup].forEach(layer => {
+        layer.getAnimations({ subtree: true }).forEach(animation => animation.pause());
+        layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+      });
+      setTimeout(cleanUp, 240);
     };
-    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(type => addEventListener(type, finish, { once: true, passive: true }));
-    function frame(now) {
+    const skip = () => finish(true);
+    const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    skipEvents.forEach(type => addEventListener(type, skip, { passive: true }));
+    const fly = () => {
       if (done) return;
-      if (!begin) begin = now;
-      const t = now - begin;
-      context.clearRect(0, 0, w, h);
-      const drawT = ease(Math.min(1, t / DRAW));
-      const start = -Math.PI * .7;
-      const flyT = Math.max(0, Math.min(1, (t - DRAW - HOLD) / FLY));
-      const ringFade = 1 - Math.min(1, flyT * 2.2);
-      if (ringFade > 0) {
-        context.globalAlpha = ringFade;
-        context.lineWidth = stroke;
-        context.lineCap = 'round';
-        context.strokeStyle = ink;
-        context.beginPath();
-        context.arc(cx, cy, radius, start, start + Math.PI * 2 * drawT * .78);
-        context.stroke();
-        if (drawT > .78) {
-          context.strokeStyle = brand;
-          context.beginPath();
-          context.arc(cx, cy, radius, start + Math.PI * 2 * .78, start + Math.PI * 2 * drawT);
-          context.stroke();
-        }
-        context.globalAlpha = 1;
-      }
-      if (flyT > 0) {
-        context.fillStyle = ink;
-        for (const bird of flock) {
-          const local = easeInOut(Math.max(0, Math.min(1, (flyT - bird.lag) / (1 - bird.lag))));
-          const sx = cx + Math.cos(bird.angle) * radius, sy = cy + Math.sin(bird.angle) * radius;
-          const mx = (sx + goal.x) / 2 + bird.bend, my = Math.min(sy, goal.y) - h * .12 + bird.spread;
-          const x = (1 - local) * (1 - local) * sx + 2 * (1 - local) * local * mx + local * local * (goal.x + bird.spread);
-          const y = (1 - local) * (1 - local) * sy + 2 * (1 - local) * local * my + local * local * (goal.y + bird.spread * .4);
-          context.globalAlpha = .85 * (1 - Math.max(0, local - .75) * 4);
-          const size = bird.size * (1.6 - local * .6);
-          context.fillRect(x - size / 2, y - size / 2, size, size);
-        }
-        context.globalAlpha = 1;
-      }
-      if (flyT > .15) reveal();
-      if (flyT >= 1) { finish(); return; }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
+      place();
+      const from = lockup.getBoundingClientRect();
+      const to = brandLink ? brandLink.getBoundingClientRect() : { left: 24, top: 24, width: from.width / scale, height: from.height / scale };
+      const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+      const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+      const k = to.width / from.width;
+      lockup.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }],
+        { duration: 900, easing: curve, fill: 'forwards' });
+      cover.animate([{ transform: 'none' }, { transform: 'translateY(calc(-100% - 22vh))' }],
+        { duration: 900, easing: curve, fill: 'forwards' });
+      timers.push(setTimeout(() => root.classList.remove('entering'), 160));
+      timers.push(setTimeout(() => finish(false), 920));
+    };
+    const go = () => timers.push(setTimeout(fly, 1420));
+    if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 300))]).then(() => { if (done) return; place(); go(); });
+    else go();
+    timers.push(setTimeout(() => finish(true), 3600));
   }
 
   /* Switching: the stage line draws and each stage lights as you pass it */
