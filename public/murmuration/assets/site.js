@@ -116,7 +116,7 @@ form.addEventListener('submit', event => {
   form.reset();
   form.hidden = true;
   confirmation.hidden = false;
-  introTitle.textContent = 'Thank you';
+  introTitle.textContent = 'Thanks for trying it';
   introTitle.focus();
   presentChange(confirmation);
 });

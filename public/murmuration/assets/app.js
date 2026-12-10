@@ -10,6 +10,9 @@
     try { const choice = new URLSearchParams(location.search).get('cookies'); return choice === 'essential' || choice === 'optional' ? '&cookies=' + choice : ''; }
     catch (error) { return ''; }
   };
+  /* Pause motion travels with the theme and the cookie choice */
+  const paused = () => root.classList.contains('motion-paused');
+  const carry = () => cookieChoice() + (paused() ? '&motion=paused' : '');
   const toggles = document.querySelectorAll('[data-theme-toggle]');
   function syncTheme() {
     const current = theme();
@@ -18,7 +21,7 @@
       const href = link.getAttribute('href');
       if (!internalPage.test(href)) return;
       const [beforeHash, hash] = href.split('#');
-      link.setAttribute('href', beforeHash.split('?')[0] + '?theme=' + current + '&v=1' + cookieChoice() + (hash ? '#' + hash : ''));
+      link.setAttribute('href', beforeHash.split('?')[0] + '?theme=' + current + '&v=1' + carry() + (hash ? '#' + hash : ''));
     });
     try {
       const url = new URL(location.href);
@@ -108,9 +111,38 @@
     const rail = story.querySelector('.story-steps');
     const angles = [{ ry: -16, rx: 7 }, { ry: 13, rx: 4 }, { ry: -9, rx: -3 }, { ry: 3, rx: 0 }];
     let active = -1;
+    /* Phones and tablets: each step carries its own small screen, so nothing is pinned or overlapping */
+    steps.forEach((step, i) => {
+      if (!views[i]) return;
+      const card = document.createElement('div');
+      card.className = 'app-window story-card';
+      card.setAttribute('aria-hidden', 'true');
+      card.innerHTML = '<div class="app-top"><span class="app-dots"><i></i><i></i><i></i></span><span class="app-title"></span><span class="app-org">Harbourfield Credit Union</span></div>';
+      card.querySelector('.app-title').textContent = titles[i];
+      const view = views[i].cloneNode(true);
+      view.removeAttribute('data-view');
+      view.classList.remove('is-active');
+      card.append(view);
+      step.append(card);
+    });
+    const cardViews = steps.map(step => step.querySelector('.story-card .story-view')).filter(Boolean);
+    if (still || !('IntersectionObserver' in window)) cardViews.forEach(view => view.classList.add('is-active'));
+    else {
+      const playCard = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-active');
+        playCard.unobserve(entry.target);
+      }), { threshold: .12 });
+      cardViews.forEach(view => playCard.observe(view));
+    }
     function update() {
-      const stageBox = stage.getBoundingClientRect();
       const narrow = innerWidth <= 960;
+      if (narrow) {
+        if (active !== 'narrow') { active = 'narrow'; steps.forEach(step => step.classList.add('is-active')); }
+        return;
+      }
+      if (active === 'narrow') active = -1;
+      const stageBox = stage.getBoundingClientRect();
       const line = narrow ? stageBox.bottom + (innerHeight - stageBox.bottom) * .35 : innerHeight * .55;
       let index = 0;
       steps.forEach((step, i) => { if (step.getBoundingClientRect().top < line) index = i; });
@@ -267,11 +299,11 @@
     ];
     let beat = 0;
     const timer = setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || paused()) return;
       beats[beat++]();
       if (beat >= beats.length) clearInterval(timer);
     }, 4200);
-    setTimeout(() => notify('JR', 'New application', 'Jamie Reed · Membership'), 1800);
+    setTimeout(() => { if (!paused()) notify('JR', 'New application', 'Jamie Reed · Membership'); }, 1800);
   }
 
   /* One booking button on screen at a time */
@@ -298,7 +330,8 @@
     const bannerOpen = banner && !banner.hidden;
     const footer = document.querySelector('.site-footer');
     const footerShowing = footer && footer.getBoundingClientRect().top < innerHeight;
-    const show = narrow && scrollY > 240 && !bannerOpen && !footerShowing && !bookingInView();
+    const headerAway = header && header.classList.contains('is-hidden');
+    const show = narrow && scrollY > 240 && !bannerOpen && !footerShowing && !bookingInView() && !headerAway;
     if (show) dock.hidden = false;
     dock.classList.toggle('is-up', show);
   }
@@ -435,17 +468,18 @@
     }
     function loop() {
       frame = 0;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || paused()) return;
       step(); draw();
       frame = requestAnimationFrame(loop);
     }
-    const start = () => { if (!frame && visible && !document.hidden && !still) frame = requestAnimationFrame(loop); };
+    const start = () => { if (!frame && visible && !document.hidden && !still && !paused()) frame = requestAnimationFrame(loop); };
     resize();
     for (let i = 0; i < (still ? 240 : 90); i++) step(still);
     draw();
     new ResizeObserver(() => { resize(); draw(); }).observe(canvas);
     new IntersectionObserver(entries => { visible = entries[0].isIntersecting; start(); }).observe(canvas);
     document.addEventListener('visibilitychange', start);
+    document.addEventListener('motionchange', start);
     start();
     const chase = (clientX, clientY) => {
       const box = canvas.getBoundingClientRect();
@@ -648,10 +682,10 @@
       button.classList.add('is-magnetic');
       button.addEventListener('pointermove', event => {
         const box = button.getBoundingClientRect();
-        button.style.setProperty('--mx', (((event.clientX - box.left) / box.width - .5) * 8).toFixed(1) + 'px');
-        button.style.setProperty('--my', (((event.clientY - box.top) / box.height - .5) * 6).toFixed(1) + 'px');
+        button.style.setProperty('--magx', (((event.clientX - box.left) / box.width - .5) * 8).toFixed(1) + 'px');
+        button.style.setProperty('--magy', (((event.clientY - box.top) / box.height - .5) * 6).toFixed(1) + 'px');
       });
-      button.addEventListener('pointerleave', () => { button.style.removeProperty('--mx'); button.style.removeProperty('--my'); });
+      button.addEventListener('pointerleave', () => { button.style.removeProperty('--magx'); button.style.removeProperty('--magy'); });
     });
   }
 
@@ -687,10 +721,11 @@
     if (!still && 'IntersectionObserver' in window) {
       const run = () => {
         clearInterval(timer);
-        if (visible && !document.hidden) timer = setInterval(() => { index = (index + 1) % nodes.length; show(index); }, 2300);
+        if (visible && !document.hidden && !paused()) timer = setInterval(() => { index = (index + 1) % nodes.length; show(index); }, 2300);
       };
       new IntersectionObserver(entries => { visible = entries[0].isIntersecting; run(); }, { threshold: .3 }).observe(hub);
       document.addEventListener('visibilitychange', run);
+      document.addEventListener('motionchange', run);
     }
   }
 
@@ -721,12 +756,12 @@
     compare.addEventListener('pointerup', stop);
     compare.addEventListener('pointercancel', stop);
     range.addEventListener('input', () => { touched = true; set(Number(range.value)); });
-    set(50);
+    set(35);
     if (!still && 'IntersectionObserver' in window) {
       const hint = new IntersectionObserver(entries => {
         if (!entries[0].isIntersecting) return;
         hint.disconnect();
-        const keys = [50, 70, 32, 50], length = 2200;
+        const keys = [35, 66, 20, 35], length = 2200;
         let begin = 0;
         const tick = now => {
           if (touched) return;
@@ -900,12 +935,14 @@
   /* Command menu: Ctrl K or Cmd K jumps anywhere on the site */
   const command = document.querySelector('#command-dialog');
   if (command) {
+    if (still) command.querySelectorAll('[data-act="motion"]').forEach(option => option.remove());
     const input = command.querySelector('.command-input');
     const options = [...command.querySelectorAll('.command-option')];
     const groups = [...command.querySelectorAll('.command-group')];
     const empty = command.querySelector('.command-empty');
     const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
     document.querySelectorAll('[data-kbd]').forEach(kbd => { kbd.textContent = mac ? '⌘K' : 'Ctrl K'; });
+    document.querySelectorAll('.search-button[data-tip]').forEach(button => { button.dataset.tip = 'Search  ' + (mac ? '⌘K' : 'Ctrl K'); });
     let visible = options, active = 0, opener = null;
     const select = index => {
       if (!visible.length) { input.removeAttribute('aria-activedescendant'); return; }
@@ -961,7 +998,7 @@
           }
           return;
         }
-        location.href = page + '?theme=' + theme() + '&v=1' + cookieChoice() + (hash ? '#' + hash : '');
+        location.href = page + '?theme=' + theme() + '&v=1' + carry() + (hash ? '#' + hash : '');
         return;
       }
       const click = selector => { const element = document.querySelector(selector); if (element) element.click(); };
@@ -971,6 +1008,7 @@
       else if (act === 'cookies') click('[data-cookie-settings]');
       else if (act === 'about') click('[data-about]');
       else if (act === 'share') click('[data-share]');
+      else if (act === 'motion') click('[data-motion-toggle]');
       else if (act === 'top') { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); const brand = document.querySelector('.site-header .brand'); if (brand) brand.focus({ preventScroll: true }); }
     };
     document.querySelectorAll('[data-command-open]').forEach(button => button.addEventListener('click', open));
@@ -1089,8 +1127,8 @@
 
   /* Light: a soft glow follows the pointer across cards, rows and tabs */
   if (!still && finePointer) {
-    const CARDS = '.app-window, .rules-column, .compare, .planner-figures > div';
-    const SOFT = '.process li, .columns article, .plan-timeline li, .story-step, .faq summary, .rules-person, .app-list li, .capability-control, .phone-list li';
+    const CARDS = '.app-window, .rules-column, .compare, .planner-figures > div, .route-card, .stat, .nation-chart, .paper, .growth-chart, .price-card';
+    const SOFT = '.process li, .columns article, .columns > li, .plan-timeline li, .story-step, .faq summary, .rules-person, .app-list li, .capability-control, .phone-list li, .person, .channel a, .journey li';
     let lit = [], pending = null, frame = 0;
     const prepare = (host, rim) => {
       if (host.dataset.glow) return;
@@ -1134,6 +1172,100 @@
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => dim([]));
     addEventListener('blur', () => dim([]));
+  }
+
+  /* Credit union figures count up, and the bars grow, once they are seen */
+  const statRow = document.querySelector('[data-stats]');
+  const nationChart = document.querySelector('.nation-chart');
+  if (nationChart) nationChart.querySelectorAll('.bars li').forEach((row, i) => row.querySelector('.bar-track i').style.setProperty('--n', i));
+  if (!still && 'IntersectionObserver' in window) {
+    const countUp = element => {
+      const target = parseFloat(element.dataset.countTo), decimals = Number(element.dataset.decimals || 0);
+      const prefix = element.dataset.prefix || '', suffix = element.dataset.suffix || '';
+      const show = value => { element.textContent = prefix + value.toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix; };
+      const begin = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - begin) / 1300);
+        show(target * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      show(0);
+      requestAnimationFrame(tick);
+    };
+    const seenNumbers = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      seenNumbers.unobserve(entry.target);
+      if (entry.target === statRow) entry.target.querySelectorAll('[data-count-to]').forEach(countUp);
+      else entry.target.classList.add('is-in');
+    }), { threshold: .35 });
+    if (statRow) seenNumbers.observe(statRow);
+    if (nationChart) seenNumbers.observe(nationChart);
+  } else if (nationChart) nationChart.classList.add('is-in');
+
+  /* Pause motion: everything that moves on its own stops, and the choice travels in the address */
+  const motionToggles = [...document.querySelectorAll('[data-motion-toggle]')];
+  const syncMotion = () => {
+    const on = paused();
+    motionToggles.forEach(button => {
+      const label = button.querySelector('[data-motion-label]');
+      if (label) label.textContent = button.hasAttribute('data-motion-short') ? (on ? 'Play' : 'Pause') : (on ? 'Play motion' : 'Pause motion');
+    });
+    const option = document.querySelector('.command-option[data-act="motion"] .command-label');
+    if (option) option.textContent = on ? 'Play motion' : 'Pause motion';
+  };
+  motionToggles.forEach(button => button.addEventListener('click', () => {
+    const on = !paused();
+    root.classList.toggle('motion-paused', on);
+    try {
+      const url = new URL(location.href);
+      if (on) url.searchParams.set('motion', 'paused'); else url.searchParams.delete('motion');
+      history.replaceState(history.state, '', url);
+    } catch (error) { /* some views refuse address changes */ }
+    syncTheme();
+    syncMotion();
+    document.dispatchEvent(new CustomEvent('motionchange'));
+    notify(on ? 'Motion paused' : 'Motion playing');
+  }));
+  syncMotion();
+
+  /* Phones and tablets: every page and setting in one sheet */
+  const menu = document.querySelector('#menu-dialog');
+  if (menu) {
+    const menuTitle = menu.querySelector('#menu-title');
+    const menuOpeners = [...document.querySelectorAll('[data-menu-open]')];
+    let menuOpener = null;
+    menuOpeners.forEach(button => button.addEventListener('click', () => {
+      if (menu.open) return;
+      menuOpener = button;
+      menuOpeners.forEach(other => other.setAttribute('aria-expanded', 'true'));
+      if (typeof presentDialog === 'function') presentDialog(menu, menuTitle);
+      else { menu.showModal(); menuTitle.focus(); }
+    }));
+    menu.addEventListener('cancel', event => {
+      if (typeof dismissDialog !== 'function') return;
+      event.preventDefault();
+      dismissDialog(menu);
+    });
+    menu.addEventListener('close', () => {
+      menuOpeners.forEach(other => other.setAttribute('aria-expanded', 'false'));
+      if (menuOpener && document.contains(menuOpener) && menuOpener.getClientRects().length) menuOpener.focus({ preventScroll: true });
+      menuOpener = null;
+    });
+    /* A tap outside closes it, and a control that opens another panel closes it first */
+    menu.addEventListener('click', event => {
+      if (event.target === menu) { if (typeof dismissDialog === 'function') dismissDialog(menu); else menu.close(); return; }
+      if (!event.target.closest('[data-book-introduction], [data-command-open], [data-find-credit-union]')) return;
+      /* Safari does not focus buttons on click, so return focus to the menu button once the next panel closes */
+      const back = menuOpener;
+      menu.close();
+      const settleFocus = closed => {
+        if (closed.target === menu) return;
+        document.removeEventListener('close', settleFocus, true);
+        setTimeout(() => { if (back && document.contains(back) && (!document.activeElement || document.activeElement === document.body)) back.focus({ preventScroll: true }); }, 0);
+      };
+      document.addEventListener('close', settleFocus, true);
+    }, true);
+    matchMedia('(min-width: 1101px)').addEventListener('change', event => { if (event.matches && menu.open) menu.close(); });
   }
 
   /* Plan links mark their row */
