@@ -1081,6 +1081,61 @@
     exit();
   }
 
+  /* Drifting colour only moves while it can be seen */
+  if (!still && 'IntersectionObserver' in window) {
+    const drift = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-live', entry.isIntersecting)));
+    document.querySelectorAll('.aurora').forEach(field => drift.observe(field));
+  }
+
+  /* Light: a soft glow follows the pointer across cards, rows and tabs */
+  if (!still && finePointer) {
+    const CARDS = '.app-window, .rules-column, .compare, .planner-figures > div';
+    const SOFT = '.process li, .columns article, .plan-timeline li, .story-step, .faq summary, .rules-person, .app-list li, .capability-control, .phone-list li';
+    let lit = [], pending = null, frame = 0;
+    const prepare = (host, rim) => {
+      if (host.dataset.glow) return;
+      host.dataset.glow = 'on';
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.classList.add('glow-host');
+      const light = document.createElement('span');
+      light.className = rim ? 'glow' : 'glow glow-soft';
+      light.setAttribute('aria-hidden', 'true');
+      host.append(light);
+      if (rim) {
+        const ring = document.createElement('span');
+        ring.className = 'glow-rim';
+        ring.setAttribute('aria-hidden', 'true');
+        host.append(ring);
+      }
+    };
+    const dim = keep => { lit.forEach(host => { if (!keep.includes(host)) host.classList.remove('glow-on'); }); lit = keep; };
+    const shine = () => {
+      frame = 0;
+      const event = pending;
+      if (!event) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const hosts = [];
+      const card = target.closest(CARDS);
+      const soft = target.closest(SOFT);
+      if (card) { prepare(card, true); hosts.push(card); }
+      if (soft && soft !== card) { prepare(soft, false); hosts.push(soft); }
+      hosts.forEach(host => {
+        const box = host.getBoundingClientRect();
+        host.style.setProperty('--mx', Math.round(event.clientX - box.left) + 'px');
+        host.style.setProperty('--my', Math.round(event.clientY - box.top) + 'px');
+        host.classList.add('glow-on');
+      });
+      dim(hosts);
+    };
+    document.addEventListener('pointermove', event => {
+      pending = event;
+      if (!frame) frame = requestAnimationFrame(shine);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => dim([]));
+    addEventListener('blur', () => dim([]));
+  }
+
   /* Plan links mark their row */
   document.querySelectorAll('.plan-card a[href^="#"]').forEach(link => link.addEventListener('click', () => {
     const row = document.querySelector(link.getAttribute('href'));

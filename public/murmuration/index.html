@@ -24,7 +24,7 @@
   <meta name="twitter:image:alt" content="A banking software homepage with a murmuration of starlings at sunset and a list of membership applications">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1620" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230f2233' stroke-width='6'/%3E%3Cpath d='M16 5a11 11 0 0 1 11 11' fill='none' stroke='%23e2602a' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3E.r%7Bstroke:%230f2233%7D@media (prefers-color-scheme:dark)%7B.r%7Bstroke:%23edf1f4%7D%7D%3C/style%3E%3Ccircle class='r' cx='16' cy='16' r='11' fill='none' stroke-width='6'/%3E%3Cpath d='M16 5a11 11 0 0 1 11 11' fill='none' stroke='%23e2602a' stroke-width='6'/%3E%3C/svg%3E">
   <script src="assets/theme-boot.js"></script>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -137,15 +137,16 @@
     </section>
 
     <section class="section band-dark reveal" aria-labelledby="control-title">
+      <div class="aurora aurora-dark" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap split split-top">
         <div class="split-copy">
           <h2 id="control-title">Your credit union stays in charge</h2>
           <p class="section-lead">Moving to a shared platform should not mean handing over the things that make you a credit union.</p>
         </div>
         <dl class="facts" data-stagger>
-          <div><dt>Your brand</dt><dd>Your name stays on the member app and in every message members receive.</dd></div>
-          <div><dt>Your members</dt><dd>Members keep their relationship with you, not with a software provider.</dd></div>
-          <div><dt>Your decisions</dt><dd>Your team sets policies and approves applications and loans.</dd></div>
+          <div class="lg"><dt>Your brand</dt><dd>Your name stays on the member app and in every message members receive.</dd></div>
+          <div class="lg"><dt>Your members</dt><dd>Members keep their relationship with you, not with a software provider.</dd></div>
+          <div class="lg"><dt>Your decisions</dt><dd>Your team sets policies and approves applications and loans.</dd></div>
         </dl>
       </div>
     </section>
@@ -184,12 +185,15 @@
     </section>
 
     <section class="cta reveal" aria-labelledby="cta-title">
-      <div class="wrap cta-inner">
-        <div>
-          <h2 id="cta-title">Talk through your setup</h2>
-          <p>Tell us about your current systems and what you would like to change. We will show you how the platform could fit around the way you work.</p>
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="cta-card lg cta-inner">
+          <div>
+            <h2 id="cta-title">Talk through your setup</h2>
+            <p>Tell us about your current systems and what you would like to change. We will show you how the platform could fit around the way you work.</p>
+          </div>
+          <button class="button" type="button" data-book-introduction aria-haspopup="dialog">Book an introduction <span class="arrow" aria-hidden="true">→</span></button>
         </div>
-        <button class="button" type="button" data-book-introduction aria-haspopup="dialog">Book an introduction <span class="arrow" aria-hidden="true">→</span></button>
       </div>
     </section>
   </main>

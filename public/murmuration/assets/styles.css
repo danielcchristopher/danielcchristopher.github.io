@@ -1183,3 +1183,115 @@ html:not(.refract) dialog.command { background: color-mix(in srgb, var(--bg) 97%
   .main-nav a { padding: 10px 5px; font-size: 13.5px; }
   .main-nav a[aria-current="page"]::after { left: 5px; right: 5px; }
 }
+
+/* ===== Round seven: glass and light ===== */
+
+/* Slowly drifting colour gives the glass something to bend */
+.cta, .band-dark { position: relative; isolation: isolate; overflow: clip; }
+.cta { border-top: 0; }
+.aurora { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+.aurora i:nth-child(1) { left: 2%; top: -38%; width: 48%; aspect-ratio: 1.3; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 42%, transparent), transparent); }
+.aurora i:nth-child(2) { right: 4%; top: -14%; width: 42%; aspect-ratio: 1.2; background: radial-gradient(closest-side, rgba(93, 143, 209, .38), transparent); }
+.aurora i:nth-child(3) { left: 36%; bottom: -60%; width: 36%; aspect-ratio: 1.4; background: radial-gradient(closest-side, rgba(243, 197, 139, .5), transparent); }
+[data-theme="dark"] .aurora i { opacity: .75; }
+.aurora-dark i:nth-child(1) { left: 46%; top: -30%; width: 50%; background: radial-gradient(closest-side, rgba(255, 140, 80, .3), transparent); }
+.aurora-dark i:nth-child(2) { right: auto; left: -8%; top: 40%; width: 44%; background: radial-gradient(closest-side, rgba(80, 140, 220, .26), transparent); }
+html.motion .aurora i { animation: drift-a 22s ease-in-out infinite alternate; }
+html.motion .aurora i:nth-child(2) { animation-name: drift-b; animation-duration: 27s; }
+html.motion .aurora i:nth-child(3) { animation-name: drift-c; animation-duration: 31s; }
+html.motion .aurora:not(.is-live) i { animation-play-state: paused; }
+@keyframes drift-a { to { transform: translate(16%, 24%) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-20%, 16%) scale(.88); } }
+@keyframes drift-c { to { transform: translate(-16%, -28%) scale(1.2); } }
+
+/* The closing panel on every page is a sheet of glass */
+.cta-card { --glass-bezel: 24; --glass-refraction: 30; --lg-blur: 16px; padding: clamp(28px, 4vw, 48px) clamp(24px, 4.4vw, 56px); border-radius: 28px; }
+[data-theme="light"] .cta-card.lg, :root:not([data-theme="dark"]) .cta-card.lg { background: linear-gradient(135deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .66) 55%, rgba(255, 255, 255, .78)); }
+[data-theme="dark"] .cta-card.lg { background: linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 55%, rgba(255, 255, 255, .06)), rgba(12, 22, 32, .62); }
+.cta-card > * { position: relative; z-index: 1; }
+.cta-card h2 { letter-spacing: -.025em; }
+
+/* Glass tiles on the dark band, with glass tuned for a dark backdrop */
+.band-dark {
+  --lg-fill: linear-gradient(135deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 55%, rgba(255, 255, 255, .08)), rgba(8, 17, 26, .42);
+  --lg-rim: linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .08) 40%, rgba(255, 255, 255, .04) 62%, rgba(255, 255, 255, .32));
+  --lg-shine: rgba(255, 255, 255, .16);
+  --lg-shadow: 0 16px 40px rgba(0, 0, 0, .35), 0 1px 3px rgba(0, 0, 0, .3);
+  --lg-inner: inset 0 1px 1px rgba(255, 255, 255, .24), inset 0 -1px 1px rgba(255, 255, 255, .05);
+}
+.band-dark .facts { gap: 12px; }
+.band-dark .facts div.lg { --glass-bezel: 16; --glass-refraction: 22; --lg-blur: 12px; padding: 20px 22px; border-top: 0; border-bottom: 0; border-radius: 18px; }
+.band-dark .facts div.lg > * { position: relative; z-index: 1; }
+
+/* Glass labels on the before and after slider */
+.compare-tag.lg { --glass-bezel: 10; --glass-refraction: 14; --lg-blur: 8px; color: var(--ink); }
+.compare-after .compare-tag.lg { background: color-mix(in srgb, var(--ink) 82%, transparent); color: var(--bg); }
+
+/* Secondary buttons and header controls in light glass */
+.button-secondary, .search-button, .theme-toggle { background: var(--lg-fill); border-color: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: var(--lg-inner), 0 1px 2px rgba(15, 34, 51, .06); }
+.button-secondary { -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6); }
+@media (prefers-reduced-transparency: reduce) { .button-secondary, .search-button, .theme-toggle { background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.button-secondary:hover, .search-button:hover, .theme-toggle:hover { background: color-mix(in srgb, var(--panel-2) 85%, transparent); border-color: color-mix(in srgb, var(--ink) 28%, transparent); }
+
+/* A light sweeps across buttons on hover */
+.button { position: relative; isolation: isolate; overflow: hidden; }
+.button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .24) 50%, transparent 70%); transform: translateX(-130%); pointer-events: none; }
+[data-theme="dark"] .button:not(.button-secondary)::before { background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--brand) 32%, transparent) 50%, transparent 70%); }
+@media (hover: hover) { html.motion .button:hover::before { transform: translateX(130%); transition: transform 900ms cubic-bezier(.2, .7, .2, 1); } }
+
+/* A soft light follows the pointer across cards, rows and tabs */
+.glow-host { isolation: isolate; }
+.glow, .glow-rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 420ms ease; }
+.glow { z-index: -1; background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 11%, transparent), transparent 70%); }
+[data-theme="dark"] .glow { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%); }
+.glow-rim { z-index: 3; padding: 1px; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 75%, transparent), transparent 72%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.glow-host.glow-on > .glow, .glow-host.glow-on > .glow-rim { opacity: 1; }
+
+/* Navigation: an underline grows from the middle on hover */
+@media (hover: hover) { .main-nav a:hover { background: transparent; } }
+.main-nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: currentColor; opacity: .3; transform: scaleX(0); transition: transform 320ms cubic-bezier(.2, .8, .2, 1), opacity 320ms ease; }
+@media (hover: hover) { .main-nav a:hover::after { transform: scaleX(1); } }
+.main-nav a[aria-current="page"]::after { background: var(--brand); opacity: 1; transform: none; }
+@media (max-width: 720px) { .main-nav a::after { left: 8px; right: 8px; bottom: 4px; } }
+@media (max-width: 359px) { .main-nav a::after { left: 5px; right: 5px; } }
+
+/* Links: the underline lifts away a touch; footer links step forward */
+.link, .text-link { transition: color 200ms ease, text-underline-offset 220ms ease, text-decoration-color 220ms ease; }
+@media (hover: hover) { .link:hover, .text-link:hover { text-underline-offset: 6px; } }
+.footer-col a, .footer-col .link { transition: color 200ms ease, transform 260ms cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .footer-col a:hover, .footer-col .link:hover { transform: translateX(3px); } }
+
+/* Focus rings snap into place */
+@media (prefers-reduced-motion: no-preference) { :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { animation: focus-snap 220ms cubic-bezier(.2, .8, .2, 1); } }
+@keyframes focus-snap { from { outline-offset: 8px; outline-color: transparent; } }
+
+/* Switches squish when pressed, like a real control */
+.rule-track i { transition: transform 350ms cubic-bezier(.3, 1.4, .5, 1), width 200ms ease; }
+.rule-switch:active .rule-track i { width: 23px; }
+.rule-switch[aria-checked="true"]:active .rule-track i { transform: translateX(13px); }
+
+/* Small finishing touches */
+.studio-swatches label { transition: transform 250ms cubic-bezier(.2, .8, .2, 1.4), box-shadow 250ms ease; }
+@media (hover: hover) { .planner input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.08); } }
+.media img { transition: scale 1400ms cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .media:hover img { scale: 1.03; } }
+html.motion .plan-timeline li.is-lit > h3::before { animation: dot-ping 900ms ease-out; }
+@keyframes dot-ping { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); } to { box-shadow: 0 0 0 12px color-mix(in srgb, var(--brand) 0%, transparent); } }
+.compare { cursor: grab; }
+.compare.is-dragging { cursor: grabbing; }
+:root { scrollbar-color: color-mix(in srgb, var(--ink) 26%, transparent) transparent; }
+.command-list, dialog { scrollbar-width: thin; }
+p, dd, li { text-wrap: pretty; }
+input, textarea { caret-color: var(--brand); }
+@media (prefers-reduced-motion: reduce) {
+  .aurora i { animation: none !important; }
+  .button::before { display: none; }
+  .glow, .glow-rim, .media img, .rule-track i { transition: none; }
+}
+
+.glow.glow-soft { inset: -10px -14px; border-radius: 16px; background: radial-gradient(170px circle at calc(var(--mx, 50%) + 14px) calc(var(--my, 50%) + 10px), color-mix(in srgb, var(--brand) 10%, transparent), transparent 75%); }
+[data-theme="dark"] .glow.glow-soft { background: radial-gradient(170px circle at calc(var(--mx, 50%) + 14px) calc(var(--my, 50%) + 10px), color-mix(in srgb, var(--brand) 13%, transparent), transparent 75%); }
+.capability-control > .glow.glow-soft, .rules-person > .glow.glow-soft, .app-list li > .glow.glow-soft, .phone-list li > .glow.glow-soft { inset: 0; border-radius: inherit; background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 12%, transparent), transparent 75%); }
+.compare-after .compare-tag.lg { background: color-mix(in srgb, var(--ink) 92%, transparent); }
+.compare-after .compare-tag.lg::after { opacity: .12; }
