@@ -1,0 +1,492 @@
+/* Theme, header, reveals, the review screen, the flock and the entrance. */
+(() => {
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const internalPage = /^[a-z]+\.html(?:[?#]|$)/i;
+
+  /* Theme: carried in the address, never stored */
+  const theme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+  const toggles = document.querySelectorAll('[data-theme-toggle]');
+  function syncTheme() {
+    const current = theme();
+    toggles.forEach(button => button.setAttribute('aria-pressed', String(current === 'dark')));
+    document.querySelectorAll('a[href]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!internalPage.test(href)) return;
+      const [beforeHash, hash] = href.split('#');
+      link.setAttribute('href', beforeHash.split('?')[0] + '?theme=' + current + '&v=1' + (hash ? '#' + hash : ''));
+    });
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('theme', current);
+      history.replaceState(history.state, '', url);
+    } catch (error) { /* some views refuse address changes */ }
+    document.dispatchEvent(new CustomEvent('themechange'));
+  }
+  toggles.forEach(button => button.addEventListener('click', () => {
+    const flip = () => { root.dataset.theme = theme() === 'dark' ? 'light' : 'dark'; syncTheme(); };
+    if (!document.startViewTransition || still) { flip(); return; }
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theme-wipe');
+    const wipe = document.startViewTransition(flip);
+    wipe.ready.then(() => root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: 'cubic-bezier(.7, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+    )).catch(() => {});
+    wipe.finished.finally(() => root.classList.remove('theme-wipe'));
+  }));
+  syncTheme();
+
+  /* Header gains a rule once the page moves */
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Sections fade in once */
+  const reveals = document.querySelectorAll('.reveal, .process');
+  if (!still && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      seen.unobserve(entry.target);
+    }), { threshold: .15 });
+    reveals.forEach(element => seen.observe(element));
+    document.querySelectorAll('.process li').forEach((item, index) => item.style.setProperty('--n', index));
+  } else {
+    reveals.forEach(element => element.classList.add('is-in'));
+  }
+
+  /* Scroll story: the pinned screen turns and changes with each step */
+  const story = document.querySelector('.story');
+  if (story) {
+    const steps = [...story.querySelectorAll('.story-step')];
+    const views = [...story.querySelectorAll('.story-view')];
+    const screen = story.querySelector('[data-story-screen]');
+    const stage = story.querySelector('.story-stage');
+    const title = story.querySelector('[data-story-title]');
+    const titles = ['Applications', 'Jamie Reed', 'Decision', 'Member'];
+    const badges = ['New application', 'Checks passed', 'Ready for a decision', 'Membership opened'];
+    const badge = story.querySelector('[data-story-badge]');
+    const rail = story.querySelector('.story-steps');
+    const angles = [{ ry: -16, rx: 7 }, { ry: 13, rx: 4 }, { ry: -9, rx: -3 }, { ry: 3, rx: 0 }];
+    let active = -1;
+    function update() {
+      const stageBox = stage.getBoundingClientRect();
+      const narrow = innerWidth <= 960;
+      const line = narrow ? stageBox.bottom + (innerHeight - stageBox.bottom) * .35 : innerHeight * .55;
+      let index = 0;
+      steps.forEach((step, i) => { if (step.getBoundingClientRect().top < line) index = i; });
+      const box = steps[index].getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (line - box.top) / box.height));
+      if (index !== active) {
+        active = index;
+        steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
+        views.forEach((view, i) => view.classList.toggle('is-active', i === index));
+        title.textContent = titles[index];
+        badge.textContent = `Step ${index + 1} of 4 · ${badges[index]}`;
+        if (!still) { badge.classList.remove('is-changing'); void badge.offsetWidth; badge.classList.add('is-changing'); }
+      }
+      const railBox = rail.getBoundingClientRect();
+      rail.style.setProperty('--story-progress', Math.max(0, Math.min(1, (line - railBox.top) / railBox.height)).toFixed(3));
+      if (!still) {
+        const angle = angles[index];
+        const sway = (progress - .5) * (narrow ? 4 : 8);
+        screen.style.setProperty('--ry', (angle.ry * (narrow ? .55 : 1) + sway).toFixed(2) + 'deg');
+        screen.style.setProperty('--rx', (angle.rx * (narrow ? .55 : 1)).toFixed(2) + 'deg');
+      }
+    }
+    let storyFrame = 0;
+    addEventListener('scroll', () => { if (!storyFrame) storyFrame = requestAnimationFrame(() => { storyFrame = 0; update(); }); }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
+  /* Depth: panels, photos and the hero visual turn gently with the scroll */
+  const profiles = { hero: { x: 7, y: -9, ty: -24 }, panel: { x: 12, y: -14, ty: 0 }, photo: { x: 8, y: 10, ty: 0 } };
+  const tilted = [...document.querySelectorAll('[data-tilt]')].map(element => ({
+    element, profile: profiles[element.dataset.tilt] || profiles.panel,
+    img: element.matches('[data-parallax]') ? element : null,
+    now: { rx: 0, ry: 0, ty: 0, py: 0 }, aim: { rx: 0, ry: 0, ty: 0, py: 0 }
+  }));
+  const pointer = { x: 0, y: 0 };
+  let depthFrame = 0;
+  function aimAll() {
+    const half = innerHeight / 2;
+    tilted.forEach(item => {
+      const box = item.element.getBoundingClientRect();
+      const centre = box.top + box.height / 2;
+      const c = Math.max(-1, Math.min(1, (centre - half) / (half + box.height / 2)));
+      const p = item.profile;
+      const lean = item.element.dataset.tilt === 'hero' ? 1 : 0;
+      item.aim.rx = c * p.x - pointer.y * 3 * lean;
+      item.aim.ry = c * p.y + pointer.x * 5 * lean;
+      item.aim.ty = Math.min(0, c) * p.ty;
+      item.aim.py = c * -28;
+    });
+  }
+  function settle() {
+    depthFrame = 0;
+    let moving = false;
+    tilted.forEach(item => {
+      ['rx', 'ry', 'ty', 'py'].forEach(key => {
+        const gap = item.aim[key] - item.now[key];
+        if (Math.abs(gap) > .01) moving = true;
+        item.now[key] += gap * .1;
+      });
+      const style = item.element.style;
+      style.setProperty('--rx', item.now.rx.toFixed(2) + 'deg');
+      style.setProperty('--ry', item.now.ry.toFixed(2) + 'deg');
+      style.setProperty('--ty', item.now.ty.toFixed(1) + 'px');
+      if (item.img) style.setProperty('--py', item.now.py.toFixed(1) + 'px');
+    });
+    if (moving) depthFrame = requestAnimationFrame(settle);
+  }
+  const wakeDepth = () => { aimAll(); if (!depthFrame) depthFrame = requestAnimationFrame(settle); };
+  if (!still && tilted.length) {
+    addEventListener('scroll', wakeDepth, { passive: true });
+    addEventListener('resize', wakeDepth);
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      addEventListener('pointermove', event => {
+        pointer.x = event.clientX / innerWidth - .5;
+        pointer.y = event.clientY / innerHeight - .5;
+        wakeDepth();
+      }, { passive: true });
+    }
+    wakeDepth();
+  }
+
+  /* Rows and columns turn up into place as they arrive */
+  const arrivals = document.querySelectorAll('[data-flip], [data-stagger]');
+  arrivals.forEach(group => [...group.children].forEach((child, index) => child.style.setProperty('--n', index)));
+  if (!still && 'IntersectionObserver' in window) {
+    const seenGroup = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      seenGroup.unobserve(entry.target);
+    }), { threshold: .2 });
+    arrivals.forEach(group => seenGroup.observe(group));
+  } else {
+    arrivals.forEach(group => group.classList.add('is-in'));
+  }
+
+  /* Header steps aside on the way down and returns on the way up */
+  if (header && !still) {
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (document.querySelector('dialog[open]')) return;
+      if (Math.abs(y - last) < 6) return;
+      header.classList.toggle('is-hidden', y > last && y > 300);
+      last = y;
+    }, { passive: true });
+    header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  }
+
+  /* The hero list keeps working while you read */
+  const list = document.querySelector('[data-live-list]');
+  if (list && !still) {
+    const row = (initials, name, detail, chip, tone) => {
+      const item = document.createElement('li');
+      item.innerHTML = '<span class="avatar"></span><span class="who"><b></b><small></small></span><span class="chip"></span>';
+      item.querySelector('.avatar').textContent = initials;
+      item.querySelector('b').textContent = name;
+      item.querySelector('small').textContent = detail;
+      const badge = item.querySelector('.chip');
+      badge.textContent = chip;
+      if (tone) badge.classList.add(tone);
+      return item;
+    };
+    const setChip = (item, text, tone) => {
+      const badge = item.querySelector('.chip');
+      badge.textContent = text;
+      badge.className = 'chip is-changing' + (tone ? ' ' + tone : '');
+    };
+    const rows = () => [...list.children];
+    const toast = document.querySelector('[data-toast]');
+    let toastTimer = 0;
+    const notify = (initials, title, detail) => {
+      if (!toast) return;
+      toast.querySelector('[data-toast-avatar]').textContent = initials;
+      toast.querySelector('[data-toast-title]').textContent = title;
+      toast.querySelector('[data-toast-detail]').textContent = detail;
+      toast.classList.add('is-showing');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-showing'), 3200);
+    };
+    const beats = [
+      () => { setChip(rows()[1], 'Approved', 'chip-ok'); notify('PS', 'Application approved', 'Priya Shah · Membership and savings'); },
+      () => {
+        const last = rows()[rows().length - 1];
+        last.classList.add('is-leaving');
+        setTimeout(() => last.remove(), 520);
+        const fresh = row('AK', 'Amira Khan', 'Membership · just now', 'New', 'chip-info');
+        fresh.classList.add('is-arriving');
+        list.prepend(fresh);
+        notify('AK', 'New application', 'Amira Khan · Membership');
+      },
+      () => { setChip(rows().find(item => item.classList.contains('is-selected')), 'Ready to decide', 'chip-warn'); notify('JR', 'Checks passed', 'Jamie Reed · Ready to decide'); },
+      () => setChip(rows()[0], 'Checks', ''),
+    ];
+    let beat = 0;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      beats[beat++]();
+      if (beat >= beats.length) clearInterval(timer);
+    }, 4200);
+    setTimeout(() => notify('JR', 'New application', 'Jamie Reed · Membership'), 1800);
+  }
+
+  /* One booking button on screen at a time */
+  let bookingInView = () => false;
+  const headerCta = document.querySelector('.bar-cta');
+  const pageCtas = [...document.querySelectorAll('main [data-book-introduction]')];
+  if (headerCta && pageCtas.length && 'IntersectionObserver' in window) {
+    const inView = new Set();
+    const watch = new IntersectionObserver(entries => {
+      entries.forEach(entry => (entry.isIntersecting ? inView.add(entry.target) : inView.delete(entry.target)));
+      headerCta.classList.toggle('is-tucked', inView.size > 0);
+      updateDock();
+    }, { threshold: .6 });
+    pageCtas.forEach(cta => watch.observe(cta));
+    bookingInView = () => inView.size > 0;
+  }
+
+  /* Phones: a glass booking bar when no other booking button is on screen */
+  function updateDock() {
+    const dock = document.querySelector('[data-dock]');
+    if (!dock) return;
+    const banner = document.querySelector('#cookie-banner');
+    const narrow = innerWidth <= 960;
+    const bannerOpen = banner && !banner.hidden;
+    const footer = document.querySelector('.site-footer');
+    const footerShowing = footer && footer.getBoundingClientRect().top < innerHeight;
+    const show = narrow && scrollY > 240 && !bannerOpen && !footerShowing && !bookingInView();
+    if (show) dock.hidden = false;
+    dock.classList.toggle('is-up', show);
+  }
+  addEventListener('scroll', () => requestAnimationFrame(updateDock), { passive: true });
+  addEventListener('resize', updateDock);
+  document.addEventListener('click', () => setTimeout(updateDock, 50));
+
+  /* Platform tabs: a highlight slides to the chosen tab */
+  document.querySelectorAll('.capability-controls').forEach(group => {
+    const thumb = document.createElement('span');
+    thumb.className = 'tab-thumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    group.prepend(thumb);
+    group.classList.add('has-thumb');
+    const place = () => {
+      const chosen = group.querySelector('[aria-pressed="true"]');
+      if (!chosen) return;
+      thumb.style.width = chosen.offsetWidth + 'px';
+      thumb.style.height = chosen.offsetHeight + 'px';
+      thumb.style.transform = `translate(${chosen.offsetLeft}px, ${chosen.offsetTop}px)`;
+    };
+    if (still) thumb.style.transition = 'none';
+    place();
+    group.addEventListener('click', () => requestAnimationFrame(place));
+    new ResizeObserver(place).observe(group);
+    document.fonts && document.fonts.ready.then(place);
+  });
+
+  /* Panels lean towards the mouse */
+  if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('[data-tilt="panel"]').forEach(panel => {
+      panel.addEventListener('pointermove', event => {
+        const box = panel.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width - .5;
+        const y = (event.clientY - box.top) / box.height - .5;
+        panel.style.setProperty('--hy', (x * 6).toFixed(2) + 'deg');
+        panel.style.setProperty('--hx', (y * -5).toFixed(2) + 'deg');
+      });
+      panel.addEventListener('pointerleave', () => { panel.style.setProperty('--hy', '0deg'); panel.style.setProperty('--hx', '0deg'); });
+    });
+  }
+
+  /* Savings cards fill once their photo is seen */
+  const photos = document.querySelectorAll('.media');
+  if ('IntersectionObserver' in window && !still) {
+    const seenPhoto = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-seen');
+      seenPhoto.unobserve(entry.target);
+    }), { threshold: .4 });
+    photos.forEach(photo => seenPhoto.observe(photo));
+  } else photos.forEach(photo => photo.classList.add('is-seen'));
+
+  /* The flock over the sunset */
+  function flock(canvas, options) {
+    const context = canvas.getContext('2d');
+    const cell = 24, range2 = 24 * 24, personal = 9;
+    let width = 0, height = 0, count = 0, columns = 0, rows = 0;
+    let px, py, vx, vy, next, heads;
+    let time = Math.random() * 1e4, frame = 0, visible = true;
+    const predator = { x: -1e4, y: -1e4, until: 0 };
+
+    function seed(total) {
+      px = new Float32Array(total); py = new Float32Array(total);
+      vx = new Float32Array(total); vy = new Float32Array(total);
+      next = new Int32Array(total);
+      for (let i = 0; i < total; i++) {
+        const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * Math.min(width, height) * .25;
+        px[i] = width * .45 + Math.cos(a) * r * 1.5; py[i] = height * .32 + Math.sin(a) * r * .6;
+        vx[i] = 1.6 + Math.random() * .5; vy[i] = (Math.random() - .5) * .6;
+      }
+      count = total;
+    }
+    function resize() {
+      const box = canvas.getBoundingClientRect();
+      if (!box.width) return;
+      width = box.width; height = box.height;
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const target = Math.round(Math.min(options.max, width * height / 220));
+      if (target !== count) seed(target);
+      columns = Math.ceil(width / cell) + 1; rows = Math.ceil(height / cell) + 1;
+      heads = new Int32Array(columns * rows);
+    }
+    function step(settle) {
+      time += 16;
+      const t = time / 1000;
+      const ax0 = settle ? width * .45 : width * (.45 + .22 * Math.sin(t * .19) + .08 * Math.sin(t * .47));
+      const ay0 = settle ? height * .32 : height * (.32 + .12 * Math.sin(t * .27 + 1));
+      const hunting = performance.now() < predator.until;
+      heads.fill(-1);
+      for (let i = 0; i < count; i++) {
+        const c = Math.min(columns - 1, Math.max(0, px[i] / cell | 0)) + Math.min(rows - 1, Math.max(0, py[i] / cell | 0)) * columns;
+        next[i] = heads[c]; heads[c] = i;
+      }
+      for (let i = 0; i < count; i++) {
+        const x = px[i], y = py[i];
+        const cx = Math.min(columns - 1, Math.max(0, x / cell | 0)), cy = Math.min(rows - 1, Math.max(0, y / cell | 0));
+        let n = 0, sx = 0, sy = 0, svx = 0, svy = 0, kx = 0, ky = 0;
+        for (let oy = -1; oy <= 1; oy++) {
+          const r = cy + oy; if (r < 0 || r >= rows) continue;
+          for (let ox = -1; ox <= 1; ox++) {
+            const col = cx + ox; if (col < 0 || col >= columns) continue;
+            for (let j = heads[col + r * columns]; j !== -1; j = next[j]) {
+              if (j === i) continue;
+              const dx = px[j] - x, dy = py[j] - y, d2 = dx * dx + dy * dy;
+              if (d2 > range2) continue;
+              n++; sx += px[j]; sy += py[j]; svx += vx[j]; svy += vy[j];
+              if (d2 < personal * personal && d2 > .01) { const d = Math.sqrt(d2), s = (personal - d) / personal; kx -= dx / d * s; ky -= dy / d * s; }
+            }
+          }
+        }
+        let ax = (ax0 - x) * .0005, ay = (ay0 - y) * .0005;
+        if (n) { ax += (sx / n - x) * .005 + (svx / n - vx[i]) * .05; ay += (sy / n - y) * .005 + (svy / n - vy[i]) * .05; }
+        ax += kx * .35; ay += ky * .35;
+        if (hunting) {
+          const dx = x - predator.x, dy = y - predator.y, d2 = dx * dx + dy * dy;
+          if (d2 < 110 * 110 && d2 > 1) { const d = Math.sqrt(d2), f = (1 - d / 110) * 1.1; ax += dx / d * f; ay += dy / d * f; }
+        }
+        if (x < 30) ax += .15; else if (x > width - 30) ax -= .15;
+        if (y < 20) ay += .15; else if (y > height * .7) ay -= .18;
+        let nx = vx[i] + ax, ny = vy[i] + ay;
+        const speed = Math.hypot(nx, ny) || 1, top = options.speed, low = top * .5;
+        if (speed > top) { nx = nx / speed * top; ny = ny / speed * top; } else if (speed < low) { nx = nx / speed * low; ny = ny / speed * low; }
+        vx[i] = nx; vy[i] = ny;
+        px[i] = Math.min(width + 10, Math.max(-10, x + nx)); py[i] = Math.min(height + 10, Math.max(-10, y + ny));
+      }
+    }
+    function draw() {
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = 'rgba(12, 14, 18, .85)';
+      for (let i = 0; i < count; i++) context.fillRect(px[i] - .9, py[i] - .9, 1.8, 1.8);
+    }
+    function loop() {
+      frame = 0;
+      if (!visible || document.hidden) return;
+      step(); draw();
+      frame = requestAnimationFrame(loop);
+    }
+    const start = () => { if (!frame && visible && !document.hidden && !still) frame = requestAnimationFrame(loop); };
+    resize();
+    for (let i = 0; i < (still ? 240 : 90); i++) step(still);
+    draw();
+    new ResizeObserver(() => { resize(); draw(); }).observe(canvas);
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; start(); }).observe(canvas);
+    document.addEventListener('visibilitychange', start);
+    start();
+    return (clientX, clientY) => {
+      const box = canvas.getBoundingClientRect();
+      if (clientX < box.left || clientX > box.right || clientY < box.top || clientY > box.bottom) return;
+      predator.x = clientX - box.left; predator.y = clientY - box.top; predator.until = performance.now() + 800;
+    };
+  }
+
+  const photo = document.querySelector('[data-flock]');
+  if (photo) {
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    photo.append(canvas);
+    const chase = flock(canvas, { max: innerWidth < 720 ? 260 : 520, speed: 2.1 });
+    if (!still) {
+      addEventListener('pointermove', event => chase(event.clientX, event.clientY), { passive: true });
+      addEventListener('touchmove', event => chase(event.touches[0].clientX, event.touches[0].clientY), { passive: true });
+      addEventListener('touchstart', event => chase(event.touches[0].clientX, event.touches[0].clientY), { passive: true });
+    }
+  }
+
+  /* Entrance: a short sweep of birds across the screen on first arrival */
+  if (root.classList.contains('entering')) {
+    const layer = document.createElement('div');
+    layer.className = 'entrance';
+    layer.setAttribute('aria-hidden', 'true');
+    const canvas = document.createElement('canvas');
+    layer.append(canvas);
+    document.body.append(layer);
+    const context = canvas.getContext('2d');
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const w = innerWidth, h = innerHeight;
+    canvas.width = w * ratio; canvas.height = h * ratio;
+    context.scale(ratio, ratio);
+    const ink = getComputedStyle(root).getPropertyValue('--ink').trim() || '#0f2233';
+    const total = w < 720 ? 320 : 700;
+    const birds = Array.from({ length: total }, () => ({
+      lane: Math.random(), offset: (Math.random() - .5) * .5, phase: Math.random() * Math.PI * 2, size: .8 + Math.random() * 1.2
+    }));
+    const duration = 1500;
+    let begin = 0, done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      root.classList.remove('entering');
+      layer.classList.add('is-leaving');
+      setTimeout(() => layer.remove(), 520);
+    };
+    const skip = () => finish();
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(type => addEventListener(type, skip, { once: true, passive: true }));
+    function draw(now) {
+      if (done) return;
+      if (!begin) begin = now;
+      const t = Math.min(1, (now - begin) / duration);
+      context.clearRect(0, 0, w, h);
+      context.fillStyle = ink;
+      for (const bird of birds) {
+        const progress = t * 1.5 - .25 + bird.offset * .6;
+        const x = -60 + progress * (w + 120);
+        const centre = h * (.62 - .3 * progress) + Math.sin(progress * 5 + bird.lane * 2) * h * .06;
+        const y = centre + (bird.lane - .5) * h * .22 * (1 + .6 * Math.sin(progress * 3 + bird.phase));
+        context.globalAlpha = .75;
+        context.fillRect(x, y, bird.size * 1.6, bird.size * 1.6);
+      }
+      context.globalAlpha = 1;
+      if (t > .55) finish();
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  /* Plan links mark their row */
+  document.querySelectorAll('.plan-card a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+    const row = document.querySelector(link.getAttribute('href'));
+    if (!row) return;
+    row.classList.add('flash');
+    setTimeout(() => row.classList.remove('flash'), 1800);
+  }));
+})();
