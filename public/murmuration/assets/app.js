@@ -395,7 +395,7 @@
     }
     function draw() {
       context.clearRect(0, 0, width, height);
-      context.fillStyle = 'rgba(12, 14, 18, .85)';
+      context.fillStyle = options.colour ? options.colour() : 'rgba(12, 14, 18, .85)';
       for (let i = 0; i < count; i++) context.fillRect(px[i] - .9, py[i] - .9, 1.8, 1.8);
     }
     function loop() {
@@ -412,11 +412,13 @@
     new IntersectionObserver(entries => { visible = entries[0].isIntersecting; start(); }).observe(canvas);
     document.addEventListener('visibilitychange', start);
     start();
-    return (clientX, clientY) => {
+    const chase = (clientX, clientY) => {
       const box = canvas.getBoundingClientRect();
       if (clientX < box.left || clientX > box.right || clientY < box.top || clientY > box.bottom) return;
       predator.x = clientX - box.left; predator.y = clientY - box.top; predator.until = performance.now() + 800;
     };
+    chase.redraw = draw;
+    return chase;
   }
 
   const photo = document.querySelector('[data-flock]');
@@ -430,6 +432,28 @@
       addEventListener('touchmove', event => chase(event.touches[0].clientX, event.touches[0].clientY), { passive: true });
       addEventListener('touchstart', event => chase(event.touches[0].clientX, event.touches[0].clientY), { passive: true });
     }
+  }
+
+  /* Footer: the wordmark rises and a second, quieter flock drifts past it */
+  const sky = document.querySelector('[data-footer-sky]');
+  if (sky) {
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    sky.append(canvas);
+    let ink = '', chaseSky = null;
+    const readInk = () => { ink = getComputedStyle(root).getPropertyValue('--ink').trim() || '#0f2233'; if (chaseSky) chaseSky.redraw(); };
+    readInk();
+    chaseSky = flock(canvas, { max: innerWidth < 720 ? 90 : 200, speed: 1.6, colour: () => ink });
+    new MutationObserver(readInk).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    if (!still) sky.addEventListener('pointermove', event => chaseSky(event.clientX, event.clientY), { passive: true });
+    if (!still && 'IntersectionObserver' in window) {
+      const rise = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        sky.classList.add('is-in');
+        rise.disconnect();
+      }, { threshold: .4 });
+      rise.observe(sky);
+    } else sky.classList.add('is-in');
   }
 
   /* Entrance: the logo ring draws itself, then a small flock lifts off it towards the hero photo */
@@ -572,6 +596,177 @@
       play();
     }, { threshold: .45 });
     seenPhone.observe(phoneStage);
+  }
+
+  /* Shared: fade a short label out, change it, fade it back */
+  const pendingText = new WeakMap();
+  const swapText = (element, text) => {
+    if (!element) return;
+    const pending = pendingText.get(element);
+    if ((pending ? pending.text : element.textContent) === text) return;
+    if (pending) clearTimeout(pending.timer);
+    if (still) { pendingText.delete(element); element.textContent = text; return; }
+    element.classList.add('is-swapping');
+    pendingText.set(element, { text, timer: setTimeout(() => {
+      element.textContent = text;
+      element.classList.remove('is-swapping');
+      pendingText.delete(element);
+    }, 270) });
+  };
+
+  /* Page progress: a line under the header and a ring on the back to top button */
+  const toTop = document.querySelector('[data-to-top]');
+  const progress = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    root.style.setProperty('--page-progress', max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : '0');
+    if (toTop) toTop.classList.toggle('is-shown', scrollY > innerHeight * 1.2);
+  };
+  let progressFrame = 0;
+  addEventListener('scroll', () => { if (!progressFrame) progressFrame = requestAnimationFrame(() => { progressFrame = 0; progress(); }); }, { passive: true });
+  addEventListener('resize', progress);
+  progress();
+  if (toTop) toTop.addEventListener('click', event => {
+    event.preventDefault();
+    scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    const brand = document.querySelector('.site-header .brand');
+    if (brand) brand.focus({ preventScroll: true });
+  });
+
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Main buttons lean a few pixels towards the pointer */
+  if (!still && finePointer) {
+    document.querySelectorAll('main .button:not(.button-small)').forEach(button => {
+      button.classList.add('is-magnetic');
+      button.addEventListener('pointermove', event => {
+        const box = button.getBoundingClientRect();
+        button.style.setProperty('--mx', (((event.clientX - box.left) / box.width - .5) * 8).toFixed(1) + 'px');
+        button.style.setProperty('--my', (((event.clientY - box.top) / box.height - .5) * 6).toFixed(1) + 'px');
+      });
+      button.addEventListener('pointerleave', () => { button.style.removeProperty('--mx'); button.style.removeProperty('--my'); });
+    });
+  }
+
+  /* A soft light follows the pointer across the dark band */
+  if (!still && finePointer) {
+    document.querySelectorAll('.band-dark').forEach(band => {
+      band.addEventListener('pointermove', event => {
+        const box = band.getBoundingClientRect();
+        band.style.setProperty('--sx', (event.clientX - box.left) + 'px');
+        band.style.setProperty('--sy', (event.clientY - box.top) + 'px');
+        band.style.setProperty('--spot', '1');
+      });
+      band.addEventListener('pointerleave', () => band.style.setProperty('--spot', '0'));
+    });
+  }
+
+  /* Platform: events travel in from each area to the member in the middle */
+  const hub = document.querySelector('[data-hub]');
+  if (hub) {
+    const nodes = [...hub.querySelectorAll('.hub-node')];
+    const pulses = [...hub.querySelectorAll('.pulse')];
+    const caption = document.querySelector('[data-hub-caption]');
+    const detail = hub.querySelector('[data-hub-detail]');
+    let index = 0, timer = 0, visible = false;
+    const show = (i, first) => {
+      nodes.forEach((node, k) => node.classList.toggle('is-on', k === i));
+      pulses.forEach(pulse => pulse.classList.remove('is-on'));
+      if (!still && !first) requestAnimationFrame(() => requestAnimationFrame(() => pulses[i].classList.add('is-on')));
+      const update = () => { swapText(caption, nodes[i].dataset.caption); swapText(detail, nodes[i].dataset.detail); };
+      if (first || still) update(); else setTimeout(update, 420);
+    };
+    show(0, true);
+    if (!still && 'IntersectionObserver' in window) {
+      const run = () => {
+        clearInterval(timer);
+        if (visible && !document.hidden) timer = setInterval(() => { index = (index + 1) % nodes.length; show(index); }, 2300);
+      };
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; run(); }, { threshold: .3 }).observe(hub);
+      document.addEventListener('visibilitychange', run);
+    }
+  }
+
+  /* Switching: drag between today and after the move */
+  const compare = document.querySelector('[data-compare]');
+  if (compare) {
+    const range = compare.querySelector('.compare-range');
+    let touched = false;
+    const set = value => {
+      const v = Math.max(0, Math.min(100, value));
+      compare.style.setProperty('--split', v.toFixed(2) + '%');
+      range.value = String(Math.round(v));
+      range.setAttribute('aria-valuetext', `${100 - Math.round(v)} percent after the move`);
+    };
+    const fromPointer = event => {
+      const box = compare.getBoundingClientRect();
+      set((event.clientX - box.left) / box.width * 100);
+    };
+    compare.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      touched = true;
+      compare.setPointerCapture(event.pointerId);
+      compare.classList.add('is-dragging');
+      fromPointer(event);
+    });
+    compare.addEventListener('pointermove', event => { if (compare.classList.contains('is-dragging')) fromPointer(event); });
+    const stop = () => compare.classList.remove('is-dragging');
+    compare.addEventListener('pointerup', stop);
+    compare.addEventListener('pointercancel', stop);
+    range.addEventListener('input', () => { touched = true; set(Number(range.value)); });
+    set(50);
+    if (!still && 'IntersectionObserver' in window) {
+      const hint = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        hint.disconnect();
+        const keys = [50, 70, 32, 50], length = 2200;
+        let begin = 0;
+        const tick = now => {
+          if (touched) return;
+          const t = Math.min(1, (now - begin) / length), part = Math.min(keys.length - 2, Math.floor(t * (keys.length - 1)));
+          const local = t * (keys.length - 1) - part, eased = local < .5 ? 2 * local * local : 1 - Math.pow(-2 * local + 2, 2) / 2;
+          set(keys[part] + (keys[part + 1] - keys[part]) * eased);
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        setTimeout(() => { begin = performance.now(); requestAnimationFrame(tick); }, 500);
+      }, { threshold: .6 });
+      hint.observe(compare);
+    }
+  }
+
+  /* For members: try the app in another credit union's name and colour */
+  const studio = document.querySelector('[data-studio]');
+  const screen = document.querySelector('.phone-screen');
+  if (studio && screen) {
+    const card = screen.querySelector('.phone-balance');
+    const stage = document.querySelector('.phone-stage');
+    const status = studio.querySelector('[data-studio-status]');
+    let paintTimer = 0, toastTimer = 0, painting = false;
+    let target = studio.querySelector('input[name="studio-colour"]:checked').value;
+    studio.addEventListener('submit', event => event.preventDefault());
+    studio.addEventListener('change', event => {
+      const name = studio.querySelector('input[name="studio-name"]:checked').value;
+      const swatch = studio.querySelector('input[name="studio-colour"]:checked');
+      if (event.target.name === 'studio-colour') {
+        clearTimeout(paintTimer);
+        if (painting) screen.style.setProperty('--app', target);
+        target = swatch.value;
+        if (still) screen.style.setProperty('--app', target);
+        else {
+          painting = true;
+          card.style.setProperty('--app-next', target);
+          card.classList.remove('is-repainting');
+          void card.offsetWidth;
+          card.classList.add('is-repainting');
+          paintTimer = setTimeout(() => { screen.style.setProperty('--app', target); card.classList.remove('is-repainting'); painting = false; }, 680);
+        }
+      } else screen.querySelectorAll('[data-app-name]').forEach(element => swapText(element, name));
+      if (stage && !still) {
+        clearTimeout(toastTimer);
+        stage.classList.add('is-toasting');
+        toastTimer = setTimeout(() => stage.classList.remove('is-toasting'), 2800);
+      }
+      status.textContent = `The phone now shows ${name} in ${swatch.nextElementSibling.textContent}.`;
+    });
   }
 
   /* Plan links mark their row */
