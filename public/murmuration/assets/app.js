@@ -934,6 +934,8 @@
       else if (act === 'find') click('[data-find-credit-union]');
       else if (act === 'theme') click('[data-theme-toggle]');
       else if (act === 'cookies') click('[data-cookie-settings]');
+      else if (act === 'about') click('[data-about]');
+      else if (act === 'share') click('[data-share]');
       else if (act === 'top') { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); const brand = document.querySelector('.site-header .brand'); if (brand) brand.focus({ preventScroll: true }); }
     };
     document.querySelectorAll('[data-command-open]').forEach(button => button.addEventListener('click', open));
@@ -957,6 +959,91 @@
       option.addEventListener('pointermove', event => { if (!event.movementX && !event.movementY) return; const index = visible.indexOf(option); if (index !== active && index > -1) select(index); });
     });
     command.addEventListener('click', event => { if (event.target === command) close(); });
+  }
+
+  /* A small glass message at the bottom of the screen */
+  const shelf = document.querySelector('[data-toast-shelf]');
+  const notify = (text, duration = 2600) => {
+    const live = document.querySelector('dialog[open] [data-live]') || document.querySelector('body > [data-live]');
+    if (live) { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 60); }
+    if (!shelf) return;
+    shelf.querySelectorAll('.sonner').forEach(old => old.remove());
+    if (shelf.showPopover) { try { if (shelf.matches(':popover-open')) shelf.hidePopover(); shelf.showPopover(); } catch (error) { /* shown in place */ } }
+    const note = document.createElement('div');
+    note.className = 'sonner lg';
+    note.innerHTML = '<span class="sonner-tick" aria-hidden="true"></span>';
+    note.append(document.createTextNode(text));
+    shelf.append(note);
+    setTimeout(() => {
+      note.classList.add('is-leaving');
+      setTimeout(() => {
+        note.remove();
+        if (!shelf.children.length && shelf.hidePopover) { try { shelf.hidePopover(); } catch (error) { /* already hidden */ } }
+      }, still ? 0 : 240);
+    }, duration);
+  };
+
+  /* Copy link: the share sheet on phones, the clipboard elsewhere */
+  const siteAddress = (() => {
+    const meta = document.querySelector('meta[property="og:url"]');
+    return meta ? meta.content.replace(/[^/]*$/, '') : location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
+  })();
+  const copyText = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (error) { /* fall back below */ }
+    const previous = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    (document.querySelector('dialog[open]') || document.body).append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
+    field.remove();
+    if (previous && previous.focus) previous.focus({ preventScroll: true });
+    return copied;
+  };
+  document.querySelectorAll('[data-share]').forEach(button => button.addEventListener('click', async () => {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: 'Murmuration Solutions, redesigned by Daniel Christopher', url: siteAddress }); return; }
+      catch (error) { if (error && error.name === 'AbortError') return; }
+    }
+    if (await copyText(siteAddress)) notify('Link copied');
+    else notify('Copy this link: ' + siteAddress, 9000);
+  }));
+
+  /* About this redesign */
+  const about = document.querySelector('#about-dialog');
+  if (about) {
+    const aboutTitle = about.querySelector('#about-title');
+    let aboutOpener = null;
+    document.querySelectorAll('[data-about]').forEach(button => button.addEventListener('click', () => {
+      aboutOpener = button;
+      if (typeof presentDialog === 'function') presentDialog(about, aboutTitle);
+      else { about.showModal(); aboutTitle.focus(); }
+    }));
+    about.addEventListener('cancel', event => {
+      if (typeof dismissDialog !== 'function') return;
+      event.preventDefault();
+      dismissDialog(about);
+    });
+    about.addEventListener('close', () => {
+      if (aboutOpener && document.contains(aboutOpener) && aboutOpener.getClientRects().length) aboutOpener.focus({ preventScroll: true });
+      aboutOpener = null;
+    });
+  }
+
+  /* The hero eases away as reading begins */
+  const hero = document.querySelector('.hero');
+  if (hero && !still) {
+    let exitFrame = 0;
+    const exit = () => {
+      exitFrame = 0;
+      const progress = Math.max(0, Math.min(1, scrollY / Math.max(1, hero.offsetHeight)));
+      hero.style.setProperty('--exit', progress.toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!exitFrame) exitFrame = requestAnimationFrame(exit); }, { passive: true });
+    exit();
   }
 
   /* Plan links mark their row */

@@ -1126,3 +1126,31 @@ html.motion dialog.command[open] { animation: command-in 260ms cubic-bezier(.2, 
   .command-foot { display: none; }
 }
 dialog.command.lg { position: fixed; }
+
+/* ===== About this redesign, sharing and the hero easing away ===== */
+.about-dialog .dialog-panel > p:not(.eyebrow):not(.about-sign) + p { margin-top: 12px; }
+.about-facts { display: grid; gap: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+.about-facts div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); font-size: 14.5px; }
+.about-facts dt { color: var(--ink-3); font-weight: 650; }
+.about-facts dd { color: var(--ink); }
+.dialog-panel p.about-note { margin-top: 20px; color: var(--ink); font-weight: 600; }
+.about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
+.dialog-panel p.about-sign { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; font-weight: 600; }
+.link-quiet { color: inherit; font-weight: 600; text-decoration-color: color-mix(in srgb, var(--brand) 60%, transparent); text-decoration-thickness: 1px; }
+
+.toast-shelf[popover] { position: fixed; inset: auto auto max(24px, env(safe-area-inset-bottom)) 50%; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; color: inherit; z-index: 80; display: grid; justify-items: center; gap: 8px; transform: translateX(-50%); pointer-events: none; }
+.sonner { --glass-bezel: 12; --glass-refraction: 16; display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px 11px 12px; border-radius: 14px; color: var(--ink); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.sonner-tick { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ok); }
+.sonner-tick::after { content: ""; width: 5px; height: 9px; margin-top: -2px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+html.motion .sonner { animation: sonner-in 420ms cubic-bezier(.2, .9, .25, 1.25); }
+.sonner.is-leaving { opacity: 0; transform: translateY(10px) scale(.96); transition: opacity 220ms ease, transform 220ms ease; }
+@keyframes sonner-in { from { opacity: 0; transform: translateY(16px) scale(.94); } }
+@media (max-width: 960px) { .toast-shelf[popover] { bottom: calc(max(24px, env(safe-area-inset-bottom)) + 76px); } }
+
+html.motion .hero .photo img { transform: scale(calc(1 + var(--exit, 0) * .1)); transform-origin: 50% 70%; will-change: transform; }
+html.motion .hero-copy { translate: 0 calc(var(--exit, 0) * -48px); }
+html.motion .hero .toast { translate: 0 calc(var(--exit, 0) * -26px) 90px; }
+.toast-shelf[popover]:not(:popover-open) { display: none; }
+@media (max-width: 960px) { body:has(dialog[open]) .toast-shelf[popover] { bottom: max(16px, env(safe-area-inset-bottom)); } }
+html .sonner.lg, html.refract .sonner.lg { background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--lg-inner), 0 12px 32px rgba(10, 22, 32, .28); }
+@media (max-width: 720px) { body:has(#cookie-banner:not([hidden])):not(:has(dialog[open])) .toast-shelf[popover] { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 190px); } }

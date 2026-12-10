@@ -215,12 +215,14 @@
       </div>
       <div class="footer-col">
         <h2>This site</h2>
+        <button class="link" type="button" data-about aria-haspopup="dialog">About this redesign</button>
+        <button class="link" type="button" data-share>Copy link</button>
         <button class="link" type="button" data-cookie-settings aria-haspopup="dialog">Cookie settings</button>
         <a href="#top">Back to top</a>
       </div>
     </div>
     <div class="wrap footer-base">
-      <p>Redesign concept by Daniel Christopher</p>
+      <p>Redesign concept by <button class="link link-quiet" type="button" data-about aria-haspopup="dialog" aria-label="About this redesign, by Daniel Christopher">Daniel Christopher</button></p>
     </div>
   </footer>
 <aside id="cookie-banner" class="cookie-banner lg" aria-labelledby="cookie-heading">
@@ -368,7 +370,34 @@
     </div>
   </dialog>
 
-    <dialog class="command lg" id="command-dialog" aria-label="Search the site">
+    <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-panel">
+      <button class="close" type="button" data-close aria-label="Close">×</button>
+      <p class="eyebrow">About this redesign</p>
+      <h2 id="about-title" tabindex="-1">How I would present Murmuration</h2>
+      <p>I admire what Murmuration Solutions does for credit unions. Giving each one banking software under its own name is valuable work. I made this redesign to show how I would present it, not to say it improves on your site.</p>
+      <p>I focused on two groups: members and credit union staff. Each credit union’s own brand stays in front. I aimed for clear pages, and I used motion with care. There is plenty I still have to learn.</p>
+      <dl class="about-facts">
+        <div><dt>First load</dt><dd>About 196 KB on a laptop and 129 KB on a phone.</dd></div>
+        <div><dt>Accessibility</dt><dd>Every page passes automated WCAG 2.1 AA checks, in both themes, on desktop and phone.</dd></div>
+        <div><dt>Cookies</dt><dd>None are set and nothing is stored. The banner only shows how one could look.</dd></div>
+        <div><dt>Motion</dt><dd>It switches off when a device asks for reduced motion.</dd></div>
+        <div><dt>Search</dt><dd>Press Ctrl K (Cmd K on a Mac) to jump anywhere on the site.</dd></div>
+        <div><dt>Built with</dt><dd>Plain HTML, CSS and JavaScript, no framework, one variable font, light and dark themes.</dd></div>
+      </dl>
+      <p class="about-note">If you have a moment, I would be glad to hear what your team thinks.</p>
+      <div class="about-actions">
+        <button class="button" type="button" data-share>Copy link</button>
+        <a class="text-link" href="https://danielcchristopher.github.io/" target="_blank" rel="noopener noreferrer">Portfolio <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="text-link" href="https://www.linkedin.com/in/daniel-christopher-3a42a0254" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <p class="about-sign">Daniel Christopher</p>
+      <p class="sr-only" role="status" data-live></p>
+    </div>
+  </dialog>
+  <div class="toast-shelf" popover="manual" aria-hidden="true" data-toast-shelf></div>
+  <p class="sr-only" role="status" data-live></p>
+  <dialog class="command lg" id="command-dialog" aria-label="Search the site">
     <div class="command-search"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="command-input" type="text" role="combobox" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" aria-label="Search pages, sections and actions" placeholder="Type to search the site" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
     <div class="command-list" id="command-list" role="listbox" aria-label="Results">
         <div class="command-group" role="group" aria-labelledby="command-group-0"><span class="command-group-label" id="command-group-0" role="presentation">Pages</span>
@@ -389,10 +418,12 @@
         </div>
         <div class="command-group" role="group" aria-labelledby="command-group-2"><span class="command-group-label" id="command-group-2" role="presentation">Actions</span>
           <div class="command-option" role="option" id="command-12" aria-selected="false" data-act="book" data-words="book an introduction contact demo meeting call"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Book an introduction</span></div>
-          <div class="command-option" role="option" id="command-13" aria-selected="false" data-act="find" data-words="find your credit union search join member"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Find your credit union</span></div>
-          <div class="command-option" role="option" id="command-14" aria-selected="false" data-act="theme" data-words="switch theme dark light mode colour"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Switch theme</span></div>
-          <div class="command-option" role="option" id="command-15" aria-selected="false" data-act="cookies" data-words="cookie settings privacy consent"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Cookie settings</span></div>
-          <div class="command-option" role="option" id="command-16" aria-selected="false" data-act="top" data-words="back to top scroll up start"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Back to top</span></div>
+          <div class="command-option" role="option" id="command-13" aria-selected="false" data-act="about" data-words="about this redesign daniel christopher designer credits who made"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">About this redesign</span></div>
+          <div class="command-option" role="option" id="command-14" aria-selected="false" data-act="share" data-words="copy link to this site share send url address colleague"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Copy link to this site</span></div>
+          <div class="command-option" role="option" id="command-15" aria-selected="false" data-act="find" data-words="find your credit union search join member"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Find your credit union</span></div>
+          <div class="command-option" role="option" id="command-16" aria-selected="false" data-act="theme" data-words="switch theme dark light mode colour"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Switch theme</span></div>
+          <div class="command-option" role="option" id="command-17" aria-selected="false" data-act="cookies" data-words="cookie settings privacy consent"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Cookie settings</span></div>
+          <div class="command-option" role="option" id="command-18" aria-selected="false" data-act="top" data-words="back to top scroll up start"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Back to top</span></div>
         </div>
     </div>
     <p class="command-empty" hidden>Nothing matches that. Try “loan”, “rules” or “switching”.</p>
