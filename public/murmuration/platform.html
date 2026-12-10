@@ -7,13 +7,13 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; img-src 'self' file: data:; font-src 'self' file:; form-action 'none'; base-uri 'none'">
   <meta name="color-scheme" content="light dark">
-  <title>Platform | Murmuration Solutions concept</title>
+  <title>Platform | Murmuration Solutions redesign by Daniel Christopher</title>
   <meta name="description" content="Joining, banking, savings and lending in one platform for credit unions.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://danielcchristopher.github.io/murmuration/platform.html">
-  <meta property="og:site_name" content="Murmuration Solutions concept">
-  <meta property="og:title" content="Platform | Murmuration Solutions concept">
+  <meta property="og:site_name" content="Murmuration Solutions redesign by Daniel Christopher">
+  <meta property="og:title" content="Platform | Murmuration Solutions redesign by Daniel Christopher">
   <meta property="og:description" content="Joining, banking, savings and lending in one platform for credit unions.">
   <meta property="og:image" content="https://danielcchristopher.github.io/murmuration/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -39,8 +39,9 @@
         <a href="members.html">For members</a>
       </nav>
       <div class="bar-actions">
+        <button class="search-button" type="button" data-command-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" aria-label="Search the site"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="search-text" aria-hidden="true">Search</span><kbd class="search-kbd" aria-hidden="true" data-kbd>Ctrl K</kbd></button>
         <button class="button button-small bar-cta" type="button" data-book-introduction aria-haspopup="dialog">Book an introduction</button>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.7A7.8 7.8 0 0 1 9.3 4.5a7.8 7.8 0 1 0 10.2 10.2Z"/></svg></button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" data-tip="Switch theme" data-tip-end><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.7A7.8 7.8 0 0 1 9.3 4.5a7.8 7.8 0 1 0 10.2 10.2Z"/></svg></button>
       </div>
     </div>
   </header>
@@ -110,7 +111,7 @@
       </div>
     </section>
 
-    <section class="section reveal" aria-labelledby="hub-title">
+    <section class="section reveal" id="connected" tabindex="-1" aria-labelledby="hub-title">
       <div class="wrap split">
         <div class="split-copy">
           <h2 id="hub-title">Every team works from the same member</h2>
@@ -137,7 +138,45 @@
       </div>
     </section>
 
-    <section class="section band-soft reveal" aria-labelledby="control-title">
+    <section class="section band-soft reveal" id="rules" tabindex="-1" aria-labelledby="rules-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="rules-title">Your rules, applied the same way every time</h2>
+            <p class="section-lead">Choose who your credit union serves and watch the applications sort themselves. Your team still makes every decision.</p>
+          </div>
+        </div>
+        <div class="rules-board" data-rules>
+          <div class="rules-panel lg">
+            <p class="rules-heading">Membership rules</p>
+            <p class="rules-fixed"><span class="rules-tick" aria-hidden="true"></span>People who live in Harbourfield</p>
+            <button class="rule-switch" type="button" role="switch" aria-checked="true" data-rule="work"><span class="rule-track" aria-hidden="true"><i></i></span><span>People who work in Harbourfield</span></button>
+            <button class="rule-switch" type="button" role="switch" aria-checked="false" data-rule="junior"><span class="rule-track" aria-hidden="true"><i></i></span><span>Junior members with a parent or guardian</span></button>
+            <button class="rule-switch" type="button" role="switch" aria-checked="false" data-rule="employer"><span class="rule-track" aria-hidden="true"><i></i></span><span>Staff of partner employers, wherever they live</span></button>
+          </div>
+          <div class="rules-columns">
+            <div class="rules-column">
+              <p class="rules-column-head" id="rules-meet">Meets your rules <span class="chip chip-ok" data-rules-count="meet">0</span></p>
+              <ul class="rules-list" role="list" aria-labelledby="rules-meet" data-rules-list="meet"></ul>
+            </div>
+            <div class="rules-column">
+              <p class="rules-column-head" id="rules-refer">Refer to your team <span class="chip chip-warn" data-rules-count="refer">0</span></p>
+              <ul class="rules-list" role="list" aria-labelledby="rules-refer" data-rules-list="refer">
+                <li class="rules-person" data-needs=""><span class="avatar" aria-hidden="true">JR</span><span class="who"><b>Jamie Reed</b><small>Lives in Harbourfield</small></span></li>
+                <li class="rules-person" data-needs="work"><span class="avatar" aria-hidden="true">PS</span><span class="who"><b>Priya Shah</b><small>Works in Harbourfield</small></span></li>
+                <li class="rules-person" data-needs="junior"><span class="avatar" aria-hidden="true">LG</span><span class="who"><b>Leo Grant</b><small>Aged 16, applying with a parent</small></span></li>
+                <li class="rules-person" data-needs="employer"><span class="avatar" aria-hidden="true">TE</span><span class="who"><b>Tom Ellis</b><small>Works for a partner employer</small></span></li>
+                <li class="rules-person" data-needs=""><span class="avatar" aria-hidden="true">AK</span><span class="who"><b>Amira Khan</b><small>Lives in Harbourfield</small></span></li>
+                <li class="rules-person" data-needs="none"><span class="avatar" aria-hidden="true">SO</span><span class="who"><b>Sam Okafor</b><small>Lives and works outside the area</small></span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" data-rules-status></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-labelledby="control-title">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -330,7 +369,37 @@
     </div>
   </dialog>
 
-    <script src="assets/site.js"></script>
+    <dialog class="command lg" id="command-dialog" aria-label="Search the site">
+    <div class="command-search"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="command-input" type="text" role="combobox" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" aria-label="Search pages, sections and actions" placeholder="Type to search the site" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <div class="command-list" id="command-list" role="listbox" aria-label="Results">
+        <div class="command-group" role="group" aria-labelledby="command-group-0"><span class="command-group-label" id="command-group-0" role="presentation">Pages</span>
+          <div class="command-option" role="option" id="command-0" aria-selected="false" data-go="index.html" data-words="home start front"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></svg></span><span class="command-label">Home</span></div>
+          <div class="command-option" role="option" id="command-1" aria-selected="false" data-go="platform.html" data-words="platform product features joining banking savings lending operations"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></svg></span><span class="command-label">Platform</span></div>
+          <div class="command-option" role="option" id="command-2" aria-selected="false" data-go="switching.html" data-words="switching migration move plan stages"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></svg></span><span class="command-label">Switching</span></div>
+          <div class="command-option" role="option" id="command-3" aria-selected="false" data-go="members.html" data-words="for members member app account help"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></svg></span><span class="command-label">For members</span></div>
+        </div>
+        <div class="command-group" role="group" aria-labelledby="command-group-1"><span class="command-group-label" id="command-group-1" role="presentation">On this site</span>
+          <div class="command-option" role="option" id="command-4" aria-selected="false" data-go="index.html#review" data-words="how an application moves membership review story jamie"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="command-label">How an application moves</span><span class="command-hint">Home</span></div>
+          <div class="command-option" role="option" id="command-5" aria-selected="false" data-go="platform.html#connected" data-words="every team works from the same member connected record hub"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="command-label">Every team works from the same member</span><span class="command-hint">Platform</span></div>
+          <div class="command-option" role="option" id="command-6" aria-selected="false" data-go="platform.html#rules" data-words="your membership rules common bond junior employer sort"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="command-label">Your membership rules</span><span class="command-hint">Platform</span></div>
+          <div class="command-option" role="option" id="command-7" aria-selected="false" data-go="switching.html#compare" data-words="from several systems to one before after compare today"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="command-label">From several systems to one</span><span class="command-hint">Switching</span></div>
+          <div class="command-option" role="option" id="command-8" aria-selected="false" data-go="switching.html#stages" data-words="the five stages understand configure move operate grow timeline"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="command-label">The five stages</span><span class="command-hint">Switching</span></div>
+          <div class="command-option" role="option" id="command-9" aria-selected="false" data-go="members.html#your-brand" data-words="try the app in your brand phone colour name white label"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="command-label">Try the app in your brand</span><span class="command-hint">For members</span></div>
+          <div class="command-option" role="option" id="command-10" aria-selected="false" data-go="members.html#loan" data-words="plan a loan borrow repayment calculator apr monthly"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="command-label">Plan a loan</span><span class="command-hint">For members</span></div>
+          <div class="command-option" role="option" id="command-11" aria-selected="false" data-go="members.html#member-services" data-words="what members can do faq questions help"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="command-label">What members can do</span><span class="command-hint">For members</span></div>
+        </div>
+        <div class="command-group" role="group" aria-labelledby="command-group-2"><span class="command-group-label" id="command-group-2" role="presentation">Actions</span>
+          <div class="command-option" role="option" id="command-12" aria-selected="false" data-act="book" data-words="book an introduction contact demo meeting call"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Book an introduction</span></div>
+          <div class="command-option" role="option" id="command-13" aria-selected="false" data-act="find" data-words="find your credit union search join member"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Find your credit union</span></div>
+          <div class="command-option" role="option" id="command-14" aria-selected="false" data-act="theme" data-words="switch theme dark light mode colour"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Switch theme</span></div>
+          <div class="command-option" role="option" id="command-15" aria-selected="false" data-act="cookies" data-words="cookie settings privacy consent"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Cookie settings</span></div>
+          <div class="command-option" role="option" id="command-16" aria-selected="false" data-act="top" data-words="back to top scroll up start"><span class="command-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="command-label">Back to top</span></div>
+        </div>
+    </div>
+    <p class="command-empty" hidden>Nothing matches that. Try “loan”, “rules” or “switching”.</p>
+    <p class="command-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p>
+  </dialog>
+  <script src="assets/site.js"></script>
   <script src="assets/app.js"></script>
   <script src="assets/liquid.js"></script>
 </body>

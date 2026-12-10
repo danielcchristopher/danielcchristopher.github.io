@@ -769,6 +769,223 @@
     });
   }
 
+  /* Hero headline: each word rises in turn */
+  if (!still) document.querySelectorAll('.hero-copy > h1').forEach(heading => {
+    const words = heading.textContent.trim().split(/\s+/);
+    heading.setAttribute('aria-label', heading.textContent.trim());
+    heading.textContent = '';
+    words.forEach((word, index) => {
+      const outer = document.createElement('span');
+      outer.className = 'split-word';
+      outer.setAttribute('aria-hidden', 'true');
+      const inner = document.createElement('span');
+      inner.textContent = word;
+      inner.style.setProperty('--w', index);
+      outer.append(inner);
+      heading.append(outer, index < words.length - 1 ? ' ' : '');
+    });
+  });
+
+  /* Platform: membership rules sort the applications */
+  const rules = document.querySelector('[data-rules]');
+  if (rules) {
+    const lists = { meet: rules.querySelector('[data-rules-list="meet"]'), refer: rules.querySelector('[data-rules-list="refer"]') };
+    const counts = { meet: rules.querySelector('[data-rules-count="meet"]'), refer: rules.querySelector('[data-rules-count="refer"]') };
+    const people = [...rules.querySelectorAll('.rules-person')];
+    const switches = [...rules.querySelectorAll('[data-rule]')];
+    const status = rules.querySelector('[data-rules-status]');
+    const sort = animate => {
+      const on = new Set(switches.filter(button => button.getAttribute('aria-checked') === 'true').map(button => button.dataset.rule));
+      const before = new Map(people.map(person => [person, person.getBoundingClientRect()]));
+      const moved = [];
+      people.forEach(person => {
+        const needs = person.dataset.needs;
+        const home = needs === '' || on.has(needs) ? 'meet' : 'refer';
+        if (person.parentElement !== lists[home]) { moved.push(person); }
+        lists[home].append(person);
+      });
+      counts.meet.textContent = lists.meet.children.length;
+      counts.refer.textContent = lists.refer.children.length;
+      if (!animate) return;
+      status.textContent = `${lists.meet.children.length} applications meet your rules and ${lists.refer.children.length} go to your team.`;
+      if (still) return;
+      people.forEach(person => {
+        const first = before.get(person), last = person.getBoundingClientRect();
+        const dx = first.left - last.left, dy = first.top - last.top;
+        if (!dx && !dy) return;
+        person.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }],
+          { duration: moved.includes(person) ? 700 : 450, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      });
+      moved.forEach(person => {
+        person.classList.remove('is-moved');
+        void person.offsetWidth;
+        person.classList.add('is-moved');
+      });
+    };
+    switches.forEach(button => button.addEventListener('click', () => {
+      button.setAttribute('aria-checked', button.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+      sort(true);
+    }));
+    sort(false);
+  }
+
+  /* For members: a loan planner with real repayment sums */
+  const planner = document.querySelector('[data-planner]');
+  if (planner) {
+    const result = document.querySelector('.planner-result');
+    const get = name => Number(planner.elements[name].value);
+    const pounds = (value, pence = true) => '£' + value.toLocaleString('en-GB', { minimumFractionDigits: pence ? 2 : 0, maximumFractionDigits: pence ? 2 : 0 });
+    const out = name => planner.querySelector(`[data-out="${name}"]`);
+    const field = name => result.querySelector(`[data-result="${name}"]`);
+    const status = result.querySelector('[data-planner-status]');
+    const bars = { capital: result.querySelector('[data-bar="capital"]'), interest: result.querySelector('[data-bar="interest"]') };
+    const area = result.querySelector('[data-curve="area"]'), line = result.querySelector('[data-curve="line"]');
+    let shown = null, countFrame = 0, statusTimer = 0;
+    const count = (to) => {
+      const from = shown === null ? to : shown, begin = performance.now();
+      cancelAnimationFrame(countFrame);
+      const tick = now => {
+        const t = still ? 1 : Math.min(1, (now - begin) / 380), eased = 1 - Math.pow(1 - t, 3);
+        shown = from + (to - from) * eased;
+        field('monthly').textContent = pounds(shown);
+        if (t < 1) countFrame = requestAnimationFrame(tick);
+      };
+      countFrame = requestAnimationFrame(tick);
+    };
+    const update = () => {
+      const amount = get('amount'), months = get('months'), apr = get('apr');
+      const rate = Math.pow(1 + apr / 100, 1 / 12) - 1;
+      const monthly = rate ? amount * rate / (1 - Math.pow(1 + rate, -months)) : amount / months;
+      const total = monthly * months, interest = total - amount;
+      [...planner.querySelectorAll('input[type="range"]')].forEach(input => {
+        input.style.setProperty('--fill', ((input.value - input.min) / (input.max - input.min) * 100) + '%');
+      });
+      out('amount').textContent = pounds(amount, false);
+      out('months').textContent = `${months} months`;
+      out('apr').textContent = `${apr.toFixed(1)}% APR`;
+      planner.elements.amount.setAttribute('aria-valuetext', pounds(amount, false));
+      planner.elements.months.setAttribute('aria-valuetext', `${months} months`);
+      planner.elements.apr.setAttribute('aria-valuetext', `${apr.toFixed(1)} percent APR`);
+      count(monthly);
+      field('total').textContent = pounds(total);
+      field('interest').textContent = pounds(interest);
+      field('end').textContent = `Paid off in ${months} months`;
+      bars.capital.style.flexGrow = amount;
+      bars.interest.style.flexGrow = Math.max(interest, total * .004);
+      let balance = amount, points = [[0, 0]];
+      for (let month = 1; month <= months; month++) {
+        balance = balance * (1 + rate) - monthly;
+        points.push([month / months * 300, (1 - Math.max(0, balance) / amount) * 86]);
+      }
+      const path = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${(y + 2).toFixed(1)}`).join(' ');
+      line.setAttribute('d', path);
+      area.setAttribute('d', `${path} L300 90 L0 90 Z`);
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => { status.textContent = `${pounds(monthly)} a month, ${pounds(total)} in total.`; }, 700);
+    };
+    planner.addEventListener('input', update);
+    planner.addEventListener('submit', event => event.preventDefault());
+    update();
+    clearTimeout(statusTimer);
+  }
+
+  /* Command menu: Ctrl K or Cmd K jumps anywhere on the site */
+  const command = document.querySelector('#command-dialog');
+  if (command) {
+    const input = command.querySelector('.command-input');
+    const options = [...command.querySelectorAll('.command-option')];
+    const groups = [...command.querySelectorAll('.command-group')];
+    const empty = command.querySelector('.command-empty');
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    document.querySelectorAll('[data-kbd]').forEach(kbd => { kbd.textContent = mac ? '⌘K' : 'Ctrl K'; });
+    let visible = options, active = 0, opener = null;
+    const select = index => {
+      if (!visible.length) { input.removeAttribute('aria-activedescendant'); return; }
+      active = (index + visible.length) % visible.length;
+      options.forEach(option => option.setAttribute('aria-selected', 'false'));
+      const chosen = visible[active];
+      chosen.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', chosen.id);
+      chosen.scrollIntoView({ block: 'nearest' });
+    };
+    const filter = () => {
+      const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      visible = options.filter(option => {
+        const match = terms.every(term => option.dataset.words.includes(term));
+        option.hidden = !match;
+        return match;
+      });
+      groups.forEach(group => { group.hidden = !group.querySelector('.command-option:not([hidden])'); });
+      empty.hidden = visible.length > 0;
+      select(0);
+    };
+    const themeLabel = () => {
+      const option = command.querySelector('[data-act="theme"] .command-label');
+      if (option) option.textContent = theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    };
+    const otherOpen = () => [...document.querySelectorAll('dialog[open]')].some(other => other !== command);
+    const open = () => {
+      if (command.open || otherOpen()) return;
+      opener = document.activeElement;
+      themeLabel();
+      input.value = '';
+      filter();
+      command.showModal();
+      input.focus();
+    };
+    const close = () => { if (command.open) command.close(); };
+    command.addEventListener('close', () => { if (opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true }); opener = null; });
+    const run = option => {
+      const go = option.dataset.go, act = option.dataset.act;
+      opener = null;
+      close();
+      if (go) {
+        const [page, hash] = go.split('#');
+        const current = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
+        const here = current === page.replace(/\.html$/, '');
+        if (here && !hash) { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+        if (here && hash) {
+          const target = document.getElementById(hash);
+          if (target) {
+            target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+            target.focus({ preventScroll: true });
+            try { history.replaceState(history.state, '', '#' + hash); } catch (error) { /* some views refuse address changes */ }
+          }
+          return;
+        }
+        location.href = page + '?theme=' + theme() + '&v=1' + (hash ? '#' + hash : '');
+        return;
+      }
+      const click = selector => { const element = document.querySelector(selector); if (element) element.click(); };
+      if (act === 'book') click('.bar-cta[data-book-introduction]');
+      else if (act === 'find') click('[data-find-credit-union]');
+      else if (act === 'theme') click('[data-theme-toggle]');
+      else if (act === 'cookies') click('[data-cookie-settings]');
+      else if (act === 'top') { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); const brand = document.querySelector('.site-header .brand'); if (brand) brand.focus({ preventScroll: true }); }
+    };
+    document.querySelectorAll('[data-command-open]').forEach(button => button.addEventListener('click', open));
+    addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.isComposing && event.key.toLowerCase() === 'k') {
+        if (!command.open && otherOpen()) return;
+        event.preventDefault();
+        if (command.open) close(); else open();
+      }
+    });
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown') { event.preventDefault(); select(active + 1); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); select(active - 1); }
+      else if (event.key === 'Home') { event.preventDefault(); select(0); }
+      else if (event.key === 'End') { event.preventDefault(); select(visible.length - 1); }
+      else if (event.key === 'Enter' && !event.isComposing && visible[active]) { event.preventDefault(); run(visible[active]); }
+    });
+    options.forEach(option => {
+      option.addEventListener('click', () => run(option));
+      option.addEventListener('pointermove', event => { if (!event.movementX && !event.movementY) return; const index = visible.indexOf(option); if (index !== active && index > -1) select(index); });
+    });
+    command.addEventListener('click', event => { if (event.target === command) close(); });
+  }
+
   /* Plan links mark their row */
   document.querySelectorAll('.plan-card a[href^="#"]').forEach(link => link.addEventListener('click', () => {
     const row = document.querySelector(link.getAttribute('href'));
