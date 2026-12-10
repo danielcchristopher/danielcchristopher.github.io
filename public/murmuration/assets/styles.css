@@ -1153,4 +1153,33 @@ html.motion .hero .toast { translate: 0 calc(var(--exit, 0) * -26px) 90px; }
 .toast-shelf[popover]:not(:popover-open) { display: none; }
 @media (max-width: 960px) { body:has(dialog[open]) .toast-shelf[popover] { bottom: max(16px, env(safe-area-inset-bottom)); } }
 html .sonner.lg, html.refract .sonner.lg { background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--lg-inner), 0 12px 32px rgba(10, 22, 32, .28); }
-@media (max-width: 720px) { body:has(#cookie-banner:not([hidden])):not(:has(dialog[open])) .toast-shelf[popover] { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 190px); } }
+@media (max-width: 720px) { body:has(#cookie-banner.is-up:not([hidden])):not(:has(dialog[open])) .toast-shelf[popover] { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 160px); } }
+
+/* ===== Phone first screen and a shorter cookie banner ===== */
+html.js .cookie-banner:not(.is-up) { visibility: hidden; opacity: 0; translate: 0 18px; }
+.cookie-banner { transition: opacity 420ms ease, translate 560ms cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+.cookie-banner.lg { background: color-mix(in srgb, var(--panel) 93%, transparent); }
+html:not(.refract) dialog.command { background: color-mix(in srgb, var(--bg) 97%, transparent); }
+@media (max-width: 720px) {
+  .hero { padding-top: 26px; }
+  .hero .kicker { margin-bottom: 10px; }
+  .hero #hero-title { font-size: 34px; }
+  .hero .lead { margin-top: 14px; font-size: 16px; }
+  .hero .actions { margin-top: 22px; }
+  .hero-copy .actions .button-secondary { display: none; }
+  .hero .member-line { margin-top: 14px; }
+  .cookie-banner { padding: 12px 14px; border-radius: 16px; }
+  .cookie-banner h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cookie-banner p { margin-top: 0; font-size: 13px; line-height: 1.45; }
+  .cookie-actions { flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .cookie-action { flex: 1 1 0; min-height: 38px; padding: 0 10px; font-size: 13.5px; white-space: nowrap; }
+  .cookie-actions .quiet-button { flex-basis: 100%; margin: 2px 0 0; padding: 4px 0; font-size: 13px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .cookie-banner { transition: none; } }
+@media (max-width: 359px) {
+  .site-header .brand { gap: 8px; font-size: 14.5px; }
+  .bar-actions { gap: 6px; }
+  .bar-actions .search-button, .bar-actions .theme-toggle { width: 36px; height: 36px; }
+  .main-nav a { padding: 10px 5px; font-size: 13.5px; }
+  .main-nav a[aria-current="page"]::after { left: 5px; right: 5px; }
+}

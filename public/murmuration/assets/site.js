@@ -256,6 +256,21 @@ const cookieTitle = document.querySelector('#cookie-title');
 const analyticsChoice = document.querySelector('#cookie-analytics');
 let allowAnalytics = null;
 
+/* The choice travels in the address, like the theme, so nothing is stored and it is never asked twice */
+const askedBefore = (() => { try { return new URLSearchParams(location.search).get('cookies'); } catch (error) { return null; } })();
+if (askedBefore === 'essential' || askedBefore === 'optional') {
+  allowAnalytics = askedBefore === 'optional';
+  if (cookieBanner) cookieBanner.hidden = true;
+}
+function rememberCookieChoice() {
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('cookies', allowAnalytics ? 'optional' : 'essential');
+    history.replaceState(history.state, '', url);
+  } catch (error) { /* some views refuse address changes */ }
+  document.dispatchEvent(new CustomEvent('cookiechoice'));
+}
+
 function hideCookieBanner() {
   if (!cookieBanner) return;
   const restoreFocus = cookieBanner.contains(document.activeElement);
@@ -265,10 +280,12 @@ function hideCookieBanner() {
 
 document.querySelector('#essential-only')?.addEventListener('click', () => {
   allowAnalytics = false;
+  rememberCookieChoice();
   hideCookieBanner();
 });
 document.querySelector('#allow-optional')?.addEventListener('click', () => {
   allowAnalytics = true;
+  rememberCookieChoice();
   hideCookieBanner();
 });
 document.querySelectorAll('[data-cookie-settings]').forEach(button => {
@@ -280,6 +297,7 @@ document.querySelectorAll('[data-cookie-settings]').forEach(button => {
 });
 document.querySelector('#save-cookie-choices').addEventListener('click', () => {
   allowAnalytics = analyticsChoice.checked;
+  rememberCookieChoice();
   dismissDialog(cookieDialog);
 });
 cookieDialog.addEventListener('close', () => {

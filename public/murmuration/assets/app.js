@@ -6,6 +6,10 @@
 
   /* Theme: carried in the address, never stored */
   const theme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+  const cookieChoice = () => {
+    try { const choice = new URLSearchParams(location.search).get('cookies'); return choice === 'essential' || choice === 'optional' ? '&cookies=' + choice : ''; }
+    catch (error) { return ''; }
+  };
   const toggles = document.querySelectorAll('[data-theme-toggle]');
   function syncTheme() {
     const current = theme();
@@ -14,7 +18,7 @@
       const href = link.getAttribute('href');
       if (!internalPage.test(href)) return;
       const [beforeHash, hash] = href.split('#');
-      link.setAttribute('href', beforeHash.split('?')[0] + '?theme=' + current + '&v=1' + (hash ? '#' + hash : ''));
+      link.setAttribute('href', beforeHash.split('?')[0] + '?theme=' + current + '&v=1' + cookieChoice() + (hash ? '#' + hash : ''));
     });
     try {
       const url = new URL(location.href);
@@ -38,6 +42,37 @@
     wipe.finished.finally(() => root.classList.remove('theme-wipe'));
   }));
   syncTheme();
+  document.addEventListener('cookiechoice', syncTheme);
+
+  /* Cookie banner: slides in once the page has settled, so the first look stays clear */
+  const banner = document.querySelector('#cookie-banner');
+  if (banner && !banner.hidden) {
+    let raised = false, timer = 0;
+    const raise = () => {
+      if (raised) return;
+      raised = true;
+      clearTimeout(timer);
+      removeEventListener('scroll', onScrollRaise);
+      banner.classList.add('is-up');
+    };
+    /* On phones it waits for the first scroll (or six seconds) so both routes on the first screen stay clear */
+    const onScrollRaise = () => { if (scrollY > 120) raise(); };
+    const settle = () => {
+      if (matchMedia('(max-width: 720px)').matches) {
+        addEventListener('scroll', onScrollRaise, { passive: true });
+        timer = setTimeout(raise, 6000);
+        onScrollRaise();
+      } else timer = setTimeout(raise, still ? 0 : 1200);
+    };
+    if (root.classList.contains('entering')) {
+      const watch = new MutationObserver(() => {
+        if (root.classList.contains('entering')) return;
+        watch.disconnect();
+        settle();
+      });
+      watch.observe(root, { attributes: true, attributeFilter: ['class'] });
+    } else settle();
+  }
 
   /* Header gains a rule once the page moves */
   const header = document.querySelector('.site-header');
@@ -926,7 +961,7 @@
           }
           return;
         }
-        location.href = page + '?theme=' + theme() + '&v=1' + (hash ? '#' + hash : '');
+        location.href = page + '?theme=' + theme() + '&v=1' + cookieChoice() + (hash ? '#' + hash : '');
         return;
       }
       const click = selector => { const element = document.querySelector(selector); if (element) element.click(); };
