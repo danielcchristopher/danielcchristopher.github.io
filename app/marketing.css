@@ -455,3 +455,8 @@
   .first-commute-demo-opening { gap: var(--space-3); padding-block: var(--space-4); }
   .first-commute-demo-opening img { aspect-ratio: 16 / 9; }
 }
+
+/* Murmuration case: the walkthrough video */
+.case-video { margin: 20px 0 0; max-width: 960px; }
+.case-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0a1621; box-shadow: 0 18px 40px rgba(10, 22, 33, .22); }
+.case-video figcaption { margin-top: 10px; color: var(--secondary-label); font-size: .95rem; }

@@ -20,7 +20,8 @@ export type ProjectVisualKind =
   | "peaky"
   | "bakery"
   | "first-commute"
-  | "spiegelruh";
+  | "spiegelruh"
+  | "murmuration";
 export type PortfolioProject = {
   id: string;
   title: string;
@@ -34,6 +35,16 @@ export type PortfolioProject = {
 };
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    id: "murmuration",
+    title: "Murmuration, reimagined",
+    category: "Digital builds",
+    alsoIn: "Marketing",
+    summary: "A redesign concept that gives credit union staff and members their own clear path from the first screen.",
+    basis: "Independent redesign concept · real company, not affiliated",
+    href: "/murmuration-redesign",
+    visual: "murmuration",
+  },
   {
     id: "first-commute",
     title: "First Commute",

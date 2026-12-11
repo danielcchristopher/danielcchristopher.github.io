@@ -40,7 +40,7 @@ export function ProjectVisual({
     );
   }
   if (kind === "first-commute" || kind === "spiegelruh" || kind === "bakery" || kind === "campaign" ||
-      kind === "nature" || kind === "research" || kind === "peaky" || kind === "route") {
+      kind === "nature" || kind === "research" || kind === "peaky" || kind === "route" || kind === "murmuration") {
     return <ProjectPhotoCover kind={kind} priority={priority} />;
   }
   if (kind === "trust" || kind === "churn" || kind === "data" || kind === "planner" ||

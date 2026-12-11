@@ -4,6 +4,11 @@ import { GablePhoto } from "@/components/campaign-creative";
 import { publicPath } from "@/lib/paths";
 
 const photos = {
+  murmuration: {
+    src: "/covers/murmuration.webp",
+    alt: "The redesigned Murmuration home page with starlings over Brighton’s West Pier and a list of membership applications",
+    caption: "Murmuration redesign concept · home page",
+  },
   spiegelruh: {
     src: "/covers/spiegelruh.webp",
     alt: "Concept image of a plum oval vanity mirror with a lit rim",
