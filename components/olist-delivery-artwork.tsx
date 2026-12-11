@@ -13,16 +13,24 @@ const periods = [
   { value: "2018", label: "2018" },
 ] satisfies { value: OlistPeriod; label: string }[];
 
+const largestRate = Math.max(
+  eligible ? (late ?? 0) / eligible : 0,
+  ...periods.map(({ value }) => {
+    const [, , lateCount, eligibleCount] = periodTotals[value];
+    return lateCount / eligibleCount;
+  }),
+);
+const axisEnd = Math.ceil(largestRate * 20) / 20;
+
 export function OlistDeliveryArtwork({ interactive = false }: { interactive?: boolean }) {
   const [comparison, setComparison] = useState(periods[0]);
   if (!late || !eligible) return null;
 
   const [, , comparisonLate, comparisonEligible] = periodTotals[comparison.value];
   const series = [
-    { label: "March 2018", rate: late / eligible },
-    { label: comparison.label, rate: comparisonLate / comparisonEligible },
+    { id: "march", label: "March 2018", rate: late / eligible },
+    { id: "comparison", label: comparison.label, rate: comparisonLate / comparisonEligible },
   ];
-  const axisEnd = Math.ceil(Math.max(...series.map(({ rate }) => rate)) * 20) / 20;
 
   return (
     <div className="olist-artwork">
@@ -37,18 +45,19 @@ export function OlistDeliveryArtwork({ interactive = false }: { interactive?: bo
         </div>
       )}
       <dl className="olist-artwork-chart" aria-live={interactive ? "polite" : undefined} aria-atomic={interactive || undefined}>
-        {series.map(({ label, rate }) => (
-          <div className="olist-artwork-row" key={label}>
+        {series.map(({ id, label, rate }) => (
+          <div className="olist-artwork-row" key={id}>
             <dt>{label}</dt>
             <dd>
               <span className="olist-artwork-track" aria-hidden="true">
-                <span style={{ width: `${(rate / axisEnd) * 100}%` }} />
+                <span style={{ scale: `${rate / axisEnd} 1` }} />
               </span>
               <strong>{percent.format(rate)}</strong>
             </dd>
           </div>
         ))}
       </dl>
+      <div className="olist-artwork-axis" aria-hidden="true"><span>0%</span><span>{percent.format(axisEnd)}</span></div>
       <p className="olist-artwork-note">{numbers.format(late)} of {numbers.format(eligible)} eligible March deliveries</p>
     </div>
   );

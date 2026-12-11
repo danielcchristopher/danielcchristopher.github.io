@@ -112,7 +112,6 @@ export function OlistReconstructionDashboard() {
     <div className="olist-dash">
       <div className="olist-dash__toolbar">
         <div>
-          <span className="olist-dash__eyebrow">Explore the data</span>
           <strong>Period</strong>
         </div>
         <div className="olist-dash__period" role="group" aria-label="Select purchase year">
@@ -146,7 +145,6 @@ export function OlistReconstructionDashboard() {
         <section className="olist-dash__panel olist-dash__panel--wide" aria-labelledby="olist-month-title">
           <div className="olist-dash__paneltop">
             <div>
-              <span className="olist-dash__eyebrow">01 · Purchase month</span>
               <h2 id="olist-month-title">How did the pattern change over time?</h2>
             </div>
             <label>Measure
@@ -207,7 +205,6 @@ export function OlistReconstructionDashboard() {
         </section>
 
         <section className="olist-dash__panel" aria-labelledby="olist-category-title">
-          <span className="olist-dash__eyebrow">02 · Product category</span>
           <h2 id="olist-category-title">Which categories carry item value?</h2>
           <p>Sum of listed item prices by the translated product category. Multi item orders contribute to each applicable category.</p>
           <div className="olist-dash__bars">
@@ -224,7 +221,6 @@ export function OlistReconstructionDashboard() {
         <section className="olist-dash__panel" aria-labelledby="olist-state-title">
           <div className="olist-dash__paneltop">
             <div>
-              <span className="olist-dash__eyebrow">03 · Customer state</span>
               <h2 id="olist-state-title">Where are orders and delayed deliveries concentrated?</h2>
             </div>
             <label>Measure

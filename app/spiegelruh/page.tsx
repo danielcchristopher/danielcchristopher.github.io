@@ -1,6 +1,6 @@
 import { ProjectVisual } from "@/components/project-visual";
 import { EvidenceFrame } from "@/components/evidence-frame";
-import { SpiegelruhArtwork } from "@/components/campaign-creative";
+import { SpiegelruhArtwork } from "@/components/spiegelruh-artwork";
 import { CaseOpening, NextCase } from "@/components/case-opening";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -75,6 +75,13 @@ export default function SpiegelruhPage() {
           contribution="I chose three creator angles, wrote the campaign in German and built a sample report to decide who should get a second brief."
         />
 
+        <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-hero">
+          <h2 id="spiegelruh-hero">Entwurf für die Produktseite</h2>
+          <EvidenceFrame caption="Aufklappen, Licht einstellen, fertig machen. Danach lässt sich der Spiegel wieder zuklappen und wegräumen." variant="creative">
+            <SpiegelruhArtwork />
+          </EvidenceFrame>
+        </section>
+
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-creator">
           <h2 id="spiegelruh-creator">Drei Creator für den Start</h2>
           <p>Die drei Profile sind erfunden. Mara zeigt den Spiegel in ihrer Morgenroutine, Jule an einem engen Schminkplatz und Tessa beim Packen für einen Kurztrip.</p>
@@ -144,13 +151,6 @@ export default function SpiegelruhPage() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-hero">
-          <h2 id="spiegelruh-hero">Entwurf für die Produktseite</h2>
-          <EvidenceFrame caption="Aufklappen, Licht einstellen, fertig machen. Danach lässt sich der Spiegel wieder zuklappen und wegräumen." variant="creative">
-            <SpiegelruhArtwork landing />
-          </EvidenceFrame>
         </section>
 
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-report">

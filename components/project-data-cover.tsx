@@ -7,7 +7,6 @@ const churnResults = [
   { label: "Decision tree", rate: 10.52 },
 ];
 
-const merchantTables = ["Delivery", "Promotion", "Status", "Reviews", "Scan"];
 const reportingViews = ["Delivery", "Seller activity", "Customer reviews"];
 const restaurantMeasures = [
   { label: "Per bill", lunch: 17.17, dinner: 20.80 },
@@ -61,15 +60,17 @@ export function ProjectDataCover({
     return (
       <EvidenceFrame caption="Coursework data audit and proposed six-table schema">
         <div className="project-data-cover project-data-cover--sql">
-          <p className="project-data-label">Missing delivery fees</p>
-          <p className="project-cover-stat"><strong>997</strong> of 1,000 records</p>
-          <p className="project-data-footnote">Proposed links by location</p>
-          <div className="project-data-branch">
-            <strong>Location</strong>
-            <ul aria-label="Five tables linked to Location in the proposed schema">
-              {merchantTables.map(table => <li key={table}>{table}</li>)}
-            </ul>
+          <div className="project-missingness">
+            <div>
+              <p className="project-data-label">Missing delivery fees</p>
+              <p className="project-cover-stat"><strong>997</strong> of 1,000 records</p>
+            </div>
+            <div className="project-missingness-matrix" aria-hidden="true"><span /></div>
           </div>
+          <ul className="project-missingness-key" aria-label="Delivery fee completeness">
+            <li>997 missing</li>
+            <li>3 present</li>
+          </ul>
         </div>
       </EvidenceFrame>
     );
@@ -80,15 +81,11 @@ export function ProjectDataCover({
       <EvidenceFrame caption="Decision model · assessed team coursework">
         <div className="project-data-cover project-data-cover--decision">
           <p className="project-data-label">Which location and store format?</p>
-          <p className="project-data-footnote">Margin range tested</p>
-          <div className="project-decision-range">
-            <strong>60%</strong><span aria-hidden="true" /><strong>70%</strong>
-          </div>
-          <div className="project-decision-outcome">
-            <span>Compare store options</span>
-            <span aria-hidden="true">→</span>
-            <strong>Choose location and format</strong>
-          </div>
+          <ol className="project-decision-path">
+            <li><span>Test margins</span><strong>60–70%</strong></li>
+            <li><span>Compare</span><strong>Store options</strong></li>
+            <li><span>Recommend</span><strong>Location &amp; format</strong></li>
+          </ol>
         </div>
       </EvidenceFrame>
     );
@@ -99,8 +96,8 @@ export function ProjectDataCover({
       <EvidenceFrame caption="Reporting views from the team’s original Power BI project">
         <div className="project-data-cover project-data-cover--reporting">
           <p className="project-data-label">One model, three reporting views</p>
-          <div className="project-data-branch project-reporting-branch">
-            <div>
+          <div className="project-reporting-model">
+            <div className="project-reporting-source">
               <p className="project-cover-stat"><strong>98,582</strong></p>
               <p className="project-data-footnote">cleaned orders</p>
             </div>
@@ -124,12 +121,15 @@ export function ProjectDataCover({
               <div className="project-service-measure" key={label}>
                 <p>{label}</p>
                 <dl>
-                  <div style={{ backgroundSize: `${lunch / restaurantBarMax * 100}% 4px` }}>
-                    <dt>Lunch</dt><dd>{lunch.toFixed(2)}</dd>
-                  </div>
-                  <div style={{ backgroundSize: `${dinner / restaurantBarMax * 100}% 4px` }}>
-                    <dt>Dinner</dt><dd>{dinner.toFixed(2)}</dd>
-                  </div>
+                  {([["Lunch", lunch], ["Dinner", dinner]] as const).map(([meal, amount]) => (
+                    <div key={meal}>
+                      <dt>{meal}</dt>
+                      <dd>
+                        <span className="project-service-bar" aria-hidden="true" style={{ width: `${amount / restaurantBarMax * 100}%` }} />
+                        <strong>{amount.toFixed(2)}</strong>
+                      </dd>
+                    </div>
+                  ))}
                 </dl>
               </div>
             ))}

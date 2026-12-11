@@ -1,5 +1,5 @@
 "use client";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { NativeLink } from "@/components/native-link";
 import { ProjectVisual } from "@/components/project-visual";
 import {
@@ -70,6 +70,17 @@ export function ProjectGallery() {
   const query = params.get("q") ?? "";
   const [searchChoice, setSearchChoice] = useState<boolean | null>(null);
   const searchOpen = searchChoice ?? Boolean(query);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const searchTrigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (searchChoice === true) searchInput.current?.focus();
+  }, [searchChoice]);
+
+  function toggleSearch() {
+    if (searchOpen) searchTrigger.current?.focus();
+    setSearchChoice(!searchOpen);
+  }
   const projects = portfolioProjects.filter(
     (p) =>
       (!category || p.category === category || p.alsoIn === category) &&
@@ -102,6 +113,7 @@ export function ProjectGallery() {
               type="button"
               key={c.key}
               aria-pressed={selected.key === c.key}
+              aria-controls="project-results"
               onClick={() => updateBrowse("interest", c.key)}
             >
               {c.label}
@@ -113,7 +125,8 @@ export function ProjectGallery() {
           type="button"
           aria-controls="project-search"
           aria-expanded={searchOpen}
-          onClick={() => setSearchChoice(!searchOpen)}
+          onClick={toggleSearch}
+          ref={searchTrigger}
         >
           {searchOpen ? "Hide search" : "Search projects"}
         </button>
@@ -123,6 +136,10 @@ export function ProjectGallery() {
           <span>Project or topic</span>
           <input
             type="search"
+            ref={searchInput}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") toggleSearch();
+            }}
             value={query}
             onChange={(e) => updateBrowse("q", e.target.value)}
             placeholder="Search projects"
@@ -132,7 +149,7 @@ export function ProjectGallery() {
       <p className="project-result-count" role="status">
         {projects.length} {projects.length === 1 ? "project" : "projects"}
       </p>
-      <div className="project-grid">
+      <div className="project-grid" id="project-results">
         {projects.map((p, i) => (
           <ProjectTile key={p.id} project={p} priority={i === 0} />
         ))}

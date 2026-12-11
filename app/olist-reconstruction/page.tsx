@@ -28,7 +28,7 @@ export default function OlistReconstructionPage() {
           category="Independent rebuild · MSc team project data"
           title={<>Olist, <em>revisited.</em></>}
           brief="An independent Python rebuild of an ecommerce dashboard covering 98,582 orders."
-          artwork={<ProjectVisual kind="olist" />}
+          artwork={<ProjectVisual kind="olist" interactive />}
           action={{ href: "#olist-findings-title", label: "Explore the findings ↓" }}
           contribution="Our MSc team cleaned 98,582 orders and built the original Power BI report. I independently rebuilt the analysis so you can explore delivery timing, categories and customer geography."
         />

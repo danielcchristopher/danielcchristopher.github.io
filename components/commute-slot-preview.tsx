@@ -59,7 +59,7 @@ export function CommuteSlotPreview() {
           <noscript><style>{".gable-times{display:none}"}</style><p>Enable JavaScript to try the sample booking.</p></noscript>
         </div>
       ) : (
-        <section className="gable-ticket" aria-labelledby="gable-booking-title">
+        <section className="gable-ticket" key={step} data-step={step} aria-labelledby="gable-booking-title">
           <p className="first-commute-demo-kicker">First Commute · Beginner workshop</p>
           <h3 id="gable-booking-title" ref={heading} tabIndex={-1}>
             {step === 1 ? "Review your sample booking" : "Sample booking confirmed"}

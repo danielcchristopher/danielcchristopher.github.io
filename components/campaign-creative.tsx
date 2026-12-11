@@ -42,22 +42,6 @@ export function FirstCommuteArtwork({ variant }: { variant: keyof typeof commute
   );
 }
 
-export function SpiegelruhArtwork({ landing = false }: { landing?: boolean }) {
-  return (
-    <div className="campaign-art campaign-art--spiegelruh" lang="de">
-      <div>
-        <span>Spiegelruh · Lichtspiegel</span>
-        <strong>Dein Licht am Morgen.</strong>
-        <p>Drei Lichtstufen für deinen Schminkplatz.</p>
-        {landing && <span className="spiegelruh-cta">Lichtspiegel ansehen</span>}
-      </div>
-      <div className="spiegelruh-mirror" aria-hidden="true">
-        <i />
-      </div>
-    </div>
-  );
-}
-
 export function BakeryArtwork() {
   return (
     <div className="campaign-art campaign-art--bakery">

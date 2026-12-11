@@ -22,8 +22,8 @@ export default function FirstCommuteDemoPage() {
         </header>
         <section className="first-commute-demo-opening" aria-labelledby="first-commute-demo-title">
           <div>
-            <p className="first-commute-demo-kicker">First Commute · Beginner workshop</p>
             <h1 id="first-commute-demo-title">Plan your first ride to work.</h1>
+            <p className="first-commute-demo-kicker">First Commute · Beginner workshop</p>
             <p>Bring a route or a question. In 25 minutes, work out where to ride, where to lock up and what to carry.</p>
             <a className="first-commute-demo-button" href="#workshop-sessions">Choose a workshop time ↓</a>
           </div>

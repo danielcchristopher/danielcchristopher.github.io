@@ -27,10 +27,11 @@ export default function Home() {
       <main id="main-content" className="portfolio-home">
         <section className="shell home-intro" aria-labelledby="plain-intro-title">
           <div className="home-intro-copy">
-            <p className="portfolio-eyebrow">Daniel Christopher</p>
             <h1 id="plain-intro-title">Digital marketing, <em>backed by analytics.</em></h1>
-            <p className="home-location">Manchester, UK · Native German speaker</p>
-            <p className="home-credentials">BA (Hons) Digital Marketing · MSc Business Analytics (Merit)</p>
+            <div className="home-intro-details">
+              <p className="home-location">Manchester, UK · Native German speaker</p>
+              <p className="home-credentials">BA (Hons) Digital Marketing · MSc Business Analytics (Merit)</p>
+            </div>
             <nav className="portfolio-inline-actions" aria-label="Recruiter paths">
               <NativeLink className="portfolio-button" href="/work/?interest=marketing#projects">Marketing</NativeLink>
               <NativeLink className="portfolio-text-link" href="/work/?interest=research#projects">Analytics ↗</NativeLink>
@@ -65,6 +66,11 @@ export default function Home() {
                   <h3><NativeLink href={project.href}>{project.title}<span aria-hidden="true"> ↗</span></NativeLink></h3>
                   <p>{project.summary}</p>
                   <small>{project.basis}</small>
+                  {project.id === "spiegelruh" && (
+                    <NativeLink className="portfolio-text-link home-feature-action" href="/spiegelruh/#spiegelruh-hero">
+                      Try the light levels <span aria-hidden="true">↗</span>
+                    </NativeLink>
+                  )}
                 </div>
                 {project.id === "first-commute" ? (
                   <CommuteAdExplorer />

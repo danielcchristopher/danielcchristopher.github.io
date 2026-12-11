@@ -61,26 +61,31 @@ export function SiteEffects() {
     if (!line) return;
 
     let frame = 0;
+    let available = 0;
     function update() {
       if (!line || frame) return;
       frame = requestAnimationFrame(() => {
-        const available = document.documentElement.scrollHeight - innerHeight;
         const ratio = available > 0 ? Math.max(0, Math.min(1, scrollY / available)) : 0;
         line.style.setProperty("--scroll-progress", String(ratio));
         frame = 0;
       });
     }
 
-    const pageSize = new ResizeObserver(update);
+    function measure() {
+      available = document.documentElement.scrollHeight - innerHeight;
+      update();
+    }
+
+    const pageSize = new ResizeObserver(measure);
     pageSize.observe(document.body);
-    update();
+    measure();
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", measure);
 
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", measure);
       pageSize.disconnect();
     };
   }, []);
