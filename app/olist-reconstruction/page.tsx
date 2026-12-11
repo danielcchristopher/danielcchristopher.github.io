@@ -6,6 +6,10 @@ import { PageFooter } from "@/components/page-footer";
 import { NativeLink } from "@/components/native-link";
 import { OlistReconstructionDashboard } from "@/components/olist-reconstruction-dashboard";
 import { CaseOpening, NextCase } from "@/components/case-opening";
+import { march2018Deliveries, formatDeliveryRate } from "@/lib/olist-delivery-comparison";
+import { periodTotals } from "@/lib/olist-reconstruction-data";
+
+const [, , allLate, allEligible] = periodTotals.all;
 
 export const metadata: Metadata = {
   ...pageMetadata(
@@ -27,10 +31,15 @@ export default function OlistReconstructionPage() {
           back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
           category="Independent rebuild · MSc team project data"
           title={<>Olist, <em>revisited.</em></>}
-          brief="An independent Python rebuild of an ecommerce dashboard covering 98,582 orders."
+          brief={march2018Deliveries ? <>
+            <strong>{formatDeliveryRate(march2018Deliveries.late / march2018Deliveries.eligible)}</strong> of eligible March 2018 deliveries arrived after the estimate, compared with <strong>{formatDeliveryRate(allLate / allEligible)}</strong> across all months.
+          </> : "An independent Python rebuild of an ecommerce dashboard covering 98,582 orders."}
           artwork={<ProjectVisual kind="olist" interactive />}
           action={{ href: "#olist-findings-title", label: "Explore the findings ↓" }}
-          contribution="Our MSc team cleaned 98,582 orders and built the original Power BI report. I independently rebuilt the analysis so you can explore delivery timing, categories and customer geography."
+          contribution={<>
+            <p>Our MSc team cleaned 98,582 orders for the original Power BI report. I rebuilt the analysis in Python to explore delivery timing, categories and customer geography.</p>
+            <p>I’d next break down the March rate by seller, carrier and location.</p>
+          </>}
         />
         <section
           className="shell olist-reconstruction"

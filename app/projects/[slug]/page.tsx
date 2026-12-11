@@ -81,7 +81,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
           title={project.name}
           brief={isRoute
             ? "One vehicle fault. Four dispatch plans. A decision you can explore."
-            : "Compare visit order and the distribution of work."}
+            : "Resequencing changes the visit order and keeps each technician’s assignments. Resharing moves visits between technicians."}
           artwork={isRoute ? <RouteDemoVideo /> : <div id="planning-demo"><PlanningComparison /></div>}
           action={isRoute && project.demo
             ? { href: project.demo, label: "Explore the live demo ↗", newTab: true }

@@ -218,6 +218,40 @@
   .campaign-plan dt { padding-right: 12px; }
 }
 
+.commute-case-creative h2 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--title-font);
+  font-size: var(--type-subhead);
+  line-height: 1.1;
+}
+.commute-ad-pair {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(10px, 2.6vw, 30px);
+  padding: clamp(10px, 2.5vw, 30px);
+  background: #e0e4d4;
+  color: #263d31;
+}
+.commute-ad-pair figure { margin: 0; min-width: 0; }
+.commute-ad-pair .campaign-art-copy strong { text-wrap: balance; }
+.commute-ad-pair figcaption {
+  margin: var(--space-2) 0 0;
+  font-size: var(--type-caption);
+  font-weight: 750;
+  text-align: center;
+}
+.commute-case-creative > .evidence-caption a { color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 580px) {
+  .commute-ad-pair { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .commute-ad-pair .campaign-social-artwork--first_ride .campaign-art {
+    grid-template-rows: minmax(0, .78fr) minmax(0, 1fr);
+  }
+  .commute-ad-pair .campaign-art .campaign-art-copy { padding: clamp(7px, 5cqi, 12px); gap: 4px; line-height: 1.22; }
+  .commute-ad-pair .campaign-art .campaign-art-copy strong { font-size: clamp(15px, 12.5cqi, 24px); }
+  .commute-ad-pair .campaign-art .campaign-art-copy p { font-size: clamp(11px, 6.7cqi, 13px); }
+}
+
 .campaign-social-artwork {
   display: grid;
   width: 100%;

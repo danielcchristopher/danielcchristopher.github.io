@@ -1588,6 +1588,7 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
   line-height: 1.5;
   margin: var(--space-3) 0 var(--space-2);
   min-height: 3em;
+  text-wrap: pretty;
 }
 .planning-comparison > small {
   display: block;

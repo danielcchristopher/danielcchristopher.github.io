@@ -21,8 +21,11 @@ const trendLabels = {
   late: 'Delivery after estimate',
   itemValue: 'Listed item value',
 } satisfies Record<TrendMetric, string>;
-const fmtMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const fmtShortMonth = new Intl.DateTimeFormat('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+// Use the same labels in the static export and in browsers with different locale data.
+const monthNames = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
 const stateNames: Record<string, string> = {
   SP: 'São Paulo', RJ: 'Rio de Janeiro', MG: 'Minas Gerais', RS: 'Rio Grande do Sul',
   PR: 'Paraná', SC: 'Santa Catarina', BA: 'Bahia', DF: 'Distrito Federal',
@@ -43,9 +46,13 @@ function readableAmount(n: number) {
 function readableRate(rate: number | null) {
   return rate === null ? 'n/a' : `${fmtDec.format(rate)}%`;
 }
-function monthDate(month: string) {
-  const [year, monthNumber] = month.split('-').map(Number);
-  return new Date(Date.UTC(year, monthNumber - 1));
+function formatMonth(month: string, short = false) {
+  const [year, monthNumber] = month.split('-');
+  const name = monthNames[Number(monthNumber) - 1];
+  if (!short) return `${name} ${year}`;
+
+  const abbreviation = name === 'September' ? 'Sept' : name.slice(0, 3);
+  return `${abbreviation} ${year.slice(-2)}`;
 }
 
 export function OlistReconstructionDashboard() {
@@ -125,8 +132,8 @@ export function OlistReconstructionDashboard() {
       <section className="olist-dash__findings" aria-labelledby="olist-findings-title">
         <h2 id="olist-findings-title">What the data shows</h2>
         <ul aria-live="polite">
-          <li>{busiestMonth ? <>{fmtMonth.format(monthDate(busiestMonth[0]))} was busiest with <strong>{fmtInt.format(busiestMonth[1])} orders</strong>; <strong>{readableRate(busiestRate)}</strong> of eligible deliveries arrived after estimate, versus <strong>{readableRate(lateRate)}</strong> overall.</> : 'Busiest month: n/a.'}</li>
-          <li>{highestRateMonth ? <>Among months with at least {fmtInt.format(500)} eligible deliveries, {fmtMonth.format(monthDate(highestRateMonth.month))} had the highest after estimate rate at <strong>{readableRate(highestRateMonth.rate)}</strong>, <strong>{rateMultiple} times</strong> the overall rate.</> : 'Highest monthly after estimate rate: n/a.'}</li>
+          <li>{busiestMonth ? <>{formatMonth(busiestMonth[0])} was busiest with <strong>{fmtInt.format(busiestMonth[1])} orders</strong>; <strong>{readableRate(busiestRate)}</strong> of eligible deliveries arrived after estimate, versus <strong>{readableRate(lateRate)}</strong> overall.</> : 'Busiest month: n/a.'}</li>
+          <li>{highestRateMonth ? <>Among months with at least {fmtInt.format(500)} eligible deliveries, {formatMonth(highestRateMonth.month)} had the highest after estimate rate at <strong>{readableRate(highestRateMonth.rate)}</strong>, <strong>{rateMultiple} times</strong> the overall rate.</> : 'Highest monthly after estimate rate: n/a.'}</li>
           <li>{highestRateState && lowestRateState ? <>Among the {states.length === 10 ? 'ten' : fmtInt.format(states.length)} shown states, {highestRateState.name} had the highest after estimate rate at <strong>{readableRate(highestRateState.rate)}</strong>, versus {lowestRateState.name} at <strong>{readableRate(lowestRateState.rate)}</strong>, the lowest.</> : 'State after estimate comparison: n/a.'}</li>
         </ul>
         <p className="olist-dash__footnote">Descriptive patterns only; they show where to look, not why it happened.</p>
@@ -162,7 +169,7 @@ export function OlistReconstructionDashboard() {
                 trendMetric === 'late' ? `${fmtDec.format(value)}%` :
                 trendMetric === 'itemValue' ? readableAmount(value) : fmtInt.format(value);
               const aboveOverall = trendMetric === 'late' && value !== null && lateRate !== null && value > lateRate;
-              const barLabel = `${fmtMonth.format(monthDate(month))}: ${value === null ? 'too few deliveries to rate' : label}; ${fmtInt.format(orders)} orders; ${fmtInt.format(late)} delivered after estimate out of ${fmtInt.format(eligible)} eligible deliveries${aboveOverall ? '; above the overall rate' : ''}`;
+              const barLabel = `${formatMonth(month)}: ${value === null ? 'too few deliveries to rate' : label}; ${fmtInt.format(orders)} orders; ${fmtInt.format(late)} delivered after estimate out of ${fmtInt.format(eligible)} eligible deliveries${aboveOverall ? '; above the overall rate' : ''}`;
               return (
                 <div className="olist-dash__trenditem" key={month}
                   role="img" aria-label={barLabel} title={barLabel}>
@@ -170,7 +177,7 @@ export function OlistReconstructionDashboard() {
                   <span className="olist-dash__trendtrack" aria-hidden="true">
                     <span className={aboveOverall ? 'olist-dash__trendabove' : undefined} style={{height:`${value === null ? 0 : 100 * value / maxTrend}%`}} />
                   </span>
-                  <span className="olist-dash__trendlabel" aria-hidden="true">{fmtShortMonth.format(monthDate(month))}</span>
+                  <span className="olist-dash__trendlabel" aria-hidden="true">{formatMonth(month, true)}</span>
                 </div>
               );
             })}
@@ -190,7 +197,7 @@ export function OlistReconstructionDashboard() {
                 <tbody>
                   {trend.map(({ month, value, late, eligible }) => (
                     <tr key={month}>
-                      <th scope="row">{fmtMonth.format(monthDate(month))}</th>
+                      <th scope="row">{formatMonth(month)}</th>
                       <td>{value === null ? 'n/a' : trendMetric === 'late' ? readableRate(value) :
                         trendMetric === 'itemValue' ? `R$${fmtReal.format(value)}` : fmtInt.format(value)}</td>
                       {trendMetric === 'late' && <td>{fmtInt.format(late)} / {fmtInt.format(eligible)}</td>}

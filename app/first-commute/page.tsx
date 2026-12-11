@@ -1,5 +1,4 @@
 import { FirstCommuteArtwork } from "@/components/campaign-creative";
-import { ProjectVisual } from "@/components/project-visual";
 import { CaseOpening, NextCase } from "@/components/case-opening";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
@@ -25,21 +24,35 @@ export default function FirstCommutePage() {
           category="Independent campaign concept · fictional Manchester cycling studio"
           title={<>First <em>Commute.</em></>}
           brief="A campaign to help Manchester apprentices plan their first ride to work."
-          artwork={<ProjectVisual kind="first-commute" priority />}
-          action={{ href: demoPath, label: "Try the booking journey" }}
+          artwork={
+            <section id="social-ads" className="commute-case-creative" aria-labelledby="first-commute-social">
+              <h2 id="first-commute-social">Two ads, one workshop</h2>
+              <div className="commute-ad-pair">
+                {socialAds.map((ad) => (
+                  <figure key={ad.id}>
+                    <div className={`campaign-social-artwork campaign-social-artwork--${ad.id}`}>
+                      <FirstCommuteArtwork variant={ad.id} />
+                    </div>
+                    <figcaption>{ad.format}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="evidence-caption">
+                Campaign creative · <a href="https://www.pexels.com/photo/urban-cyclist-riding-on-city-street-29253481/">street photo by Matheus Bertelli</a>
+              </p>
+            </section>
+          }
+          action={{ href: `${demoPath}#workshop-sessions`, label: "Try the sample booking" }}
           contribution="I chose the audience, wrote two ads and an email, built the mobile booking journey and set out how I’d measure booking starts."
         />
 
-        <section className="shell campaign-section" id="social-ads" aria-labelledby="first-commute-social">
-          <h2 id="first-commute-social">Two ways into the same landing page</h2>
+        <section className="shell campaign-section" aria-labelledby="first-commute-approach">
+          <h2 id="first-commute-approach">Why these two ads?</h2>
           <p>The Story asks people to picture their first ride. The feed ad picks out three everyday details they can bring to the workshop.</p>
           <div className="campaign-grid">
             {socialAds.map((ad) => (
               <article className="campaign-panel" key={ad.id}>
                 <h3>{ad.label}</h3>
-                <div className={`campaign-social-artwork campaign-social-artwork--${ad.id}`}>
-                  <FirstCommuteArtwork variant={ad.id} />
-                </div>
                 <p>{ad.copy}</p>
                 <NativeLink className="portfolio-text-link" href={firstCommuteAdLink(ad.id)}>
                   {ad.cta} <span aria-hidden="true">↗</span>
@@ -47,7 +60,6 @@ export default function FirstCommutePage() {
               </article>
             ))}
           </div>
-          <p className="campaign-note">Street photograph by <a className="portfolio-text-link" href="https://www.pexels.com/photo/urban-cyclist-riding-on-city-street-29253481/">Matheus Bertelli on Pexels</a>.</p>
         </section>
 
         <section className="shell campaign-section" id="email" aria-labelledby="first-commute-email">
