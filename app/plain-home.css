@@ -124,3 +124,18 @@
   .home-feature[data-feature="first-commute"] { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 0; }
   .home-further li a { grid-template-columns: minmax(0,1fr) max-content auto; gap: var(--space-2); }
 }
+
+/* Murmuration leads Selected work in the wide row First Commute used to hold */
+.home-feature[data-feature="murmuration"] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.72fr);
+  align-items: center;
+  gap: var(--grid-gap);
+  border-bottom: 1px solid var(--separator);
+  padding-bottom: var(--space-6);
+}
+.home-feature[data-feature="murmuration"] h3 { font-size: var(--type-section); }
+@media (max-width: 760px) {
+  .home-feature[data-feature="murmuration"] { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 0; }
+}

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { NativeLink } from "@/components/native-link";
 import { ProjectVisual } from "@/components/project-visual";
-import { CommuteAdExplorer } from "@/components/commute-ad-explorer";
 import { portfolioProjects } from "@/lib/portfolio-projects";
 import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
@@ -9,9 +8,10 @@ import { publicPath } from "@/lib/paths";
 import "./plain-home.css";
 
 const featured = portfolioProjects.filter(({ id }) =>
-  ["first-commute", "spiegelruh", "olist"].includes(id),
+  ["murmuration", "spiegelruh", "olist"].includes(id),
 );
 const further = [
+  { title: "First Commute", href: "/first-commute", category: "Marketing" },
   { title: "Cotton & Crumb", href: "/cotton-and-crumb", category: "Marketing" },
   { title: "Personalisation, trust & loyalty", href: "/dissertation", category: "Analytics" },
   { title: "Gym membership churn", href: "/churn", category: "Analytics" },
@@ -56,27 +56,35 @@ export default function Home() {
             <NativeLink href="/work" className="portfolio-text-link">All projects ↗</NativeLink>
           </div>
           <noscript><style>{".artwork-options{display:none}"}</style></noscript>
+          <span id="home-new-tab" hidden>Opens in a new tab</span>
           <div className="home-work-grid">
             {featured.map((project) => (
               <article className="home-feature" key={project.id} data-feature={project.id}>
                 <div className="home-feature-copy">
                   <p className="portfolio-eyebrow">
-                    {project.id === "olist" ? "Analytics" : "Marketing"}
+                    {project.id === "olist" ? "Analytics" : project.id === "murmuration" ? "Website concept" : "Marketing"}
                   </p>
                   <h3><NativeLink href={project.href}>{project.title}<span aria-hidden="true"> ↗</span></NativeLink></h3>
                   <p>{project.summary}</p>
                   <small>{project.basis}</small>
+                  {project.id === "murmuration" && (
+                    <NativeLink
+                      className="portfolio-text-link home-feature-action"
+                      href="/murmuration/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-describedby="home-new-tab"
+                    >
+                      Open the live concept <span aria-hidden="true">↗</span>
+                    </NativeLink>
+                  )}
                   {project.id === "spiegelruh" && (
                     <NativeLink className="portfolio-text-link home-feature-action" href="/spiegelruh/#spiegelruh-hero">
                       Try the light levels <span aria-hidden="true">↗</span>
                     </NativeLink>
                   )}
                 </div>
-                {project.id === "first-commute" ? (
-                  <CommuteAdExplorer />
-                ) : (
-                  <ProjectVisual kind={project.visual} compact interactive={project.id === "olist"} />
-                )}
+                <ProjectVisual kind={project.visual} compact interactive={project.id === "olist"} />
               </article>
             ))}
           </div>
