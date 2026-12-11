@@ -1252,8 +1252,7 @@
     const option = document.querySelector('.command-option[data-act="motion"] .command-label');
     if (option) option.textContent = on ? 'Play motion' : 'Pause motion';
   };
-  motionToggles.forEach(button => button.addEventListener('click', () => {
-    const on = !paused();
+  const setMotion = (on, quiet) => {
     root.classList.toggle('motion-paused', on);
     try {
       const url = new URL(location.href);
@@ -1263,9 +1262,58 @@
     syncTheme();
     syncMotion();
     document.dispatchEvent(new CustomEvent('motionchange'));
-    notify(on ? 'Motion paused' : 'Motion playing');
-  }));
+    if (!quiet) notify(on ? 'Motion paused' : 'Motion playing');
+  };
+  motionToggles.forEach(button => button.addEventListener('click', () => setMotion(!paused())));
   syncMotion();
+
+  /* The hero photo: a double click or double tap stills the flock or sets it flying, with a quiet hint instead of a button */
+  const flockPhoto = document.querySelector('.hero [data-flock]');
+  const flockHint = flockPhoto && flockPhoto.querySelector('[data-flock-hint]');
+  if (flockPhoto && flockHint && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const touchy = matchMedia('(hover: none)').matches;
+    const verb = () => touchy ? 'Double tap' : 'Double click';
+    let hintTimer = 0, hoverTimer = 0, at = null;
+    flockPhoto.addEventListener('pointermove', event => { at = { x: event.clientX, y: event.clientY }; });
+    flockPhoto.addEventListener('pointerdown', event => { at = { x: event.clientX, y: event.clientY }; });
+    const hint = (text, ms = 2600) => {
+      flockHint.textContent = text;
+      const box = flockPhoto.getBoundingClientRect();
+      const half = Math.min(flockHint.offsetWidth / 2 + 8, box.width / 2);
+      const x = at ? at.x - box.left : box.width / 2, y = at ? at.y - box.top : box.height / 2;
+      flockHint.style.left = `${Math.max(half, Math.min(box.width - half, x))}px`;
+      flockHint.style.top = `${Math.max(12, Math.min(box.height - 34, y + (touchy ? -52 : 22)))}px`;
+      flockHint.classList.add('is-on');
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => flockHint.classList.remove('is-on'), ms);
+    };
+    const invite = () => hint(paused() ? `${verb()} to set them flying again` : `${verb()} to still the flock`);
+    let lastFlip = 0;
+    const flip = () => {
+      clearTimeout(hoverTimer);
+      if (performance.now() - lastFlip < 450) return;
+      lastFlip = performance.now();
+      setMotion(!paused(), true);
+      hint(paused() ? 'The flock rests' : 'And off they go', 1800);
+      const live = document.querySelector('body > [data-live]');
+      if (live) { live.textContent = ''; setTimeout(() => { live.textContent = paused() ? 'Motion paused' : 'Motion playing'; }, 60); }
+    };
+    flockPhoto.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(invite, 900);
+    });
+    flockPhoto.addEventListener('pointerleave', event => { if (event.pointerType !== 'mouse') return; clearTimeout(hoverTimer); clearTimeout(hintTimer); hintTimer = setTimeout(() => flockHint.classList.remove('is-on'), 400); });
+    flockPhoto.addEventListener('dblclick', event => { event.preventDefault(); flip(); });
+    let lastTap = { t: 0, x: 0, y: 0 }, taps = 0;
+    flockPhoto.addEventListener('pointerup', event => {
+      if (event.pointerType === 'mouse') return;
+      const now = performance.now();
+      if (now - lastTap.t < 320 && Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 36) { lastTap.t = 0; flip(); return; }
+      lastTap = { t: now, x: event.clientX, y: event.clientY };
+      if (taps++ < 2) setTimeout(() => { if (lastTap.t === now) invite(); }, 340);
+    });
+  }
 
   /* Phones and tablets: every page and setting in one sheet */
   const menu = document.querySelector('#menu-dialog');

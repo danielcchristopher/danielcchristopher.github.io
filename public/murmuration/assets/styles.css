@@ -1834,3 +1834,11 @@ html:not(.refract) .lg:not(.bar)::after, html:not(.refract) .site-header.scrolle
 .about-facts a { color: inherit; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 3px; }
 /* the Brighton photo is pale, so dark glass over it needs a firmer base to keep text readable */
 [data-theme="dark"] .hero .toast.lg, [data-theme="dark"] .hero .motion-toggle.lg { --lg-fill: linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, .06)), rgba(10, 19, 29, .8); }
+
+/* Hero pause: no visible button. It shows only when reached by keyboard; the photo answers a double click or double tap */
+.hero .motion-toggle:not(:focus-visible) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; }
+.hero [data-flock] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.flock-hint { position: absolute; left: 50%; top: 50%; z-index: 3; width: max-content; max-width: calc(100% - 16px); color: #0f2233; font-size: 13px; font-style: italic; font-weight: 650; letter-spacing: .01em; text-shadow: 0 0 2px #fff, 0 0 8px rgba(255, 255, 255, .95), 0 0 18px rgba(255, 255, 255, .8); opacity: 0; translate: -50% 4px; transition: opacity 500ms ease, translate 600ms cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.flock-hint.is-on { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .flock-hint { display: none; } }
+.hero [data-flock] .flock-hint { z-index: 6; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(8px) saturate(1.4); backdrop-filter: blur(8px) saturate(1.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, .45) inset, 0 4px 14px rgba(15, 34, 51, .12); text-shadow: none; }
