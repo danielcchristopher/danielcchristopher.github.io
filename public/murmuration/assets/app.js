@@ -423,7 +423,7 @@
     photos.forEach(photo => seenPhoto.observe(photo));
   } else photos.forEach(photo => photo.classList.add('is-seen'));
 
-  /* The flock over the sunset */
+  /* The flock over the hero photo */
   function flock(canvas, options) {
     const context = canvas.getContext('2d');
     const cell = 24, range2 = 24 * 24, personal = 9;

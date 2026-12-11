@@ -1828,3 +1828,9 @@ html:not(.refract) .lg:not(.bar)::after, html:not(.refract) .site-header.scrolle
 
 @media (max-width: 960px) { .site-header.scrolled .bar.lg { background: color-mix(in srgb, var(--bg) 76%, transparent); } }
 @media (max-width: 400px) { .dock .button { padding-inline: 14px; font-size: 15px; } .dock .arrow { display: none; } .dock .dock-member { padding-inline: 14px; } }
+
+.hero .photo img { object-position: 50% 55%; }
+.route-stage > img { object-position: 50% 48%; }
+.about-facts a { color: inherit; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 3px; }
+/* the Brighton photo is pale, so dark glass over it needs a firmer base to keep text readable */
+[data-theme="dark"] .hero .toast.lg, [data-theme="dark"] .hero .motion-toggle.lg { --lg-fill: linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, .06)), rgba(10, 19, 29, .8); }
