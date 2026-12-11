@@ -225,6 +225,44 @@
     wakeDepth();
   }
 
+  /* Phones: lists of short cards become one swipeable row with dots, instead of a wall of stacked text */
+  const swipeQuery = matchMedia('(max-width: 720px)');
+  document.querySelectorAll('.process, .columns, .facts-light').forEach(list => {
+    const items = [...list.children];
+    if (items.length < 2) return;
+    const dots = document.createElement('div');
+    dots.className = 'swipe-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    items.forEach(() => dots.append(document.createElement('i')));
+    list.after(dots);
+    const heading = list.closest('section')?.querySelector('h2');
+    const mark = () => {
+      const step = items[1].offsetLeft - items[0].offsetLeft || 1;
+      const end = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+      const at = end ? items.length - 1 : Math.min(items.length - 1, Math.round(list.scrollLeft / step));
+      [...dots.children].forEach((dot, i) => dot.classList.toggle('is-on', i === at));
+    };
+    const apply = () => {
+      const on = swipeQuery.matches;
+      list.classList.toggle('swipe', on);
+      /* Lists keep their own role; a plain div becomes a named group. A dl keeps its definition list meaning */
+      const generic = list.tagName === 'DIV';
+      if (on) {
+        list.tabIndex = 0;
+        if (generic) list.setAttribute('role', 'group');
+        if (heading && list.tagName !== 'DL') list.setAttribute('aria-label', heading.textContent.trim());
+      } else {
+        list.removeAttribute('tabindex'); list.removeAttribute('aria-label');
+        if (generic) list.removeAttribute('role');
+      }
+      mark();
+    };
+    list.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    swipeQuery.addEventListener('change', apply);
+    addEventListener('resize', () => requestAnimationFrame(mark), { passive: true });
+    apply();
+  });
+
   /* Rows and columns turn up into place as they arrive */
   const arrivals = document.querySelectorAll('[data-flip], [data-stagger]');
   arrivals.forEach(group => [...group.children].forEach((child, index) => child.style.setProperty('--n', index)));

@@ -1698,3 +1698,24 @@ html.motion .lead-paper-bars span + span i { animation-delay: 750ms; }
 .demo-done { margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; background: var(--ok-bg); color: var(--ok); }
 .demo-done strong { color: inherit; }
 .demo-note { margin: 12px 0 4px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+
+/* ===== Phone layout: swipeable cards instead of stacked text blocks ===== */
+@media (max-width: 720px) {
+  .swipe { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 6px 20px 4px; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe { overflow-y: hidden; padding-bottom: 10px; }
+  .swipe.swipe > * { flex: 0 0 min(80%, 300px); scroll-snap-align: start; margin: 0; padding: 20px 18px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); transform: none !important; opacity: 1 !important; }
+  .swipe.swipe > li::after { display: none; }
+  .swipe:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 18px; }
+  .process.swipe > li:first-child, .columns-4.swipe > li:first-child { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
+  .facts-light.swipe > div { display: block; }
+  .facts-light.swipe > div:last-child { border-bottom: 1px solid var(--line); }
+  .facts-light.swipe dd { margin-top: 6px; }
+  .swipe h3, .swipe dt { font-size: 18px; }
+  .swipe p, .swipe dd { font-size: 15.5px; line-height: 1.5; }
+  .swipe-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+  .swipe-dots i { width: 6px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: width 300ms cubic-bezier(.2, .8, .2, 1), background-color 300ms ease; }
+  .swipe-dots i.is-on { width: 20px; background: var(--ink); }
+  .section-lead { font-size: 16.5px; }
+}
+@media (min-width: 721px) { .swipe-dots { display: none; } }
