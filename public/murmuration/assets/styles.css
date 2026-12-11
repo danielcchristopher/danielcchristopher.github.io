@@ -1689,3 +1689,12 @@ html.motion .lead-paper-bars span + span i { animation-delay: 750ms; }
 .price-card { display: block; }
 .price-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin: 0; }
 :root:not([data-theme="dark"]) .route-kicker { color: #983915; }
+
+/* ===== Release pass ===== */
+/* Phones and tablets: the hero copy is readable on the first paint, motion stays on the artwork */
+@media (max-width: 960px) { html.motion .hero-copy > * { animation: none; } }
+.lead-link { color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.planner-note { margin-top: 10px; color: var(--ink-3); font-size: 12.5px; line-height: 1.5; }
+.demo-done { margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; background: var(--ok-bg); color: var(--ok); }
+.demo-done strong { color: inherit; }
+.demo-note { margin: 12px 0 4px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }

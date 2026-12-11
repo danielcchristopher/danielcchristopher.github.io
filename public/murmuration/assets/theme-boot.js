@@ -16,7 +16,9 @@
   if (held) root.classList.add('motion-paused');
   /* A short entrance only when the homepage is opened directly */
   var page = location.pathname.split('/').pop();
-  if ((page === '' || page === 'index.html') && !held && !(params && params.has('v'))) {
+  var wide = window.matchMedia && matchMedia('(min-width: 961px)').matches;
+  /* Phones and tablets skip it, so the headline and both routes are readable on the first paint */
+  if (wide && (page === '' || page === 'index.html') && !held && !(params && params.has('v'))) {
     root.classList.add('entering');
     setTimeout(function () { root.classList.remove('entering'); }, 4000);
   }

@@ -813,7 +813,7 @@
   }
 
   /* Hero headline: each word rises in turn */
-  if (!still) document.querySelectorAll('.hero-copy > h1').forEach(heading => {
+  if (!still && matchMedia('(min-width: 961px)').matches) document.querySelectorAll('.hero-copy > h1').forEach(heading => {
     const words = heading.textContent.trim().split(/\s+/);
     heading.setAttribute('aria-label', heading.textContent.trim());
     heading.textContent = '';
@@ -884,15 +884,18 @@
     const bars = { capital: result.querySelector('[data-bar="capital"]'), interest: result.querySelector('[data-bar="interest"]') };
     const area = result.querySelector('[data-curve="area"]'), line = result.querySelector('[data-curve="line"]');
     let shown = null, countFrame = 0, statusTimer = 0;
+    /* All three figures move together, from where they were to where they land, and finish at the exact sums */
     const count = (to) => {
-      const from = shown === null ? to : shown, begin = performance.now();
+      const from = shown || to, begin = performance.now();
       cancelAnimationFrame(countFrame);
+      const paint = values => ['monthly', 'total', 'interest'].forEach((name, i) => { field(name).textContent = pounds(values[i]); });
       const tick = now => {
         const t = still ? 1 : Math.min(1, (now - begin) / 380), eased = 1 - Math.pow(1 - t, 3);
-        shown = from + (to - from) * eased;
-        field('monthly').textContent = pounds(shown);
+        shown = t < 1 ? from.map((value, i) => value + (to[i] - value) * eased) : to;
+        paint(shown);
         if (t < 1) countFrame = requestAnimationFrame(tick);
       };
+      paint(from);
       countFrame = requestAnimationFrame(tick);
     };
     const update = () => {
@@ -909,9 +912,7 @@
       planner.elements.amount.setAttribute('aria-valuetext', pounds(amount, false));
       planner.elements.months.setAttribute('aria-valuetext', `${months} months`);
       planner.elements.apr.setAttribute('aria-valuetext', `${apr.toFixed(1)} percent APR`);
-      count(monthly);
-      field('total').textContent = pounds(total);
-      field('interest').textContent = pounds(interest);
+      count([monthly, total, interest]);
       field('end').textContent = `Paid off in ${months} months`;
       bars.capital.style.flexGrow = amount;
       bars.interest.style.flexGrow = Math.max(interest, total * .004);

@@ -185,8 +185,8 @@ memberStart.addEventListener('submit', event => {
 
   const { nameExample, postcode } = sampleCreditUnion;
   memberSearchHint.textContent = choice.value === 'known'
-    ? 'Try ' + nameExample + ' or ' + postcode + '.'
-    : 'Try ' + postcode + ' or ' + nameExample + '.';
+    ? 'This demo has one sample result. Try ' + nameExample + ' or ' + postcode + '.'
+    : 'This demo has one sample result. Try ' + postcode + ' or ' + nameExample + '.';
   showMemberSearch();
 });
 
