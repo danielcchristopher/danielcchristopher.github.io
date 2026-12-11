@@ -1719,3 +1719,112 @@ html.motion .lead-paper-bars span + span i { animation-delay: 750ms; }
   .section-lead { font-size: 16.5px; }
 }
 @media (min-width: 721px) { .swipe-dots { display: none; } }
+
+
+/* ===== Round ten: colour fields, bento, glass stages ===== */
+/* Colour field: deep navy with a sunset glow, so glass has colour to bend */
+.band-dark.field { background:
+  radial-gradient(55% 75% at 88% 0%, rgba(236, 122, 60, .5), transparent 62%),
+  radial-gradient(45% 60% at 0% 100%, rgba(72, 128, 182, .42), transparent 62%),
+  radial-gradient(35% 45% at 55% 55%, rgba(178, 68, 26, .18), transparent 70%),
+  linear-gradient(160deg, #0f2336, #0a1724 58%, #0f1a2b); }
+.band-dark.field .section-lead { color: var(--dark-ink-2); }
+.band-dark .tile-kicker { color: #ffb68a; }
+.band-dark.field .chart-source, .band-dark.field .chart-source a { color: var(--dark-ink-2); }
+
+/* Bento grid */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.tile { grid-column: span 2; display: flex; flex-direction: column; gap: 8px; min-height: 200px; padding: 26px 26px 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); }
+.tile.lg { --glass-bezel: 22; --glass-refraction: 28; --lg-blur: 14px; border-color: transparent; }
+.tile > * { position: relative; z-index: 1; }
+.tile-wide { grid-column: span 4; }
+.tile-half { grid-column: span 3; }
+.tile-full { grid-column: 1 / -1; }
+.tile-tall { grid-row: span 2; }
+.tile h3 { font-size: 21px; letter-spacing: -.015em; }
+.tile p { color: var(--ink-2); font-size: 16px; }
+.tile .tile-kicker { color: var(--brand-ink); font-size: 13.5px; font-weight: 650; letter-spacing: .01em; }
+.band-dark .tile .tile-kicker { color: #ffb68a; }
+.tile .tile-big { margin-top: auto; color: var(--ink); font-size: clamp(24px, 2.7vw, 36px); font-weight: 650; letter-spacing: -.025em; line-height: 1.18; text-wrap: balance; }
+.tile-visual { margin-top: auto; padding-top: 18px; }
+.mini-apps { display: grid; gap: 10px; }
+.mini-app { display: grid; grid-template-columns: 18px auto 1fr; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); font-size: 14.5px; }
+.mini-app small { justify-self: end; color: var(--ink-3); font-size: 12.5px; }
+.mini-app-green .app-dots { background: #1f6b4a; }
+.mini-app-plum .app-dots { background: #5b2c63; }
+.mini-app:nth-child(2) { margin-left: 18px; }
+.mini-app:nth-child(3) { margin-left: 36px; }
+.avatar-stack { display: flex; align-items: center; }
+.avatar-stack .avatar { width: 42px; height: 42px; margin-right: -10px; border: 3px solid var(--panel); font-size: 13px; }
+.avatar-more { margin-left: 22px; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.decision-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.decision-row .chip { padding: 7px 12px; font-size: 13.5px; }
+@media (max-width: 960px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tile { grid-column: span 1; min-height: 0; }
+  .tile-wide, .tile-half, .tile-full { grid-column: 1 / -1; }
+  .tile-tall { grid-row: auto; }
+  .tile .tile-big { margin-top: 10px; }
+}
+@media (max-width: 560px) { .tile { grid-column: 1 / -1; padding: 22px 20px 24px; border-radius: 20px; } }
+
+/* Homepage numbers as glass bento tiles */
+#numbers .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#numbers .stat.lg, #numbers .nation-chart.lg { --glass-bezel: 20; --glass-refraction: 26; --lg-blur: 14px; border-color: transparent; }
+#numbers .stat > *, #numbers .nation-chart > * { position: relative; z-index: 1; }
+#numbers .stat-hero { grid-column: 1 / -1; justify-content: center; min-height: 190px; }
+#numbers .stat-hero .stat-value { font-size: clamp(54px, 6.5vw, 92px); letter-spacing: -.045em; }
+#numbers .stat-hero dt { font-size: 16px; }
+#numbers .stat .stat-value { color: var(--dark-ink); }
+#numbers .stat .stat-unit, #numbers .stat dt { color: var(--dark-ink-2); }
+#numbers .bars i, .band-dark .bars i { background: #ec7a3c; }
+@media (max-width: 720px) { #numbers .stat-row { grid-template-columns: 1fr 1fr; } #numbers .stat-row .stat:last-child { grid-column: 1 / -1; } }
+
+/* Glass stages behind hero cards */
+.glass-stage { position: relative; isolation: isolate; display: grid; place-items: center; padding: clamp(18px, 4vw, 46px); overflow: hidden; border-radius: 26px; box-shadow: var(--shadow);
+  background:
+    radial-gradient(60% 70% at 90% 5%, rgba(236, 122, 60, .7), transparent 60%),
+    radial-gradient(50% 60% at 5% 95%, rgba(72, 128, 182, .55), transparent 62%),
+    linear-gradient(155deg, #13304a, #0b1a28 60%, #1a2433); }
+.glass-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, rgba(255, 255, 255, .5) 0 1px, transparent 1.6px) 0 0 / 16px 16px; -webkit-mask-image: radial-gradient(55% 45% at 72% 28%, #000, transparent 75%); mask-image: radial-gradient(55% 45% at 72% 28%, #000, transparent 75%); opacity: .45; pointer-events: none; }
+.glass-stage > .app-window { width: 100%; max-width: 520px; background: color-mix(in srgb, var(--panel) 86%, transparent); border-color: rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 30px 60px rgba(5, 12, 20, .45), inset 0 1px 0 rgba(255, 255, 255, .6); }
+[data-theme="dark"] .glass-stage > .app-window { border-color: rgba(255, 255, 255, .14); box-shadow: 0 30px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .12); }
+.glass-stage > .app-window .app-top { background: color-mix(in srgb, var(--panel-2) 80%, transparent); }
+@media (max-width: 720px) { .glass-stage { padding: 14px; border-radius: 20px; } }
+
+/* Phones and tablets: the header floats as a glass pill once the page moves */
+@media (max-width: 960px) {
+  .site-header { height: 68px; }
+  .site-header .bar { min-height: 68px; border: 1px solid transparent; transition: min-height 420ms cubic-bezier(.2, .7, .2, 1), margin 420ms cubic-bezier(.2, .7, .2, 1), padding 420ms cubic-bezier(.2, .7, .2, 1), border-radius 420ms cubic-bezier(.2, .7, .2, 1), width 420ms cubic-bezier(.2, .7, .2, 1); }
+  .site-header.scrolled { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; box-shadow: none; }
+  .site-header.scrolled .bar { --glass-bezel: 18; --glass-refraction: 24; --lg-blur: 12px; width: calc(100% - 20px); min-height: 54px; margin-top: 7px; padding: 0 7px 0 16px; border-radius: 18px; background: color-mix(in srgb, var(--bg) 72%, transparent); }
+  .site-header.scrolled .bar > * { position: relative; z-index: 1; }
+  .site-header.scrolled::after { display: none; }
+}
+
+/* Phones: the bar at the bottom carries both routes */
+@media (max-width: 960px) {
+  .dock { gap: 8px; }
+  .dock .button { flex: 1 1 auto; white-space: nowrap; }
+  .dock .dock-member { flex: 0 0 auto; padding-inline: 16px; }
+}
+
+/* Safari and other browsers without the liquid lens: brighter, deeper glass with a sheen */
+:root { --lg-sheen: rgba(255, 255, 255, .8); }
+[data-theme="dark"] { --lg-sheen: rgba(255, 255, 255, .16); }
+.band-dark { --lg-sheen: rgba(255, 255, 255, .16); }
+html:not(.refract) .lg:not(.bar), html:not(.refract) .site-header.scrolled .bar.lg {
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) + 10px)) saturate(2) brightness(1.06);
+  backdrop-filter: blur(calc(var(--lg-blur) + 10px)) saturate(2) brightness(1.06);
+  box-shadow: var(--lg-inner), inset 0 14px 22px -18px var(--lg-sheen), inset 0 -10px 18px -16px var(--lg-sheen), var(--lg-shadow);
+}
+html:not(.refract) .lg:not(.bar)::after, html:not(.refract) .site-header.scrolled .bar.lg::after { opacity: .85; }
+@media (prefers-reduced-transparency: reduce) { html:not(.refract) .lg:not(.bar) { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.tile-full { min-height: 0; }
+.tile-tall.lg { background: radial-gradient(65% 75% at 100% 0%, rgba(236, 122, 60, .26), transparent 62%), radial-gradient(50% 60% at 0% 100%, rgba(72, 128, 182, .2), transparent 65%), var(--lg-fill); }
+.tile-tall.lg .tile-big { max-width: 22em; }
+:root:not([data-theme="dark"]) .glass-stage > .app-window { background: color-mix(in srgb, var(--panel) 93%, transparent); }
+.glass-stage :is(.lead-paper-note, .own-note, .own-lead, .lead-paper-bars b, .app-org) { color: var(--ink-2); }
+
+@media (max-width: 960px) { .site-header.scrolled .bar.lg { background: color-mix(in srgb, var(--bg) 76%, transparent); } }
+@media (max-width: 400px) { .dock .button { padding-inline: 14px; font-size: 15px; } .dock .arrow { display: none; } .dock .dock-member { padding-inline: 14px; } }
