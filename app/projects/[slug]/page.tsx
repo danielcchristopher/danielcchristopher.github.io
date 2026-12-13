@@ -1,3 +1,4 @@
+import { Decision } from "@/components/decision";
 import { CaseOpening, NextCase } from "@/components/case-opening";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -24,7 +25,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getOperationalProject(slug);
   return project
-    ? pageMetadata(project.name, project.summary, `/projects/${slug}/`)
+    ? pageMetadata(project.name, project.summary, `/projects/${slug}/`,slug==="route-and-margin"?{url:"/og-route.jpg",alt:"Route and Margin simulation"}:undefined)
     : {};
 }
 export default async function OperationalProjectPage({ params }: PageProps) {
@@ -75,14 +76,14 @@ export default async function OperationalProjectPage({ params }: PageProps) {
       </a>
       <SiteHeader />
       <main id="main-content" className="visual-project-page">
-        <CaseOpening
+        <CaseOpening edition={isRoute?"dispatch":"planner"}
           back={{ href: "/work/?interest=digital#projects", label: "Digital builds" }}
           category={isRoute ? "Independent dispatch prototype" : "Independent planning prototype"}
           title={project.name}
           brief={isRoute
-            ? "One vehicle fault. Four dispatch plans. A decision you can explore."
+            ? "A vehicle breaks down. When does hiring a carrier beat calling out a spare? Try both quotes on the illustrated route."
             : "Resequencing changes the visit order and keeps each technician’s assignments. Resharing moves visits between technicians."}
-          artwork={isRoute ? <RouteDemoVideo /> : <div id="planning-demo"><PlanningComparison /></div>}
+          artwork={isRoute ? <Decision /> : <div id="planning-demo"><PlanningComparison /></div>}
           action={isRoute && project.demo
             ? { href: project.demo, label: "Explore the live demo ↗", newTab: true }
             : { href: "#planning-demo", label: "Try the illustrative comparison ↑" }}
@@ -95,6 +96,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
             <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence ↓</a>
           </>}
         />
+        {isRoute && <div className="shell demo-reel"><RouteDemoVideo /></div>}
         <section
           className="visual-project-overview shell"
           id="project-overview"

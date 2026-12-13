@@ -1,3 +1,4 @@
+import {Repair} from "@/components/chapters";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -14,7 +15,7 @@ export default function NotFound() {
       <main id="main-content">
         <section className="shell portfolio-page-intro">
           <div>
-            <p className="portfolio-eyebrow">404</p>
+            <Repair/><p className="portfolio-eyebrow">404</p>
             <EditorialTitle text="Page not found." />
             <p>
               The address may have changed. Return to the projects or the
@@ -25,7 +26,7 @@ export default function NotFound() {
                 Portfolio home
               </NativeLink>
               <NativeLink className="portfolio-text-link" href="/work">
-                View projects
+                Browse and search projects
               </NativeLink>
             </div>
           </div>

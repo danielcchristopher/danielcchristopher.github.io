@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { ProjectVisual } from "@/components/project-visual";
+import { Audience } from "@/components/audience";
 import { CaseOpening, NextCase } from "@/components/case-opening";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
@@ -29,14 +29,14 @@ export default function MurmurationRedesignPage() {
       <SiteHeader />
       <main id="main-content" className="marketing-case">
         <span id="murmuration-new-tab" hidden>Opens in a new tab</span>
-        <CaseOpening
+        <CaseOpening edition="pier"
           back={{ href: "/work/?interest=digital#projects", label: "Digital builds" }}
-          category="Independent redesign concept · real company, not affiliated"
-          title={<>Murmuration, <em>reimagined.</em></>}
-          brief="A redesign concept for a UK banking software company, giving credit union staff and credit union members each a clear path from the first screen."
-          artwork={<ProjectVisual kind="murmuration" priority />}
-          action={{ href: "/murmuration/", label: "Open the live concept ↗", newTab: true, describedBy: "murmuration-new-tab" }}
-          contribution="I set the direction, wrote the brief and made the design and content decisions across eight pages, then checked every change."
+          category="Independent redesign · unaffiliated"
+          title={<>Murmuration</>}
+          brief="Compare the page for staff choosing software with the one for members looking for their credit union."
+          artwork={<Audience detailed />}
+          action={{ href: "/murmuration/", label: "Explore the website ↗", newTab: true, describedBy: "murmuration-new-tab" }}
+          contribution="I set the direction, wrote the brief and made the design and content decisions across eight pages, then checked each change made with Codex and Claude."
         />
 
         <section className="shell campaign-section" aria-labelledby="murmuration-video">
@@ -51,7 +51,7 @@ export default function MurmurationRedesignPage() {
               aria-describedby="murmuration-video-caption"
             />
             <figcaption id="murmuration-video-caption">
-              A 32 second walkthrough of the concept, from the first screen to Jamie’s journey and the demos. It has music only and no narration; every caption appears on screen. The live concept works best on a laptop or desktop.
+              A 32 second walkthrough of the website, from the first screen to Jamie’s journey and the demos. It has music only and no narration; every caption appears on screen. The live concept works best on a laptop or desktop.
             </figcaption>
           </figure>
         </section>
@@ -83,7 +83,7 @@ export default function MurmurationRedesignPage() {
           <p>I set the direction, wrote the brief, made the design and content decisions and checked every change. The code was written with AI coding assistants, Codex and Claude. Automated axe checks for WCAG 2.1 AA pass on all eight pages, though automated checks are not a full audit, and first load is about 170 KB on a laptop.</p>
           <p>
             <NativeLink className="portfolio-text-link" href="/murmuration/" target="_blank" rel="noopener noreferrer" aria-describedby="murmuration-new-tab">
-              Open the live concept <span aria-hidden="true">↗</span>
+              Explore the website <span aria-hidden="true">↗</span>
             </NativeLink>
           </p>
           <p className="campaign-note">An independent concept, not affiliated with or endorsed by Murmuration Solutions. Photo of a murmuration at Brighton’s West Pier by Hamish Duncan on Unsplash.</p>

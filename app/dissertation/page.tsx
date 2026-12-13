@@ -4,7 +4,7 @@ import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
 import { CaseOpening, NextCase } from "@/components/case-opening";
-import { ProjectVisual } from "@/components/project-visual";
+import { Instrument } from "@/components/instruments";
 
 export const metadata = pageMetadata(
   "MSc dissertation",
@@ -54,12 +54,12 @@ export default function DissertationPage() {
       <SiteHeader />
 
       <main id="main-content">
-        <CaseOpening
+        <CaseOpening edition="thesis"
           back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
           category="MSc dissertation · individual research"
           title={<>Personalisation <em>and loyalty.</em></>}
           brief="Where does trust fit in the relationship between personalisation and loyalty?"
-          artwork={<ProjectVisual kind="trust" priority />}
+          artwork={<Instrument kind={"thesis"}/>}
           action={{ href: "#research-results", label: "See the aggregate results ↓" }}
           contribution="I designed a survey and analysed 139 eligible responses from UK online shoppers. The pattern was consistent with an association through trust. The survey cannot establish cause and effect."
         />

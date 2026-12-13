@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useSyncExternalStore } from "react";
-type Theme = "auto" | "light" | "dark";
+type Theme = "gold" | "auto" | "light" | "dark";
 const next: Record<Theme, Theme> = {
-  auto: "light",
+  gold: "light",
+  auto: "gold",
   light: "dark",
   dark: "auto",
 };
@@ -10,9 +11,11 @@ let volatileTheme: Theme | null = null;
 function snapshot(): Theme {
   try {
     const value = localStorage.getItem("portfolio-theme");
-    return value === "dark" || value === "light" ? value : "auto";
+    return value === "dark" || value === "light" || value === "auto"
+      ? value
+      : "gold";
   } catch {
-    return volatileTheme ?? "auto";
+    return volatileTheme ?? "gold";
   }
 }
 function subscribe(callback: () => void) {
@@ -27,7 +30,7 @@ export function ThemeSwitch() {
   const theme = useSyncExternalStore(
     subscribe,
     snapshot,
-    () => "auto" as Theme,
+    () => "gold" as Theme,
   );
   useEffect(() => {
     if (theme === "auto") delete document.documentElement.dataset.theme;

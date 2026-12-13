@@ -15,10 +15,10 @@ const commuteAds = {
 export function GablePhoto({ decorative = false, eager = false }: { decorative?: boolean; eager?: boolean }) {
   return (
     <picture>
-      <source media="(max-width: 600px)" srcSet={publicPath("/campaigns/gable-commute-small.webp")} />
+      <source media="(max-width: 600px)" srcSet={publicPath("/editions/commute680.webp")} />
       <Image
-        src={publicPath("/campaigns/gable-commute.webp")}
-        alt={decorative ? "" : "A cyclist in a green jacket riding along a city street"}
+        src={publicPath("/editions/commute1440.webp")}
+        alt={decorative ? "" : "A cyclist in a chartreuse jacket riding past a brick warehouse"}
         width={1440}
         height={960}
         loading={eager ? "eager" : "lazy"}
@@ -46,8 +46,8 @@ export function BakeryArtwork() {
   return (
     <div className="campaign-art campaign-art--bakery">
       <Image
-        src={publicPath("/bakery/images/country-loaf-800.webp")}
-        alt="Floured sourdough loaf"
+        src={publicPath("/editions/loaf680.webp")}
+        alt="Country loaf in a checked paper bag"
         width={800}
         height={800}
         sizes="(max-width: 700px) 100vw, 50vw"

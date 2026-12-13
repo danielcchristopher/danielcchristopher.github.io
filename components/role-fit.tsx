@@ -7,9 +7,7 @@ const roles = [
   {
     id: 'performance',
     label: 'Performance & risk',
-    headline: 'I audit the data, test which factors really matter and report the result with its diagnostics.',
-    summary:
-      'A strong fit for performance, risk and financial services analysis that depends on reliable data, regression and clear KPI reporting.',
+    headline: 'How much variation in the loan data could our model explain?',
     strengths: ['Data auditing', 'Regression and diagnostics', 'KPI reporting'],
     evidence: [
       {
@@ -29,9 +27,7 @@ const roles = [
   {
     id: 'business',
     label: 'Business analysis',
-    headline: 'I structure business questions, test key tradeoffs and explain how the evidence supports a recommendation.',
-    summary:
-      'A strong fit for work that needs requirements thinking, data quality, scenario analysis and clear communication between evidence and action.',
+    headline: 'What happens to the plan when the margin changes?',
     strengths: ['Problem framing', 'Scenario modelling', 'Stakeholder ready recommendations'],
     evidence: [
       {
@@ -51,9 +47,7 @@ const roles = [
   {
     id: 'data',
     label: 'Data analytics',
-    headline: 'I assess data quality, select an appropriate method and communicate the limits as clearly as the result.',
-    summary:
-      'A strong fit for analytical work spanning data preparation, statistical investigation, model comparison and decision focused reporting.',
+    headline: 'How did three models compare on gym membership churn?',
     strengths: ['Data quality', 'Statistical analysis', 'Model validation'],
     evidence: [
       {
@@ -73,9 +67,7 @@ const roles = [
   {
     id: 'insight',
     label: 'Customer & CRM',
-    headline: 'I combine customer context with structured research and responsible interpretation.',
-    summary:
-      'A strong fit for customer questions that benefit from digital marketing context, survey design and evidence translated into practical recommendations.',
+    headline: 'What links personalisation, trust and loyalty?',
     strengths: ['Customer research', 'Survey design', 'Insight communication'],
     evidence: [
       {
@@ -95,9 +87,7 @@ const roles = [
   {
     id: 'marketing',
     label: 'Digital marketing',
-    headline: 'I connect audience research with content ideas, campaign planning and measurement.',
-    summary:
-      'Relevant to junior digital marketing, content and customer insight roles, supported by degree work and independent digital projects.',
+    headline: 'How could a game of Jenga explain Mailchimp?',
     strengths: ['Audience research', 'Content strategy', 'Campaign planning'],
     evidence: [
       {
@@ -117,9 +107,7 @@ const roles = [
   {
     id: 'technology',
     label: 'Digital & AI',
-    headline: 'I evaluate how data, automation and digital change can support a business decision responsibly.',
-    summary:
-      'Relevant to entry level digital transformation, technology consulting and AI adjacent roles where model literacy, governance and business translation matter.',
+    headline: 'When is a prediction useful enough to act on?',
     strengths: ['Technology evaluation', 'Model literacy', 'Responsible adoption'],
     evidence: [
       {
@@ -145,12 +133,11 @@ export function RoleFit() {
   return (
     <section className="role-fit" id="role-fit" aria-labelledby="role-fit-title">
       <div className="shell role-fit-heading" data-reveal>
-        <p className="overline">Role fit · evidence linked</p>
-        <h2 id="role-fit-title">I can apply this evidence across six entry level role directions.</h2>
+        <h2 id="role-fit-title">Projects by role</h2>
       </div>
 
       <div className="shell role-fit-shell" data-reveal>
-        <div className="role-fit-tabs" role="group" aria-label="Choose a role lens">
+        <div className="role-fit-tabs" role="group" aria-label="Choose a role">
           {roles.map((role, index) => (
             <button
               type="button"
@@ -178,7 +165,6 @@ export function RoleFit() {
           <div className="role-fit-intro">
             <span>{active.label}</span>
             <h3>{active.headline}</h3>
-            <p>{active.summary}</p>
           </div>
 
           <div className="role-strengths" aria-label="Relevant strengths">
@@ -188,7 +174,7 @@ export function RoleFit() {
           </div>
 
           <div className="role-evidence">
-            <p>Linked evidence</p>
+            <p>Related projects</p>
             {active.evidence.map((item) => (
               <NativeLink href={item.href} key={`${active.id}-${item.name}`}>
                 <div><strong>{item.name}</strong><span>{item.detail}</span></div>
@@ -197,9 +183,6 @@ export function RoleFit() {
             ))}
           </div>
 
-          <p className="role-fit-note">
-            Ownership is stated per case. Team evidence is never presented as sole output.
-          </p>
         </article>
       </div>
     </section>

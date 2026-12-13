@@ -14,8 +14,8 @@ import { cases, getCase } from "@/lib/cases";
 import { projectSummaries } from "@/lib/project-summaries";
 import { casePath } from "@/lib/case-links";
 import { pageMetadata } from "@/lib/page-metadata";
-import { ProjectVisual } from "@/components/project-visual";
-import type { ProjectVisualKind } from "@/lib/portfolio-projects";
+import { Instrument } from "@/components/instruments";
+
 
 const caseStories: Record<string, string[]> = {
   "loan-affordability": [
@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   if (!project) notFound();
   const position = cases.findIndex((item) => item.slug === slug);
   const nextProject = cases[(position + 1) % cases.length];
-  const visual: Record<string, ProjectVisualKind> = {
+  const visual: Record<string,Parameters<typeof Instrument>[0]["kind"]> = {
     "loan-affordability": "loans",
     "customer-intelligence": "trust",
     "predictive-analytics": "churn",
@@ -99,12 +99,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
       </a>
       <SiteHeader />
       <main id="main-content" className="study-page">
-        <CaseOpening
+        <CaseOpening edition={visual[slug]}
           back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
           category={project.label}
           title={project.name}
           brief={summary.headline}
-          artwork={<ProjectVisual kind={visual[slug]} priority />}
+          artwork={<Instrument kind={visual[slug]}/>}
           action={{ href: "#evidence", label: "Results and evidence ↓" }}
           contribution={<>
             <p className="study-result">{summary.result}</p>

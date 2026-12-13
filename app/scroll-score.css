@@ -1,0 +1,392 @@
+.mast
+  .capsule:not(:has([aria-current], :is(a, button):hover, :focus-visible))
+  .liquid {
+  visibility: hidden;
+}
+.mast .utilities .talk[aria-current] {
+  color: #ffe3aa;
+  box-shadow: inset 0 0 0 1px #f6d69399;
+}
+.scene.spiegelruh {
+  aspect-ratio: 16/9;
+}
+.scene.spiegelruh picture {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.scene-lines {
+  display: none;
+}
+.campaign-line button,
+.post-language button,
+.months button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 650;
+}
+.campaign-line button {
+  color: var(--tone);
+  font-size: 14px;
+}
+.campaign-line button span {
+  margin-left: 0.45em;
+}
+.campaign-line blockquote span {
+  display: block;
+}
+.months {
+  margin-top: 16px;
+  border-top: 1px solid #172f2954;
+  font-size: 14px;
+}
+.month-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.months button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+}
+.month-bars {
+  position: relative;
+  height: 55px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #456651;
+  margin-bottom: 5px;
+}
+.month-bars i {
+  display: block;
+  flex: 1;
+  margin-inline: 0.45%;
+  background: #68816f;
+  border-radius: 2px 2px 0 0;
+}
+.month-bars i[data-selected="true"] {
+  background: #0a3926;
+  outline: 2px solid #0a3926;
+  outline-offset: 1px;
+}
+.month-bars input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.month-bars:has(:focus-visible) {
+  outline: 3px solid #0a3926;
+  outline-offset: 4px;
+}
+@media (forced-colors: active) {
+  .month-bars input {
+    opacity: 1;
+  }
+  .month-bars i {
+    visibility: hidden;
+  }
+}
+@media (max-width: 550px) {
+  .months {
+    font-size: 12px;
+  }
+  .data-pane .olist-artwork {
+    padding: 6px;
+  }
+  .data-pane .olist-artwork-note {
+    min-height: 3em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening .family span {
+    transform: translateY(calc(var(--wave, 0) * -0.54em))
+      rotate(calc(var(--wave, 0) * 7deg));
+  }
+  .opening .lettering {
+    translate: calc(var(--exit, 0) * -12vw) calc(var(--exit, 0) * -8vh);
+  }
+  .scene-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: -1;
+    mask-image:
+      radial-gradient(
+        ellipse 41% 37% at var(--reading, 21%) 54%,
+        transparent 32%,
+        #0001 67%,
+        black
+      ),
+      linear-gradient(transparent, #000 15% 88%, transparent);
+    mask-composite: intersect;
+  }
+  .films .feature:nth-of-type(even) {
+    --side: -1;
+    --reading: 79%;
+  }
+  .films .feature > :is(figure, .decision, .data-pane) {
+    animation: none;
+    transform: perspective(1100px)
+      translate3d(
+        calc(var(--entry, 0) * var(--side, 1) * 17vw),
+        0,
+        calc(var(--entry, 0) * -250px)
+      )
+      rotateY(calc(var(--entry, 0) * var(--side, 1) * -25deg))
+      rotateZ(calc(var(--entry, 0) * var(--side, 1) * 7deg));
+  }
+  .films .feature > .story {
+    transform: translateX(calc(var(--title-in, 0) * var(--side, 1) * -6vw));
+  }
+  .films .feature > :focus-within {
+    transform: none;
+  }
+  .reel-index a {
+    position: relative;
+  }
+  .reel-index a[aria-current]:after {
+    content: "";
+    position: absolute;
+    inset: auto 17px 3px;
+    height: 2px;
+    border-radius: 3px;
+    transform-origin: left;
+    scale: var(--passed, 0) 1;
+    background: #ffda8a;
+  }
+  .journey li:not(:focus-within) {
+    translate: calc(var(--rise-in, 0) * 6vw) 0;
+  }
+  .journey,
+  .index {
+    overflow: clip;
+  }
+  .archive-glimpse img {
+    transform: perspective(550px) rotateY(calc(var(--rise-in, 0) * 68deg))
+      translateX(calc(var(--rise-in, 0) * -75%));
+  }
+  .index > a:not(:focus-visible) strong,
+  .end .send:not(:focus-within) {
+    translate: 0 calc(var(--rise-in, 0) * 1.1em);
+  }
+  .campaign-line blockquote span {
+    animation: line-in 0.48s var(--ease-out);
+  }
+  @keyframes line-in {
+    from {
+      opacity: 0.3;
+      translate: 0 0.45em;
+      filter: blur(3px);
+    }
+  }
+  @media (max-width: 920px) {
+    .scene-lines {
+      mask-image: linear-gradient(
+        transparent,
+        #000 10%,
+        #0001 20% 44%,
+        #000 62% 92%,
+        transparent
+      );
+    }
+    .films .feature > :is(figure, .decision, .data-pane) {
+      transform: perspective(900px) rotateX(calc(var(--entry, 0) * 31deg))
+        scale(calc(1 - var(--entry, 0) * 0.22))
+        rotate(calc(var(--entry, 0) * var(--side, 1) * 6deg));
+    }
+    .films .feature > :focus-within {
+      transform: none;
+    }
+  }
+}
+
+.write-me .portfolio-inline-actions {
+  align-items: start;
+}
+.write-me .copy-email {
+  min-width: 0;
+  gap: 9px;
+  margin-top: 0;
+  font-weight: 600;
+  background: transparent;
+  color: var(--label);
+  border-color: var(--separator);
+}
+.write-me .copy-email:hover {
+  border-color: var(--link);
+}
+.write-me {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 6vw;
+  padding-block: clamp(48px, 7vw, 118px);
+  align-items: center;
+}
+.write-me .contact-email-card {
+  border: 0;
+  padding: 0;
+}
+.write-me .portfolio-title {
+  font-size: clamp(54px, 7.5vw, 126px);
+  margin-bottom: 32px;
+}
+.write-me .portfolio-title em {
+  font:
+    italic 1.1em/0.94 InkTitles,
+    Georgia,
+    serif;
+  color: var(--link);
+  display: block;
+}
+.write-me .contact-email-address {
+  font-size: clamp(20px, 2.15vw, 35px);
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  color: var(--label);
+  text-decoration-color: var(--link);
+}
+.write-me .contact-email-card > p:last-child {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 22px 0 0;
+}
+.post {
+  min-width: 0;
+  perspective: 1100px;
+}
+.post-paper {
+  position: relative;
+  margin-inline: auto;
+  max-width: 580px;
+  padding: 8% 8% 5%;
+  background: linear-gradient(130deg, #fff9e9, #efe3c9);
+  color: #271e15;
+  box-shadow:
+    0 30px 52px #0003,
+    inset 0 0 0 1px #dfceb2;
+  border-radius: 3px;
+  transform: rotate(4deg);
+}
+.post-paper strong {
+  font:
+    italic clamp(50px, 5vw, 80px)/1.14 InkTitles,
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.post-paper p {
+  font:
+    500 clamp(16px, 1.4vw, 22px)/1.54 var(--font-brand),
+    sans-serif;
+  letter-spacing: -0.025em;
+  min-height: 6.16em;
+  margin: 7% 0 3%;
+  max-width: 36ch;
+}
+.post-paper .lettering {
+  position: static;
+  width: 32%;
+  color: #674420;
+  transform: rotate(-6deg);
+}
+.postmark {
+  position: absolute;
+  width: 35%;
+  top: 4%;
+  right: 3%;
+  color: #916534;
+}
+.post-language {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 30px;
+  font-size: 15px;
+  color: var(--secondary-label);
+}
+.post-language button[aria-pressed="true"] {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.portfolio-contact .contact-secondary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+  margin-bottom: 42px;
+}
+@media (max-width: 850px) {
+  .write-me {
+    grid-template-columns: 100%;
+    gap: 54px;
+    padding-block: 36px 52px;
+  }
+  .write-me .portfolio-title {
+    font-size: clamp(48px, 12vw, 92px);
+    margin-bottom: 22px;
+  }
+  .write-me .portfolio-title em {
+    display: inline;
+  }
+  .write-me .portfolio-inline-actions {
+    gap: 10px;
+  }
+  .write-me .portfolio-inline-actions :is(.copy-email, .portfolio-button) {
+    padding-inline: clamp(8px, 3vw, 14px);
+    font-size: 14px;
+  }
+  .post {
+    margin-inline: 3%;
+  }
+  .portfolio-contact .contact-secondary {
+    grid-template-columns: 100%;
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .post-paper {
+    transition: transform 0.5s var(--ease-out);
+    transform: rotate(4deg) rotateY(var(--roll, 0deg)) rotateX(var(--tip, 0deg));
+    animation: post-in 0.74s var(--ease-out);
+  }
+  .postmark {
+    animation: post-stamp 0.42s 0.42s both var(--ease-out);
+  }
+  @keyframes post-in {
+    from {
+      transform: translateY(22px) rotate(-5deg) rotateY(38deg);
+      opacity: 0.1;
+    }
+  }
+  @keyframes post-stamp {
+    from {
+      transform: scale(1.4) rotate(10deg);
+      opacity: 0;
+    }
+  }
+}
+
+body:has(.simple-nav) :is(.post-language, .months, .campaign-line button) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-paper .lettering path {
+    animation: none;
+  }
+}

@@ -1,3 +1,5 @@
+import Image from "next/image";
+import {publicPath} from "@/lib/paths";
 import { EditorialTitle } from "@/components/editorial-title";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageFooter } from "@/components/page-footer";
@@ -33,7 +35,7 @@ const scope: Record<string, string> = {
   nandos:
     "Academic exercise. The retained record does not establish sole ownership of every activity or representative customer results.",
   mailchimp:
-    "Team campaign concept. Proposed targets are not achieved results; no live automation or A/B test is claimed.",
+    "The team proposed targets and a test plan. No campaign was run.",
   "peaky-blinders":
     "Four person coursework proposal. No BBC commission, campaign launch or audience growth is claimed.",
 };
@@ -61,13 +63,13 @@ export default function BcuPage() {
             coursework proposals, with contributions and limits identified.
           </p>
           <nav
-            className="marketing-jump-links"
+            className="marketing-jump-links print-index"
             aria-label="Jump to a marketing project"
           >
-            <a href="#flock-together">Flock Together</a>
-            <a href="#nandos">Nando’s</a>
-            <a href="#mailchimp">Mailchimp</a>
-            <a href="#peaky-blinders">Peaky Blinders</a>
+            <a href="#flock-together"><Image src={publicPath("/editions/nature.svg")} alt="" width={48} height={60}/><span aria-hidden="true">01 / </span>Flock Together</a>
+            <a href="#nandos"><Image src={publicPath("/editions/research.svg")} alt="" width={48} height={60}/><span aria-hidden="true">02 / </span>Nando’s</a>
+            <a href="#mailchimp"><Image src={publicPath("/covers/mailchimp.webp")} alt="" width={48} height={60}/><span aria-hidden="true">03 / </span>Mailchimp</a>
+            <a href="#peaky-blinders"><Image src={publicPath("/editions/peaky.svg")} alt="" width={48} height={60}/><span aria-hidden="true">04 / </span>Peaky Blinders</a>
           </nav>
         </section>
         <section className="shell marketing-projects">
@@ -90,13 +92,6 @@ export default function BcuPage() {
                 <ProjectVisual kind={visual[project.id]} />
               </div>
               <p className="marketing-scope">{scope[project.id]}</p>
-              {project.id === "peaky-blinders" && (
-                <p className="campaign-note">
-                  <a className="portfolio-text-link" href="https://commons.wikimedia.org/wiki/File:Birmingham_city_centre_canal_during_rainstorm.jpg">Birmingham City Centre Canal During Rainstorm by Chris McKenna</a>
-                  {" · cropped · "}
-                  <a className="portfolio-text-link" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-                </p>
-              )}
               <details className="portfolio-disclosure">
                 <summary>
                   <span>
@@ -165,6 +160,7 @@ export default function BcuPage() {
             Explore all projects ↗
           </NativeLink>
         </section>
+        <details className="shell credits"><summary>Image credits</summary><p>I used a generated image of wooden blocks for the Mailchimp campaign. The birds, canal and plates are portfolio illustrations.</p></details>
       </main>
       <PageFooter />
     </>

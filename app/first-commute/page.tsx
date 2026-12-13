@@ -1,4 +1,4 @@
-import { FirstCommuteArtwork } from "@/components/campaign-creative";
+import { FirstCommuteArtwork,GablePhoto } from "@/components/campaign-creative";
 import { CaseOpening, NextCase } from "@/components/case-opening";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
@@ -19,13 +19,17 @@ export default function FirstCommutePage() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader />
       <main id="main-content" className="marketing-case">
-        <CaseOpening
+        <CaseOpening edition="cycle"
           back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
-          category="Independent campaign concept · fictional Manchester cycling studio"
-          title={<>First <em>Commute.</em></>}
+          category="Campaign for a fictional Manchester cycling studio"
+          title={<>First <em>Commute</em></>}
           brief="A campaign to help Manchester apprentices plan their first ride to work."
-          artwork={
-            <section id="social-ads" className="commute-case-creative" aria-labelledby="first-commute-social">
+          artwork={<figure className="rider"><GablePhoto eager/><svg viewBox="0 0 400 80" aria-hidden="true">{[0,1,2].map(i=><path key={i} style={{animationDelay:i*130+"ms"}} d={`M${30+i*46} 6l35 34 -35 34h25l35-34L${55+i*46} 6Z`}/>)}</svg></figure>}
+          action={{ href: `${demoPath}#workshop-sessions`, label: "Try the sample booking" }}
+          contribution="I chose the audience, wrote two ads and an email, built the mobile booking journey and set out how I’d measure booking starts."
+        />
+
+<div className="shell"><section id="social-ads" className="commute-case-creative" aria-labelledby="first-commute-social">
               <h2 id="first-commute-social">Two ads, one workshop</h2>
               <div className="commute-ad-pair">
                 {socialAds.map((ad) => (
@@ -37,15 +41,8 @@ export default function FirstCommutePage() {
                   </figure>
                 ))}
               </div>
-              <p className="evidence-caption">
-                Campaign creative · <a href="https://www.pexels.com/photo/urban-cyclist-riding-on-city-street-29253481/">street photo by Matheus Bertelli</a>
-              </p>
-            </section>
-          }
-          action={{ href: `${demoPath}#workshop-sessions`, label: "Try the sample booking" }}
-          contribution="I chose the audience, wrote two ads and an email, built the mobile booking journey and set out how I’d measure booking starts."
-        />
 
+            </section></div>
         <section className="shell campaign-section" aria-labelledby="first-commute-approach">
           <h2 id="first-commute-approach">Why these two ads?</h2>
           <p>The Story asks people to picture their first ride. The feed ad picks out three everyday details they can bring to the workshop.</p>
@@ -106,6 +103,7 @@ export default function FirstCommutePage() {
             <dd>Compare outbound clicks with mobile landing sessions and check the slot picker loads. If sessions arrive and starts stay low, randomly split comparable visitors between the existing page and one with a reassurance line beside the button: “You can come without your bike. Bring a route idea or just a question.” Keep the creative, placement, slots and button fixed. Compare starts per landing session and check confirmed bookings per start.</dd>
           </dl>
         </section>
+        <details className="shell credits"><summary>Image credits</summary><p>The cycling scene was generated for this fictional studio.</p></details>
         <NextCase href="/spiegelruh" title="Spiegelruh" />
       </main>
       <PageFooter />

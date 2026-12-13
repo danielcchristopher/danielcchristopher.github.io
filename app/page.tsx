@@ -1,117 +1,263 @@
+import { ScrollScore, CampaignLine } from "@/components/scroll-score";
+import { Reel } from "@/components/showreel";
+import { Kinetic, PrintWheel } from "@/components/kinetic";
+import { Audience } from "@/components/audience";
 import Image from "next/image";
-import { NativeLink } from "@/components/native-link";
-import { ProjectVisual } from "@/components/project-visual";
-import { portfolioProjects } from "@/lib/portfolio-projects";
+import { NativeLink as Link } from "@/components/native-link";
 import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
+import { Flow, Lettering } from "@/components/flow";
+import { Arrow } from "@/components/mark";
+import { Decision } from "@/components/decision";
+import { highlights } from "@/lib/portfolio-projects";
 import { publicPath } from "@/lib/paths";
-import "./plain-home.css";
+import { OlistDeliveryArtwork } from "@/components/olist-delivery-artwork";
 
-const featured = portfolioProjects.filter(({ id }) =>
-  ["murmuration", "spiegelruh", "olist"].includes(id),
-);
-const further = [
-  { title: "First Commute", href: "/first-commute", category: "Marketing" },
-  { title: "Cotton & Crumb", href: "/cotton-and-crumb", category: "Marketing" },
-  { title: "Personalisation, trust & loyalty", href: "/dissertation", category: "Analytics" },
-  { title: "Gym membership churn", href: "/churn", category: "Analytics" },
-  { title: "Merchant database", href: "/sql", category: "Analytics" },
-  { title: "Loan affordability", href: "/credit-risk", category: "Analytics" },
-];
-
+const archiveImages: Record<string, string> = {
+  bakery: "/editions/loaf680.webp",
+  "first-commute": "/editions/commute680.webp",
+  trust: "/editions/research.svg",
+  planner: "/prints/planner.webp",
+};
+const features = {
+  murmuration: {
+    title: "Murmuration",
+    type: "Website design",
+    text: "Staff are choosing banking software. Members just want to find their credit union. For this independent redesign, I built two ways in. Switch between them to see what changes.",
+    demo: "Explore website",
+  },
+  route: {
+    title: "Route & Margin",
+    type: "Interactive prototype",
+    text: "A vehicle breaks down with 26 orders still to deliver. I built a simulation to compare four responses. Try a lower carrier quote and see when it pays to hire help.",
+    demo: "Try the full demo",
+  },
+  spiegelruh: {
+    title: "Spiegelruh",
+    type: "Campaign in German",
+    text: "I wrote a launch campaign for a fictional folding mirror brand in my first language. I then used a sample report to choose which creator to brief again.",
+    demo: "Try the light levels",
+  },
+  olist: {
+    title: "Olist, revisited",
+    type: "Data analysis",
+    text: "In my Python reconstruction, 21.4% of eligible deliveries for orders placed in March 2018 arrived late. The overall rate was 8.1%. Slide through the months to find the next biggest spike.",
+    demo: "Explore the data",
+  },
+} as const;
 export default function Home() {
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <SiteHeader />
-      <main id="main-content" className="portfolio-home">
-        <section className="shell home-intro" aria-labelledby="plain-intro-title">
-          <div className="home-intro-copy">
-            <h1 id="plain-intro-title">Digital marketing, <em>backed by analytics.</em></h1>
-            <div className="home-intro-details">
-              <p className="home-location">Manchester, UK · Native German speaker</p>
-              <p className="home-credentials">BA (Hons) Digital Marketing · MSc Business Analytics (Merit)</p>
+      <ScrollScore />
+      <main id="main-content" className="motion">
+        <section className="opening" aria-labelledby="plain-intro-title">
+          <Flow />
+          <h1 id="plain-intro-title" aria-label="Daniel Christopher">
+            <span className="visually-hidden">Daniel </span>
+            <Lettering />
+            <span className="family">
+              {Array.from("Christopher").map((c, i) => (
+                <span key={i} style={{ animationDelay: 160 + i * 44 + "ms" }}>
+                  {c}
+                </span>
+              ))}
+            </span>
+          </h1>
+          <div className="intro">
+            <p>
+              I grew up in Germany. Now in Manchester, I write campaigns in
+              English and German, build digital tools and study how people make
+              decisions.
+            </p>
+            <div className="hero-actions">
+              <Reel />
+              <a href="#work">
+                Selected work <Arrow turn={135} size={24} />
+              </a>
             </div>
-            <nav className="portfolio-inline-actions" aria-label="Recruiter paths">
-              <NativeLink className="portfolio-button" href="/work/?interest=marketing#projects">Marketing</NativeLink>
-              <NativeLink className="portfolio-text-link" href="/work/?interest=research#projects">Analytics ↗</NativeLink>
-              <NativeLink className="portfolio-text-link" href="/cv">View CV ↗</NativeLink>
+          </div>
+        </section>
+        <section
+          id="work"
+          className="showcase"
+          aria-labelledby="selected-work-title"
+        >
+          <div className="folio-cut">
+            <Kinetic />
+            <div className="shell chapter-title">
+              <h2 id="selected-work-title">
+                Selected <em>work</em>
+              </h2>
+              <Link href="/work">
+                All projects <Arrow />
+              </Link>
+            </div>
+          </div>
+          <div className="films">
+            <nav className="reel-index" aria-label="Selected projects">
+              {highlights.slice(0, 4).map((p, i) => (
+                <a href={"#scene-" + p.id} key={p.id} data-cue="filter">
+                  <span>0{i + 1}</span>
+                  {features[p.id as keyof typeof features].title}
+                </a>
+              ))}
             </nav>
-          </div>
-          <picture className="home-portrait editorial-portrait">
-            <source media="(max-width: 600px)" srcSet={publicPath("/daniel-portrait-small.webp")} />
-            <Image
-              src={publicPath("/daniel-portrait.webp")}
-              alt="Daniel Christopher on a staircase"
-              width={1000}
-              height={1500}
-              loading="eager"
-            />
-          </picture>
-        </section>
+            {highlights.slice(0, 4).map((project, i) => {
+              const { title, type, text, demo } =
+                features[project.id as keyof typeof features];
+              return (
+                <article
+                  key={project.id}
+                  id={"scene-" + project.id}
+                  className={"feature project-" + project.id}
+                >
+                  <canvas className="scene-lines" aria-hidden="true" />
+                  <div className="story">
+                    <div className="eyeline">
+                      <span>0{i + 1}</span> {type}
+                    </div>
+                    <h3>
+                      <Link href={project.href}>{title}</Link>
+                    </h3>
+                    {project.id === "spiegelruh" && <CampaignLine />}
+                    <p>{text}</p>
 
-        <section className="shell home-selected" aria-labelledby="selected-work-title">
-          <div className="home-section-heading">
-            <h2 id="selected-work-title">Selected work</h2>
-            <NativeLink href="/work" className="portfolio-text-link">All projects ↗</NativeLink>
-          </div>
-          <noscript><style>{".artwork-options{display:none}"}</style></noscript>
-          <span id="home-new-tab" hidden>Opens in a new tab</span>
-          <div className="home-work-grid">
-            {featured.map((project) => (
-              <article className="home-feature" key={project.id} data-feature={project.id}>
-                <div className="home-feature-copy">
-                  <p className="portfolio-eyebrow">
-                    {project.id === "olist" ? "Analytics" : project.id === "murmuration" ? "Website concept" : "Marketing"}
-                  </p>
-                  <h3><NativeLink href={project.href}>{project.title}<span aria-hidden="true"> ↗</span></NativeLink></h3>
-                  <p>{project.summary}</p>
-                  <small>{project.basis}</small>
-                  {project.id === "murmuration" && (
-                    <NativeLink
-                      className="portfolio-text-link home-feature-action"
-                      href="/murmuration/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-describedby="home-new-tab"
-                    >
-                      Open the live concept <span aria-hidden="true">↗</span>
-                    </NativeLink>
+                    <div className="links">
+                      <Link href={project.href}>
+                        Read the case <Arrow size={17} />
+                      </Link>
+                      <Link href={project.demo!}>
+                        {demo} <Arrow size={17} />
+                      </Link>
+                    </div>
+                  </div>
+                  {project.id === "murmuration" ? (
+                    <Audience />
+                  ) : project.id === "route" ? (
+                    <Decision />
+                  ) : project.id === "olist" ? (
+                    <div className="data-pane">
+                      <OlistDeliveryArtwork interactive explore />
+                    </div>
+                  ) : (
+                    <figure>
+                      <Link
+                        href={project.href}
+                        className={"scene " + project.id}
+                      >
+                        <picture>
+                          <source
+                            media="(max-width: 650px)"
+                            srcSet={publicPath("/covers/spiegelruh760.webp")}
+                          />
+                          <Image
+                            width={1200}
+                            height={675}
+                            src={publicPath(
+                              "/covers/" + project.visual + ".webp",
+                            )}
+                            alt="Concept artwork of the Spiegelruh mirror with a glowing rim"
+                          />
+                        </picture>
+                      </Link>
+                    </figure>
                   )}
-                  {project.id === "spiegelruh" && (
-                    <NativeLink className="portfolio-text-link home-feature-action" href="/spiegelruh/#spiegelruh-hero">
-                      Try the light levels <span aria-hidden="true">↗</span>
-                    </NativeLink>
-                  )}
-                </div>
-                <ProjectVisual kind={project.visual} compact interactive={project.id === "olist"} />
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </section>
-
-        <section className="shell home-further" aria-labelledby="further-work-title">
-          <div className="home-section-heading">
-            <h2 id="further-work-title">Further work</h2>
-          </div>
-          <ul>
-            {further.map(({ title, href, category }) => (
-              <li key={href}>
-                <NativeLink href={href}>
-                  <span>{title}</span>
-                  <small>{category}</small>
-                  <span className="home-index-arrow" aria-hidden="true">↗</span>
-                </NativeLink>
+        <PrintWheel />
+        <section className="journey" id="experience">
+          <div className="shell">
+            <div>
+              <div className="eyeline">About me</div>
+              <h2>
+                From Germany
+                <br />
+                to Manchester
+              </h2>
+              <p>
+                I moved to Manchester from Germany in Year 8. I studied digital
+                marketing in Birmingham and business analytics in Manchester.
+                For my dissertation, I analysed 139 survey responses from UK
+                shoppers about personalisation and trust.
+              </p>
+              <div className="links">
+                <Link href="/profile">
+                  My background <Arrow />
+                </Link>
+                <Link href="/cv">
+                  View CV <Arrow />
+                </Link>
+              </div>
+            </div>
+            <ol>
+              <li>
+                <small>2022 to 2024 · Birmingham City University</small>
+                <h3>BA (Hons) Digital Marketing</h3>
+                <Link href="/bcu">
+                  2:1 · See the campaigns <Arrow size={15} />
+                </Link>
               </li>
-            ))}
-            <li id="toolkit-title">
-              <NativeLink href="/profile#toolkit">
-                <span>Tools I’ve used</span>
-                <small>About</small>
-                <span className="home-index-arrow" aria-hidden="true">↗</span>
-              </NativeLink>
-            </li>
-          </ul>
+              <li>
+                <small>2025 to 2026 · Manchester Metropolitan University</small>
+                <h3>MSc Business Analytics</h3>
+                <Link href="/dissertation">
+                  Merit · Read the dissertation <Arrow size={15} />
+                </Link>
+              </li>
+              <li>
+                <small>Joined October 2025 · Constant Security Services</small>
+                <h3>Security Officer</h3>
+                <p>
+                  Shift work, incident recording and handovers in Manchester.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section className="shell index" aria-labelledby="further-work-title">
+          <div className="chapter-title">
+            <h2 id="further-work-title">Elsewhere in the archive</h2>
+            <Link href="/work">
+              All projects <Arrow />
+            </Link>
+          </div>
+          {highlights.slice(4).map((p) => (
+            <Link
+              key={p.id}
+              href={p.href}
+              className="archive-glimpse"
+              data-cue="paper"
+            >
+              {archiveImages[p.id] && (
+                <Image
+                  width={172}
+                  height={108}
+                  alt=""
+                  loading="lazy"
+                  src={publicPath(archiveImages[p.id])}
+                />
+              )}
+              <strong>{p.title}</strong>
+              <span>
+                {p.category === "Research and analysis"
+                  ? "Research"
+                  : p.category}
+              </span>
+              <Arrow />
+            </Link>
+          ))}
+          <Link id="toolkit-title" href="/profile#toolkit">
+            <strong>Tools I’ve used</strong>
+            <span>Skills and training</span>
+            <Arrow />
+          </Link>
         </section>
       </main>
       <PageFooter />

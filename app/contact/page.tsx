@@ -1,3 +1,4 @@
+import { ContactNote } from "@/components/contact-note";
 import { EditorialTitle } from "@/components/editorial-title";
 import { pageMetadata } from "@/lib/page-metadata";
 import { CopyEmail } from "@/components/copy-email";
@@ -17,17 +18,10 @@ export default function ContactPage() {
       </a>
       <SiteHeader />
       <main id="main-content" className="portfolio-contact">
-        <section className="shell portfolio-page-intro">
-          <p className="portfolio-eyebrow">Contact</p>
-          <EditorialTitle text="Get in touch." />
-          <p>
-            I’m based in Manchester and open to digital marketing and analytics
-            opportunities. I’m a native German speaker.
-          </p>
-        </section>
-        <section className="shell contact-options">
+        <section className="shell write-me">
           <div className="contact-email-card">
-            <h2>Email</h2>
+            <p className="portfolio-eyebrow">Contact</p>
+            <EditorialTitle text="Get in touch." />
             <a
               href="mailto:dccchidera@gmail.com"
               className="contact-email-address"
@@ -44,40 +38,44 @@ export default function ContactPage() {
               <CopyEmail />
             </div>
             <p>
-              Manchester, UK · Available immediately
+              Manchester, UK
               <br />
               Open to remote or hybrid work · Full UK right to work
             </p>
           </div>
-          <div className="contact-secondary">
-            <a
-              href="https://www.linkedin.com/in/daniel-christopher-3a42a0254"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="portfolio-eyebrow">LinkedIn</span>
-              <strong>
-                Daniel Christopher <span aria-hidden="true">↗</span>
-              </strong>
-            </a>
-            <a
-              href="https://github.com/danielcchristopher"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="portfolio-eyebrow">GitHub</span>
-              <strong>
-                danielcchristopher <span aria-hidden="true">↗</span>
-              </strong>
-            </a>
-            <NativeLink href="/cv">
-              <span className="portfolio-eyebrow">CV</span>
-              <strong>
-                View CV <span aria-hidden="true">↗</span>
-              </strong>
-            </NativeLink>
-          </div>
+          <ContactNote />
         </section>
+        <nav
+          aria-label="Professional links"
+          className="shell contact-secondary"
+        >
+          <a
+            href="https://www.linkedin.com/in/daniel-christopher-3a42a0254"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="portfolio-eyebrow">LinkedIn</span>
+            <strong>
+              Daniel Christopher <span aria-hidden="true">↗</span>
+            </strong>
+          </a>
+          <a
+            href="https://github.com/danielcchristopher"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="portfolio-eyebrow">GitHub</span>
+            <strong>
+              danielcchristopher <span aria-hidden="true">↗</span>
+            </strong>
+          </a>
+          <NativeLink href="/cv">
+            <span className="portfolio-eyebrow">CV</span>
+            <strong>
+              View CV <span aria-hidden="true">↗</span>
+            </strong>
+          </NativeLink>
+        </nav>
         <div className="shell contact-next">
           <NativeLink href="/work" className="portfolio-text-link">
             Explore the projects ↗
@@ -87,7 +85,7 @@ export default function ContactPage() {
           </NativeLink>
         </div>
       </main>
-      <PageFooter />
+      <PageFooter compact />
     </>
   );
 }

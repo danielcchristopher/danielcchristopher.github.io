@@ -1,3 +1,4 @@
+import { RidePlan } from "@/components/campaign-details";
 import { GablePhoto } from "@/components/campaign-creative";
 import { CommuteSlotPreview } from "@/components/commute-slot-preview";
 import { NativeLink } from "@/components/native-link";
@@ -27,7 +28,7 @@ export default function FirstCommuteDemoPage() {
             <p>Bring a route or a question. In 25 minutes, work out where to ride, where to lock up and what to carry.</p>
             <a className="first-commute-demo-button" href="#workshop-sessions">Choose a workshop time ↓</a>
           </div>
-          <GablePhoto eager />
+          <figure className="rider"><GablePhoto eager /></figure>
         </section>
         <section className="first-commute-demo-steps" id="workshop-sessions" aria-labelledby="first-commute-steps">
           <h2 id="first-commute-steps"><span id="first-commute-demo-note">Book a workshop</span></h2>
@@ -35,6 +36,7 @@ export default function FirstCommuteDemoPage() {
           <CommuteSlotPreview />
         </section>
       </div>
-    </main>
+    <RidePlan />
+      </main>
   );
 }

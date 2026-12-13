@@ -13,3 +13,11 @@ export const march2018Deliveries =
 export function formatDeliveryRate(rate: number) {
   return percent.format(rate);
 }
+
+// Only the continuous run of purchase months with eligible deliveries.
+export const deliveryMonths = monthTrend.filter(
+  ([month, , , eligible]) => month >= "2017-01" && eligible > 0,
+);
+export const deliveryRates = deliveryMonths.map(
+  ([, , late, eligible]) => late / eligible,
+);

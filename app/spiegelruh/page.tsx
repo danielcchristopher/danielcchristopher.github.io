@@ -1,4 +1,7 @@
-import { ProjectVisual } from "@/components/project-visual";
+import { CreatorCompare } from "@/components/campaign-details";
+import { NativeLink } from "@/components/native-link";
+import Image from "next/image";
+import { publicPath } from "@/lib/paths";
 import { EvidenceFrame } from "@/components/evidence-frame";
 import { SpiegelruhArtwork } from "@/components/spiegelruh-artwork";
 import { CaseOpening, NextCase } from "@/components/case-opening";
@@ -65,12 +68,12 @@ export default function SpiegelruhPage() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader />
       <main id="main-content" className="marketing-case">
-        <CaseOpening
+        <CaseOpening edition="mirror"
           back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
-          category="Independent launch concept · fictional brand"
+          category="German launch · fictional brand"
           title={<em>Spiegelruh.</em>}
           brief="A German creator campaign for a compact makeup mirror, made for small or dimly lit spaces."
-          artwork={<ProjectVisual kind="spiegelruh" priority />}
+          artwork={<figure className="vanity"><Image src={publicPath("/covers/spiegelruh.webp")} alt="Concept mirror in a sunlit room" width={1200} height={675} priority/></figure>}
           action={{ href: "#spiegelruh-hero", label: "See the German creative ↓" }}
           contribution="I chose three creator angles, wrote the campaign in German and built a sample report to decide who should get a second brief."
         />
@@ -153,7 +156,13 @@ export default function SpiegelruhPage() {
           </ol>
         </section>
 
-        <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-report">
+        <section className="shell campaign-section" aria-label="Campaign decision">
+<h2>Who gets a second brief?</h2>
+<p>In this fictional launch, Jule attracted more visits, but Mara’s visitors bought more often. I’d brief Mara again and compare the two videos with the same audience, placement and budget. These synthetic results can’t tell us how many purchases the campaign caused.</p>
+<CreatorCompare data={creators.map(({name, sessions, orders})=>({name, sessions, orders}))} />
+<NativeLink href="#spiegelruh-report" className="portfolio-text-link">See the German report</NativeLink>
+</section>
+<section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-report">
           <p className="portfolio-eyebrow">Synthetische Daten · Beispielreport</p>
           <h2 id="spiegelruh-report">Wer bekommt ein zweites Briefing?</h2>
           <table className="campaign-report">
@@ -190,6 +199,7 @@ export default function SpiegelruhPage() {
             <dd>Für Mara und Jule dieselbe Plattform, Platzierung, Zielgruppe, Laufzeit und dasselbe Budget wählen. Den Link, die Produktseite, den Preis und den Aufruf unverändert lassen. Dann lässt sich die Wirkung der beiden Videos besser vergleichen. Soll nur der Aufruf getestet werden, dafür zwei Fassungen desselben Reels verwenden.</dd>
           </dl>
         </section>
+        <details className="shell credits"><summary>Image credits</summary><p>The mirror image is generated artwork for this fictional launch.</p></details>
         <NextCase href="/cotton-and-crumb" title="Cotton & Crumb" />
       </main>
       <PageFooter />

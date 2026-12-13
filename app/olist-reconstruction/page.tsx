@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
-import { ProjectVisual } from "@/components/project-visual";
+import { Pulse } from "@/components/instruments";
 import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
 import { NativeLink } from "@/components/native-link";
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "Olist ecommerce dashboard",
     "Interactive, aggregate only Olist ecommerce dashboard built in Python from the eight table cleaned workbook of an MSc team Power BI project.",
     "/olist-reconstruction/",
+    {url:"/og-olist.jpg",alt:"Olist delivery comparison"},
   ),
 };
 
@@ -27,14 +28,14 @@ export default function OlistReconstructionPage() {
       </a>
       <SiteHeader />
       <main id="main-content">
-        <CaseOpening
+        <CaseOpening edition="olist"
           back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
           category="Independent rebuild · MSc team project data"
           title={<>Olist, <em>revisited.</em></>}
           brief={march2018Deliveries ? <>
             <strong>{formatDeliveryRate(march2018Deliveries.late / march2018Deliveries.eligible)}</strong> of eligible March 2018 deliveries arrived after the estimate, compared with <strong>{formatDeliveryRate(allLate / allEligible)}</strong> across all months.
           </> : "An independent Python rebuild of an ecommerce dashboard covering 98,582 orders."}
-          artwork={<ProjectVisual kind="olist" interactive />}
+          artwork={<Pulse/>}
           action={{ href: "#olist-findings-title", label: "Explore the findings ↓" }}
           contribution={<>
             <p>Our MSc team cleaned 98,582 orders for the original Power BI report. I rebuilt the analysis in Python to explore delivery timing, categories and customer geography.</p>

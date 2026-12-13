@@ -7,50 +7,43 @@ const photos = {
   murmuration: {
     src: "/covers/murmuration.webp",
     alt: "The redesigned Murmuration home page with starlings over Brighton’s West Pier and a list of membership applications",
-    caption: "Murmuration redesign concept · home page",
   },
   spiegelruh: {
     src: "/covers/spiegelruh.webp",
     alt: "Concept image of a plum oval vanity mirror with a lit rim",
-    caption: "Spiegelruh product concept · generated image",
   },
   bakery: {
-    src: "/bakery/images/country-loaf-800.webp",
-    alt: "A flour-dusted sourdough loaf on crumpled baking paper",
-    caption: "Saturday sourdough campaign · photo from the bakery demo",
-    width: 800,
-    height: 1200,
+    src: "/editions/loaf1440.webp",
+    alt: "A crusty loaf in an ivory bakery bag with orange checks",
+    width: 1440,
+    height: 960,
   },
   campaign: {
     src: "/covers/mailchimp.webp",
     alt: "A precarious stack of blue and yellow wooden blocks",
-    caption: "Proposed campaign metaphor · generated illustration",
   },
   nature: {
-    src: "/covers/community.webp",
-    alt: "A person looking across a lake through binoculars",
-    caption: "Birdwatching research theme · photo by Adefemi Adedoyin",
+    src: "/editions/nature.svg",
+    alt: "Bird silhouettes in a crossing formation",
   },
   research: {
-    src: "/covers/dining.webp",
-    alt: "A plate of food and diners raising their glasses in a restaurant",
-    caption: "Dining research theme · photo by The Castlebar",
+    src: "/editions/research.svg",
+    alt: "Flames drawn on three illustrated plates",
   },
   peaky: {
-    src: "/covers/birmingham.webp",
-    alt: "Birmingham’s Gas Street Basin in the rain, seen from under a bridge",
-    caption: "Birmingham canal · photo by Chris McKenna",
-    width: 1024,
-    height: 576,
+    src: "/editions/peaky.svg",
+    alt: "Canal arches and their reflections",
   },
   route: {
     src: "/covers/route-map.webp",
     alt: "Route & Margin application map with numbered stops on the reserve vehicle route",
-    caption: "Route & Margin working demo · simulated dispatch",
     width: 622,
     height: 458,
   },
-} satisfies Record<string, { src: string; alt: string; caption: string; width?: number; height?: number }>;
+} satisfies Record<
+  string,
+  { src: string; alt: string; width?: number; height?: number }
+>;
 
 export function ProjectPhotoCover({
   kind,
@@ -61,24 +54,34 @@ export function ProjectPhotoCover({
 }) {
   if (kind === "first-commute") {
     return (
-      <EvidenceFrame caption="First Commute campaign · photo by Matheus Bertelli" variant="photo">
-        <div className="project-photo project-photo--first-commute"><GablePhoto eager={priority} /></div>
+      <EvidenceFrame variant="photo">
+        <div className="project-photo project-photo--first-commute">
+          <GablePhoto eager={priority} />
+        </div>
       </EvidenceFrame>
     );
   }
 
   const photo = photos[kind];
   return (
-    <EvidenceFrame caption={photo.caption} variant="photo">
+    <EvidenceFrame variant="photo">
       <div className={`project-photo project-photo--${kind}`}>
-        <Image
-          src={publicPath(photo.src)}
-          alt={photo.alt}
-          width={"width" in photo ? photo.width : 1200}
-          height={"height" in photo ? photo.height : 675}
-          sizes="(max-width: 760px) 90vw, 50vw"
-          loading={priority ? "eager" : "lazy"}
-        />
+        <picture>
+          {kind === "bakery" && (
+            <source
+              media="(max-width: 680px)"
+              srcSet={publicPath("/editions/loaf680.webp")}
+            />
+          )}
+          <Image
+            src={publicPath(photo.src)}
+            alt={photo.alt}
+            width={"width" in photo ? photo.width : 1200}
+            height={"height" in photo ? photo.height : 675}
+            sizes="(max-width: 760px) 90vw, 50vw"
+            loading={priority ? "eager" : "lazy"}
+          />
+        </picture>
       </div>
     </EvidenceFrame>
   );

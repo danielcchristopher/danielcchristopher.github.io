@@ -1,3 +1,4 @@
+import { Parcel } from "@/components/parcel";
 import { ProjectVisual } from "@/components/project-visual";
 import { BakeryArtwork } from "@/components/campaign-creative";
 import { CaseOpening, NextCase } from "@/components/case-opening";
@@ -25,10 +26,10 @@ export default function CottonAndCrumbPage() {
       </a>
       <SiteHeader />
       <main id="main-content" className="marketing-case">
-        <CaseOpening
+        <CaseOpening edition="bake"
           back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
           category="Independent project · fictional Manchester bakery"
-          title={<>Cotton <em>&amp; Crumb.</em></>}
+          title={<>Cotton <em>&amp; Crumb</em></>}
           brief="A social post, welcome email and preorder journey for Saturday sourdough in New Islington."
           artwork={<ProjectVisual kind="bakery" priority />}
           action={{ href: preorder, label: "Try the preorder demo", describedBy: "preorder-demo-note" }}
@@ -38,6 +39,7 @@ export default function CottonAndCrumbPage() {
           </>}
         />
 
+        <Parcel />
         <section className="shell campaign-section" aria-labelledby="bakery-assets">
           <h2 id="bakery-assets">From the first post to the bakery counter</h2>
           <div className="campaign-grid">
@@ -106,9 +108,6 @@ export default function CottonAndCrumbPage() {
               aria-label="Cotton and Crumb: the home page, the bake process section, adding a loaf to the basket and choosing a collection slot"
               style={{ width: "100%", height: "auto", display: "block" }}
             />
-            <p className="visual-caveat">
-              Cotton & Crumb is fictional. Photography is from Unsplash.
-            </p>
           </figure>
         </section>
         <section
@@ -187,6 +186,7 @@ export default function CottonAndCrumbPage() {
             Discuss a digital or marketing project ↗
           </NativeLink>
         </section>
+        <details className="shell credits"><summary>Image credits</summary><p>The bag scene and pastries are generated artwork. The shop demo uses photography from Unsplash.</p></details>
         <NextCase href="/dissertation" title="Personalisation, trust & loyalty" />
       </main>
       <PageFooter />

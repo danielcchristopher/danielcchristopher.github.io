@@ -1,9 +1,10 @@
 /* Portfolio theme and shared editorial layout tokens. */
 :root {
   color-scheme: light;
-  --background: #edf2ff;
-  --label: #151e41;
-  --secondary-label: #344663;
+  --font-grotesk: var(--font-brand), "DejaVu Sans";
+  --background: #f4f3ef;
+  --label: #101216;
+  --secondary-label: #42474f;
   --tertiary-label: #485876;
   --link: #2348a4;
   --heading-accent: #2545a4;
@@ -23,7 +24,7 @@
   --dark-subtle: #9697a1;
   --dark-link: #84b6ff;
   --dark-separator: rgba(255, 255, 255, 0.24);
-  --folio-canvas: radial-gradient(ellipse at 81% 9%, #a5beffb3, transparent 55%), linear-gradient(119deg, #f1f4ff 4%, #e1e9ff 40%, #e6effb 63%, #c7e8e6 100%);
+  --folio-canvas: none;
   --folio-footer-gradient: linear-gradient(112deg, #dbe5fe, #e8eefb 53%, #c9e9e5);
   --folio-feature-gradient: linear-gradient(113deg, #302b91, #2454ad 59%, #116767);
   --folio-action-gradient: linear-gradient(113deg, #302b91, #2454ad 60%, #146269);
@@ -44,11 +45,11 @@
   --type-title: clamp(39px, 5.15vw, 74px);
   --type-section: clamp(28px, 3.75vw, 52px);
   --type-subhead: clamp(23px, 2.65vw, 34px);
-  --type-body: clamp(15px, 1.25vw, 17px);
+  --type-body: clamp(16px, 1.25vw, 18px);
   --type-small: 14px;
-  --type-caption: 12px;
+  --type-caption: 14px;
   --ease: ease-out;
-  --title-font: var(--font-display), "Arial Narrow", sans-serif;
+  --title-font: var(--font-display), "DejaVu Sans", "Arial Narrow", sans-serif;
   --font-editorial: var(--font-display);
   --display-serif: var(--title-font);
 }
@@ -4069,32 +4070,32 @@ a.contact-row:hover {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --background: #141d37;
-    --label: #f3f7ff;
-    --secondary-label: #cbd7f4;
+    --background: #0b0d10;
+    --label: #f4f3ef;
+    --secondary-label: #c2c6cc;
     --tertiary-label: #b0c1e3;
     --separator: rgba(166, 192, 230, 0.28);
     --link: #a9d8ff;
     --heading-accent: #9fcbff;
     --accent: #80afff;
     --material: rgba(20, 29, 55, 0.94);
-    --folio-canvas: radial-gradient(ellipse at 81% 9%, #375bb366, transparent 57%), linear-gradient(119deg, #141831 4%, #202d5c 42%, #1a3d59 72%, #174c50 100%);
+    --folio-canvas: none;
     --folio-footer-gradient: linear-gradient(112deg, #192044, #243963 53%, #1a4b51);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #141d37;
-  --label: #f3f7ff;
-  --secondary-label: #cbd7f4;
+  --background: #0b0d10;
+  --label: #f4f3ef;
+  --secondary-label: #c2c6cc;
   --tertiary-label: #b0c1e3;
   --separator: rgba(166, 192, 230, 0.28);
   --link: #a9d8ff;
   --heading-accent: #9fcbff;
   --accent: #80afff;
   --material: rgba(20, 29, 55, 0.94);
-  --folio-canvas: radial-gradient(ellipse at 81% 9%, #375bb366, transparent 57%), linear-gradient(119deg, #141831 4%, #202d5c 42%, #1a3d59 72%, #174c50 100%);
+  --folio-canvas: none;
   --folio-footer-gradient: linear-gradient(112deg, #192044, #243963 53%, #1a4b51);
 }
 

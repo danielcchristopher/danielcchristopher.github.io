@@ -58,7 +58,7 @@ export function ProjectDataCover({
 
   if (kind === "data") {
     return (
-      <EvidenceFrame caption="Coursework data audit and proposed six-table schema">
+      <EvidenceFrame caption="Coursework data audit and proposed schema with six tables">
         <div className="project-data-cover project-data-cover--sql">
           <div className="project-missingness">
             <div>
@@ -82,7 +82,7 @@ export function ProjectDataCover({
         <div className="project-data-cover project-data-cover--decision">
           <p className="project-data-label">Which location and store format?</p>
           <ol className="project-decision-path">
-            <li><span>Test margins</span><strong>60–70%</strong></li>
+            <li><span>Test margins</span><strong>60 to 70%</strong></li>
             <li><span>Compare</span><strong>Store options</strong></li>
             <li><span>Recommend</span><strong>Location &amp; format</strong></li>
           </ol>

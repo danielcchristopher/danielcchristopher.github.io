@@ -5,7 +5,7 @@ export function pageMetadata(
   title: string,
   description: string,
   path: string,
-  image = { url: "/og-daniel-christopher.png", alt: "Daniel Christopher’s portfolio" },
+  image = { url: "/identity/share.jpg", alt: "Daniel Christopher’s portfolio" },
 ): Metadata {
   const canonical = publicPath(path);
   const imagePath = publicPath(image.url);

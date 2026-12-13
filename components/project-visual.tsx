@@ -1,3 +1,4 @@
+import { PrintCover, isPrint } from "./print-cover";
 import Image from "next/image";
 import { EvidenceFrame } from "@/components/evidence-frame";
 import { OlistDeliveryArtwork } from "@/components/olist-delivery-artwork";
@@ -32,6 +33,7 @@ export function ProjectVisual({
   compact?: boolean;
   interactive?: boolean;
 }) {
+  if (compact && isPrint(kind)) return <PrintCover kind={kind} />;
   if (kind === "olist") {
     return (
       <EvidenceFrame caption="Delivery timing" detail={compact ? undefined : "Original aggregate data · descriptive comparison"} variant="data">

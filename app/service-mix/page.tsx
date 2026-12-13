@@ -2,7 +2,7 @@ import { CaseOpening, NextCase } from "@/components/case-opening";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
-import { ProjectVisual } from "@/components/project-visual";
+import { Instrument } from "@/components/instruments";
 export const metadata = pageMetadata(
   "Restaurant service mix",
   "A reproducible comparison of lunch and dinner bills in a public restaurant sample, with the interpretation limits visible.",
@@ -16,12 +16,12 @@ export default function ServiceMixPage() {
       </a>
       <SiteHeader />
       <main id="main-content">
-        <CaseOpening
+        <CaseOpening edition="meal"
           back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
           category="Independent public data analysis · Python"
           title={<>Restaurant <em>service mix.</em></>}
           brief="How do lunch and dinner bills differ?"
-          artwork={<ProjectVisual kind="service" priority />}
+          artwork={<Instrument kind={"service"}/>}
           action={{ href: "#evidence", label: "Inspect the comparison ↓" }}
           contribution={<>
             <p>I compared 244 public example bills. The mean bill per cover was 7.32 for lunch and 8.11 for dinner. These sample differences do not establish profitability or justify a staffing change.</p>

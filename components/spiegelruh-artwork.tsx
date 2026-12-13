@@ -11,8 +11,9 @@ const levels = [
 export function SpiegelruhArtwork() {
   const [level, setLevel] = useState<(typeof levels)[number]["id"]>("medium");
 
+  const [tilt,turn]=useState(false);
   return (
-    <div className="campaign-art campaign-art--spiegelruh" data-light={level} lang="de">
+    <div className="campaign-art campaign-art--spiegelruh" data-light={level} data-cue="glass" data-tilt={tilt} lang="de">
       <div>
         <strong>Dein Licht am Morgen.</strong>
         <p>Drei Lichtstufen für deinen Schminkplatz.</p>
@@ -25,7 +26,7 @@ export function SpiegelruhArtwork() {
               </button>
             ))}
           </div>
-        </fieldset>
+        </fieldset><button className="tilt" aria-pressed={tilt} onClick={()=>turn(!tilt)}>Spiegel kippen ↻</button>
         <noscript><style>{".spiegelruh-light-controls{display:none}"}</style></noscript>
       </div>
       <div className="spiegelruh-mirror" aria-hidden="true"><i /></div>

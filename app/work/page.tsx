@@ -1,3 +1,5 @@
+import { Deck } from "@/components/archive-deck";
+import { portfolioProjects } from "@/lib/portfolio-projects";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -18,8 +20,13 @@ export default function WorkPage() {
       <SiteHeader />
       <main id="main-content" className="projects-page">
         <section className="shell portfolio-page-intro">
-          <h1 className="portfolio-title">Projects</h1>
-          <p>Marketing, analytics and digital builds.</p>
+          <div>
+            <h1 className="portfolio-title">
+              Work<sup>({portfolioProjects.length})</sup>
+            </h1>
+            <p>Websites, campaigns, prototypes and research.</p>
+          </div>
+          <Deck />
         </section>
         <section
           className="shell portfolio-projects"

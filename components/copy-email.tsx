@@ -1,11 +1,12 @@
 "use client";
+import { play } from "@/lib/sound";
 import { useState } from "react";
 export function CopyEmail() {
   const [message, setMessage] = useState("");
   async function copy() {
     try {
       await navigator.clipboard.writeText("dccchidera@gmail.com");
-      setMessage("Email copied");
+      play("confirm"); setMessage("Email copied");
     } catch {
       setMessage(
         "Copy unavailable. Select the email address or use the email link.",

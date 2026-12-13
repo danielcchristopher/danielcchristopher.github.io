@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { NativeLink } from "@/components/native-link";
 
 export function CaseOpening({
+  edition,
   back,
   category,
   title,
@@ -10,16 +11,22 @@ export function CaseOpening({
   action,
   contribution,
 }: {
+  edition?: string;
   back: { href: string; label: string };
   category: string;
   title: ReactNode;
   brief: ReactNode;
   artwork: ReactNode;
-  action: { href: string; label: string; describedBy?: string; newTab?: boolean };
+  action: {
+    href: string;
+    label: string;
+    describedBy?: string;
+    newTab?: boolean;
+  };
   contribution?: ReactNode;
 }) {
   return (
-    <header className="shell case-opening">
+    <header data-edition={edition} className="shell case-opening">
       <div className="case-opening-intro">
         <NativeLink className="portfolio-text-link case-back" href={back.href}>
           ← {back.label}
@@ -40,7 +47,9 @@ export function CaseOpening({
           {action.label}
         </NativeLink>
       </div>
-      {contribution && <div className="case-opening-contribution">{contribution}</div>}
+      {contribution && (
+        <div className="case-opening-contribution">{contribution}</div>
+      )}
     </header>
   );
 }

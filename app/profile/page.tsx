@@ -1,3 +1,4 @@
+import {Chapters} from "@/components/chapters";
 import Image from "next/image";
 import { SkillMatch } from "@/components/skill-match";
 import { RoleFit } from "@/components/role-fit";
@@ -27,14 +28,10 @@ export default function ProfilePage() {
               I’m <em>Daniel.</em>
             </h1>
             <p className="about-lead">
-              I’m a native German speaker based in Manchester. I use customer
-              research to develop campaign ideas and analytics to work out
-              what to test and measure.
+              I write campaigns in English and German, build digital tools and study how people make decisions.
             </p>
             <p>
-              My BA (Hons) in Digital Marketing is from Birmingham City University.
-              I completed my MSc in Business Analytics with Merit at Manchester
-              Metropolitan University.
+              For Spiegelruh, I wrote a pitch and a video script in my first language. For my master’s dissertation, I asked 139 UK shoppers how they felt about personalisation and trust.
             </p>
             <div className="portfolio-inline-actions">
               <NativeLink href="/work" className="portfolio-button">
@@ -52,21 +49,21 @@ export default function ProfilePage() {
           </div>
           <figure>
             <picture className="editorial-portrait">
-              <source type="image/webp" srcSet={`${publicPath("/daniel-portrait-small.webp")} 192w, ${publicPath("/daniel-portrait-medium.webp")} 320w, ${publicPath("/daniel-portrait.webp")} 1000w`} sizes="(max-width: 760px) 104px, 310px" />
+              <source type="image/webp" srcSet={`${publicPath("/daniel-portrait-small.webp")} 192w, ${publicPath("/daniel-portrait-medium.webp")} 320w, ${publicPath("/daniel-portrait.webp")} 1000w`} sizes="(max-width: 760px) 280px, 490px" />
               <Image
                 src={publicPath("/daniel-portrait.webp")}
                 alt="Daniel Christopher wearing a black suit on a staircase"
                 width={1000}
                 height={1500}
-                sizes="(max-width: 760px) 104px, 310px"
+                sizes="(max-width: 760px) 280px, 490px"
                 loading="eager"
               />
             </picture>
             <figcaption>Daniel Christopher · Manchester</figcaption>
           </figure>
         </section>
-        <section className="shell about-education" id="education">
-          <h2>My background.</h2>
+        <Chapters/><section className="shell about-education" id="education">
+          <h2>Education.</h2>
           <div className="about-education-grid">
             <article id="marketing-foundation">
               <p className="portfolio-eyebrow">
@@ -105,7 +102,7 @@ export default function ProfilePage() {
           </div>
         </section>
         <section className="shell about-detail">
-          <details className="portfolio-disclosure" id="background">
+          <details className="portfolio-disclosure" id="background" open>
             <summary>
               <span>
                 <strong>My story and experience</strong>
@@ -121,8 +118,7 @@ export default function ProfilePage() {
                   <span>2004 to 2017</span>
                   <h3>Growing up in Germany</h3>
                   <p>
-                    My German language and international perspective began here.
-                    I moved to the UK in 2017 during Year 8.
+                    German is my first language. I moved to the UK in 2017.
                   </p>
                 </article>
                 <article>
@@ -137,17 +133,14 @@ export default function ProfilePage() {
                   <span>2022 to 2026</span>
                   <h3>Marketing, then analytics</h3>
                   <p>
-                    Two degrees connecting audience understanding, evidence and
-                    practical projects.
+                    My university team proposed a campaign concept for Mailchimp. In Manchester I designed my own survey on customer trust.
                   </p>
                 </article>
                 <article id="experience">
-                  <span>October 2025 to present</span>
+                  <span>Joined in October 2025</span>
                   <h3>Security Officer</h3>
                   <p>
-                    SIA licensed work with Constant Security Services in
-                    Manchester, requiring reliable shift work and accurate
-                    incident and handover records.
+                    At Constant Security Services in Manchester I recorded incidents and wrote handover notes for the next shift.
                   </p>
                 </article>
               </div>
@@ -178,7 +171,7 @@ export default function ProfilePage() {
                 <div>
                   <h3>Research and analysis</h3>
                   <p>
-                    SPSS, Qualtrics, SAS Enterprise Miner, SQL, Excel, Power BI
+                    SPSS, Qualtrics, SAS Enterprise Miner, SQL, Excel, Power BI,
                     Python (Pandas) and Microsoft Office.
                   </p>
                 </div>

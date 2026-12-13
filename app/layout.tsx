@@ -1,3 +1,4 @@
+import { coverTransitions } from "@/lib/cover-transitions";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { publicPath } from "@/lib/paths";
@@ -9,19 +10,19 @@ import "./editorial-type.css";
 import "./type-and-layout-fixes.css";
 import "./operational-projects.css";
 import "./portfolio.css";
-import "./folio-cover.css";
-import "./home-clarity.css";
-import "./marketing.css";
 
-const plex = localFont({
-  src: "../public/fonts/ibm-plex-sans-variable.woff2",
-  weight: "400 700",
-  style: "normal",
-  variable: "--font-grotesk",
-  display: "swap",
-});
-const barlow = localFont({
-  src: "../public/fonts/barlow-semi-condensed-700.woff2",
+import "./marketing.css";
+import "./studio.css";
+import "./motion.css";
+import "./curiosity.css";
+import "./gold.css";
+import "./prism.css";
+import "./silk.css";
+import "./scroll-score.css";
+import "./sequence.css";
+
+const space = localFont({
+  src: "../public/fonts/space-grotesk-700.woff2",
   weight: "700",
   style: "normal",
   variable: "--font-display",
@@ -33,13 +34,12 @@ const manrope = localFont({
   style: "normal",
   variable: "--font-brand",
   display: "swap",
-  preload: false,
 });
 
 const siteUrl = "https://danielcchristopher.github.io";
 
 const siteDescription =
-  "Digital marketing backed by analytics. Campaigns, customer research and analytics projects by Daniel Christopher, a native German speaker based in Manchester.";
+  "Meet Daniel Christopher, based in Manchester. Explore interactive tools, websites, campaigns in German and customer research, with the decisions behind each project.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,6 +57,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: publicPath("/favicon.svg"),
+    apple: publicPath("/identity/avatar.png"),
   },
   openGraph: {
     title: "Daniel Christopher | Portfolio",
@@ -67,10 +68,10 @@ export const metadata: Metadata = {
     locale: "en_GB",
     images: [
       {
-        url: `${siteUrl}${publicPath("/og-daniel-christopher.png")}`,
+        url: `${siteUrl}${publicPath("/identity/share.jpg")}`,
         width: 1200,
         height: 630,
-        alt: "Daniel Christopher · Digital marketing backed by analytics",
+        alt: "Daniel Christopher · Selected work",
       },
     ],
   },
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Daniel Christopher | Portfolio",
     description: siteDescription,
-    images: [`${siteUrl}${publicPath("/og-daniel-christopher.png")}`],
+    images: [`${siteUrl}${publicPath("/identity/share.jpg")}`],
   },
 };
 
@@ -124,13 +125,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plex.variable} ${barlow.variable} ${manrope.variable}`}
+      className={`${space.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{__html:coverTransitions}}/>
+        <script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==='/'||location.pathname.endsWith('index.html')){if(sessionStorage.getItem('visited'))document.documentElement.dataset.return='yes';sessionStorage.setItem('visited','1')}}catch{}`}}/>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('portfolio-theme');if(t!=='auto')document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'gold'}catch(e){}`,
           }}
         />
       </head>

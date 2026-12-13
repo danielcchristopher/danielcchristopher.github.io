@@ -46,7 +46,7 @@ export function CommuteAdExplorer() {
       <div id="commute-preview">
         <EvidenceFrame
           caption={ad?.format ?? "First Commute campaign"}
-          detail={ad ? "Campaign creative" : "Photo by Matheus Bertelli"}
+          detail={ad ? "Campaign creative" : "Generated campaign scene"}
           variant="creative"
         >
           <div className="commute-preview-stage">

@@ -1,0 +1,461 @@
+/* The active cover is the only shared artwork on a navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(folio-cover) {
+    animation-duration: 0.64s;
+    animation-timing-function: cubic-bezier(0.22, 0.69, 0.18, 1);
+    z-index: 2;
+  }
+  ::view-transition-group(mast) {
+    z-index: 3;
+  }
+  ::view-transition-image-pair(folio-cover) {
+    isolation: isolate;
+    overflow: clip;
+    border-radius: 14px;
+  }
+  ::view-transition-old(folio-cover),
+  ::view-transition-new(folio-cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(folio-cover) {
+    animation: cover-out 0.54s ease-in both;
+  }
+  ::view-transition-new(folio-cover) {
+    animation: cover-in 0.5s 0.08s ease-out both;
+  }
+  @keyframes cover-out {
+    to {
+      opacity: 0;
+      scale: 1.06;
+    }
+  }
+  @keyframes cover-in {
+    from {
+      opacity: 0;
+      scale: 1.06;
+    }
+  }
+  .mast .capsule .liquid {
+    transform: translateX(var(--pull, 0px));
+    transition-property: translate, width, scale, transform;
+    transition-duration: 0.48s, 0.4s, 0.28s, 0.26s;
+  }
+  .mast .capsule:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(
+      ellipse 85px 36px at var(--gleam, -150px) 0%,
+      #ffefc94a,
+      transparent
+    );
+  }
+  .mast .capsule {
+    backdrop-filter: blur(19px) saturate(170%) contrast(1.1);
+  }
+  .opening .flow:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      106deg,
+      transparent 58%,
+      #fff5d51c 70%,
+      transparent 78%
+    );
+    mix-blend-mode: screen;
+    animation: studio-light 2.2s 0.22s both var(--ease-out);
+  }
+  @keyframes studio-light {
+    from {
+      translate: 36% 0;
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    to {
+      translate: -30% 0;
+      opacity: 0;
+    }
+  }
+  html[data-return] .opening .flow:before {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .mast .capsule {
+    backdrop-filter: none;
+  }
+  .mast .capsule:after {
+    display: none;
+  }
+}
+
+/* A horizontal contact sheet. The last frame gets the same snap point as the first. */
+.projects-page .filmstep {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 14px;
+  margin-top: -40px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.filmstep button {
+  display: grid;
+  place-content: center;
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 50%;
+  color: var(--label);
+  background: none;
+  border: 1px solid var(--separator);
+  cursor: pointer;
+}
+.filmstep button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.filmstep button:enabled:hover {
+  color: var(--link);
+  border-color: currentColor;
+}
+.portfolio-site
+  .projects-page
+  .project-grid:is(.filmstrip, [data-early-film] .project-grid) {
+  --frame: min(60%, 740px);
+  --gap: clamp(16px, 3vw, 50px);
+  display: flex;
+  gap: var(--gap);
+  position: relative;
+  padding: 10px 0 26px;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--link) var(--separator);
+  scrollbar-width: thin;
+}
+:is(.filmstrip, [data-early-film] .project-grid) .project-tile {
+  flex: 0 0 var(--frame);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+:is(.filmstrip, [data-early-film] .project-grid) .project-tile:last-child {
+  margin-inline-end: calc(100% - var(--frame));
+}
+.projects-page
+  .project-grid:is(.filmstrip, [data-early-film] .project-grid)
+  .project-tile:nth-child(2n) {
+  transform: none;
+}
+.projects-page
+  .project-grid:is(.filmstrip, [data-early-film] .project-grid)
+  .project-tile-link
+  > :first-child {
+  animation: none;
+  aspect-ratio: 1.85;
+  overflow: hidden;
+  border-radius: 15px;
+}
+:is(.filmstrip, [data-early-film] .project-grid) .project-tile-link {
+  padding: 6px;
+}
+:is(.filmstrip, [data-early-film] .project-grid)
+  .project-tile-link:focus-visible {
+  outline-offset: -2px;
+}
+:is(.filmstrip, [data-early-film] .project-grid) .project-tile-heading h3 {
+  font-size: clamp(25px, 3vw, 50px);
+}
+:is(.filmstrip, [data-early-film] .project-grid) .project-tile-copy {
+  max-width: 55ch;
+}
+@media (max-width: 760px) {
+  .portfolio-site
+    .projects-page
+    .project-grid:is(.filmstrip, [data-early-film] .project-grid) {
+    --frame: 91%;
+  }
+  .projects-page .filmstep {
+    margin-top: 0;
+    justify-content: start;
+  }
+  .project-controls .switcher {
+    max-width: 100%;
+  }
+  .projects-page
+    .project-grid:is(.filmstrip, [data-early-film] .project-grid)
+    .project-tile-link
+    > :first-child {
+    aspect-ratio: 1.5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    :is(.filmstrip, [data-early-film] .project-grid) .project-tile {
+      animation: projector linear both;
+      animation-timeline: view(inline);
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes projector {
+      from {
+        scale: 0.93;
+      }
+      to {
+        scale: 1;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.project-tile .olist-artwork-axis {
+  color: #263b2a;
+}
+.projects-page
+  .project-grid.filmstrip
+  .project-tile:is(
+    [data-visual="olist"],
+    [data-visual="data"],
+    [data-visual="service"],
+    [data-visual="trust"]
+  )
+  .evidence-preview {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+.filmstrip .project-data-cover {
+  aspect-ratio: auto;
+}
+.project-grid.filmstrip .project-tile .project-photo {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.filmstrip .olist-artwork {
+  padding: clamp(12px, 2.7vw, 36px);
+  aspect-ratio: auto;
+}
+.filmstrip .olist-artwork-heading {
+  font-size: clamp(17px, 2.2vw, 28px);
+}
+@media (max-width: 550px) {
+  .filmstrip .olist-artwork-track,
+  .filmstrip .olist-artwork-track > span {
+    height: 10px;
+  }
+  .filmstrip .olist-artwork-heading {
+    margin-bottom: 8px;
+  }
+  .filmstrip .olist-artwork-note {
+    font-size: 12px;
+  }
+}
+/* The illustrated chapters */
+.portfolio-site .chapters {
+  padding: clamp(20px, 4vw, 65px);
+  border-radius: 4px;
+}
+.chapters .chapter-leaf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6%;
+  align-items: center;
+}
+.chapter-art {
+  aspect-ratio: 5/3;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #151722;
+  color: #e9bf72;
+}
+.chapter-art :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chapter-art .responses {
+  background: radial-gradient(at 20% 80%, #303347, #121318);
+}
+.chapter-story .journey-icon {
+  width: 70px;
+  color: #f0ce8d;
+  margin-bottom: 16px;
+}
+.chapter-story h3 {
+  font-size: clamp(36px, 5.3vw, 92px);
+}
+.chapter-story p {
+  margin: 14px 0 12px;
+  line-height: 1.55;
+  max-width: 42ch;
+}
+.chapter-story a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffdf9e;
+  text-decoration: underline;
+}
+@media (max-width: 820px) {
+  .chapters .chapter-leaf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .chapter-story .journey-icon {
+    display: none;
+  }
+  .chapters .chapter-bar button {
+    max-width: 43%;
+    line-height: 1.25;
+  }
+  .chapters .stops {
+    margin-bottom: 10px;
+  }
+  .chapter-story h3 {
+    font-size: clamp(36px, 10vw, 63px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-art {
+    animation: reveal-art 0.65s var(--ease-out) both;
+  }
+  .chapter-art img {
+    animation: develop 1.2s var(--ease-out) both;
+  }
+  .responses circle {
+    animation: sample 0.26s ease-out both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes reveal-art {
+    from {
+      clip-path: inset(0 98% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes develop {
+    from {
+      scale: 1.14;
+      filter: saturate(0.35);
+    }
+  }
+  @keyframes sample {
+    from {
+      scale: 0;
+    }
+  }
+}
+/* Light catches the bevel and the stroke of the signature. */
+.post-paper {
+  box-shadow:
+    0 23px 40px #0003,
+    inset 0 0 0 1px #dfceb2,
+    inset 0 2px 0 #fffdf5,
+    0 2px #ccbda2,
+    0 4px #877858;
+}
+.postmark {
+  filter: drop-shadow(0 1px 0 #ffffffe0);
+}
+.post-paper .lettering {
+  filter: drop-shadow(0 1px 0 #fff8);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .post-paper .lettering path {
+    animation-name: ink;
+    animation-delay: 0.38s;
+    animation-duration: 0.22s;
+  }
+  .post-paper .lettering path:nth-child(2) {
+    animation-delay: 0.56s;
+    animation-duration: 0.32s;
+  }
+  .post-paper .lettering path:nth-child(3) {
+    animation-delay: 0.86s;
+    animation-duration: 0.62s;
+  }
+  .post-paper .lettering path:nth-child(4) {
+    animation-delay: 1.5s;
+    animation-duration: 0.1s;
+  }
+  .post-paper:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 15%,
+      #ffffff58 46%,
+      transparent 68%
+    );
+    pointer-events: none;
+    clip-path: inset(0);
+    opacity: 0;
+    animation: paper-flash 0.95s var(--ease-out);
+  }
+  @keyframes paper-flash {
+    from {
+      background-position: 100% 0;
+      background-size: 280% 100%;
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    to {
+      background-position: 0 0;
+      background-size: 280% 100%;
+      opacity: 0;
+    }
+  }
+}
+.cv-pages .paper-sheet {
+  transform-origin: 50% 0;
+  box-shadow:
+    1px 2px 0 #dfdacd,
+    2px 4px 0 #8d8a84,
+    0 18px 36px #0005;
+}
+.cv-pages #inspect:checked ~ .paper-sheet {
+  box-shadow: 0 8px 16px #0003;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cv-pages .paper-sheet {
+    transition:
+      transform 0.65s var(--ease-out),
+      box-shadow 0.65s,
+      width 0.65s var(--ease-out);
+  }
+  @supports (animation-timeline: view()) {
+    .cv-pages #inspect:not(:checked) ~ .paper-sheet {
+      animation: desk linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes desk {
+      from {
+        rotate: x 9deg;
+        scale: 0.93;
+        translate: 0 36px;
+      }
+      to {
+        rotate: x 0deg;
+        scale: 1;
+        translate: 0 0;
+      }
+    }
+  }
+}

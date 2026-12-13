@@ -27,9 +27,9 @@ export default function CvPage() {
             My <em>CV.</em>
           </h1>
           <p>
-            MSc Business Analytics (Merit) and BA (Hons)
-            Digital Marketing, 2:1. A one page CV covering my education, skills,
-            projects and experience.
+            MSc Business Analytics (Merit) and BA (Hons) Digital Marketing, 2:1.
+            A one page CV covering my education, skills, projects and
+            experience.
           </p>
           <div className="portfolio-inline-actions">
             <a
@@ -53,15 +53,23 @@ export default function CvPage() {
           </div>
         </section>
         <figure className="shell cv-pages">
-          <figcaption>Visual preview · one page</figcaption>
-          <picture>
-            <source type="image/webp" srcSet={`${publicPath("/cv-pages/page-1-small.webp")} 640w, ${publicPath("/cv-pages/page-1.webp")} 1075w`} sizes="(max-width: 640px) 90vw, 560px" />
+          <input type="checkbox" id="inspect" aria-label="Enlarge document" />
+          <label htmlFor="inspect" data-cue="paper">
+            <span>Enlarge document</span>
+            <span>Fit to page</span>
+          </label>
+          <picture className="paper-sheet">
+            <source
+              type="image/webp"
+              srcSet={`${publicPath("/cv-pages/page-1-small.webp")} 640w, ${publicPath("/cv-pages/page-1.webp")} 1075w`}
+              sizes="(max-width: 640px) 650px, 1000px"
+            />
             <Image
               src={publicPath("/cv-pages/page-1.jpg")}
               alt="Visual preview of Daniel Christopher’s CV. Open the searchable PDF for the text."
               width={1075}
               height={1521}
-              sizes="(max-width: 640px) 90vw, 560px"
+              sizes="(max-width: 640px) 650px, 1000px"
             />
           </picture>
         </figure>

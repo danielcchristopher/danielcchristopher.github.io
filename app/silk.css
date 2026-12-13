@@ -1,0 +1,506 @@
+.monogram :is(defs, .dc-fold) path {
+  animation: none !important;
+}
+.monogram .dc-fold {
+  display: none;
+}
+[data-theme="gold"] .monogram .dc-fold,
+.work-reel .dc-fold {
+  display: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mast .dc-fold {
+    animation: silkSet 0.26s 0.86s backwards;
+  }
+  .mast .dc:hover .dc-fold {
+    animation: silkAgain 0.26s 0.86s backwards;
+  }
+  @keyframes silkSet {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes silkAgain {
+    from {
+      opacity: 0;
+    }
+  }
+}
+.hero-actions,
+.start-reel,
+.reel-bar,
+.reel-bar > div,
+.reel-top,
+.reel-track,
+.work-reel button,
+.opening .work-reel .reel-copy a {
+  display: flex;
+  align-items: center;
+}
+.hero-actions {
+  gap: clamp(20px, 3vw, 58px);
+  flex-shrink: 0;
+}
+.start-reel,
+.work-reel button {
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  font: 600 15px/1 var(--font-brand);
+  min-height: 44px;
+}
+.start-reel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 12px;
+  min-height: 48px;
+  border-radius: 32px;
+  background: var(--tint);
+  box-shadow: var(--edge);
+  backdrop-filter: var(--refract);
+  padding: 0 19px;
+  color: #fff;
+}
+.start-reel span {
+  border-left: 10px solid #e9bf72;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.start-reel small {
+  font: 500 12px var(--font-brand);
+  color: #ffdda0;
+  font-variant-numeric: tabular-nums;
+}
+.start-reel::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 27%,
+    #fbe7b947,
+    transparent 68%
+  );
+  transform: translateX(-100%);
+}
+html:has(dialog.work-reel[open]) {
+  overflow: hidden;
+}
+dialog.work-reel {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(1180px, 94vw);
+  max-height: 94dvh;
+  max-width: 96vw;
+  background: #0d0d0c;
+  color: #fffaf1;
+  border: 1px solid #fff3;
+  border-radius: 24px;
+  box-shadow: 0 22px 120px #0009;
+  overscroll-behavior: contain;
+}
+dialog.work-reel::backdrop {
+  background: #050504db;
+  backdrop-filter: blur(20px);
+}
+.work-reel .reel-stage {
+  padding: clamp(18px, 3vw, 42px);
+}
+.work-reel .reel-top,
+.reel-bar {
+  justify-content: space-between;
+  gap: 16px;
+}
+.reel-top {
+  margin-bottom: clamp(18px, 3vw, 42px);
+}
+.reel-top .monogram {
+  width: 48px;
+  color: #e9bf72;
+}
+.reel-top span,
+.reel-copy small,
+.reel-chart span {
+  font: 650 11px/1.4 var(--font-brand);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e9bf72;
+}
+.work-reel button {
+  justify-content: center;
+  gap: 7px;
+}
+.work-reel button:hover {
+  color: #ffda95;
+}
+.reel-frame {
+  display: grid;
+  grid-template-columns: 1.72fr 1fr;
+  gap: 4%;
+  align-items: center;
+}
+.reel-art {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 12px;
+  position: relative;
+  background: #171511;
+}
+.reel-art :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.reel-copy h2 {
+  font:
+    italic 400 clamp(36px, 4vw, 63px)/1.03 Edition,
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 14px 0;
+}
+.reel-copy p {
+  font: 500 clamp(15px, 1.22vw, 18px)/1.55 var(--font-brand);
+  color: #d5d2ca;
+  margin: 0 0 20px;
+}
+.opening .work-reel .reel-copy a {
+  width: max-content;
+  color: #100e08;
+  background: #e9bf72;
+  border-radius: 30px;
+  padding: 0 20px;
+  font: 700 15px var(--font-brand);
+  min-height: 46px;
+}
+.opening .work-reel .reel-copy a svg {
+  width: 18px;
+  height: 18px;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+}
+.reel-track {
+  gap: 8px;
+  margin-top: 16px;
+}
+.reel-track button {
+  flex: 1;
+}
+.reel-track span {
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: #ffffff38;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.reel-track button[aria-pressed="true"] span {
+  background: #9d7b46;
+}
+.reel-track i {
+  display: block;
+  height: 100%;
+  background: #ffdf9c;
+  transform-origin: left;
+  animation: reelRun 6s linear both;
+}
+.reel-bar > div {
+  gap: 24px;
+}
+.reel-chart {
+  padding: 8%;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5%;
+  background:
+    radial-gradient(ellipse at top right, #52391a, transparent 70%), #18140e;
+}
+.reel-chart div {
+  display: flex;
+  justify-content: space-between;
+  font: 500 clamp(13px, 1.8vw, 24px)/1 var(--font-brand);
+}
+.reel-chart i {
+  display: block;
+  width: 100%;
+  height: 8%;
+  background: #e9bf72;
+  transform-origin: left;
+}
+.reel-chart i:first-of-type {
+  width: 37.85%;
+  background: #f7f4ed;
+}
+@keyframes reelRun {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .start-reel:is(:hover, :focus-visible)::before {
+    transform: translateX(100%);
+    transition: transform 0.95s;
+  }
+  .reel-art {
+    animation: reelOpen 0.65s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+  .reel-art img {
+    animation: reelPush 6s ease-out both;
+  }
+  .reel-copy {
+    animation: reelType 0.55s ease-out both;
+  }
+  .reel-chart i {
+    animation: reelRun 1s 0.32s cubic-bezier(0.23, 0.66, 0.18, 1) backwards;
+  }
+  .reel-chart i:last-child {
+    animation-delay: 0.65s;
+  }
+  @keyframes reelPush {
+    from {
+      transform: scale(1.14);
+    }
+  }
+  @keyframes reelOpen {
+    from {
+      clip-path: inset(0 99% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes reelType {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+.reel-stage[data-running="false"] :is(.reel-track i, .reel-art img) {
+  animation-play-state: paused;
+}
+@media (max-width: 990px), (max-aspect-ratio: 1/1) {
+  .reel-frame {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .reel-art {
+    width: min(100%, 70vh);
+    align-self: center;
+  }
+  .reel-copy h2 {
+    font-size: clamp(30px, 7vw, 46px);
+    margin: 7px 0;
+  }
+  .reel-copy p {
+    margin-bottom: 13px;
+  }
+  .reel-track {
+    margin-top: 1px;
+  }
+  .reel-top span {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .work-reel button {
+    font-size: 14px;
+  }
+  .reel-top .monogram {
+    width: 38px;
+  }
+}
+@media (max-width: 780px), (max-aspect-ratio: 1/1) {
+  .hero-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .start-reel {
+    padding: 0 15px;
+    gap: 9px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .hero-actions > a {
+    font-size: 14px;
+    gap: 7px !important;
+  }
+}
+@media (max-width: 370px) {
+  .start-reel small,
+  .reel-top span {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .start-reel {
+    background: #23211c;
+  }
+  dialog.work-reel::backdrop {
+    background: #090909;
+  }
+}
+
+.reel-art {
+  touch-action: pan-y pinch-zoom;
+}
+.reel-track [data-seen="true"] span {
+  background: #f8d595;
+}
+.reel-track button:hover span {
+  background: #f8d595a6;
+}
+.reel-stage .monogram {
+  color: #e9bf72;
+}
+.reel-frame[data-id="spiegelruh"] .reel-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffdfb044;
+  mix-blend-mode: soft-light;
+}
+.reel-stage .reel-copy {
+  min-height: 225px;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The explicit Play control advances the story without moving the timeline. */
+  .work-reel .reel-track i {
+    animation: chapterClock 6s steps(1, end) both !important;
+  }
+  .work-reel .reel-stage[data-running="false"] .reel-track i {
+    animation-play-state: paused !important;
+  }
+  @keyframes chapterClock {
+    from {
+      opacity: 0.5;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 990px), (max-aspect-ratio: 1/1) {
+  .reel-stage .reel-copy {
+    min-height: 204px;
+  }
+}
+@media (max-height: 730px) and (min-width: 691px) {
+  .reel-stage .reel-frame {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .reel-frame .reel-art {
+    width: 100%;
+    align-self: center;
+  }
+  .reel-stage .reel-copy {
+    min-height: 0;
+  }
+}
+@media (max-height: 680px) {
+  .work-reel .reel-stage {
+    padding: 14px 18px;
+  }
+  .work-reel .reel-top {
+    margin-bottom: 9px;
+  }
+  .work-reel .reel-frame {
+    gap: 13px;
+  }
+  .reel-copy h2 {
+    font-size: 30px;
+  }
+  .work-reel .reel-track {
+    margin-top: 2px;
+  }
+}
+.index > a.archive-glimpse {
+  position: relative;
+  grid-template-columns: 1.2fr 0.58fr 0.42fr 25px;
+  isolation: isolate;
+}
+.index > a.archive-glimpse img {
+  grid-column: 3;
+  grid-row: 1;
+  width: 90%;
+  max-width: 148px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  justify-self: end;
+  margin-right: 10px;
+}
+.index > a.archive-glimpse span {
+  grid-column: 2;
+  grid-row: 1;
+}
+.index > a.archive-glimpse strong {
+  grid-column: 1;
+  grid-row: 1;
+}
+.index > a.archive-glimpse svg {
+  grid-column: 4;
+  grid-row: 1;
+}
+@media (max-width: 920px) {
+  .index > a.archive-glimpse {
+    grid-template-columns: minmax(0, 1fr) 21% 24px;
+    gap: 6px 12px;
+  }
+  .index > a.archive-glimpse span {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .index > a.archive-glimpse img {
+    grid-column: 2;
+    grid-row: 1/3;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.25;
+    margin: 0;
+  }
+  .index > a.archive-glimpse svg {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+}
+@media (min-width: 921px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .archive-glimpse img {
+    transition:
+      transform 0.5s var(--ease-out),
+      box-shadow 0.5s;
+    transform-origin: right center;
+  }
+  .index > a.archive-glimpse:is(:hover, :focus-visible) {
+    z-index: 1;
+  }
+  .archive-glimpse:is(:hover, :focus-visible) img {
+    transform: rotate(-4deg) scale(1.48);
+    box-shadow: 0 14px 34px #0005;
+  }
+  .archive-glimpse:nth-child(odd):is(:hover, :focus-visible) img {
+    transform: rotate(4deg) scale(1.48);
+  }
+}
+
+@media (max-width: 920px) {
+  .index > a.archive-glimpse:is(:hover, :focus-visible) strong {
+    translate: 0;
+  }
+}
