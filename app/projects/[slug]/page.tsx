@@ -91,7 +91,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
             <p>{project.basis}</p>
             <p>{isRoute
               ? "Independent demonstration for Kinaxia using simulated orders, costs and timings. No actual business results are claimed."
-              : "Independent follow on from a Kwik Fit interview assessment. The public demo uses four illustrative visits. The assessment records stay private."}</p>
+              : "Independent follow on from a Kwik Fit interview assessment. The public planner runs on made up data. The assessment records stay private."}</p>
             {!isRoute && <p><a className="portfolio-text-link" href="#planning-demo">Try the four visit comparison ↑</a></p>}
             {isRoute && <p>The demo includes a route schematic and run sheet. For a static view, see the comparison on this page or play the recording.</p>}
             <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence ↓</a>
