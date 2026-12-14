@@ -20,6 +20,8 @@ import "./prism.css";
 import "./silk.css";
 import "./scroll-score.css";
 import "./sequence.css";
+import "./studies.css";
+import { ProjectCounts } from "@/components/project-counts";
 
 const space = localFont({
   src: "../public/fonts/space-grotesk-700.woff2",
@@ -144,6 +146,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         {children}
+        <ProjectCounts />
       </body>
     </html>
   );

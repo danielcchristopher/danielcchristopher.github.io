@@ -36,7 +36,10 @@ export function CaseOpening({
         <p className="case-brief">{brief}</p>
       </div>
       <div className="case-opening-artwork">{artwork}</div>
-      <div className="case-opening-action">
+      <div className="case-opening-action" data-cue={({
+        bake:"paper", thesis:"turn", cycle:"shift", pier:"flight", olist:"glass", meal:"confirm", mirror:"identity",
+        loans:"paper", trust:"touch", powerbi:"glass", data:"next", churn:"filter", decision:"turn"
+      } as Record<string,string>)[edition ?? ""]}>
         <NativeLink
           href={action.href}
           className="portfolio-button"

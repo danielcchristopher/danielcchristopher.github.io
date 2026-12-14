@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { NativeLink } from "@/components/native-link";
+import { CoverLab } from "./cover-lab";
+import { isPrint } from "./print-cover";
 import { ProjectVisual } from "@/components/project-visual";
 import {
   portfolioProjects,
@@ -100,6 +102,7 @@ export function ProjectTile({
           <p>{project.summary}</p>
         </div>
       </NativeLink>
+      {isPrint(project.visual) && <CoverLab project={project} kind={project.visual} />}
     </article>
   );
 }

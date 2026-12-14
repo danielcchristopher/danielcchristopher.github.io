@@ -191,7 +191,7 @@ export const cases: CaseStudy[] = [
     improvement:
       'Publish each DAX measure with a test against the cleaned data, and extend the delivery analysis to compare late delivery rates by seller and region.',
     contribution:
-      'This was a shared responsibility MSc team project. The data model, DAX measures and dashboard pages are described as our team’s work.',
+      'Four of us shared the Power BI model, DAX measures and dashboard pages. I later rebuilt the analysis in Python with AI coding assistance so readers could check the delivery figures without the original dashboard.',
     tools: ['Power BI', 'Power Query', 'DAX', 'Data preparation', 'Ecommerce reporting'],
   },
   {
@@ -227,7 +227,7 @@ export const cases: CaseStudy[] = [
     improvement:
       'Document preprocessing fully, compare test set precision, recall and F1, assess business cost thresholds and add explainability before any operational use.',
     contribution:
-      'This was confirmed individual work. I built and compared the three models, interpreted their validation results and developed the business and responsible use recommendations.',
+      'I built all three models in SAS and compared their validation errors. I used the decision tree to explain which behaviours to investigate, even though the neural network made fewer errors.',
     tools: ['SAS Enterprise Miner', 'Decision tree', 'Logistic regression', 'Neural network', 'Model comparison'],
   },
 ];

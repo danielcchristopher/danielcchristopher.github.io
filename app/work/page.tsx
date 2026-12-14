@@ -1,3 +1,4 @@
+import { publicPath } from "@/lib/paths";
 import { Deck } from "@/components/archive-deck";
 import { portfolioProjects } from "@/lib/portfolio-projects";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -18,6 +19,11 @@ export default function WorkPage() {
         Skip to content
       </a>
       <SiteHeader />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+        "@context":"https://schema.org","@type":"ItemList",name:"Projects by Daniel Christopher",
+        itemListElement:portfolioProjects.map((item,i)=>({"@type":"ListItem",position:i+1,name:item.title,
+          url:new URL(publicPath(item.href),"https://danielcchristopher.github.io").href}))
+      })}}/>
       <main id="main-content" className="projects-page">
         <section className="shell portfolio-page-intro">
           <div>

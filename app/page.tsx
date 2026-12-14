@@ -56,6 +56,10 @@ export default function Home() {
       <main id="main-content" className="motion">
         <section className="opening" aria-labelledby="plain-intro-title">
           <Flow />
+          <span id="home-new-tab" hidden>Opens in a new tab</span>
+          <svg className="handover" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+            {Array.from({length:22},(_,i)=><path key={i} pathLength="1" d={`M-20 ${180-i*3} C380 ${218-i*6} 720 ${-94+i*18} 1220 ${122-i*4}`}/>)}
+          </svg>
           <h1 id="plain-intro-title" aria-label="Daniel Christopher">
             <span className="visually-hidden">Daniel </span>
             <Lettering />

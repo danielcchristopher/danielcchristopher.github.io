@@ -53,7 +53,7 @@ const routes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${siteUrl}${publicPath(route || "/")}`,
-    lastModified: new Date(editorialUpdates.has(route) ? "2026-12-12" : "2026-11-07"),
+    lastModified: new Date((route === "" || route === "/work" || route.startsWith("/work/")) ? "2026-12-14" : editorialUpdates.has(route) ? "2026-12-12" : "2026-11-07"),
     changeFrequency: route === "" ? "monthly" : "yearly",
     priority: route === "" ? 1 : route === "/work" ? 0.9 : 0.7,
   }));
