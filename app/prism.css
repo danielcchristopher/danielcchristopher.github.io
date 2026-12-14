@@ -1489,3 +1489,23 @@ body:has(.simple-nav) :is(.deck, .month-buttons) {
     from { opacity: 0; transform: translateY(5px); }
   }
 }
+
+.films .planner-panel {
+  width: 100%;
+  min-width: 0;
+  align-self: center;
+  color: #fff9ef;
+  --background: #11100f;
+  border: 1px solid #e9bf7244;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.films .planner-panel .planning-comparison { background: #171512; color: #fff9ef; }
+@media (min-width: 681px) and (max-width: 990px) {
+  .films .reel-index a { font-size: 0; min-width: 52px; justify-content: center; }
+  .films .reel-index a span { font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .films .reel-index a[aria-current] { font-size: 0; }
+  .films .reel-index a[aria-current] span { font-size: 12px; }
+}

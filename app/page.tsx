@@ -1,3 +1,4 @@
+import { PlanningComparison } from "@/components/planning-comparison";
 import { ScrollScore, CampaignLine } from "@/components/scroll-score";
 import { Reel } from "@/components/showreel";
 import { Kinetic, PrintWheel } from "@/components/kinetic";
@@ -17,9 +18,9 @@ const archiveImages: Record<string, string> = {
   bakery: "/editions/loaf680.webp",
   "first-commute": "/editions/commute680.webp",
   trust: "/editions/research.svg",
-  planner: "/prints/planner.webp",
 };
 const features = {
+  planner: { title: "Mobile Route Planner", type: "Independent prototype", text: "Four visits, two technicians. Would you change the order of the stops or swap jobs between them? I built this planner to compare both options. Try all three plans with sample visits.", demo: "Open comparison" },
   murmuration: {
     title: "Murmuration",
     type: "Website design",
@@ -103,14 +104,14 @@ export default function Home() {
           </div>
           <div className="films">
             <nav className="reel-index" aria-label="Selected projects">
-              {highlights.slice(0, 4).map((p, i) => (
+              {highlights.filter(p => p.id in features).map((p, i) => (
                 <a href={"#scene-" + p.id} key={p.id} data-cue="filter">
                   <span>0{i + 1}</span>
                   {features[p.id as keyof typeof features].title}
                 </a>
               ))}
             </nav>
-            {highlights.slice(0, 4).map((project, i) => {
+            {highlights.filter(p => p.id in features).map((project, i) => {
               const { title, type, text, demo } =
                 features[project.id as keyof typeof features];
               return (
@@ -143,6 +144,8 @@ export default function Home() {
                     <Audience />
                   ) : project.id === "route" ? (
                     <Decision />
+                  ) : project.id === "planner" ? (
+                    <div className="planner-panel"><PlanningComparison /></div>
                   ) : project.id === "olist" ? (
                     <div className="data-pane">
                       <OlistDeliveryArtwork interactive explore />
@@ -232,7 +235,7 @@ export default function Home() {
               All projects <Arrow />
             </Link>
           </div>
-          {highlights.slice(4).map((p) => (
+          {highlights.filter(p => !(p.id in features)).map((p) => (
             <Link
               key={p.id}
               href={p.href}
