@@ -1468,3 +1468,24 @@ body:has(.simple-nav) :is(.deck, .month-buttons) {
     from { opacity: 0; transform: translateX(-14px); }
   }
 }
+
+@media (max-width: 920px) {
+  .quick nav a:focus-visible {
+    outline: 2px solid #efcd8e;
+    outline-offset: -2px;
+    border-radius: 8px;
+  }
+}
+@media (max-width: 920px) and (prefers-reduced-motion: no-preference) {
+  .quick nav a:not([aria-current])::after {
+    transition: transform 180ms ease-out, border-color 180ms;
+  }
+  .quick nav a:not([aria-current]):is(:active,:focus-visible)::after {
+    transform: translateX(3px) rotate(45deg);
+    border-color: #fff2cc;
+  }
+  .quick[open] .matches { animation: results-in 160ms ease-out; }
+  @keyframes results-in {
+    from { opacity: 0; transform: translateY(5px); }
+  }
+}

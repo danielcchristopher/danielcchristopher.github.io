@@ -123,6 +123,8 @@ export function play(c: Cue) {
   }
 }
 export function cueFor(control: Element): Cue {
+  if (control.matches(".quick nav a")) return "shift";
+  if (control.matches(".quick .theme-switch")) return "filter";
   if (control.matches("#inspect")) return "paper";
   if (control.matches(".seal") && control.closest('[data-packed="true"]'))
     return "open";
