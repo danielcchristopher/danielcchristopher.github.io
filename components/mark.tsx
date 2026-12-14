@@ -15,44 +15,35 @@ export function Mark() {
       strokeWidth={14}
     >
       <defs>
-        <mask id={uid + "under"}>
+        <mask
+          id={uid + "cut"}
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="120"
+          height="80"
+        >
+          <rect width="120" height="80" fill="white" stroke="none" />
           <path
             d={stroke}
-            stroke="white"
+            stroke="black"
+            strokeWidth={21}
             pathLength={1}
-            style={{ strokeDasharray: ".39 1" }}
+            style={{ strokeDasharray: "0 .706 .235 1" }}
           />
         </mask>
-        <filter
-          id={uid + "shade"}
-          x="-50%"
-          y="-50%"
-          width="200%"
-          height="200%"
-          colorInterpolationFilters="sRGB"
-        >
-          <feGaussianBlur stdDeviation="2.25" />
-        </filter>
       </defs>
-      <path d={stroke} pathLength={1} className="dc-base" />
-      <g className="dc-fold">
-        <g mask={"url(#" + uid + "under)"}>
-          <path
-            d={stroke}
-            pathLength={1}
-            style={{ strokeDasharray: "0 .65 .35 1" }}
-            stroke="#361A05"
-            strokeWidth={16}
-            opacity={0.79}
-            filter={"url(#" + uid + "shade)"}
-          />
-        </g>
-        <path
-          d={stroke}
-          pathLength={1}
-          style={{ strokeDasharray: "0 .65 .35 1" }}
-        />
-      </g>
+      <path
+        d={stroke}
+        mask={"url(#" + uid + "cut)"}
+        pathLength={1}
+        className="dc-base"
+      />
+      <path
+        d={stroke}
+        pathLength={1}
+        style={{ strokeDasharray: "0 .65 .35 1" }}
+      />
     </svg>
   );
 }

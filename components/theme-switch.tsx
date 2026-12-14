@@ -10,7 +10,7 @@ const next: Record<Theme, Theme> = {
 let volatileTheme: Theme | null = null;
 function snapshot(): Theme {
   try {
-    const value = localStorage.getItem("portfolio-theme");
+    const value = sessionStorage.getItem("portfolio-theme");
     return value === "dark" || value === "light" || value === "auto"
       ? value
       : "gold";
@@ -39,7 +39,7 @@ export function ThemeSwitch() {
   function change() {
     volatileTheme = next[theme];
     try {
-      localStorage.setItem("portfolio-theme", volatileTheme);
+      sessionStorage.setItem("portfolio-theme", volatileTheme);
     } catch {}
     window.dispatchEvent(new Event("portfolio-theme"));
   }

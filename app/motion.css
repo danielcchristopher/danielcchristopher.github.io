@@ -30,7 +30,7 @@
   left: 75%;
   top: 15%;
   transform: translate(-38%, -17%);
-  filter: grayscale(1) brightness(0.87) contrast(1.14);
+  filter: grayscale(0) brightness(.97) contrast(1.03);
   mask-image: linear-gradient(90deg, transparent 0%, black 36%);
 }
 .flow:after {

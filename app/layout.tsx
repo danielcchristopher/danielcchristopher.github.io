@@ -124,6 +124,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
+      data-theme="gold"
       lang="en"
       className={`${space.variable} ${manrope.variable}`}
       suppressHydrationWarning
@@ -133,7 +134,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==='/'||location.pathname.endsWith('index.html')){if(sessionStorage.getItem('visited'))document.documentElement.dataset.return='yes';sessionStorage.setItem('visited','1')}}catch{}`}}/>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('portfolio-theme');if(t!=='auto')document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'gold'}catch(e){}`,
+            __html: `try{var t=sessionStorage.getItem('portfolio-theme');if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'gold'}catch(e){}`,
           }}
         />
       </head>
