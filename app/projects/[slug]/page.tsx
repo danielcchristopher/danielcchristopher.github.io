@@ -84,14 +84,15 @@ export default async function OperationalProjectPage({ params }: PageProps) {
             ? "A vehicle breaks down. When does hiring a carrier beat calling out a spare? Try both quotes on the illustrated route."
             : "Resequencing changes the visit order and keeps each technician’s assignments. Resharing moves visits between technicians."}
           artwork={isRoute ? <Decision /> : <div id="planning-demo"><PlanningComparison /></div>}
-          action={isRoute && project.demo
-            ? { href: project.demo, label: "Explore the live demo ↗", newTab: true }
+          action={project.demo
+            ? { href: project.demo, label: isRoute ? "Explore the live demo ↗" : "Open the route planner ↗", newTab: true }
             : { href: "#planning-demo", label: "Try the illustrative comparison ↑" }}
           contribution={<>
             <p>{project.basis}</p>
             <p>{isRoute
               ? "Independent demonstration for Kinaxia using simulated orders, costs and timings. No actual business results are claimed."
               : "Independent follow on from a Kwik Fit interview assessment. The public demo uses four illustrative visits. The assessment records stay private."}</p>
+            {!isRoute && <p><a className="portfolio-text-link" href="#planning-demo">Try the four visit comparison ↑</a></p>}
             {isRoute && <p>The demo includes a route schematic and run sheet. For a static view, see the comparison on this page or play the recording.</p>}
             <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence ↓</a>
           </>}

@@ -1,40 +1,1041 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore a four visit example of the Mobile Route Planner comparison.">
-  <title>Mobile Route Planner | Daniel Christopher</title>
-  <link rel="canonical" href="../projects/mobile-route-planner/">
-  <style>
-    :root{color-scheme:light dark}
-    body{margin:0;background:#f1f5fb;color:#142339;font:1rem/1.6 system-ui,sans-serif}
-    main{width:min(calc(100% - 2rem),42rem);margin:clamp(2rem,10vw,6rem) auto}
-    h1{line-height:1.15;margin:0 0 1rem;font-size:clamp(2rem,6vw,3.5rem)}
-    h2{margin:1.75rem 0 .5rem;font-size:1.2rem}
-    a{color:#075fc4;text-underline-offset:.2em}
-    .action{display:inline-block;padding:.65rem 1rem;background:#2348d7;color:white}
-    a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-    li{margin:.35rem 0}
-    @media(prefers-color-scheme:dark){
-      body{background:#101f38;color:#f4f7ff}
-      a{color:#acd0ff}
-      .action{color:white}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Route Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/deck.gl@9.0.38/dist.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --page:#f3f3f0; --surface:#fcfcfb; --surface-2:#f4f4f1; --glass:rgba(252,252,251,.84); --line:rgba(11,11,11,.09); --line-strong:rgba(11,11,11,.17);
+  --ink:#0b0b0b; --ink-2:#52514e; --ink-3:#7a7974; --accent:#0364b0; --accent-soft:rgba(3,100,176,.10); --accent-ink:#fff; --brand:#0364b0; --brand-2:#02487e; --brand-hi:#0480e2; --brand-yellow:#ecb22d; --brand-yellow-ink:#212529; --brand-red:#ecb22d; --brand-ink:#ffffff; --brand-soft:rgba(255,255,255,.16); --chip-on:#0364b0; --sheen:rgba(255,255,255,.7); --vignette:rgba(2,72,126,.10); --sea:#cfe2f3; --land:#f6f7f8; --landline:#c8d3de;
+  --warning:#fab219; --critical:#d03b3b; --good:#0ca30c; --good-ink:#006300;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --q1:#cde2fb; --q2:#9ec5f4; --q3:#6da7ec; --q4:#3987e5; --q5:#256abf; --q6:#184f95;
+  --area-line:#5c5b57; --terr-line:#0b0b0b; --shadow:0 10px 40px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#1a1a19; --surface-2:#222220; --glass:rgba(20,20,19,.80); --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.18);
+    --ink:#f0efec; --ink-2:#c3c2b7; --ink-3:#8f8e86; --accent:#5aa9f0; --accent-soft:rgba(90,169,240,.16); --accent-ink:#04182c; --good-ink:#5fd35f; --brand:#0364b0; --brand-2:#02315a; --brand-hi:#0480e2; --brand-yellow:#ecb22d; --brand-yellow-ink:#212529; --brand-red:#ecb22d; --brand-ink:#ffffff; --brand-soft:rgba(255,255,255,.14); --chip-on:#0480e2; --sheen:rgba(255,255,255,.06); --vignette:rgba(0,0,0,.45); --sea:#081a2e; --land:#152131; --landline:#2a3b52;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+    --q1:#0d366b; --q2:#104281; --q3:#1c5cab; --q4:#2a78d6; --q5:#5598e7; --q6:#9ec5f4;
+    --area-line:#a3a29b; --terr-line:#f0efec; --shadow:0 10px 40px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0b0b; --surface:#1a1a19; --surface-2:#222220; --glass:rgba(20,20,19,.80); --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.18);
+  --ink:#f0efec; --ink-2:#c3c2b7; --ink-3:#8f8e86; --accent:#5aa9f0; --accent-soft:rgba(90,169,240,.16); --accent-ink:#04182c; --good-ink:#5fd35f; --brand:#0364b0; --brand-2:#02315a; --brand-hi:#0480e2; --brand-yellow:#ecb22d; --brand-yellow-ink:#212529; --brand-red:#ecb22d; --brand-ink:#ffffff; --brand-soft:rgba(255,255,255,.14); --chip-on:#0480e2; --sheen:rgba(255,255,255,.06); --vignette:rgba(0,0,0,.45); --sea:#081a2e; --land:#152131; --landline:#2a3b52;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+  --q1:#0d366b; --q2:#104281; --q3:#1c5cab; --q4:#2a78d6; --q5:#5598e7; --q6:#9ec5f4;
+  --area-line:#a3a29b; --terr-line:#f0efec; --shadow:0 10px 40px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:14px/1.45 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+kbd{font:600 10.5px -apple-system,system-ui,'Segoe UI Symbol',sans-serif;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink-3);background:var(--surface)}
+
+/* header */
+.top{display:flex;align-items:center;gap:20px;padding:12px 18px;box-shadow:inset 0 -3px 0 var(--brand-red);background:linear-gradient(100deg,var(--brand-2),var(--brand) 60%);color:var(--brand-ink);position:relative;z-index:20}
+.top .kpi span,.top .brand p{color:rgba(255,255,255,.72)}
+.top .search input{background:rgba(255,255,255,.96);color:#0b0b0b;border-color:transparent}
+.top .search input::placeholder{color:#6b6a66}
+.top .search svg{color:#52514e} .top .search kbd{background:#f3f3f0;color:#52514e}
+.top .tvbtn{background:#fff;color:var(--brand)}
+.tourbtn{flex:none;height:38px;border-radius:10px;border:0;background:var(--brand-yellow);color:#212529;font-weight:800;padding:0 14px;cursor:pointer;display:flex;align-items:center;gap:8px}
+@media (max-width:980px){.tourbtn span{display:none}}
+.brand{display:flex;align-items:center;gap:10px;flex:none;min-width:0}
+body{overflow-x:clip}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--brand-yellow);display:grid;place-items:center;color:#212529}
+.brand h1{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em}
+.brand p{margin:0;font-size:11.5px;color:var(--ink-3)}
+.search{position:relative;flex:1;max-width:420px}
+.search input{width:100%;height:38px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-2);padding:0 64px 0 36px;outline:none}
+.search input:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 4px var(--accent-soft)}
+.search svg{position:absolute;left:11px;top:11px;color:var(--ink-3)}
+.search kbd{position:absolute;right:10px;top:10px}
+.results{position:absolute;top:44px;left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;display:none;max-height:360px;overflow:auto}
+.results.on{display:block}
+.res{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.res[aria-selected="true"],.res:hover{background:var(--accent-soft)}
+.res b{font-weight:600} .res span{color:var(--ink-3);font-size:12px}
+.kpis{display:flex;gap:22px;margin-left:auto}
+.kpi{display:flex;flex-direction:column;white-space:nowrap}
+.kpi b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi span{font-size:11px;color:var(--ink-3)}
+@media (max-width:1600px){.kpis .kpi:nth-child(n+3){display:none}}
+@media (max-width:1250px){.kpis .kpi:nth-child(n+3){display:none}}
+.search{min-width:260px}
+
+/* stage */
+.stage{position:relative;height:calc(100vh - 63px);min-height:640px;overflow:hidden}
+#map{position:absolute;inset:0}
+.glass{position:absolute;background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow),inset 0 1px 0 var(--sheen);z-index:5}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 55%,var(--vignette) 100%)}
+.ctl{top:14px;left:14px;padding:12px;display:flex;flex-direction:column;gap:10px;width:356px;max-height:calc(100% - 120px);overflow:auto;scrollbar-width:thin}
+.achips button{padding:3px 9px}
+.row{display:flex;gap:8px;align-items:center}
+.ib{width:34px;height:34px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;display:grid;place-items:center;flex:none}
+.ib:hover{border-color:var(--ink-3)}
+select{flex:1;min-width:0;height:34px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);padding:0 10px;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:7px 6px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--ink-2);transition:background .15s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:600}
+.daystat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.daystat div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.daystat b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.daystat span{font-size:11px;color:var(--ink-3)}
+.delta{color:var(--good-ink);font-weight:600}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:600}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;transition:all .15s}
+.chipbtn[aria-pressed="true"]{background:var(--chip-on);color:#fff;border-color:var(--chip-on)}
+.scale{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3)}
+.scale .bar{display:flex;flex:1;height:8px;border-radius:4px;overflow:hidden}
+.scale .bar i{flex:1}
+.scale .na{width:12px;height:8px;border-radius:2px;background:repeating-linear-gradient(45deg,var(--line-strong) 0 2px,transparent 2px 4px);border:1px solid var(--line-strong)}
+
+.strip{display:flex;align-items:flex-end;gap:1px;height:34px;cursor:pointer;padding:0 1px}
+.strip i{flex:1;border-radius:2px 2px 0 0;background:var(--q3);opacity:.55;transition:opacity .15s}
+.strip i:hover{opacity:1}
+.strip i.on{opacity:1;background:var(--accent);box-shadow:0 0 0 1px var(--ink)}
+.assist{display:flex;flex-direction:column;gap:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:14px;padding:11px 11px 12px;position:relative;overflow:hidden}
+.assist::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.ahead{display:flex;align-items:center;gap:9px}
+.assist .ai{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);display:grid;place-items:center;flex:none}
+.assist .ak{font-size:13px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.assist .badge{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--brand-red);color:#fff;border-radius:999px;padding:1px 7px}
+.assist .asub{font-size:11px;opacity:.72}
+.assist .an{margin-left:auto;display:flex;gap:4px;align-items:center}
+.assist .an button{width:24px;height:24px;border-radius:7px;border:0;background:var(--brand-soft);color:#fff;cursor:pointer;font-size:13px}
+.assist .dots{font-size:10.5px;opacity:.7;font-variant-numeric:tabular-nums;margin-right:2px}
+.assist .at{font-size:13px;line-height:1.45;min-height:57px;transition:opacity .25s}
+.assist .at b{color:#fff}
+.achips{display:flex;gap:6px;flex-wrap:wrap}
+.achips button{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer}
+.achips button:hover{background:var(--brand-soft)}
+.aform{display:flex;gap:6px}
+.aform input{flex:1;min-width:0;height:36px;border-radius:10px;border:0;padding:0 11px;background:#fff;color:#0b0b0b;outline:none}
+.aform input:focus{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.aform button{height:36px;border-radius:10px;border:0;background:var(--brand-red);color:#fff;font-weight:700;padding:0 13px;cursor:pointer}
+.answer{top:14px;left:384px;width:400px;max-height:calc(100% - 130px);display:flex;flex-direction:column;overflow:hidden}
+.answer[hidden]{display:none}
+.answer .ah{display:flex;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line)}
+.answer .ah b{font-size:13px}
+.answer .ah .sp{margin-left:auto;display:flex;gap:6px}
+.answer .ah button{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer}
+.answer .ab{overflow:auto;padding:4px 14px 12px;font-size:13.5px;line-height:1.55}
+.msg{padding:10px 0;border-bottom:1px solid var(--line)}
+.msg:last-child{border-bottom:0}
+.msg.q{color:var(--ink-3);font-weight:600;font-size:12.5px}
+.msg ul{margin:6px 0;padding-left:18px}
+.msg .think{color:var(--ink-3);display:flex;align-items:center;gap:8px}
+.msg .think i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line-strong);border-top-color:var(--accent);animation:sp 1s linear infinite}
+.msg .act{font-size:11.5px;color:var(--accent);font-weight:600;margin:2px 0}
+.answer .af{font-size:11px;color:var(--ink-3);padding:8px 14px;border-top:1px solid var(--line)}
+.insight{font-size:12.5px;line-height:1.5;color:var(--ink-2);background:var(--accent-soft);border-radius:10px;padding:9px 11px}
+.insight b{color:var(--ink)}
+/* side panel with tabs */
+.side{top:14px;right:14px;bottom:100px;width:330px;display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:10px 10px 6px;background:var(--line);border-radius:10px;padding:3px}
+.tabs button{border:0;background:transparent;border-radius:8px;padding:6px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--ink-2)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tabs .count{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--warning);color:#0b0b0b;font-size:10.5px;font-weight:700}
+.pane{overflow:auto;padding:4px 10px 12px;flex:1}
+.pane[hidden]{display:none}
+.tech{display:grid;grid-template-columns:28px 1fr auto auto;gap:9px;align-items:center;padding:8px 6px;border-radius:10px;cursor:pointer;transition:background .12s}
+.tech:hover{background:var(--line)}
+.tech.off{opacity:.38}
+.dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.tech .t{font-weight:600;font-size:13px}
+.tech .s{font-size:11.5px;color:var(--ink-3)}
+.tech .k{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}
+.follow{border:1px solid var(--line-strong);background:var(--surface);border-radius:7px;width:28px;height:28px;display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
+.follow[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.flag{display:flex;gap:9px;padding:9px 6px;font-size:12.5px;color:var(--ink-2);border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.flag:hover{background:var(--line)}
+.flag b{color:var(--ink)}
+.ic{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#0b0b0b}
+.ic.w{background:var(--warning)} .ic.c{background:var(--critical);color:#fff}
+.area-empty{color:var(--ink-3);font-size:13px;padding:16px 6px;line-height:1.55}
+.area h3{margin:4px 0 2px;font-size:22px;letter-spacing:-.02em}
+.area .sub{color:var(--ink-3);font-size:12.5px;margin-bottom:12px}
+.metric{padding:10px 0;border-top:1px solid var(--line)}
+.metric .mrow{display:flex;justify-content:space-between;align-items:baseline}
+.metric .mv{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.metric .ml{font-size:12.5px;color:var(--ink-2)}
+.metric .cmp{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.track{position:relative;height:6px;border-radius:3px;background:var(--line);margin-top:7px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--accent)}
+.track .avg{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.area .note2{font-size:11.5px;color:var(--ink-3);margin-top:10px;line-height:1.5}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+
+/* timeline */
+.timeline{left:14px;right:14px;bottom:14px;padding:10px 14px;display:flex;align-items:center;gap:16px}
+.play{width:42px;height:42px;border-radius:50%;border:0;background:var(--chip-on);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(52,70,139,.45)}
+.clock{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;width:76px;letter-spacing:-.03em}
+.ttrack{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.live{display:flex;gap:16px;flex:none}
+.live div{display:flex;flex-direction:column}
+.live b{font-size:15px;font-variant-numeric:tabular-nums}
+.live span{font-size:10.5px;color:var(--ink-3)}
+.speed{display:flex;gap:4px;flex:none}
+.speed button{border:1px solid var(--line-strong);background:var(--surface);border-radius:7px;padding:4px 8px;font-size:12px;cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.legend{position:absolute;left:14px;bottom:88px;z-index:5;font-size:11.5px;color:var(--ink-2);padding:7px 12px;display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid var(--ink-3)}
+.hint{transition:opacity .8s;position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;font-size:12px;color:var(--ink-2);padding:7px 12px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.stage .maplibregl-ctrl-bottom-right{z-index:6;bottom:84px;right:356px}
+.maplibregl-ctrl-group{border-radius:10px!important;overflow:hidden}
+.deck-tooltip{font:12.5px/1.5 'Plus Jakarta Sans',sans-serif!important;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px!important;max-width:270px}
+.deck-tooltip .tt{font-weight:700;font-size:14px;margin-bottom:2px}
+.deck-tooltip .tr{display:flex;justify-content:space-between;gap:14px;color:var(--ink-2)}
+.deck-tooltip .tr b{color:var(--ink);font-variant-numeric:tabular-nums}
+.loader{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:var(--page);transition:opacity .6s}
+.loader.done{opacity:0;pointer-events:none}
+.loader>div{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-3);font-size:13px}
+.loader b{font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.lmark{width:56px;height:56px;border-radius:16px;background:var(--brand-yellow);color:#212529;display:grid;place-items:center;box-shadow:0 10px 30px rgba(236,178,45,.35)}
+.lbar{width:180px;height:4px;border-radius:2px;background:var(--line-strong);overflow:hidden;margin-top:6px}
+.lbar i{display:block;height:100%;width:40%;background:var(--brand);border-radius:2px;animation:lb 1.2s ease-in-out infinite}
+@keyframes lb{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line-strong);border-top-color:var(--accent);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* technician view */
+.tvbtn{flex:none;height:38px;border-radius:10px;border:0;background:#fff;color:var(--brand);font-weight:700;padding:0 14px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tv{position:fixed;top:63px;right:0;bottom:0;width:440px;z-index:40;background:var(--page);border-left:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tv[hidden]{display:flex!important;transform:translateX(105%);visibility:hidden}
+.tvtop{background:linear-gradient(120deg,var(--brand-2),var(--brand));color:#fff;padding:14px 16px 16px;box-shadow:inset 0 -3px 0 var(--brand-red)}
+.tvrow{display:flex;align-items:center;gap:10px}
+.tvav{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.tvname{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tvmeta{font-size:12.5px;opacity:.8}
+.tvsel{margin-left:auto;display:flex;gap:6px}
+.tvsel select{height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:600;padding:0 8px;max-width:150px}
+.tvsel select option{color:#0b0b0b}
+.tvx{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+.tvstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.tvstats div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px}
+.tvstats b{display:block;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tvstats span{font-size:11px;opacity:.75}
+.tvbody{overflow:auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.prog{display:flex;gap:4px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--line-strong)}
+.prog i.done{background:var(--good)}
+.prog i.cur{background:var(--brand-red)}
+.progl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.progl .live{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.progl .pn{margin-left:auto;display:flex;gap:6px}
+.progl .pn button{height:40px;min-width:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);font-size:15px;font-weight:700;cursor:pointer;padding:0 10px}
+.card2{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.bigpc{font-size:56px;line-height:1;font-weight:800;letter-spacing:-.04em;margin:6px 0 6px;color:var(--ink)}
+.jobline{font-size:16px;color:var(--ink-2)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.status{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.status.ok{background:color-mix(in srgb,var(--good) 16%,var(--surface));color:var(--good-ink)}
+.status.late{background:var(--warning);color:#0b0b0b}
+.status.risk{background:var(--critical);color:#fff}
+.times{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin:14px 0}
+.times div{background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.times b{display:block;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.1}
+.times b small{font-size:13px;font-weight:600;color:var(--ink-3)}
+.times span{font-size:12px;color:var(--ink-3)}
+.navrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.navbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:14px;font-size:19px;font-weight:800;text-decoration:none;background:var(--brand-yellow);color:var(--brand-yellow-ink);box-shadow:0 6px 16px color-mix(in srgb,var(--brand-red) 35%,transparent)}
+.navbtn.alt{background:var(--surface-2);color:var(--ink);box-shadow:none;font-size:15px;padding:0 16px;border:1px solid var(--line-strong)}
+.minimap svg{display:block;width:100%;height:auto}
+.checks{display:flex;flex-direction:column;gap:8px}
+.ck{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 16px;border-radius:14px;border:2px solid var(--line-strong);font-size:17px;font-weight:600;cursor:pointer;background:var(--surface)}
+.ck input{width:26px;height:26px;accent-color:var(--good);flex:none}
+.ck.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
+.rec{font-size:13px;color:var(--ink-3)}
+.count{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;font-weight:700;font-size:15px;margin-bottom:12px}
+.count b{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.count.go{background:color-mix(in srgb,var(--brand) 12%,var(--surface));color:var(--brand)}
+.count.now{background:var(--brand-yellow);color:#212529}
+.count.late{background:color-mix(in srgb,var(--critical) 14%,var(--surface));color:var(--critical)}
+.count.here{background:color-mix(in srgb,var(--good) 14%,var(--surface));color:var(--good-ink)}
+.tyres{display:inline-flex;gap:3px;vertical-align:-3px;margin-right:6px}
+.tyres i{width:14px;height:14px;border-radius:50%;border:3.5px solid var(--ink);box-sizing:border-box}
+.steps{position:relative;padding-left:4px}
+.step{display:grid;grid-template-columns:52px 26px 1fr;gap:10px;align-items:start;padding:8px 6px;border-radius:12px;cursor:pointer;position:relative}
+.step:hover{background:var(--line)}
+.step .tm{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;padding-top:3px;text-align:right}
+.step .dotc{position:relative;display:flex;justify-content:center;padding-top:2px}
+.step .dotc::before{content:"";position:absolute;top:30px;bottom:-14px;width:2px;background:var(--line-strong)}
+.step:last-child .dotc::before{display:none}
+.step .d{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;position:relative;z-index:1}
+.step.past{opacity:.55} .step.past .d{background:var(--good)!important}
+.step.cur{background:var(--accent-soft)}
+.step .pc{font-size:16px;font-weight:800}
+.step .sub{font-size:12.5px;color:var(--ink-3)}
+.tvdock{display:none}
+@media (max-width:980px){.tvdock{display:grid;position:sticky;bottom:0;margin:0 -16px -28px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--glass);backdrop-filter:blur(14px);border-top:1px solid var(--line)}.tvdock .navbtn{height:56px}}
+.sl h4{margin:4px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.sitem{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:10px 8px;border-radius:12px;cursor:pointer}
+.sitem:hover{background:var(--line)}
+.sitem .no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.sitem .pc{font-size:17px;font-weight:700}
+.sitem .sub{font-size:12.5px;color:var(--ink-3)}
+.sitem .tm{text-align:right;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.sitem.past{opacity:.45}
+.sitem.cur{background:var(--accent-soft)}
+.fullroute{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);font-weight:700;background:var(--surface)}
+body.tvon .stage{margin-right:440px}
+body.tvon .side{display:none}
+body.tvon .hint{display:none}
+body.tvon .stage .maplibregl-ctrl-bottom-right{right:14px}
+@media (max-width:980px){.tv{top:0;width:100%;border-left:0}.tvbtn span{display:none}.answer{left:auto}}
+/* guided tour */
+.story{left:50%;bottom:96px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));padding:16px 18px;border-top:4px solid var(--brand-yellow);z-index:12}
+.story[hidden]{display:none}
+.sthead{display:flex;align-items:center;gap:10px}
+.stn{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.stdots{display:flex;gap:4px}
+.stdots i{width:18px;height:4px;border-radius:2px;background:var(--line-strong)}
+.stdots i.on{background:var(--brand)}
+.stx{margin-left:auto;width:30px;height:30px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font-size:16px}
+.story h3{margin:8px 0 4px;font-size:20px;letter-spacing:-.02em}
+.story p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.story p b{color:var(--ink)}
+.story .thanks{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.credit{margin-top:16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--brand-yellow)}
+.credit p{margin:0;color:var(--ink-2)}
+.stnav{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.stnav button{height:38px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);padding:0 16px;font-weight:600;cursor:pointer}
+.stnav .stnext{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (max-width:980px){.story{position:fixed;left:16px;right:16px;bottom:16px;transform:none;width:auto}}
+/* below the fold */
+.below{max-width:1280px;margin:0 auto;padding:28px 20px 56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{font-size:15px;margin:0 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.note{font-size:12.5px;color:var(--ink-3)}
+ul{margin:6px 0 0;padding-left:18px} li{margin:4px 0;color:var(--ink-2)} li b{color:var(--ink)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:6px 8px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-115%);display:none}
+.lg{display:flex;gap:16px;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.lg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+
+@media (max-width:980px){
+  .top{flex-wrap:wrap;gap:10px;padding:12px 16px}
+  .brand{flex:1 1 100%} .search{min-width:0}
+  .search{order:3;flex-basis:100%;max-width:none}
+  .kpis{margin-left:0;gap:16px;flex-wrap:wrap;order:2}
+  .kpis .kpi:nth-child(n+4){display:flex}
+  .stage{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
+  #map{position:relative;height:64vh;order:0}
+  .glass{position:relative;inset:auto;width:auto;margin:12px 16px 0}
+  .timeline{order:1;flex-wrap:wrap;gap:10px} .ttrack{flex-basis:100%;order:5} .ticks span:nth-child(even){display:none} .clock{margin-right:auto}
+  .ctl{order:2} .side{order:3;max-height:none} .legend{order:4;margin-bottom:4px} .hint{display:none}
+  .pane{max-height:none}
+  .stage .maplibregl-ctrl-bottom-right{bottom:0;right:0}
+  .grid2{grid-template-columns:1fr}
+  .below{padding:20px 16px 40px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Mobile Route Planner</h1>
-    <p>This public example uses four illustrative visits and two technicians. See how a change in visit order differs from a change in who does the work.</p>
-    <a class="action" href="../projects/mobile-route-planner/#planning-demo">Try the interactive comparison</a>
-    <h2>Three ways to plan the visits</h2>
-    <ol>
-      <li>Start with each technician’s assigned visits in their recorded order.</li>
-      <li>Keep the assignments and change the order of the visits.</li>
-      <li>Redistribute the visits between technicians.</li>
-    </ol>
-    <p><a href="../projects/mobile-route-planner/#project-evidence">Read the original method and its limits</a></p>
-  </main>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></div>
+    <div><h1>Mobile route planner</h1><p>Public prototype · fictional visits and technician locations</p></div>
+  </div>
+  <div class="search" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search a postcode or territory, e.g. CO4 or Colchester" aria-label="Search a postcode district or territory" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <button class="tourbtn" id="tourbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>Guided tour</span></button>
+  <button class="tvbtn" id="tvopen" aria-controls="tv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Technician view</span></button>
+  <div class="kpis">
+    <div class="kpi"><b id="k1"></b><span>visits replayed</span></div>
+    <div class="kpi"><b id="k3"></b><span>less driving, better order</span></div>
+    <div class="kpi"><b id="k4"></b><span>less driving, reshared</span></div>
+    <div class="kpi"><b id="k2"></b><span>est. km, what happened</span></div>
+    <div class="kpi"><b id="k5"></b><span>visits after their slot</span></div>
+  </div>
+</header>
+
+<section class="stage">
+  <div id="map" role="region" aria-label="3D map of routes and postcode districts"></div>
+  <div class="loader" id="loader"><div><div class="lmark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></div><b>Mobile route planner</b><span id="lsub">Loading visits and postcode districts</span><div class="lbar"><i></i></div></div></div>
+
+  <div class="glass hint" id="hint"><span>Hover or click any postcode area</span><kbd>Space</kbd><span>play</span><kbd>←</kbd><kbd>→</kbd><span>day</span><kbd>Ctrl</kbd><span>+ drag to tilt</span></div>
+
+  <div class="glass ctl">
+    <div class="assist" id="assist">
+      <div class="ahead">
+        <div class="ai" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg></div>
+        <div><div class="ak" id="aklabel">AI assistant</div><div class="asub" id="asub">Rules based tips in this prototype</div></div>
+        <div class="an"><span class="dots" id="adots"></span><button id="aprev" aria-label="Previous tip">‹</button><button id="anext" aria-label="Next tip">›</button></div>
+      </div>
+      <div class="at" id="atip" aria-live="polite"></div>
+    </div>
+    <div class="row">
+      <button class="ib" id="prev" aria-label="Previous day">‹</button>
+      <select id="day" aria-label="Choose a day"></select>
+      <button class="ib" id="next" aria-label="Next day">›</button>
+    </div>
+    <div class="strip" id="strip" role="group" aria-label="Sample days, bar height is estimated driving, click to open a day"></div>
+    <div class="seg" role="group" aria-label="Plan to show">
+      <button data-v="act" aria-pressed="true">Actual</button>
+      <button data-v="seq" aria-pressed="false">Better order</button>
+      <button data-v="opt" aria-pressed="false">Reshared</button>
+    </div>
+    <div class="daystat" id="daystat"></div>
+    <div class="insight" id="insight" aria-live="polite"></div>
+    <div class="label">Colour postcode areas by</div>
+    <div class="toggles" id="modes">
+      <button class="chipbtn" data-m="terr" aria-pressed="true">Territory</button>
+      <button class="chipbtn" data-m="n" aria-pressed="false">Appointments</button>
+      <button class="chipbtn" data-m="ssr" aria-pressed="false">Stock and scheduling</button>
+      <button class="chipbtn" data-m="outr" aria-pressed="false">Outside cover</button>
+    </div>
+    <div class="scale" id="scale" hidden></div>
+    <div class="label">Layers</div>
+    <div class="toggles">
+      <button class="chipbtn" id="t3d" aria-pressed="true">3D view</button>
+      <button class="chipbtn" id="tarcs" aria-pressed="true">Arcs</button>
+      <button class="chipbtn" id="tdemand" aria-pressed="false">3D districts</button>
+      <button class="chipbtn" id="troutes" aria-pressed="true">Routes</button>
+      <button class="chipbtn" id="tghost" aria-pressed="false">Compare with actual</button>
+      <button class="chipbtn" id="torbit" aria-pressed="false">Orbit</button>
+    </div>
+  </div>
+
+  <aside class="glass side" aria-label="Technicians, checks and area details">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="techs" aria-selected="true">Technicians</button>
+      <button role="tab" data-tab="checks" aria-selected="false">Checks<span class="count" id="ccount"></span></button>
+      <button role="tab" data-tab="area" aria-selected="false">Area</button>
+    </div>
+    <div class="pane" id="pane-techs" role="tabpanel"></div>
+    <div class="pane" id="pane-checks" role="tabpanel" hidden></div>
+    <div class="pane" id="pane-area" role="tabpanel" hidden><div class="area-empty">Click any postcode district or territory on the map, or search for one, to see how it's served.</div></div>
+  </aside>
+
+  <div class="glass story" id="story" hidden role="dialog" aria-label="Guided tour">
+    <div class="sthead"><span class="stn" id="stn"></span><div class="stdots" id="stdots"></div><button class="stx" id="stexit" aria-label="End tour">×</button></div>
+    <h3 id="sttitle"></h3><p id="sttext"></p>
+    <div class="stnav"><button id="stback">Back</button><button class="stnext" id="stnext">Next</button></div>
+  </div>
+
+  <div class="glass legend">
+    <span><i style="border-color:var(--warning)"></i>Arrived after booked slot</span>
+    <span><i style="border-color:var(--critical)"></i>CannotComplete, stock reason</span>
+    <span>Route lines are straight between stops, not roads</span>
+  </div>
+
+  <div class="glass timeline">
+    <button class="play" id="play" aria-label="Play"><svg id="picon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+    <div class="clock" id="clock">07:30</div>
+    <div class="ttrack">
+      <input type="range" id="time" min="420" max="1260" step="1" value="450" aria-label="Time of day">
+      <div class="ticks"><span>07:00</span><span>10:00</span><span>13:00</span><span>16:00</span><span>19:00</span><span>21:00</span></div>
+    </div>
+    <div class="live"><div><b id="ldone">0</b><span>visits started</span></div><div><b id="lkm">0</b><span>km driven</span></div></div>
+    <div class="speed" role="group" aria-label="Playback speed">
+      <button data-s="1" aria-pressed="false">1×</button><button data-s="3" aria-pressed="true">3×</button><button data-s="8" aria-pressed="false">8×</button>
+    </div>
+  </div>
+</section>
+
+<aside class="tv" id="tv" hidden aria-label="Technician view">
+  <div class="tvtop">
+    <div class="tvrow"><div class="tvav" id="tvav"></div><div><div class="tvname" id="tvname"></div><div class="tvmeta" id="tvmeta"></div></div>
+      <div class="tvsel"><select id="tvtech" aria-label="Choose technician"></select><button class="tvx" id="tvclose" aria-label="Close technician view">×</button></div></div>
+    <div class="tvstats" id="tvsum"></div>
+  </div>
+  <div class="tvbody" id="tvbody"></div>
+</aside>
+
+<main class="below">
+  <div class="card">
+    <h2>Estimated driving per day</h2>
+    <div class="lg"><span style="--c:var(--s2)">What happened</span><span style="--c:var(--s1)">Reshared jobs</span></div>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+    <p class="note">Click a day to load it on the map. Same jobs, same technicians, same distance rules.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>How it works</h2>
+      <ul>
+        <li><b>Routes:</b> Three fictional days with two technicians and six visits per day.</li>
+        <li><b>What happened:</b> each technician's visits in the order of their actual start times.</li>
+        <li><b>Start point:</b> where each technician's first job of the day usually is, because some roster base centres are far from where the work starts.</li>
+        <li><b>Distance and time:</b> straight line between postcodes × 1.3 for roads, at 30 km/h plus each job's planned duration. Gaps between jobs in the data work out at about 25 to 38 km/h.</li>
+        <li><b>Alternatives:</b> Compare illustrative visit orders and assignments. The public sample uses preset plans.</li>
+        <li><b>Postcode areas:</b> statistics use all 54,921 Tyre Fitting Request appointments in the files, from every technician. Rates are hidden for districts with fewer than 20 appointments.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>What it can't tell you</h2>
+      <ul>
+        <li>Real road distances, traffic, or where tyres are collected. The tyre and stock check is shown, not modelled.</li>
+        <li>Shift patterns, breaks, skills or van stock. Planners know things this data doesn't.</li>
+        <li>Same day changes. Planners route jobs as they arrive; this sees the whole day at once, so savings are an upper estimate.</li>
+        <li>Whether a saving would happen in practice. It's a reason to test with planners, not a result.</li>
+        <li>Headcount. A plan that leaves a technician free isn't a saving, because availability and other areas' demand aren't in the data.</li>
+        <li>Exact boundaries. District shapes come from Wikipedia's postcode maps; the roster and territory map have no effective dates.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card credit">
+    <p>Independent prototype by Daniel Christopher. All visits, times, bases and boundaries shown here are illustrative.</p>
+  </div>
+</main>
+
+<script>
+const DATA = {"summary":{"days":3,"techs":2,"jobs":18,"actKm":373.06814651903295,"optKm":70.64279046345584,"seqKm":217.45735654287148,"optSave":81.06437359431547,"seqSave":41.71108989821586,"lateAct":0,"dropped":0,"stock":0,"sched":0},"techs":{"A":{"label":"A","terr":"London North East"},"B":{"label":"B","terr":"Chelmsford"}},"days":[{"date":"2026-06-01","label":"Sample day 1","techs":["A","B"],"bases":{"A":[51.57,0.1],"B":[51.73,0.46]},"jobs":[{"d":"Sample West","lat":51.58,"lon":0.13,"ws":450,"we":720,"st":456.09458698859873,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample East","lat":51.72,"lon":0.43,"ws":450,"we":720,"st":548.2807661637834,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample West","lat":51.6,"lon":0.17,"ws":450,"we":720,"st":631.2781944014419,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample East","lat":51.74,"lon":0.49,"ws":450,"we":720,"st":456.0945869885997,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"},{"d":"Sample West","lat":51.61,"lon":0.2,"ws":450,"we":720,"st":545.1274026574305,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"},{"d":"Sample East","lat":51.71,"lon":0.4,"ws":450,"we":720,"st":616.1009387946477,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"}],"act":{"A":{"km":65.63909720072093,"order":[0,1,2],"arrive":[456.09458698859873,548.2807661637834,631.2781944014419]},"B":{"km":58.05046939732385,"order":[3,4,5],"arrive":[456.0945869885997,545.1274026574305,616.1009387946477]}},"actKm":123.68956659804478,"seq":{"A":{"km":36.643361226850594,"order":[0,2,1],"arrive":[456.09458698859873,490.2892942160427,573.2867224537011]},"B":{"km":35.17594204580703,"order":[3,5,4],"arrive":[456.0945869885997,499.3783479543968,570.351884091614]}},"seqKm":71.81930327265762,"opt":{"A":{"km":10.691940602320695,"order":[0,2,4],"arrive":[456.09458698859873,490.2892942160427,521.3838812046414]},"B":{"km":12.189173977198386,"order":[3,1,5],"arrive":[456.0945869885997,493.2837609657981,524.3783479543969]}},"optKm":22.881114579519082},{"date":"2026-06-02","label":"Sample day 2","techs":["A","B"],"bases":{"A":[51.57,0.1],"B":[51.73,0.46]},"jobs":[{"d":"Sample West","lat":51.583999999999996,"lon":0.13,"ws":450,"we":720,"st":456.71861791751775,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample East","lat":51.724,"lon":0.43,"ws":450,"we":720,"st":548.9047970927024,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample West","lat":51.604,"lon":0.17,"ws":450,"we":720,"st":631.9022253303609,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample East","lat":51.744,"lon":0.49,"ws":450,"we":720,"st":456.71861791751894,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"},{"d":"Sample West","lat":51.614,"lon":0.2,"ws":450,"we":720,"st":545.7514335863497,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"},{"d":"Sample East","lat":51.714,"lon":0.4,"ws":450,"we":720,"st":616.7249697235669,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"}],"act":{"A":{"km":65.95111266518043,"order":[0,1,2],"arrive":[456.71861791751775,548.9047970927024,631.9022253303609]},"B":{"km":58.3624848617835,"order":[3,4,5],"arrive":[456.71861791751894,545.7514335863497,616.7249697235669]}},"actKm":124.31359752696393,"seq":{"A":{"km":36.95537669131011,"order":[0,2,1],"arrive":[456.71861791751775,490.91332514496173,573.9107533826202]},"B":{"km":35.48795751026667,"order":[3,5,4],"arrive":[456.71861791751894,500.00237888331606,570.9759150205333]}},"seqKm":72.44333420157677,"opt":{"A":{"km":11.003956066780203,"order":[0,2,4],"arrive":[456.71861791751775,490.91332514496173,522.0079121335605]},"B":{"km":12.501189441658024,"order":[3,1,5],"arrive":[456.71861791751894,493.9077918947173,525.002378883316]}},"optKm":23.505145508438225},{"date":"2026-06-03","label":"Sample day 3","techs":["A","B"],"bases":{"A":[51.57,0.1],"B":[51.73,0.46]},"jobs":[{"d":"Sample West","lat":51.588,"lon":0.13,"ws":450,"we":720,"st":457.47000278457796,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample East","lat":51.728,"lon":0.43,"ws":450,"we":720,"st":549.6561819597625,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample West","lat":51.608000000000004,"lon":0.17,"ws":450,"we":720,"st":632.653610197421,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"A"},{"d":"Sample East","lat":51.748000000000005,"lon":0.49,"ws":450,"we":720,"st":457.4700027845794,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"},{"d":"Sample West","lat":51.618,"lon":0.2,"ws":450,"we":720,"st":546.5028184534101,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"},{"d":"Sample East","lat":51.718,"lon":0.4,"ws":450,"we":720,"st":617.4763545906274,"dur":25,"tyres":2,"status":"Completed","reason":null,"stock":false,"sched":false,"late":false,"tech":"B"}],"act":{"A":{"km":66.32680509871054,"order":[0,1,2],"arrive":[457.47000278457796,549.6561819597625,632.653610197421]},"B":{"km":58.73817729531369,"order":[3,4,5],"arrive":[457.4700027845794,546.5028184534101,617.4763545906274]}},"actKm":125.06498239402423,"seq":{"A":{"km":37.331069124840205,"order":[0,2,1],"arrive":[457.47000278457796,491.66471001202194,574.6621382496804]},"B":{"km":35.863649943796865,"order":[3,5,4],"arrive":[457.4700027845794,500.7537637503765,571.7272998875937]}},"seqKm":73.19471906863707,"opt":{"A":{"km":11.379648500310307,"order":[0,2,4],"arrive":[457.47000278457796,491.66471001202194,522.7592970006207]},"B":{"km":12.876881875188225,"order":[3,1,5],"arrive":[457.4700027845794,494.65917676177776,525.7537637503765]}},"optKm":24.25653037549853}],"defaultDay":"2026-06-01"};
+const GEO = {"districts":{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[0.05,51.52],[0.24,51.52],[0.24,51.650000000000006],[0.05,51.650000000000006],[0.05,51.52]]]},"properties":{"d":"Sample West","t":"London North East","tf":"London North East","cl":9,"c":[0.14500000000000002,51.585],"districts":1,"rostered":1,"n":9,"comp":100,"ss":0,"ssr":0,"outr":0,"techs":1,"topcover":"London North East","topn":9}},{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[0.35,51.66],[0.54,51.66],[0.54,51.79],[0.35,51.79],[0.35,51.66]]]},"properties":{"d":"Sample East","t":"Chelmsford","tf":"Chelmsford","cl":9,"c":[0.44499999999999995,51.724999999999994],"districts":1,"rostered":1,"n":9,"comp":100,"ss":0,"ssr":0,"outr":0,"techs":1,"topcover":"Chelmsford","topn":9}}]},"territories":{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[0.05,51.52],[0.24,51.52],[0.24,51.650000000000006],[0.05,51.650000000000006],[0.05,51.52]]]},"properties":{"t":"London North East","tf":"London North East","cl":9,"c":[0.14500000000000002,51.585],"districts":1,"rostered":1,"n":9,"comp":100,"ss":0,"ssr":0,"outr":0,"techs":1,"topcover":"London North East","topn":9}},{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[0.35,51.66],[0.54,51.66],[0.54,51.79],[0.35,51.79],[0.35,51.66]]]},"properties":{"t":"Chelmsford","tf":"Chelmsford","cl":9,"c":[0.44499999999999995,51.724999999999994],"districts":1,"rostered":1,"n":9,"comp":100,"ss":0,"ssr":0,"outr":0,"techs":1,"topcover":"Chelmsford","topn":9}}]},"overall":{"ssr":0,"outr":0,"comp":100,"n":18}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const pct=n=>(Math.round(n*10)/10).toFixed(1)+'%';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const rgb=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16));};
+const hhmm=m=>{m=Math.max(0,Math.round(m));return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
+const SLOTS=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'], QS=['--q1','--q2','--q3','--q4','--q5','--q6'];
+const KMH=30, ROAD=1.3;
+const kmb=(a,b)=>{const R=6371,r=Math.PI/180;const dA=(b[1]-a[1])*r,dO=(b[0]-a[0])*r;const h=Math.sin(dA/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.sqrt(h))*ROAD;};
+const travel=(a,b)=>kmb(a,b)/KMH*60;
+const isDark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide=()=>innerWidth>980;
+const CLUSTER=new Set(['London North East','Harlow','Chelmsford','Colchester']);
+const OV=GEO.overall;
+const ARROW='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="8" fill="#000"/><rect x="21" y="12" width="22" height="9" rx="3" fill="#000" fill-opacity=".001" stroke="#000" stroke-width="0"/></svg>');
+const VAN='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M22 8h20a6 6 0 0 1 6 6v40a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V14a6 6 0 0 1 6-6z" fill="#000"/></svg>');
+
+let dayIdx=DATA.days.findIndex(d=>d.date===DATA.defaultDay); if(dayIdx<0) dayIdx=0;
+let view='act', t=450, playing=false, speed=3, show3d=true, showArcs=true, showDemand=false, showRoutes=true, mode='terr';
+let hoverD=null, hoverTech=null, followTech=null, selected=null, firstSym=null, zoom=5, showGhost=false, orbit=false;
+const ELEV=60;
+const hidden=new Set();
+
+// header
+const S=DATA.summary;
+$('#k1').textContent=fmt(S.jobs); $('#k2').textContent=fmt(S.actKm); $('#k3').textContent=pct(S.seqSave); $('#k4').textContent=pct(S.optSave);
+$('#k5').textContent=fmt(S.lateAct)+' · '+pct(S.lateAct/S.jobs*100);
+if(!reduce){ const cu=[['#k1',S.jobs,fmt],['#k2',S.actKm,fmt],['#k3',S.seqSave,pct],['#k4',S.optSave,pct]]; const t0=performance.now();
+  (function tick(n){ const f=Math.min(1,(n-t0)/1400), e=1-Math.pow(1-f,3); cu.forEach(([id,v,fn])=>$(id).textContent=fn(v*e)); if(f<1) requestAnimationFrame(tick); })(t0); }
+$('#day').innerHTML=DATA.days.map((d,i)=>`<option value="${i}">${d.label} · ${d.jobs.length} visits</option>`).join('');
+
+// geography lookups
+const DIST=GEO.districts.features, TERR=GEO.territories.features;
+const distBy=Object.fromEntries(DIST.map(f=>[f.properties.d,f])), terrBy=Object.fromEntries(TERR.map(f=>[f.properties.t,f]));
+let bins={};
+function computeBins(){
+  ['n','ssr','outr'].forEach(k=>{
+    const v=DIST.map(f=>f.properties).filter(p=>p.n>=(k==='n'?1:20)&&p[k]!=null).map(p=>p[k]).sort((a,b)=>a-b);
+    bins[k]=[1,2,3,4,5].map(i=>v[Math.floor(v.length*i/6)]);
+  });
+}
+computeBins();
+const binOf=(k,v)=>{const b=bins[k];let i=0;while(i<b.length&&v>b[i])i++;return i;};
+const valOk=(p,k)=>k==='n'?p.n>0:(p.n>=20&&p[k]!=null);
+
+// map
+let INLINE=true;
+function inlineStyle(){return {version:8,sources:{land:{type:'geojson',data:GEO.districts,attribution:'Illustrative service areas'}},
+  layers:[{id:'sea',type:'background',paint:{'background-color':css('--sea')}},
+    {id:'shadow',type:'fill',source:'land',paint:{'fill-color':isDark()?'#000000':'#5a6488','fill-opacity':isDark()?.55:.18,'fill-translate':[4,6]}},
+    {id:'land',type:'fill',source:'land',paint:{'fill-color':css('--land')}},
+    {id:'landline',type:'line',source:'land',paint:{'line-color':css('--landline'),'line-width':['interpolate',['linear'],['zoom'],7,.4,12,1.2]}}]};}
+const styleFor=()=>INLINE?inlineStyle():`https://tiles.openfreemap.org/styles/${isDark()?'dark':'positron'}`;
+const TOWNS=[['London',-0.128,51.507],['Chelmsford',0.469,51.736],['Colchester',0.892,51.896],['Ipswich',1.148,52.056],['Norwich',1.297,52.630],['Southend-on-Sea',0.714,51.538],['Cambridge',0.122,52.205],['Harlow',0.095,51.768],['Romford',0.183,51.575],['Ilford',0.082,51.559],['Enfield',-0.081,51.652],['Basildon',0.488,51.576],['Braintree',0.553,51.878],['Lowestoft',1.751,52.475],['Great Yarmouth',1.729,52.608],['Bury St Edmunds',0.712,52.246],['Thetford',0.751,52.413],["King's Lynn",0.402,52.751],['Peterborough',-0.249,52.573],['Luton',-0.417,51.879],['Stevenage',-0.196,51.903],['Watford',-0.390,51.656],['Maidstone',0.522,51.270],['Canterbury',1.079,51.280],['Clacton-on-Sea',1.156,51.789],['Felixstowe',1.351,51.963],['Brighton',-0.137,50.822]];
+const map=new maplibregl.Map({container:'map',style:styleFor(),
+  center:[-2.5,54.2],zoom:5,pitch:0,bearing:0,maxPitch:75,attributionControl:false});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'Illustrative service areas'}),'bottom-right');
+function setSky(){ try{ const dk=isDark(); map.setSky({'sky-color':dk?'#04121f':'#9cc8ee','horizon-color':dk?'#12304f':'#e4f0fa','fog-color':css('--land'),'sky-horizon-blend':.55,'horizon-fog-blend':.6,'fog-ground-blend':.35,'atmosphere-blend':['interpolate',['linear'],['zoom'],5,.9,10,.4,13,0]}); }catch(e){} }
+function tintBase(){
+  const dk=isDark(), P=(id,k,v)=>{try{map.setPaintProperty(id,k,v);}catch(e){}};
+  map.getStyle().layers.forEach(l=>{
+    const id=l.id;
+    if(l.type==='background') P(id,'background-color',css('--land'));
+    else if(/^water$|ocean|sea/i.test(id)&&l.type==='fill') P(id,'fill-color',css('--sea'));
+    else if(/waterway/i.test(id)&&l.type==='line') P(id,'line-color',css('--sea'));
+    else if(id==='park'||id==='landcover_wood') P(id,'fill-color',dk?'#132b25':'#e3efe2');
+    else if(id==='landuse_residential') P(id,'fill-color',dk?'#18263a':'#eef1f4');
+    else if(/motorway_inner|motorway_bridge_inner/.test(id)) P(id,'line-color',dk?'#b8891f':'#f2c14e');
+    else if(/motorway_casing|motorway_bridge_casing/.test(id)) P(id,'line-color',dk?'#5a4510':'#d9a62e');
+    else if(/major_inner/.test(id)) P(id,'line-color',dk?'#2c3e55':'#ffffff');
+    else if(/major_casing/.test(id)) P(id,'line-color',dk?'#1c2a3c':'#d5dde6');
+    else if(/^label_(city|town|village)/.test(id)&&l.type==='symbol'){ P(id,'text-color',dk?'#c7d7e8':'#1d3550'); P(id,'text-halo-color',css('--land')); }
+  });
+}
+function addBase(){
+  setSky();
+  if(INLINE){ firstSym=undefined; draw(); return; }
+  tintBase();
+  if(!map.getSource('dem')) map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:12,attribution:'Elevation: Mapzen terrain tiles'});
+  const L=map.getStyle().layers; firstSym=(L.find(l=>l.type==='symbol')||{}).id;
+  if(!map.getLayer('relief')) map.addLayer({id:'relief',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.5,'hillshade-shadow-color':isDark()?'#000':'#5e5e59','hillshade-highlight-color':isDark()?'#2b2b29':'#fff'}},firstSym);
+  const src=Object.keys(map.getStyle().sources).find(k=>map.getStyle().sources[k].type==='vector');
+  if(src&&!map.getLayer('b3d')) map.addLayer({id:'b3d',type:'fill-extrusion',source:src,'source-layer':'building',minzoom:13,
+    paint:{'fill-extrusion-color':isDark()?'#2c2c2a':'#dedcd5','fill-extrusion-height':['coalesce',['get','render_height'],8],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.9}},firstSym);
+  draw();
+}
+map.on('style.load',addBase);
+let mapReady=false;
+function onReady(){ if(mapReady) return; mapReady=true;
+  document.querySelectorAll('.maplibregl-compact-show').forEach(e=>e.classList.remove('maplibregl-compact-show'));
+  $('#loader').classList.add('done');
+  setTimeout(()=>{fitDay(reduce?0:3500); if(!reduce) setTimeout(()=>setPlay(true),3600);},reduce?0:300);
+  setTimeout(()=>$('#hint').style.opacity='0',12000);
+}
+map.on('load',onReady);
+setTimeout(()=>{ if(!mapReady&&!INLINE){ INLINE=true; map.setStyle(inlineStyle()); map.once('style.load',onReady); } },8000);
+map.on('zoom',()=>{const z=map.getZoom(); if((z>=9.6)!==(zoom>=9.6)||(z>=6.8)!==(zoom>=6.8)){zoom=z;draw();} zoom=z;});
+const tipRow=(l,v)=>`<div class="tr"><span>${l}</span><b>${v}</b></div>`;
+function areaTip(p,isTerr){
+  return `<div class="tt">${isTerr?p.t:p.d}</div><div style="color:var(--ink-3);margin-bottom:6px">${isTerr?'Territory · '+p.districts+' districts':(p.t||'No territory in map')}</div>`+
+    tipRow('Fitting appointments',fmt(p.n))+
+    (p.n>=20?tipRow('Stock or scheduling',pct(p.ssr))+tipRow('Outside cover',p.outr!=null?pct(p.outr):'n/a'):tipRow('Rates','fewer than 20'))+
+    `<div style="margin-top:6px;color:var(--ink-3);font-size:11.5px">Click for details</div>`;
+}
+const overlay=new deck.MapboxOverlay({interleaved:true,layers:[],getTooltip:info=>{
+  const o=info.object; if(!o) return null;
+  if(o.tip) return {html:o.tip,className:'deck-tooltip'};
+  if(o.properties&&o.properties.d) return {html:areaTip(o.properties,false),className:'deck-tooltip'};
+  if(o.t&&o.districts) return {html:areaTip(o,true),className:'deck-tooltip'};
+  return null;
+}});
+map.addControl(overlay);
+
+// trips
+let trips=[], stops=[], homes=[], colour={};
+function build(){
+  const d=DATA.days[dayIdx], plan=d[view];
+  colour={}; d.techs.forEach((x,i)=>colour[x]=rgb(css(SLOTS[i%8])));
+  trips=[]; stops=[]; homes=[];
+  d.techs.forEach(x=>{
+    const base=[d.bases[x][1],d.bases[x][0]], p=plan[x];
+    homes.push({tech:x,pos:base,tip:`<div class="tt">Technician ${x}</div><div style="color:var(--ink-3)">${DATA.techs[x].terr} · usual start point</div>`});
+    if(!p.order.length) return;
+    const st=[];
+    p.order.forEach((k,i)=>{
+      const j=d.jobs[k], pos=[j.lon,j.lat], arr=view==='act'?j.st:p.arrive[i], late=view==='act'?j.late:(arr>j.we+1);
+      const s={tech:x,n:i+1,k,pos,arr,late,stock:j.stock,
+        tip:`<div class="tt">Technician ${x} · stop ${i+1}</div>${tipRow('Booked slot',hhmm(j.ws)+' to '+hhmm(j.we))}${tipRow(view==='act'?'Actual start':'Estimated arrival',hhmm(arr)+(late?' · late':''))}${tipRow('Job',j.dur+' min · '+j.tyres+' tyre'+(j.tyres==1?'':'s'))}${tipRow('Recorded',j.status)}${j.reason?`<div style="margin-top:4px;color:var(--ink-2)">${j.reason}</div>`:''}`};
+      stops.push(s); st.push(s);
+    });
+    const pts=[],ts=[]; let c=st[0].arr-travel(base,st[0].pos); pts.push(base); ts.push(c);
+    st.forEach(s=>{const a=Math.max(s.arr,c); pts.push(s.pos); ts.push(a); c=a+d.jobs[s.k].dur; pts.push(s.pos); ts.push(c);});
+    c+=travel(st[st.length-1].pos,base); pts.push(base); ts.push(c);
+    const cum=[0]; for(let i=1;i<pts.length;i++) cum.push(cum[i-1]+kmb(pts[i-1],pts[i]));
+    trips.push({tech:x,path:pts,timestamps:ts,cum});
+  });
+}
+function at(tr,time){
+  const p=tr.path,ts=tr.timestamps; if(time<=ts[0]) return {pos:null,km:0}; if(time>=ts[ts.length-1]) return {pos:null,km:tr.cum[tr.cum.length-1]};
+  for(let i=1;i<ts.length;i++) if(time<=ts[i]){const f=ts[i]===ts[i-1]?1:(time-ts[i-1])/(ts[i]-ts[i-1]);
+    let j=i; while(j<p.length&&p[j][0]===p[j-1][0]&&p[j][1]===p[j-1][1]) j++; if(j>=p.length) j=i;
+    const hd=Math.atan2((p[j][0]-p[j-1][0])*Math.cos(p[j-1][1]*Math.PI/180),p[j][1]-p[j-1][1])*180/Math.PI;
+    return {pos:[p[i-1][0]+(p[i][0]-p[i-1][0])*f,p[i-1][1]+(p[i][1]-p[i-1][1])*f],km:tr.cum[i-1]+(tr.cum[i]-tr.cum[i-1])*f,hd};}
+}
+
+function layers(){
+  const dim=x=>hoverTech&&hoverTech!==x.tech, vis=x=>!hidden.has(x.tech);
+  const T=trips.filter(vis), St=stops.filter(vis), H=homes.filter(vis);
+  const warn=rgb(css('--warning')), crit=rgb(css('--critical')), surf=rgb(css('--surface')), ink=rgb(css('--terr-line')), aline=rgb(css('--area-line')), acc=rgb(css('--accent'));
+  const Q=QS.map(v=>rgb(css(v)));
+  const L=[];
+  // postcode districts
+  L.push(new deck.GeoJsonLayer({id:'districts',data:GEO.districts,beforeId:showDemand?undefined:firstSym,pickable:true,stroked:!showDemand,filled:true,autoHighlight:true,extruded:showDemand,wireframe:false,getElevation:f=>f.properties.n*ELEV,material:{ambient:.55,diffuse:.6,shininess:24,specularColor:[60,64,70]},
+    highlightColor:[...acc,90],lineWidthUnits:'pixels',getLineWidth:f=>selected&&selected.type==='d'&&selected.key===f.properties.d?3:.6,
+    getLineColor:f=>selected&&selected.type==='d'&&selected.key===f.properties.d?[...acc,255]:[...aline,zoom>=9.6?110:55],
+    getFillColor:f=>{const p=f.properties;
+      if(selected&&!showDemand){ const hit=selected.type==='d'?p.d===selected.key:p.t===selected.key; if(!hit) return [...aline,isDark()?70:45]; }
+      if(mode==='terr') return showDemand?(CLUSTER.has(p.t)?[...acc,230]:[...aline,isDark()?120:90]):(CLUSTER.has(p.t)?[...acc,isDark()?34:22]:[0,0,0,0]);
+      if(!valOk(p,mode)) return [...aline,showDemand?110:(isDark()?30:22)];
+      return [...Q[binOf(mode,p[mode])],showDemand?235:(isDark()?190:170)];},
+    updateTriggers:{getFillColor:[mode,isDark(),showDemand,selected&&selected.key],getLineColor:[selected&&selected.key,zoom],getLineWidth:[selected&&selected.key]},
+    onHover:info=>{const f=info.object||null; if((f&&f.properties.d)!==(hoverD&&hoverD.properties.d)){hoverD=f; draw();}},
+    onClick:info=>{select('d',info.object.properties.d,false);return true;}}));
+  if(hoverD&&!showDemand) L.push(new deck.GeoJsonLayer({id:'lift',data:[hoverD],extruded:true,getElevation:1800,getFillColor:[...acc,isDark()?150:120],getLineColor:[...acc,255],material:{ambient:.6,diffuse:.6,shininess:30},pickable:false,transitions:{getElevation:200}}));
+  // territory outlines and labels
+  L.push(new deck.GeoJsonLayer({id:'terr',data:GEO.territories,beforeId:firstSym,pickable:false,stroked:true,filled:false,lineWidthUnits:'pixels',
+    getLineWidth:f=>selected&&selected.type==='t'&&selected.key===f.properties.t?4:1.8,
+    getLineColor:f=>selected&&selected.type==='t'&&selected.key===f.properties.t?[...acc,255]:[...ink,isDark()?150:140],
+    updateTriggers:{getLineWidth:[selected&&selected.key],getLineColor:[selected&&selected.key]}}));
+  if(zoom>=6.8) L.push(new deck.TextLayer({id:'tlabels',data:TERR.map(f=>f.properties),getPosition:p=>p.c,getText:p=>p.t.toUpperCase(),getSize:zoom>=9.6?13:(wide()?11:9),
+    getColor:[...ink,220],fontWeight:700,fontFamily:'Plus Jakarta Sans, sans-serif',characterSet:'auto',background:true,getBackgroundColor:[...surf,215],backgroundPadding:[6,3],
+    getBorderColor:[...aline,120],getBorderWidth:1,pickable:true,billboard:true,onClick:info=>{select('t',info.object.t,false);return true;},
+    updateTriggers:{getSize:zoom}}));
+  if(INLINE) L.push(new deck.TextLayer({id:'towns',data:TOWNS,getPosition:x=>[x[1],x[2]],getText:x=>x[0],getSize:12,getColor:[...rgb(css('--ink-2')),230],fontWeight:600,fontFamily:'Plus Jakarta Sans, sans-serif',characterSet:'auto',getPixelOffset:[0,-12],outlineWidth:3,outlineColor:[...surf,220],fontSettings:{sdf:true},billboard:true}));
+  if(zoom>=9.6) L.push(new deck.TextLayer({id:'dlabels',data:DIST.map(f=>f.properties).filter(p=>p.n>0),getPosition:p=>p.c,getText:p=>p.d,getSize:11,
+    getColor:[...ink,170],fontWeight:600,fontFamily:'Plus Jakarta Sans, sans-serif',characterSet:'auto',billboard:true}));
+  if(showRoutes&&showGhost&&view!=='act'){
+    const d=DATA.days[dayIdx], g=[];
+    d.techs.filter(x=>!hidden.has(x)).forEach(x=>{const b=[d.bases[x][1],d.bases[x][0]], o=d.act[x].order; if(o.length) g.push({tech:x,path:[b,...o.map(k=>[d.jobs[k].lon,d.jobs[k].lat]),b]});});
+    L.push(new deck.PathLayer({id:'ghost',data:g,getPath:x=>x.path,getColor:[...ink,isDark()?120:110],getWidth:2,widthUnits:'pixels',getDashArray:[5,4],dashJustified:true,extensions:[new deck.PathStyleExtension({dash:true})]}));
+  }
+  if(showRoutes){
+    L.push(new deck.PathLayer({id:'ground',data:T,getPath:x=>x.path,getColor:x=>[...colour[x.tech],dim(x)?18:80],getWidth:3,widthUnits:'pixels',capRounded:true,jointRounded:true,updateTriggers:{getColor:[hoverTech,dayIdx,view]}}));
+    if(showArcs){const arcs=[];T.forEach(tr=>{for(let i=1;i<tr.path.length;i++){const a=tr.path[i-1],b=tr.path[i];if(a[0]!==b[0]||a[1]!==b[1])arcs.push({tech:tr.tech,a,b});}});
+      L.push(new deck.ArcLayer({id:'arcs',data:arcs,getSourcePosition:x=>x.a,getTargetPosition:x=>x.b,getSourceColor:x=>[...colour[x.tech],dim(x)?25:170],getTargetColor:x=>[...colour[x.tech],dim(x)?25:170],getWidth:x=>hoverTech===x.tech?3.5:2,widthUnits:'pixels',getHeight:.35,updateTriggers:{getSourceColor:[hoverTech,dayIdx,view],getTargetColor:[hoverTech,dayIdx,view],getWidth:hoverTech}}));}
+    L.push(new deck.TripsLayer({id:'tripsglow',data:T,getPath:x=>x.path,getTimestamps:x=>x.timestamps,getColor:x=>[...colour[x.tech],dim(x)?0:70],getWidth:16,widthUnits:'pixels',capRounded:true,jointRounded:true,trailLength:50,currentTime:t,fadeTrail:true,updateTriggers:{getColor:[hoverTech,dayIdx,view]}}));
+    L.push(new deck.TripsLayer({id:'trips',data:T,getPath:x=>x.path,getTimestamps:x=>x.timestamps,getColor:x=>[...colour[x.tech],dim(x)?40:255],getWidth:6,widthUnits:'pixels',capRounded:true,jointRounded:true,trailLength:80,currentTime:t,fadeTrail:true,updateTriggers:{getColor:[hoverTech,dayIdx,view]}}));
+    L.push(new deck.ScatterplotLayer({id:'stops',data:St,getPosition:x=>x.pos,pickable:true,radiusUnits:'pixels',getRadius:x=>hoverTech===x.tech?12:10,stroked:true,lineWidthUnits:'pixels',
+      getLineWidth:x=>x.stock||x.late?3.5:2,getLineColor:x=>x.stock?crit:x.late?warn:surf,
+      getFillColor:x=>[...colour[x.tech],dim(x)?40:(t>=x.arr?255:110)],updateTriggers:{getFillColor:[t,view,dayIdx,hoverTech],getRadius:hoverTech}}));
+    L.push(new deck.TextLayer({id:'nums',data:St.filter(x=>!dim(x)),getPosition:x=>x.pos,getText:x=>String(x.n),getSize:11,getColor:[255,255,255],fontWeight:700,fontFamily:'Plus Jakarta Sans, sans-serif',getTextAnchor:'middle',getAlignmentBaseline:'center'}));
+    L.push(new deck.ScatterplotLayer({id:'homes',data:H,getPosition:x=>x.pos,pickable:true,radiusUnits:'pixels',getRadius:14,stroked:true,lineWidthUnits:'pixels',getLineWidth:2.5,getLineColor:surf,getFillColor:x=>[...colour[x.tech],dim(x)?60:255],updateTriggers:{getFillColor:hoverTech}}));
+    L.push(new deck.TextLayer({id:'hl',data:H,getPosition:x=>x.pos,getText:x=>x.tech,getSize:13,getColor:[255,255,255],fontWeight:800,fontFamily:'Plus Jakarta Sans, sans-serif',getTextAnchor:'middle',getAlignmentBaseline:'center'}));
+    const vans=T.map(tr=>{const a=at(tr,t);return {tech:tr.tech,pos:a.pos,hd:a.hd};}).filter(v=>v.pos);
+    const ph=(performance.now()/1400)%1;
+    const nexts=T.map(tr=>{const s=St.filter(x=>x.tech===tr.tech&&t<x.arr)[0]; return s&&{tech:tr.tech,pos:s.pos};}).filter(Boolean);
+    L.push(new deck.ScatterplotLayer({id:'nextpulse',data:nexts,getPosition:x=>x.pos,radiusUnits:'pixels',getRadius:12+ph*22,stroked:true,filled:false,lineWidthUnits:'pixels',getLineWidth:2.5,getLineColor:x=>[...colour[x.tech],dim(x)?0:Math.round(220*(1-ph))],updateTriggers:{getRadius:ph,getLineColor:[ph,hoverTech]}}));
+    L.push(new deck.ScatterplotLayer({id:'vanglow',data:vans,getPosition:x=>x.pos,radiusUnits:'pixels',getRadius:18,getFillColor:x=>[...colour[x.tech],dim(x)?0:60]}));
+    L.push(new deck.IconLayer({id:'vanshadow',data:vans,getPosition:x=>x.pos,iconAtlas:VAN,iconMapping:{a:{x:0,y:0,width:64,height:64,mask:true}},getIcon:()=>'a',sizeUnits:'pixels',getSize:34,getColor:[255,255,255,240],getAngle:x=>-x.hd-map.getBearing(),billboard:true}));
+    L.push(new deck.IconLayer({id:'vans',data:vans,getPosition:x=>x.pos,iconAtlas:VAN,iconMapping:{a:{x:0,y:0,width:64,height:64,mask:true}},getIcon:()=>'a',sizeUnits:'pixels',getSize:28,getColor:x=>colour[x.tech],getAngle:x=>-x.hd-map.getBearing(),billboard:true}));
+    L.push(new deck.TextLayer({id:'vanlabel',data:vans,getPosition:x=>x.pos,getText:x=>x.tech,getSize:11,getColor:[255,255,255],fontWeight:800,fontFamily:'Plus Jakarta Sans, sans-serif',getTextAnchor:'middle',getAlignmentBaseline:'center'}));
+  }
+  return L;
+}
+function draw(){
+  overlay.setProps({layers:layers()});
+  $('#clock').textContent=hhmm(t); $('#time').value=t;
+  const vis=trips.filter(x=>!hidden.has(x.tech));
+  $('#ldone').textContent=fmt(stops.filter(s=>!hidden.has(s.tech)&&t>=s.arr).length);
+  $('#lkm').textContent=fmt(vis.reduce((s,tr)=>s+at(tr,t).km,0));
+  if(tvOpen) renderTV(false);
+  if(followTech&&playing){const tr=trips.find(x=>x.tech===followTech); const p=tr&&at(tr,t).pos; if(p) map.jumpTo({center:p});}
+}
+
+// side panel
+function tab(name){ $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name)); $$('.pane').forEach(p=>p.hidden=p.id!=='pane-'+name); }
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function panels(){
+  const d=DATA.days[dayIdx], plan=d[view];
+  $('#day').value=dayIdx;
+  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  const tot=k=>d.techs.reduce((s,x)=>s+d[k][x].km,0), a=tot('act'), b=tot(view);
+  $('#daystat').innerHTML=`<div><b>${d.jobs.length}</b><span>visits</span></div><div><b>${d.techs.length}</b><span>technicians</span></div>`+
+    `<div><b>${fmt(b)} km</b><span>${view==='act'?'est. driving':`<span class="delta">${pct((a-b)/a*100)} less</span>`}</span></div>`;
+  $$('#strip i').forEach((el,i)=>el.classList.toggle('on',i===dayIdx));
+  // plain language insight from the numbers
+  let ins='';
+  if(view==='act'){ const late=d.jobs.filter(j=>j.late).length, ss=d.jobs.filter(j=>j.stock||j.sched).length;
+    ins=`<b>${d.techs.length} technicians</b> made <b>${d.jobs.length}</b> visits, an estimated <b>${fmt(a)} km</b>. ${late} started after the booked slot and ${ss} ${ss===1?'was':'were'} recorded CannotComplete for stock or scheduling.`; }
+  else { const ch=d.techs.map(x=>({x,dk:d.act[x].km-plan[x].km})).sort((p,q)=>q.dk-p.dk)[0];
+    let moved=0; if(view==='opt'){ const own={}; d.techs.forEach(x=>d.opt[x].order.forEach(k=>own[k]=x)); moved=d.jobs.filter((j,k)=>own[k]!==j.tech).length; }
+    const lateA=d.jobs.filter(j=>j.late).length; let lateB=0; d.techs.forEach(x=>plan[x].order.forEach((k,i)=>{if(plan[x].arrive[i]>d.jobs[k].we+1)lateB++;}));
+    ins=`Estimated <b>${fmt(a-b)} km less</b> driving. ${view==='opt'?`<b>${moved}</b> of ${d.jobs.length} visits change technician. `:'Every technician keeps their own jobs. '}Biggest change: Technician <b>${ch.x}</b>, ${fmt(d.act[ch.x].km)} to ${fmt(plan[ch.x].km)} km. Visits after slot: ${lateA} recorded, ${lateB} estimated in this plan.`; }
+  $('#insight').innerHTML=ins;
+  tipList=makeTips(); tipI=0; showTip();
+  $('#pane-techs').innerHTML=d.techs.map((x,i)=>`<div class="tech${hidden.has(x)?' off':''}" data-t="${x}"><div class="dot" style="background:${css(SLOTS[i%8])}">${x}</div><div><div class="t">Technician ${x}</div><div class="s">${DATA.techs[x].terr}</div></div><div class="k">${plan[x].order.length} jobs<br><span class="s">${fmt(plan[x].km)} km</span></div><button class="follow" data-f="${x}" aria-pressed="${followTech===x}" aria-label="Follow technician ${x}" title="Follow this van"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>`).join('')+
+    `<p class="note" style="padding:8px 6px 0">Hover to highlight a route. Click to hide it. The target button follows that van while playing.</p>`;
+  $$('.tech').forEach(el=>{const x=el.dataset.t;
+    el.onmouseenter=()=>{hoverTech=x;draw();}; el.onmouseleave=()=>{hoverTech=null;draw();};
+    el.onclick=e=>{if(e.target.closest('.follow'))return; hidden.has(x)?hidden.delete(x):hidden.add(x); panels(); draw();};});
+  $$('.follow').forEach(b=>b.onclick=()=>{const x=b.dataset.f; followTech=followTech===x?null:x; if(followTech){ if(!playing) setPlay(true); map.easeTo({zoom:Math.max(map.getZoom(),10.5),pitch:show3d?60:0,duration:800}); } panels();});
+  const fl=[];
+  d.jobs.forEach(j=>{if(j.stock) fl.push({j,h:`<span class="ic c">!</span><div><b>Tyre and stock check</b><br>Technician ${j.tech}: ${j.reason}</div>`});});
+  d.jobs.forEach(j=>{if(j.sched) fl.push({j,h:`<span class="ic w">⏱</span><div><b>Slot and shift check</b><br>Technician ${j.tech}: ${j.reason}</div>`});});
+  if(view==='act') d.jobs.forEach(j=>{if(j.late) fl.push({j,h:`<span class="ic w">⏱</span><div><b>Started after slot</b><br>Technician ${j.tech} at ${hhmm(j.st)}, slot ${hhmm(j.ws)} to ${hhmm(j.we)}</div>`});});
+  else {let n=0; d.techs.forEach(x=>plan[x].order.forEach((k,i)=>{if(plan[x].arrive[i]>d.jobs[k].we+1)n++;})); fl.push({j:null,h:`<span class="ic w">⏱</span><div><b>Slot and shift check</b><br>${n} visit${n==1?'':'s'} estimated after the booked slot in this plan</div>`});}
+  $('#pane-checks').innerHTML=fl.length?fl.map((f,i)=>`<div class="flag" data-i="${i}">${f.h}</div>`).join('')+'<p class="note" style="padding:8px 6px 0">Click a check to fly to it.</p>':'<div class="area-empty">No flags for this day.</div>';
+  $$('#pane-checks .flag[data-i]').forEach(el=>{const f=fl[+el.dataset.i]; if(f&&f.j) el.onclick=()=>map.flyTo({center:[f.j.lon,f.j.lat],zoom:12,pitch:show3d?55:0,duration:reduce?0:1400});});
+  $('#ccount').textContent=fl.filter(f=>f.j).length||'';
+  if(tvOpen){ if(!d.techs.includes(tvTech)) tvTech=d.techs[0]; tvIdx=null; hoverTech=tvTech; renderTV(true); }
+}
+
+// area inspector
+function metric(label,val,avg,max,unit,cmpText){
+  const v=val==null?null:val;
+  return `<div class="metric"><div class="mrow"><span class="ml">${label}</span><span class="mv">${v==null?'n/a':(unit==='%'?pct(v):fmt(v))}</span></div>`+
+    (v!=null&&avg!=null?`<div class="track" aria-hidden="true"><div class="fill" style="width:${Math.min(100,v/max*100)}%"></div><div class="avg" style="left:${Math.min(100,avg/max*100)}%"></div></div>`:'')+
+    `<div class="cmp">${cmpText}</div></div>`;
+}
+function select(type,key,fly=true){
+  selected={type,key}; tab('area');
+  const f=type==='d'?distBy[key]:terrBy[key]; if(!f) return;
+  const p=f.properties, ok=p.n>=20;
+  const dists=type==='t'?DIST.filter(x=>x.properties.t===p.t):null;
+  const cl=type==='d'?p.cl:dists.reduce((s,x)=>s+x.properties.cl,0);
+  $('#pane-area').innerHTML=`<div class="area"><span class="pill">${type==='d'?'Postcode district':'Territory'}</span>${CLUSTER.has(type==='d'?p.t:p.t)?'<span class="pill">In planner region</span>':''}
+    <h3>${type==='d'?p.d:p.t}</h3><div class="sub">${type==='d'?(p.t?('Territory: <a href="#" id="goT">'+p.t+'</a>'):'Not in the territory map'):(p.districts+' postcode districts · '+p.rostered+' rostered technician'+(p.rostered==1?'':'s'))}</div>
+    ${metric('Fitting appointments',p.n,null,1,'n','Fictional fitting appointments')}
+    ${ok?metric('Completed',p.comp,OV.comp,100,'%',`Whole sample ${pct(OV.comp)}`):''}
+    ${ok?metric('Stock or scheduling CannotComplete',p.ssr,OV.ssr,Math.max(30,p.ssr*1.2),'%',`${fmt(p.ss)} cases · whole sample ${pct(OV.ssr)}`):''}
+    ${ok&&p.outr!=null?metric('Served from outside home territory',p.outr,OV.outr,100,'%',`Whole sample ${pct(OV.outr)}${p.topcover?` · most often ${p.topcover} (${fmt(p.topn)})`:''}`):''}
+    ${metric('Different technicians',p.techs,null,1,'n','Assigned to fitting appointments here')}
+    ${metric('Visits in this planner',cl,null,1,'n','Fictional visits across three days')}
+    ${!ok?'<div class="note2">Fewer than 20 appointments, so rates are hidden.</div>':''}
+    <div class="note2">The line on each bar marks the whole sample average. Observed rates, not causes.</div></div>`;
+  const g=$('#goT'); if(g) g.onclick=e=>{e.preventDefault(); select('t',p.t);};
+  draw();
+  if(fly){
+    const cs=[]; const walk=a=>{typeof a[0]==='number'?cs.push(a):a.forEach(walk);}; walk(f.geometry.coordinates);
+    const lo=cs.map(c=>c[0]),la=cs.map(c=>c[1]);
+    const cam=map.cameraForBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:wide()?{top:60,bottom:140,left:400,right:370}:30});
+    if(cam) map.flyTo({center:cam.center,zoom:Math.min(cam.zoom,13),pitch:show3d?55:0,bearing:show3d?-12:0,duration:reduce?0:1600});
+  }
+}
+
+// search
+const INDEX=[...TERR.map(f=>({type:'t',key:f.properties.t,label:f.properties.t,sub:'Territory · '+fmt(f.properties.n)+' appointments'})),
+  ...DIST.filter(f=>f.properties.n>0).map(f=>({type:'d',key:f.properties.d,label:f.properties.d,sub:(f.properties.t||'Unmapped')+' · '+fmt(f.properties.n)+' appointments'}))];
+let res=[], ri=0;
+function showResults(){
+  const q=$('#q').value.trim().toUpperCase().replace(/\s+/g,'');
+  if(!q){$('#results').classList.remove('on');return;}
+  const out=q.match(/^([A-Z]{1,2}\d[A-Z\d]?)\d[A-Z]{2}$/); const qq=out?out[1]:q;
+  res=INDEX.filter(x=>x.label.toUpperCase().replace(/\s+/g,'').startsWith(qq)||x.label.toUpperCase().includes($('#q').value.trim().toUpperCase())).slice(0,8); ri=0;
+  $('#results').innerHTML=res.length?res.map((r,i)=>`<div class="res" role="option" aria-selected="${i===ri}" data-i="${i}"><b>${r.label}</b><span>${r.sub}</span></div>`).join(''):'<div class="res"><span>No matching district or territory in this region</span></div>';
+  $('#results').classList.add('on');
+  $$('.res[data-i]').forEach(el=>el.onclick=()=>choose(+el.dataset.i));
+}
+function choose(i){const r=res[i]; if(!r) return; $('#q').value=r.label; $('#results').classList.remove('on'); $('#q').blur(); select(r.type,r.key);}
+$('#q').oninput=showResults;
+$('#q').onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); ri=(ri+(e.key==='ArrowDown'?1:-1)+res.length)%Math.max(1,res.length); $$('.res[data-i]').forEach((el,i)=>el.setAttribute('aria-selected',i===ri));}
+  if(e.key==='Enter'){e.preventDefault(); choose(ri);} if(e.key==='Escape'){$('#results').classList.remove('on'); $('#q').blur();}
+};
+document.addEventListener('click',e=>{if(!e.target.closest('.search')) $('#results').classList.remove('on');});
+
+// planning tips, generated from the day's numbers
+let tipList=[], tipI=0, tipHover=false;
+function makeTips(){
+  const d=DATA.days[dayIdx], plan=d[view], T=[];
+  const tot=k=>d.techs.reduce((s,x)=>s+d[k][x].km,0), a=tot('act'), o=tot('opt'), q=tot('seq');
+  const lateBy={}; let late=0;
+  if(view==='act') d.jobs.forEach(j=>{if(j.late){late++; lateBy[j.tech]=(lateBy[j.tech]||0)+1;}});
+  else d.techs.forEach(x=>plan[x].order.forEach((k,i)=>{if(plan[x].arrive[i]>d.jobs[k].we+1){late++; lateBy[x]=(lateBy[x]||0)+1;}}));
+  const topLate=Object.entries(lateBy).sort((p,r)=>r[1]-p[1])[0];
+  if(late) T.push(`<b>${late}</b> visit${late==1?'':'s'} ${view==='act'?'started':'estimated to arrive'} after the booked slot${topLate?`, ${topLate[1]} for Technician <b>${topLate[0]}</b>`:''}. The slot and shift check targets these.`);
+  else T.push(`No visits ${view==='act'?'started':'are estimated'} after their booked slot in this plan.`);
+  const stock=d.jobs.filter(j=>j.stock);
+  if(stock.length) T.push(`<b>${stock.length}</b> visit${stock.length==1?'':'s'} recorded CannotComplete for stock, e.g. ${stock[0].reason.split(': ')[1]||stock[0].reason}. A tyre spec and stock check before confirming targets these.`);
+  const legs=d.techs.filter(x=>plan[x].order.length).map(x=>{const b=[d.bases[x][1],d.bases[x][0]], j=d.jobs[plan[x].order[0]]; return {x,km:kmb(b,[j.lon,j.lat])};}).sort((p,r)=>r.km-p.km);
+  if(legs.length&&legs[0].km>15) T.push(`Technician <b>${legs[0].x}</b> drives about <b>${fmt(legs[0].km)} km</b> before the first job. Worth checking whether a nearer first job was available.`);
+  if(view==='act'&&a>0) T.push(`A better order alone would save an estimated <b>${fmt(a-q)} km</b> today; resharing jobs, <b>${fmt(a-o)} km</b> (${pct((a-o)/a*100)}). Press <b>3</b> to see it.`);
+  if(view!=='act'&&a>0) T.push(`This plan drives an estimated <b>${fmt(a-tot(view))} km</b> less than what happened. Turn on <b>Compare with actual</b> to see both routes.`);
+  let outside=0; d.jobs.forEach(j=>{const f=distBy[j.d]; if(f&&f.properties.t&&f.properties.t!==DATA.techs[j.tech].terr) outside++;});
+  T.push(`<b>${outside}</b> of ${d.jobs.length} visits today are outside the assigned technician's home territory.`);
+  const busy=d.techs.map(x=>({x,n:plan[x].order.length})).sort((p,r)=>r.n-p.n)[0];
+  if(busy) T.push(`Busiest today: Technician <b>${busy.x}</b> with <b>${busy.n}</b> visits. Open <b>Technician view</b> to see their run sheet.`);
+  T.push(`Click any postcode district to see its stock and scheduling rate against the 8.6% sample average.`);
+  return T;
+}
+function showTip(){ if(!tipList.length) return; tipI=(tipI+tipList.length)%tipList.length; const el=$('#atip'); el.style.opacity=0; setTimeout(()=>{el.innerHTML=tipList[tipI]; el.style.opacity=1;},reduce?0:180); $('#adots').textContent=(tipI+1)+' / '+tipList.length; }
+$('#aprev').onclick=()=>{tipI--; showTip();}; $('#anext').onclick=()=>{tipI++; showTip();};
+$('#assist').onmouseenter=()=>tipHover=true; $('#assist').onmouseleave=()=>tipHover=false;
+setInterval(()=>{ if(!tipHover&&!reduce){ tipI++; showTip(); } },9000);
+
+// guided tour, figures come from the data
+let tourI=-1;
+const DEF=Math.max(0,DATA.days.findIndex(d=>d.date===DATA.defaultDay));
+const dayKm=(d,k)=>d.techs.reduce((s,x)=>s+d[k][x].km,0);
+function setGhost(on){ showGhost=on; $('#tghost').setAttribute('aria-pressed',on); }
+function setView(v){ view=v; load(false); }
+const SCENES=[
+ {t:'East London and Essex',x:()=>`<b>${S.techs} technicians</b> based in London North East, Chelmsford and Colchester made <b>${fmt(S.jobs)} visits</b> over ${S.days} days. Each postcode district is outlined; territories are labelled.`,
+  run:()=>{openTV(false); selected=null; setGhost(false); setMode('terr'); setPlay(false); map.flyTo({center:[0.75,51.95],zoom:wide()?7.7:7,pitch:50,bearing:-15,duration:reduce?0:2500});}},
+ {t:'One sample day',x:()=>{const d=DATA.days[DEF];return `${d.label}: <b>${d.techs.length} technicians</b>, <b>${d.jobs.length} visits</b> and an estimated <b>${fmt(dayKm(d,'act'))} km</b> of driving, replayed from the recorded start times.`;},
+  run:()=>{goDay(DEF); setView('act'); setPlay(true);}},
+ {t:'Same jobs, better order',x:()=>{const d=DATA.days[DEF],a=dayKm(d,'act'),b=dayKm(d,'seq');return `Each technician keeps their own jobs, visited in a better order: about <b>${fmt(a-b)} km less</b> (${pct((a-b)/a*100)}). Over all 98 days that's <b>${pct(S.seqSave)}</b>.`;},
+  run:()=>{setView('seq');}},
+ {t:'Reshared between technicians',x:()=>{const d=DATA.days[DEF],a=dayKm(d,'act'),b=dayKm(d,'opt'); const own={}; d.techs.forEach(x=>d.opt[x].order.forEach(k=>own[k]=x)); const mv=d.jobs.filter((j,k)=>own[k]!==j.tech).length; return `Letting jobs move between that day's technicians saves about <b>${fmt(a-b)} km</b> (${pct((a-b)/a*100)}), with <b>${mv} of ${d.jobs.length}</b> visits changing hands. The dashed lines are what really happened.`;},
+  run:()=>{setGhost(true); setView('opt');}},
+ {t:'Where problems cluster',x:()=>{const p=terrBy['London North East'].properties;return `London North East has <b>${fmt(p.ss)}</b> stock or scheduling CannotComplete records: <b>${pct(p.ssr)}</b> of its appointments against <b>${pct(OV.ssr)}</b> across the sample. That's where I'd start a case review.`;},
+  run:()=>{setGhost(false); setView('act'); setMode('ssr'); select('t','London North East');}},
+ {t:"The technician's view",x:()=>{const d=DATA.days[DEF]; const b=d.techs.map(x=>({x,n:d.act[x].order.length})).sort((p,q)=>q.n-p.n)[0]; return `What Technician <b>${b.x}</b> would see: the next stop, when to leave, the booked slot, one tap navigation, and the two checks from my recommendation before they set off.`;},
+  run:()=>{selected=null; tab('techs'); setMode('terr'); const d=DATA.days[DEF]; tvTech=d.techs.map(x=>({x,n:d.act[x].order.length})).sort((p,q)=>q.n-p.n)[0].x; tvIdx=null; openTV(true); fitDay();}},
+ {t:'What it adds up to',x:()=>`Across ${S.days} days: an estimated <b>${pct(S.seqSave)}</b> less driving from better ordering and <b>${pct(S.optSave)}</b> from resharing. These are straight line estimates to test with planners, not promised savings.<span class="thanks">With thanks to Mathew Taylor and the team at Kwik Fit, whose conversation at interview inspired this prototype.</span>`,
+  run:()=>{openTV(false); selected=null; tab('techs'); setGhost(false); setView('opt'); setTimeout(()=>fitDay(),450);}},
+];
+function tour(i){
+  if(i<0||i>=SCENES.length){ tourI=-1; $('#story').hidden=true; return; }
+  tourI=i; const sc=SCENES[i]; $('#story').hidden=false;
+  $('#stn').textContent=`Tour · ${i+1} of ${SCENES.length}`; $('#stdots').innerHTML=SCENES.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+  sc.run(); $('#sttitle').textContent=sc.t; $('#sttext').innerHTML=sc.x();
+  $('#stback').disabled=i===0; $('#stnext').textContent=i===SCENES.length-1?'Finish':'Next';
+}
+$('#tourbtn').onclick=()=>tour(0); $('#stnext').onclick=()=>tour(tourI+1); $('#stback').onclick=()=>tour(tourI-1); $('#stexit').onclick=()=>tour(-1);
+
+// technician view
+let tvTech=null, tvKey='', tvOpen=false; const ticks={};
+const gmaps=(la,lo)=>`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}&travelmode=driving`;
+const amaps=(la,lo)=>`https://maps.apple.com/?daddr=${la},${lo}&dirflg=d`;
+function tvStops(){
+  const d=DATA.days[dayIdx], p=d[view][tvTech]; if(!p) return [];
+  const base=[d.bases[tvTech][1],d.bases[tvTech][0]]; let prev=base;
+  return p.order.map((k,i)=>{const j=d.jobs[k], arr=view==='act'?j.st:p.arrive[i], pos=[j.lon,j.lat];
+    const leave=arr-travel(prev,pos); const o={k,j,i,arr,leave,late:arr>j.we+1,km:kmb(prev,pos),pos}; prev=pos; return o;});
+}
+let tvIdx=null;
+function miniMap(st,idx,col){
+  const d=DATA.days[dayIdx], b=[d.bases[tvTech][1],d.bases[tvTech][0]], pts=[b,...st.map(x=>x.pos)];
+  const lo=pts.map(p=>p[0]), la=pts.map(p=>p[1]), W=380,H=150,P=18;
+  const x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la);
+  const k=Math.min((W-2*P)/Math.max(1e-6,(x1-x0)*Math.cos(y0*Math.PI/180)),(H-2*P)/Math.max(1e-6,y1-y0));
+  const X=p=>P+(p[0]-x0)*Math.cos(y0*Math.PI/180)*k+((W-2*P)-(x1-x0)*Math.cos(y0*Math.PI/180)*k)/2, Y=p=>H-P-(p[1]-y0)*k-((H-2*P)-(y1-y0)*k)/2;
+  const line=[...pts,b].map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ');
+  let g=`<polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" opacity=".55"/>`;
+  g+=`<rect x="${X(b)-9}" y="${Y(b)-9}" width="18" height="18" rx="5" fill="${col}"/><text x="${X(b)}" y="${Y(b)+4}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${tvTech}</text>`;
+  st.forEach((x,i)=>{const cur=i===idx; g+=`<circle cx="${X(x.pos)}" cy="${Y(x.pos)}" r="${cur?13:9}" fill="${cur?css('--brand-yellow'):col}" stroke="var(--surface)" stroke-width="2.5" opacity="${i<idx?.5:1}"/><text x="${X(x.pos)}" y="${Y(x.pos)+4}" text-anchor="middle" font-size="${cur?12:10}" font-weight="800" fill="${cur?'#212529':'#fff'}">${i+1}</text>`;});
+  return `<div class="minimap card2" style="padding:8px"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Order of today's stops">${g}</svg></div>`;
+}
+function renderTV(force){
+  if(!tvOpen) return;
+  const d=DATA.days[dayIdx];
+  if(!d.techs.includes(tvTech)) {tvTech=d.techs[0]; tvIdx=null;}
+  const st=tvStops(); const li=st.findIndex(x=>t<x.arr+x.j.dur);
+  const idx=tvIdx!=null?Math.max(0,Math.min(st.length-1,tvIdx)):li;
+  const key=[dayIdx,view,tvTech,idx,li].join('|');
+  if(!force&&key===tvKey) return; tvKey=key;
+  const ci=d.techs.indexOf(tvTech), col=css(SLOTS[ci%8]);
+  const planName={act:'What happened',seq:'Better order',opt:'Reshared'}[view];
+  $('#tvtech').innerHTML=d.techs.map(x=>`<option value="${x}" ${x===tvTech?'selected':''}>Technician ${x}</option>`).join('');
+  $('#tvav').textContent=tvTech; $('#tvav').style.background=col;
+  $('#tvname').textContent='Technician '+tvTech; $('#tvmeta').textContent=`${DATA.techs[tvTech].terr} · ${d.label} · ${planName}`;
+  const tyres=st.reduce((s,x)=>s+x.j.tyres,0);
+  $('#tvsum').innerHTML=`<div><b>${st.length}</b><span>stops</span></div><div><b>${tyres}</b><span>tyres</span></div><div><b>${fmt(d[view][tvTech].km)}</b><span>km to drive</span></div><div><b>${st.length?hhmm(st[0].leave):'n/a'}</b><span>leave base</span></div>`;
+  if(!st.length){$('#tvbody').innerHTML=`<div class="card2"><div class="eyebrow">No visits</div><p class="jobline">Technician ${tvTech} has no visits in this plan on ${d.label}.</p></div>`;return;}
+  const sk=[dayIdx,view,tvTech].join('|'), ck=(k,id)=>ticks[sk+'|'+k+'|'+id];
+  let h=`<div class="progl"><span>${idx<0?'Day complete':'Stop '+(idx+1)+' of '+st.length}</span>${tvIdx==null?'<span class="live">Live</span>':'<button class="chipbtn" id="tvlive">Back to live</button>'}<div class="pn"><button id="tvprev" aria-label="Previous stop">‹</button><button id="tvnext" aria-label="Next stop">›</button></div></div>
+    <div class="prog" aria-hidden="true">${st.map((x,i)=>`<i class="${li<0||i<li?'done':i===idx?'cur':''}"></i>`).join('')}</div>`;
+  if(idx>=0){ const n=st[idx], j=n.j;
+    const eyebrow=tvIdx!=null?'Stop '+(idx+1):(t<n.arr?'Next stop':'You are here');
+    const status=j.stock?`<span class="status risk">! Stock problem recorded</span>`:n.late?`<span class="status late">⏱ Arrives after the booked slot</span>`:`<span class="status ok">✓ On time for the booked slot</span>`;
+    const outcome=j.status==='Completed'?'Completed':j.status==='CannotComplete'?'Couldn\'t complete'+(j.reason?' · '+j.reason.replace(/^[^:]*: /,''):''):j.status;
+    let cd='';
+    if(tvIdx==null){ const toLeave=n.leave-t, toArr=n.arr-t;
+      if(t>=n.arr) cd=`<div class="count here">On the job · finishing about <b>${hhmm(n.arr+j.dur)}</b></div>`;
+      else if(toLeave>1) cd=`<div class="count go">Leave in <b>${Math.round(toLeave)} min</b> · drive about ${Math.max(1,Math.round(n.arr-n.leave))} min</div>`;
+      else if(t<=n.arr && n.arr<=j.we) cd=`<div class="count now">Time to go · arrive by <b>${hhmm(n.arr)}</b></div>`;
+      else cd=`<div class="count late">Running late · slot ends <b>${hhmm(j.we)}</b></div>`; }
+    h+=`<div class="card2">${cd}<div class="eyebrow">${eyebrow}</div><div class="bigpc">${j.d||'Stop '+(idx+1)}</div>
+      <div class="jobline"><span class="tyres" aria-hidden="true">${'<i></i>'.repeat(Math.min(j.tyres,6))}</span>${j.tyres} tyre${j.tyres==1?'':'s'} · about ${j.dur} min · ${fmt(n.km)} km ${idx===0?'from base':'from last stop'}</div>
+      <div class="pills">${status}</div>
+      <div class="times"><div><b>${hhmm(n.leave)}</b><span>leave by</span></div><div><b>${hhmm(n.arr)}</b><span>${view==='act'?'arrived':'arrive'}</span></div><div><b>${hhmm(j.ws)}<small> to </small>${hhmm(j.we)}</b><span>booked slot</span></div></div>
+      <div class="navrow"><a class="navbtn" href="${gmaps(j.lat,j.lon)}" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg>Navigate</a><a class="navbtn alt" href="${amaps(j.lat,j.lon)}" target="_blank" rel="noopener">Apple Maps</a></div>
+      <p class="rec" style="margin:12px 0 0">Recorded outcome in the data: ${outcome}</p></div>
+      <div class="checks">${[['spec','Tyre size and spec confirmed'],['stock','Right tyres collected'],['eta','Customer told when I\'ll arrive']].map(([id,l])=>`<label class="ck${ck(n.k,id)?' done':''}"><input type="checkbox" data-ck="${n.k}|${id}" ${ck(n.k,id)?'checked':''}>${l}</label>`).join('')}</div>`;
+  } else h+=`<div class="card2"><div class="eyebrow">All done</div><div class="bigpc" style="font-size:40px">${st.length} of ${st.length} stops</div><div class="jobline">Head back to base.</div></div>`;
+  h+=miniMap(st,idx,col);
+  const rem=st.filter(x=>t<x.arr).slice(0,9), b=d.bases[tvTech];
+  h+=`<div class="sl"><h4>Today's stops</h4><div class="steps">${st.map((x,i)=>`<div class="step${i===idx?' cur':(li<0||i<li?' past':'')}" data-i="${i}" role="button" tabindex="0"><div class="tm">${hhmm(x.arr)}</div><div class="dotc"><div class="d" style="background:${i===idx?css('--brand-yellow'):col};color:${i===idx?'#212529':'#fff'}">${li<0||i<li?'✓':i+1}</div></div><div><div class="pc">${x.j.d||'Stop'}</div><div class="sub">${x.j.tyres} tyre${x.j.tyres==1?'':'s'} · slot ${hhmm(x.j.ws)} to ${hhmm(x.j.we)}${x.late?' · late':''}${x.j.stock?' · stock problem':''}</div></div></div>`).join('')}</div></div>`;
+  if(rem.length) h+=`<a class="fullroute" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${b[0]},${b[1]}&destination=${b[0]},${b[1]}&waypoints=${rem.map(x=>x.j.lat+','+x.j.lon).join('|')}&travelmode=driving">Open the rest of today's route in Google Maps</a>`;
+  if(idx>=0){ const j=st[idx].j; h+=`<div class="tvdock"><a class="navbtn" href="${gmaps(j.lat,j.lon)}" target="_blank" rel="noopener">Navigate to ${j.d||'stop'}</a></div>`; }
+  h+=`<p class="note">Stop locations are approximate (about 100 m) because the sample data is rounded. Ticks are kept for this session only.</p>`;
+  $('#tvbody').innerHTML=h;
+  $$('#tvbody input[data-ck]').forEach(el=>el.onchange=()=>{ticks[sk+'|'+el.dataset.ck]=el.checked; el.closest('.ck').classList.toggle('done',el.checked);});
+  const go=i=>{tvIdx=i; renderTV(true); const j=st[i].j; map.flyTo({center:[j.lon,j.lat],zoom:12.5,pitch:show3d?55:0,duration:reduce?0:1000});};
+  $$('#tvbody .step').forEach(el=>{el.onclick=()=>go(+el.dataset.i); el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go(+el.dataset.i);}};});
+  const pv=$('#tvprev'), nx=$('#tvnext'), lv=$('#tvlive');
+  pv.onclick=()=>go(Math.max(0,(idx<0?st.length:idx)-1)); nx.onclick=()=>go(Math.min(st.length-1,(idx<0?st.length-1:idx+1)));
+  if(lv) lv.onclick=()=>{tvIdx=null; renderTV(true);};
+}
+function openTV(on){ tvOpen=on; $('#tv').hidden=!on; if(wide()){document.body.classList.toggle('tvon',on); setTimeout(()=>map.resize(),50);} if(on){ hoverTech=tvTech=tvTech||DATA.days[dayIdx].techs[0]; renderTV(true);} else hoverTech=null; draw(); }
+$('#tvopen').onclick=()=>openTV(!tvOpen); $('#tvclose').onclick=()=>openTV(false);
+$('#tvtech').onchange=e=>{tvTech=e.target.value; tvIdx=null; hoverTech=tvTech; renderTV(true); draw();};
+
+// colour mode
+function setMode(m){
+  mode=m; $$('#modes .chipbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  const sc=$('#scale');
+  if(m==='terr'){sc.hidden=true;}
+  else{ const b=bins[m], f=v=>m==='n'?fmt(v):Math.round(v)+'%';
+    sc.hidden=false; sc.innerHTML=`<span>${m==='n'?'Fewer':'Lower'}</span><div class="bar">${QS.map(q=>`<i style="background:var(${q})"></i>`).join('')}</div><span>${m==='n'?'More':'Higher'}</span>${m!=='n'?'<span class="na" title="Fewer than 20 appointments"></span><span>&lt;20</span>':''}`;
+    sc.title='Bands: '+b.map(f).join(', '); }
+  draw();
+}
+$$('#modes .chipbtn').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+
+// camera
+function fitDay(dur=1200){
+  const d=DATA.days[dayIdx], ll=d.jobs.map(j=>[j.lon,j.lat]).concat(Object.values(d.bases).map(b=>[b[1],b[0]]));
+  const lo=ll.map(x=>x[0]),la=ll.map(x=>x[1]);
+  const cam=map.cameraForBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:wide()?{top:40,bottom:120,left:390,right:360}:30,bearing:show3d?-12:0});
+  if(!cam) return;
+  map.flyTo({center:cam.center,zoom:Math.min(11.5,cam.zoom+(show3d&&wide()?.45:-.2)),bearing:show3d?-12:0,pitch:show3d?(wide()?55:40):0,duration:reduce?0:dur,essential:true});
+}
+function load(resetTime=true){
+  build(); panels();
+  if(resetTime){const s=trips.map(x=>x.timestamps[0]); t=Math.max(420,Math.floor((s.length?Math.min(...s):450)/15)*15);}
+  draw();
+}
+
+// playback
+let last=null;
+function frame(ts){ if(playing){ if(last!=null){ const dt=(ts-last)/1000; t+=dt*speed*6; if(t>1260) t=420; if(orbit&&!followTech&&!reduce) map.setBearing(map.getBearing()+dt*4); draw(); } last=ts; } else last=null; requestAnimationFrame(frame); }
+function setPlay(p){ playing=p; if(!p) followTech=null; $('#play').setAttribute('aria-label',p?'Pause':'Play'); $('#picon').innerHTML=p?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>'; if(!p) panels(); }
+
+// controls
+const goDay=i=>{dayIdx=Math.max(0,Math.min(DATA.days.length-1,i)); hidden.clear(); followTech=null; load(); fitDay();};
+$('#day').onchange=e=>goDay(+e.target.value); $('#prev').onclick=()=>goDay(dayIdx-1); $('#next').onclick=()=>goDay(dayIdx+1);
+$$('.seg button').forEach(b=>b.onclick=()=>{view=b.dataset.v; load(false);});
+$('#play').onclick=()=>setPlay(!playing);
+$('#time').oninput=e=>{t=+e.target.value; draw();};
+$$('.speed button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s; $$('.speed button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+$('#t3d').onclick=e=>{show3d=!show3d; e.currentTarget.setAttribute('aria-pressed',show3d); map.easeTo({pitch:show3d?55:0,bearing:show3d?-12:0,duration:800});};
+$('#tarcs').onclick=e=>{showArcs=!showArcs; e.currentTarget.setAttribute('aria-pressed',showArcs); draw();};
+$('#troutes').onclick=e=>{showRoutes=!showRoutes; e.currentTarget.setAttribute('aria-pressed',showRoutes); draw();};
+$('#tdemand').onclick=e=>{showDemand=!showDemand; e.currentTarget.setAttribute('aria-pressed',showDemand); if(showDemand&&mode==='terr') setMode('n'); draw(); if(showDemand&&!show3d) $('#t3d').click(); if(showDemand) map.easeTo({zoom:Math.min(map.getZoom(),8.6),pitch:58,duration:reduce?0:1200});};
+$('#tghost').onclick=e=>{showGhost=!showGhost; e.currentTarget.setAttribute('aria-pressed',showGhost); if(showGhost&&view==='act'){view='opt'; load(false);} draw();};
+$('#torbit').onclick=e=>{orbit=!orbit; e.currentTarget.setAttribute('aria-pressed',orbit); if(orbit&&!playing) setPlay(true);};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,textarea')) return;
+  if(tourI>=0){ if(e.key==='ArrowRight'){e.preventDefault();tour(tourI+1);return;} if(e.key==='ArrowLeft'){e.preventDefault();tour(tourI-1);return;} if(e.key==='Escape'){tour(-1);return;} }
+  if(e.key==='/'){e.preventDefault(); $('#q').focus();}
+  else if(e.key===' '){e.preventDefault(); setPlay(!playing);}
+  else if(e.key==='ArrowRight') goDay(dayIdx+1); else if(e.key==='ArrowLeft') goDay(dayIdx-1);
+  else if(['1','2','3'].includes(e.key)){view=['act','seq','opt'][+e.key-1]; load(false);}
+  else if(e.key==='Escape'){ if(tvOpen){openTV(false);return;} selected=null; tab('techs'); draw();}
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{map.setStyle(styleFor()); panels(); setMode(mode);});
+
+// daily chart
+function chart(){
+  const W=1200,H=240,m={l:52,r:16,t:12,b:30},n=DATA.days.length;
+  const A=DATA.days.map(d=>d.actKm),B=DATA.days.map(d=>d.optKm),ymax=Math.ceil(Math.max(...A)/200)*200;
+  const x=i=>m.l+(W-m.l-m.r)*i/(n-1), y=v=>m.t+(H-m.t-m.b)*(1-v/ymax), path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+  let g=''; for(let v=0;v<=ymax;v+=ymax/4) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--ink-3)">${fmt(v)}</text>`;
+  const months={}; DATA.days.forEach((d,i)=>{const k=d.date.slice(0,7); if(!(k in months)) months[k]=i;});
+  Object.entries(months).forEach(([k,i])=>{if(x(i)>W-m.r-60)return; g+=`<text x="${x(i)}" y="${H-8}" font-size="12" fill="var(--ink-3)">${new Date(k+'-01').toLocaleDateString('en-GB',{month:'short',year:'numeric'})}</text>`;});
+  g+=`<path d="${path(A)}" fill="none" stroke="var(--s2)" stroke-width="2"/><path d="${path(B)}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
+  g+=`<line id="cx" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink-3)" stroke-dasharray="3 3" visibility="hidden"/><circle id="ca" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/><circle id="cb" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/><rect id="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" style="cursor:pointer"/>`;
+  const el=$('#chart'); el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated kilometres per day, what happened versus reshared jobs">${g}</svg>`);
+  const svg=el.querySelector('svg'),tip=$('#tip'),idx=e=>{const r=svg.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.round(((e.clientX-r.left)*W/r.width-m.l)/(W-m.l-m.r)*(n-1))));};
+  const hit=svg.querySelector('#hit');
+  hit.onmousemove=e=>{const i=idx(e),s=svg.getBoundingClientRect().width/W;
+    ['cx','ca','cb'].forEach(id=>svg.querySelector('#'+id).setAttribute('visibility','visible'));
+    svg.querySelector('#cx').setAttribute('x1',x(i)); svg.querySelector('#cx').setAttribute('x2',x(i));
+    svg.querySelector('#ca').setAttribute('cx',x(i)); svg.querySelector('#ca').setAttribute('cy',y(A[i]));
+    svg.querySelector('#cb').setAttribute('cx',x(i)); svg.querySelector('#cb').setAttribute('cy',y(B[i]));
+    tip.style.display='block'; tip.style.left=x(i)*s+'px'; tip.style.top=y(Math.max(A[i],B[i]))*s+'px';
+    tip.innerHTML=`${DATA.days[i].label}<br>What happened ${fmt(A[i])} km<br>Reshared ${fmt(B[i])} km`;};
+  hit.onmouseleave=()=>{tip.style.display='none';['cx','ca','cb'].forEach(id=>svg.querySelector('#'+id).setAttribute('visibility','hidden'));};
+  hit.onclick=e=>{goDay(idx(e)); scrollTo({top:0,behavior:reduce?'auto':'smooth'});};
+}
+
+(function(){const mx=Math.max(...DATA.days.map(d=>d.actKm)); $('#strip').innerHTML=DATA.days.map((d,i)=>`<i style="height:${Math.max(8,d.actKm/mx*100)}%" title="${d.label}: ${d.jobs.length} visits, ${Math.round(d.actKm)} km"></i>`).join(''); $$('#strip i').forEach((el,i)=>el.onclick=()=>goDay(i));})();
+$('#lsub').textContent=`Loading ${fmt(S.jobs)} visits across ${S.days} days`;
+chart(); load(); setMode('terr');
+setTimeout(()=>$('#loader').classList.add('done'),7000);
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>

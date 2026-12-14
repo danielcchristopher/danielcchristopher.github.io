@@ -20,7 +20,7 @@ const archiveImages: Record<string, string> = {
   trust: "/editions/research.svg",
 };
 const features = {
-  planner: { title: "Mobile Route Planner", type: "Independent prototype", text: "Four visits, two technicians. Would you change the order of the stops or swap jobs between them? I built this planner to compare both options. Try all three plans with sample visits.", demo: "Open comparison" },
+  planner: { title: "Mobile Route Planner", type: "Independent prototype", text: "Four visits, two technicians. Would you change the order of the stops or swap jobs between them? I built this planner to compare both options. Try all three plans with sample visits.", demo: "Open the route planner" },
   murmuration: {
     title: "Murmuration",
     type: "Website design",

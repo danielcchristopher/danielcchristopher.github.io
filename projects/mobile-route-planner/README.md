@@ -4,7 +4,7 @@ An independent prototype inspired by a Kwik Fit interview assessment. It is not 
 
 ## Public evidence boundary
 
-[Try the illustrative four visit comparison](https://danielcchristopher.github.io/projects/mobile-route-planner/#planning-demo). The original demo address remains available and links to this example. The four visits illustrate how the three approaches work. The private assessment records are excluded from the public demo.
+[Try the illustrative four visit comparison](https://danielcchristopher.github.io/projects/mobile-route-planner/#planning-demo). [Open the public planner build](https://danielcchristopher.github.io/demos/MobileRoutePlanner.html) to explore the map, replay and day comparisons with fictional sample data. The four visits illustrate how the three approaches work. The private assessment records are excluded from the public demo.
 
 ## Comparison design
 

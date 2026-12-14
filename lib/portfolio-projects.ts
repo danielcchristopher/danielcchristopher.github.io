@@ -146,7 +146,7 @@ export const portfolioProjects: PortfolioProject[] = [
     id: "planner",
     keywords: "technicians simulation app route planning prototype",
     priority: 8,
-    demo: "/projects/mobile-route-planner/#planning-demo",
+    demo: "/demos/MobileRoutePlanner.html",
     title: "Mobile Route Planner",
     category: "Digital builds",
     summary:
