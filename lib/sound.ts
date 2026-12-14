@@ -18,8 +18,8 @@ type Cue = (typeof cues)[number];
 let context: AudioContext | undefined;
 let enabled = false;
 let master: GainNode | undefined;
-let mix = 0.75,
-  generation = 0,
+const mix = 0.75;
+let generation = 0,
   last = -1000;
 const silk = new Set<Cue>(["identity", "open", "shift", "paper", "confirm"]);
 const bank = new Map<Cue, Promise<AudioBuffer>>();
@@ -49,11 +49,6 @@ function load(c: Cue) {
     void promise.catch(() => bank.delete(c));
   }
   return promise;
-}
-export function level(value: number) {
-  mix = Math.max(0, Math.min(1, value));
-  if (master && context)
-    master.gain.setTargetAtTime(mix, context.currentTime, 0.01);
 }
 function release(stop: boolean) {
   const now = context?.currentTime ?? 0;

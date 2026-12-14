@@ -1,6 +1,7 @@
 "use client";
-import { Volume, useLens } from "./glass-controls";
+import { useLens } from "./glass-controls";
 import { tilt } from "./tilt";
+import { flushSync } from "react-dom";
 import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { NativeLink as Link } from "./native-link";
@@ -25,14 +26,16 @@ export function SiteHeader() {
 
   useLens(bar);
   function show(isMenu = false) {
-    search("");
-    setMenu(isMenu);
-    panel.current?.showModal();
-    requestAnimationFrame(() =>
-      panel.current
-        ?.querySelector<HTMLElement>(isMenu ? "a" : "input")
-        ?.focus(),
-    );
+    const dialog = panel.current;
+    if (!dialog) return;
+    // Render the right controls before native modal focus runs.
+    flushSync(() => {
+      search("");
+      setMenu(isMenu);
+    });
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.querySelector<HTMLElement>(isMenu ? "a" : "input")?.focus({ preventScroll: true });
   }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -233,13 +236,20 @@ export function SiteHeader() {
       >
         <div>
           <div className="quick-head">
+            {menu && (
+              <svg className="menu-weave" aria-hidden="true" viewBox="0 0 320 72" preserveAspectRatio="none">
+                {Array.from({ length: 18 }, (_, i) => (
+                  <path key={i} d={`M0 ${70-i*2} C100 ${90-i*6} 175 ${-65+i*8} 320 ${55-i*4}`} />
+                ))}
+              </svg>
+            )}
             <strong>{menu ? "Menu" : "Find a project"}</strong>
             <button onClick={() => panel.current?.close()}>Close ×</button>
           </div>
           {menu && (
             <nav>
               {items}
-              <Link href="/contact">Contact</Link>
+              <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</Link>
             </nav>
           )}
           <input
@@ -260,7 +270,6 @@ export function SiteHeader() {
               ))}
             </div>
           )}
-          <Volume />
           <div className="preferences">
             Appearance <ThemeSwitch />
           </div>
@@ -269,7 +278,7 @@ export function SiteHeader() {
       <noscript>
         <nav className="simple-nav">
           {items}
-          <Link href="/contact">Contact</Link>
+          <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</Link>
         </nav>
       </noscript>
     </>

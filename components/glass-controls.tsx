@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useSyncExternalStore, type RefObject } from "react";
-import { level } from "@/lib/sound";
+import { useEffect, type RefObject } from "react";
 export function useLens(bar: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const nav = bar.current?.querySelector<HTMLElement>(".capsule");
@@ -57,43 +56,4 @@ export function useLens(bar: RefObject<HTMLElement | null>) {
       nav.removeEventListener("focusout", reset);
     };
   }, [bar]);
-}
-let localMix = 75;
-function getMix() {
-  try {
-    const v = Number(sessionStorage.getItem("mix"));
-    if (v >= 5 && v <= 100) return v;
-  } catch {}
-  return localMix;
-}
-function subscribeMix(cb: () => void) {
-  window.addEventListener("portfolio:mix", cb);
-  return () => window.removeEventListener("portfolio:mix", cb);
-}
-export function Volume() {
-  const volume = useSyncExternalStore(subscribeMix, getMix, () => 75);
-  useEffect(() => level(volume / 100), [volume]);
-  return (
-    <label className="mix">
-      Effects
-      <input
-        aria-label="Effects volume"
-        type="range"
-        min={5}
-        max={100}
-        step={5}
-        value={volume}
-        onChange={(e) => {
-          const v = e.currentTarget.valueAsNumber;
-          localMix = v;
-          level(v / 100);
-          try {
-            sessionStorage.setItem("mix", String(v));
-          } catch {}
-          window.dispatchEvent(new Event("portfolio:mix"));
-        }}
-      />
-      <span>{volume}%</span>
-    </label>
-  );
 }
