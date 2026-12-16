@@ -171,7 +171,7 @@ export function ScrollScore() {
       el,
       canvas: el.querySelector<HTMLCanvasElement>("canvas.scene-lines")!,
       panel: el.querySelector<HTMLElement>(
-        ":scope > :is(figure,.decision,.data-pane)",
+        ":scope > :is(figure,.decision,.data-pane,.planner-panel)",
       )!,
       story: el.querySelector<HTMLElement>(".story")!,
       tone: getComputedStyle(el).getPropertyValue("--tone").trim(),

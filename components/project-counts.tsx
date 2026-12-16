@@ -25,7 +25,6 @@ export function ProjectCounts() {
         method: "POST",
         mode: "no-cors",
         credentials: "omit",
-        redirect: "error",
         referrerPolicy: "no-referrer",
         keepalive: true,
         body: action,
