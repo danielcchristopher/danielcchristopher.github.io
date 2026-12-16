@@ -1,35 +1,38 @@
 "use client";
-import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { projectCode } from "@/lib/project-code";
 
 export function ProjectCounts() {
-  const path = usePathname();
   useEffect(() => {
-    const endpoint = process.env.NEXT_PUBLIC_COUNT_ENDPOINT;
-    if (
-      !endpoint ||
-      navigator.doNotTrack === "1" ||
-      ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)
-    )
-      return;
-    const code = projectCode[path.replace(/\/$/, "")];
-    if (!code || !Object.hasOwn(projectCode, path.replace(/\/$/, ""))) return;
-    const count = () => {
-      if (document.visibilityState !== "visible") return;
-      document.removeEventListener("visibilitychange", count);
-      void fetch(endpoint, {
+    function count(event: MouseEvent) {
+      if (
+        navigator.doNotTrack === "1" ||
+        ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl) ||
+        !(event.target instanceof Element)
+      ) return;
+
+      const link = event.target.closest("a");
+      if (!link) return;
+      const path = link.pathname.replace(/\/$/, "");
+      let action;
+      if (link.protocol === "mailto:") action = "contact";
+      else if (link.origin !== location.origin) return;
+      else if (path === "/contact") action = "contact";
+      else if (path === "/cv" || path === "/Daniel%20Christopher%20CV.pdf") action = "cv";
+      else if (path === "/demos/MobileRoutePlanner.html" && !link.hasAttribute("download")) action = "planner";
+      else return;
+
+      void fetch("https://dc-portfolio-counts.vercel.app/api/count", {
         method: "POST",
         mode: "no-cors",
         credentials: "omit",
         redirect: "error",
         referrerPolicy: "no-referrer",
-        body: code,
+        keepalive: true,
+        body: action,
       }).catch(() => {});
-    };
-    document.addEventListener("visibilitychange", count);
-    count();
-    return () => document.removeEventListener("visibilitychange", count);
-  }, [path]);
+    }
+    document.addEventListener("click", count, true);
+    return () => document.removeEventListener("click", count, true);
+  }, []);
   return null;
 }
