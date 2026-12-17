@@ -1,7 +1,8 @@
 import { PlanningComparison } from "@/components/planning-comparison";
 import { ScrollScore, CampaignLine } from "@/components/scroll-score";
 import { Reel } from "@/components/showreel";
-import { Kinetic, PrintWheel } from "@/components/kinetic";
+import { StudioStage } from "@/components/studio-stage";
+import { PrintWheel } from "@/components/kinetic";
 import { Audience } from "@/components/audience";
 import Image from "next/image";
 import { NativeLink as Link } from "@/components/native-link";
@@ -92,7 +93,7 @@ export default function Home() {
           aria-labelledby="selected-work-title"
         >
           <div className="folio-cut">
-            <Kinetic />
+            <StudioStage />
             <div className="shell chapter-title">
               <h2 id="selected-work-title">
                 Selected <em>work</em>
@@ -120,7 +121,9 @@ export default function Home() {
                   id={"scene-" + project.id}
                   className={"feature project-" + project.id}
                 >
-                  <canvas className="scene-lines" aria-hidden="true" />
+                  <div className="sculpture" aria-hidden="true" data-sculpture={project.id}>
+                    <Image src={publicPath("/sculpture/" + project.id + ".webp")} alt="" width={1100} height={780} />
+                  </div>
                   <div className="story">
                     <div className="eyeline">
                       <span>0{i + 1}</span> {type}
