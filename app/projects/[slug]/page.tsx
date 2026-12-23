@@ -56,7 +56,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
         {
           icon: "01",
           title: "Recorded visit order",
-          text: "Reconstruct the starting point using recorded visit times.",
+          text: "Reconstruct the starting point using the made up visit times.",
         },
         {
           icon: "02",
@@ -90,11 +90,11 @@ export default async function OperationalProjectPage({ params }: PageProps) {
           contribution={<>
             <p>{project.basis}</p>
             <p>{isRoute
-              ? "Independent demonstration for Kinaxia using simulated orders, costs and timings. No actual business results are claimed."
+              ? "I built this independently with simulated orders, costs and timings. It shows no real Kinaxia data or results."
               : "Independent follow on from a Kwik Fit interview assessment. The public planner runs on made up data. The assessment records stay private."}</p>
             {!isRoute && <p><a className="portfolio-text-link" href="#planning-demo">Try the four visit comparison ↑</a></p>}
             {isRoute && <p>The demo includes a route schematic and run sheet. For a static view, see the comparison on this page or play the recording.</p>}
-            <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence ↓</a>
+            <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence</a>
           </>}
         />
         {isRoute && <div className="shell demo-reel"><RouteDemoVideo /></div>}
@@ -118,39 +118,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
               </article>
             ))}
           </div>
-          {isRoute ? (
-            <figure className="project-contribution-chart">
-              <figcaption>
-                <strong>At the default prices, the reserve leads.</strong>
-                <span>
-                  Simulated contribution after modelled costs · both plans 26 /
-                  26 on time
-                </span>
-              </figcaption>
-              <div className="contribution-bar-row">
-                <span>Reserve vehicle</span>
-                <div>
-                  <i style={{ width: `${(640.93 / 700) * 100}%` }} />
-                </div>
-                <strong>£640.93</strong>
-              </div>
-              <div className="contribution-bar-row">
-                <span>Spot carrier</span>
-                <div>
-                  <i style={{ width: `${(625.31 / 700) * 100}%` }} />
-                </div>
-                <strong>£625.31</strong>
-              </div>
-              <p>
-                £15.62 advantage at a £320 carrier quote. The plans tie at
-                £304.38.
-              </p>
-              <small>
-                Bars start at £0. Reserve callout £135. These results change
-                with assumptions.
-              </small>
-            </figure>
-          ) : (
+          {!isRoute && (
             <div className="project-planning-note">
               <span aria-hidden="true">◎</span>
               <div>
@@ -169,9 +137,8 @@ export default async function OperationalProjectPage({ params }: PageProps) {
           id="project-evidence"
           aria-labelledby="details-title"
         >
-          <p className="overline">Evidence when you want it</p>
-          <h2 id="details-title">Open the detail that interests you.</h2>
-          <details className="portfolio-disclosure" id="method">
+          <h2 id="details-title">How it works, results and limits</h2>
+          <details className="portfolio-disclosure" id="method" open>
             <summary>
               <span>
                 <strong>How it works</strong>
@@ -241,7 +208,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
               )}
               <p>{project.validation}</p>
               <a className="portfolio-text-link" href={project.documentation}>
-                Read the evidence notes ↗
+                Read the evidence notes
               </a>
             </div>
           </details>
@@ -286,13 +253,13 @@ export default async function OperationalProjectPage({ params }: PageProps) {
                   href={project.demo}
                   download={project.demo.split("/").pop()}
                 >
-                  Download the standalone HTML ↓
+                  Download the standalone HTML
                 </NativeLink>
               )}
             </div>
           </details>
         </section>
-        <NextCase href={`/projects/${other.slug}`} title={other.name} />
+        <NextCase href={`/projects/${other.slug}`} />
       </main>
       <PageFooter />
     </>

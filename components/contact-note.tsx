@@ -75,7 +75,7 @@ export function ContactNote() {
           <strong>{german ? "Hallo," : "Hello,"}</strong>
           <p>
             {german
-              ? "Du hast eine Stelle im Blick, ein Projekt im Kopf oder eine Frage zu meiner Arbeit? Schreib mir auf Deutsch oder Englisch."
+              ? "Hast du eine passende Stelle für mich, ein Projekt oder eine Frage zu meiner Arbeit? Schreib mir auf Deutsch oder Englisch."
               : "Have a role in mind, a project to discuss or a question about my work? You can write to me in English or German."}
           </p>
           <span className="visually-hidden">Daniel</span>

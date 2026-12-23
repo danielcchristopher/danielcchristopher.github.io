@@ -38,7 +38,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: "murmuration",
     keywords: "website web design credit union accessibility ux prototype",
-    priority: 1,
+    priority: 6,
     demo: "/murmuration/",
     title: "Murmuration, reimagined",
     category: "Digital builds",
@@ -52,7 +52,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: "first-commute",
     keywords: "workshop booking campaign email ads",
-    priority: 6,
+    priority: 2,
     demo: "/first-commute/demo/",
     title: "First Commute",
     category: "Marketing",
@@ -66,7 +66,7 @@ export const portfolioProjects: PortfolioProject[] = [
     id: "spiegelruh",
     keywords:
       "German deutsch copywriting attribution social media mirror content",
-    priority: 3,
+    priority: 4,
     demo: "/spiegelruh/#spiegelruh-hero",
     title: "Spiegelruh",
     category: "Marketing",
@@ -80,12 +80,12 @@ export const portfolioProjects: PortfolioProject[] = [
     id: "route",
     keywords:
       "dispatch software app javascript transport modelling prototype cost allocation",
-    priority: 2,
+    priority: 5,
     demo: "/demos/RouteAndMargin.html",
     title: "Route & Margin",
     category: "Digital builds",
     summary:
-      "From a vehicle fault to recovered deliveries and customer contribution.",
+      "A vehicle breaks down. Compare four ways to cover its deliveries and what each one earns.",
     basis: "Independent prototype · simulated data",
     href: "/projects/route-and-margin",
     visual: "route",
@@ -93,7 +93,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: "bakery",
     keywords: "website web design ordering app campaign email preorder",
-    priority: 5,
+    priority: 7,
     demo: "/bakery/order/",
     title: "Cotton & Crumb",
     category: "Digital builds",
@@ -107,7 +107,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: "olist",
     keywords: "python analytics dashboard Power BI ecommerce",
-    priority: 4,
+    priority: 3,
     demo: "/olist-reconstruction/#olist-findings-title",
     title: "Olist, revisited",
     category: "Research and analysis",
@@ -121,12 +121,12 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: "trust",
     keywords: "research survey customer SPSS statistics dissertation",
-    priority: 7,
+    priority: 1,
     title: "Personalisation, trust & loyalty",
     category: "Research and analysis",
     alsoIn: "Marketing",
     summary:
-      "Customer insight on what UK shoppers’ responses suggest about trust and loyalty.",
+      "What 139 UK shoppers told me about personalisation, trust and loyalty.",
     basis: "Individual MSc dissertation · 139 responses",
     href: "/dissertation",
     visual: "trust",
@@ -161,7 +161,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Loan affordability",
     category: "Research and analysis",
     summary:
-      "Examining a loan to income model and the limits of its interpretation.",
+      "What a loan to income model can and cannot tell a lender.",
     basis: "Four person MSc team · public data",
     href: "/credit-risk",
     visual: "loans",
@@ -182,7 +182,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Nando’s customer research",
     category: "Marketing",
     summary: "Combining observation, surveys and secondary research.",
-    basis: "Academic research coursework",
+    basis: "Team research coursework",
     href: "/bcu#nandos",
     visual: "research",
   },

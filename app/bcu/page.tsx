@@ -1,16 +1,17 @@
 import Image from "next/image";
 import {publicPath} from "@/lib/paths";
-import { EditorialTitle } from "@/components/editorial-title";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
 import { NativeLink } from "@/components/native-link";
 import { bcuModules, bcuProjects } from "@/lib/bcu-projects";
+import { Stage } from "@/components/stage";
+import { Spot } from "@/components/spot";
 import { ProjectVisual } from "@/components/project-visual";
 import type { ProjectVisualKind } from "@/lib/portfolio-projects";
 export const metadata = pageMetadata(
   "Marketing projects",
-  "Audience research and campaign proposals from Daniel Christopher’s Digital Marketing degree. Contributions and available evidence are identified.",
+  "Audience research and campaign proposals from Daniel Christopher’s Digital Marketing degree. Flock Together, Nando’s, Mailchimp and Peaky Blinders, plus a final project on AI and Generation Z marketing.",
   "/bcu/",
 );
 const visual: Record<string, ProjectVisualKind> = {
@@ -23,7 +24,7 @@ const roles: Record<string, string> = {
   "flock-together":
     "Research into nature, social connection and comparable organisations.",
   nandos:
-    "Coursework combining observation, survey research and secondary sources.",
+    "Team coursework combining observation, survey research and secondary sources.",
   mailchimp:
     "Team research and planning connecting audiences, creative ideas and content.",
   "peaky-blinders":
@@ -33,7 +34,7 @@ const scope: Record<string, string> = {
   "flock-together":
     "Small exploratory research supporting a team proposal. My credited role was research; no measured campaign impact is claimed.",
   nandos:
-    "Academic exercise. The retained record does not establish sole ownership of every activity or representative customer results.",
+    "University coursework. The findings do not represent all Nando’s customers.",
   mailchimp:
     "The team proposed targets and a test plan. No campaign was run.",
   "peaky-blinders":
@@ -47,36 +48,38 @@ export default function BcuPage() {
       </a>
       <SiteHeader />
       <main id="main-content" className="marketing-page">
-        <section className="shell portfolio-page-intro">
-          <NativeLink
-            href="/work?interest=marketing#projects"
-            className="portfolio-text-link"
-          >
-            ← All marketing projects
-          </NativeLink>
-          <p className="portfolio-eyebrow">
-            BA (Hons) Digital Marketing · Birmingham City University
-          </p>
-          <EditorialTitle text="Marketing projects." />
-          <p>
-            Audience research and campaign planning from my degree. These are
-            coursework proposals, with contributions and limits identified.
+        <Stage />
+        <section className="case-top room" data-project="mailchimp">
+          <Spot shape="mailchimp" first />
+          <div className="case-opening-intro">
+          <h1>Marketing projects</h1>
+          <p className="case-brief">
+            Audience research and campaign planning from my BA in Digital Marketing at Birmingham City University. These are
+            coursework proposals and my final project, with contributions and limits identified.
           </p>
           <nav
             className="marketing-jump-links print-index"
             aria-label="Jump to a marketing project"
           >
-            <a href="#flock-together"><Image src={publicPath("/editions/nature.svg")} alt="" width={48} height={60}/><span aria-hidden="true">01 / </span>Flock Together</a>
-            <a href="#nandos"><Image src={publicPath("/editions/research.svg")} alt="" width={48} height={60}/><span aria-hidden="true">02 / </span>Nando’s</a>
-            <a href="#mailchimp"><Image src={publicPath("/covers/mailchimp.webp")} alt="" width={48} height={60}/><span aria-hidden="true">03 / </span>Mailchimp</a>
-            <a href="#peaky-blinders"><Image src={publicPath("/editions/peaky.svg")} alt="" width={48} height={60}/><span aria-hidden="true">04 / </span>Peaky Blinders</a>
+            <a href="#flock-together"><Image src={publicPath("/editions/nature.svg")} alt="" width={48} height={60}/>Flock Together</a>
+            <a href="#nandos"><Image src={publicPath("/editions/research.svg")} alt="" width={48} height={60}/>Nando’s</a>
+            <a href="#mailchimp"><Image src={publicPath("/covers/mailchimp.webp")} alt="" width={48} height={60}/>Mailchimp</a>
+            <a href="#peaky-blinders"><Image src={publicPath("/editions/peaky.svg")} alt="" width={48} height={60}/>Peaky Blinders</a>
           </nav>
+          <NativeLink
+            href="/work?interest=marketing#projects"
+            className="portfolio-text-link"
+          >
+            All marketing projects
+          </NativeLink>
+          </div>
         </section>
         <section className="shell marketing-projects">
           {bcuProjects.map((project) => (
             <article
               className="marketing-project"
               id={project.id}
+              data-project={project.id.split("-")[0]}
               key={project.id}
             >
               <div className="marketing-project-opening">
@@ -97,7 +100,7 @@ export default function BcuPage() {
                   <span>
                     <strong>Brief, contribution and evidence</strong>
                     <small>
-                      Open the question, approach and retained evidence
+                      The question, what I did and what came out of it
                     </small>
                   </span>
                   <span aria-hidden="true">+</span>
@@ -122,15 +125,14 @@ export default function BcuPage() {
             </article>
           ))}
           <article className="marketing-project" id="ai-gen-z">
-            <p className="portfolio-eyebrow">Further research writing</p>
+            <p className="portfolio-eyebrow">Final BA project</p>
             <h2>AI and Generation Z marketing</h2>
             <p>
-              Exploratory writing on personalisation, chatbots, predictive
-              analytics, trust and privacy. Completed empirical findings are not
-              verified for this retained draft.
+              Research on personalisation, chatbots, predictive
+              analytics, trust and privacy. It does not report survey results.
             </p>
             <NativeLink href="/research-case" className="portfolio-text-link">
-              Explore the later MSc study ↗
+              Explore the later MSc study
             </NativeLink>
           </article>
         </section>
@@ -149,15 +151,10 @@ export default function BcuPage() {
                   <li key={m}>{m}</li>
                 ))}
               </ul>
-              <p>
-                Module titles were checked against the transcript. Project
-                descriptions draw on retained coursework and its earlier
-                evidence review.
-              </p>
             </div>
           </details>
           <NativeLink href="/work" className="portfolio-text-link">
-            Explore all projects ↗
+            Explore all projects
           </NativeLink>
         </section>
         <details className="shell credits"><summary>Image credits</summary><p>I used a generated image of wooden blocks for the Mailchimp campaign. The birds, canal and plates are portfolio illustrations.</p></details>

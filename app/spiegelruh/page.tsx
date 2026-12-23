@@ -71,15 +71,15 @@ export default function SpiegelruhPage() {
         <CaseOpening edition="mirror"
           back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
           category="German launch · fictional brand"
-          title={<em>Spiegelruh.</em>}
+          title={<em>Spiegelruh</em>}
           brief="A German creator campaign for a compact makeup mirror, made for small or dimly lit spaces."
           artwork={<figure className="vanity"><Image src={publicPath("/covers/spiegelruh.webp")} alt="Concept mirror in a sunlit room" width={1200} height={675} priority/></figure>}
-          action={{ href: "#spiegelruh-hero", label: "See the German creative ↓" }}
+          action={{ href: "#spiegelruh-hero", label: "See the German creative" }}
           contribution="I chose three creator angles, wrote the campaign in German and built a sample report to decide who should get a second brief."
         />
-
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-hero">
           <h2 id="spiegelruh-hero">Entwurf für die Produktseite</h2>
+          <p lang="en">In English: a draft of the product page. Try the three light levels and tilt the mirror.</p>
           <EvidenceFrame caption="Aufklappen, Licht einstellen, fertig machen. Danach lässt sich der Spiegel wieder zuklappen und wegräumen." variant="creative">
             <SpiegelruhArtwork />
           </EvidenceFrame>
@@ -87,6 +87,7 @@ export default function SpiegelruhPage() {
 
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-creator">
           <h2 id="spiegelruh-creator">Drei Creator für den Start</h2>
+          <p lang="en">In English: three invented creators. Mara uses the mirror in a morning routine, Jule at a cramped dressing table, and Tessa packs it for a short trip.</p>
           <p>Die drei Profile sind erfunden. Mara zeigt den Spiegel in ihrer Morgenroutine, Jule an einem engen Schminkplatz und Tessa beim Packen für einen Kurztrip.</p>
           <ul className="creator-list">
             {creators.map((creator) => (
@@ -101,6 +102,7 @@ export default function SpiegelruhPage() {
 
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-email">
           <h2 id="spiegelruh-email">Mailentwurf für Mara</h2>
+          <p lang="en">In English: a friendly email offering Mara a paid Reel. Mara names a fee and decides how to tell the story. It was never sent.</p>
           <p>Beispiel für eine bezahlte Zusammenarbeit. Die Mail wurde nie verschickt.</p>
           <article className="campaign-letter">
             <dl className="campaign-email-details">
@@ -122,6 +124,7 @@ export default function SpiegelruhPage() {
 
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-brief">
           <h2 id="spiegelruh-brief">Briefing für das Reel</h2>
+          <p lang="en">In English: the goal, format, content, approval steps and advertising label for the Reel.</p>
           <dl className="campaign-plan">
             <dt>Ziel</dt>
             <dd>Zeig gleich zu Beginn, wie der Spiegel an einem kleinen oder schlecht beleuchteten Schminkplatz eingesetzt werden kann. Der Link im Profil führt zur Produktseite.</dd>
@@ -140,7 +143,8 @@ export default function SpiegelruhPage() {
         </section>
 
         <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-script">
-          <h2 id="spiegelruh-script">Drehbuch für Mara · 25 Sekunden</h2>
+          <h2 id="spiegelruh-script">Drehbuch für Mara, 25 Sekunden</h2>
+          <p lang="en">In English: a shot by shot script with the spoken lines and on screen text. The word for “advertisement” stays visible throughout.</p>
           <p>„Werbung“ steht ab dem ersten Bild durchgehend gut lesbar im Video.</p>
           <ol className="script-timeline">
             {script.map(([time, visual, speech, overlay]) => (
@@ -165,6 +169,7 @@ export default function SpiegelruhPage() {
 <section className="shell campaign-section" lang="de" aria-labelledby="spiegelruh-report">
           <p className="portfolio-eyebrow">Synthetische Daten · Beispielreport</p>
           <h2 id="spiegelruh-report">Wer bekommt ein zweites Briefing?</h2>
+          <p lang="en">In English: visits, purchases, purchase rate and revenue for each creator, then how I would measure it and what I would test next. All the numbers are invented.</p>
           <table className="campaign-report">
             <caption>Beispiel für die ersten sieben Tage nach Veröffentlichung</caption>
             <thead>
@@ -194,13 +199,13 @@ export default function SpiegelruhPage() {
             <dt>Zuordnung</dt>
             <dd>Je Bestellung zählt der letzte Klick auf einen markierten Profillink innerhalb von sieben Tagen. Jede Bestellnummer zählt nur einmal. Aufrufe ohne Klick, fehlende Einwilligung, geteilte Links und Gerätewechsel können die Zuordnung verzerren. Wie viele Käufe die Kampagne zusätzlich ausgelöst hat, müsste ein separater Test zeigen.</dd>
             <dt>Entscheidung</dt>
-            <dd>Mara für die nächste Runde auswählen. Über Maras Link war der Anteil der Besuche mit Kauf am höchsten. Jule bleibt für einen Vergleich auf Instagram im Rennen. Tessas Profil vorerst pausieren: Es bringt im Beispiel viele Besuche, aber wenige Käufe. TikTok, die Reisegruppe und der andere Einstieg können den Unterschied mit erklären.</dd>
+            <dd>Mara für die nächste Runde auswählen. Über Maras Link war der Anteil der Besuche mit Kauf am höchsten. Jule bleibt für einen Vergleich auf Instagram im Rennen. Tessas Profil vorerst pausieren: Es bringt im Beispiel viele Besuche, aber wenige Käufe. TikTok, die reiseinteressierte Zielgruppe und der andere Einstieg können den Unterschied mit erklären.</dd>
             <dt>Vergleich im nächsten Test</dt>
             <dd>Für Mara und Jule dieselbe Plattform, Platzierung, Zielgruppe, Laufzeit und dasselbe Budget wählen. Den Link, die Produktseite, den Preis und den Aufruf unverändert lassen. Dann lässt sich die Wirkung der beiden Videos besser vergleichen. Soll nur der Aufruf getestet werden, dafür zwei Fassungen desselben Reels verwenden.</dd>
           </dl>
         </section>
         <details className="shell credits"><summary>Image credits</summary><p>The mirror image is generated artwork for this fictional launch.</p></details>
-        <NextCase href="/cotton-and-crumb" title="Cotton & Crumb" />
+        <NextCase href="/cotton-and-crumb" />
       </main>
       <PageFooter />
     </>

@@ -5,7 +5,7 @@ export function RouteDemoVideo() {
     <figure className="cover-video">
       <video
         src={publicPath("/media/route-and-margin-demo.mp4")}
-        poster={publicPath("/media/route-and-margin-poster.jpg")}
+        poster={publicPath("/media/route-and-margin-poster.webp")}
         controls
         muted
         playsInline

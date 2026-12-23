@@ -79,7 +79,7 @@ export function ProjectPhotoCover({
             width={"width" in photo ? photo.width : 1200}
             height={"height" in photo ? photo.height : 675}
             sizes="(max-width: 760px) 90vw, 50vw"
-            loading={priority ? "eager" : "lazy"}
+            loading="lazy"
           />
         </picture>
       </div>

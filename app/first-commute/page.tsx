@@ -28,7 +28,6 @@ export default function FirstCommutePage() {
           action={{ href: `${demoPath}#workshop-sessions`, label: "Try the sample booking" }}
           contribution="I chose the audience, wrote two ads and an email, built the mobile booking journey and set out how I’d measure booking starts."
         />
-
 <div className="shell"><section id="social-ads" className="commute-case-creative" aria-labelledby="first-commute-social">
               <h2 id="first-commute-social">Two ads, one workshop</h2>
               <div className="commute-ad-pair">
@@ -52,7 +51,7 @@ export default function FirstCommutePage() {
                 <h3>{ad.label}</h3>
                 <p>{ad.copy}</p>
                 <NativeLink className="portfolio-text-link" href={firstCommuteAdLink(ad.id)}>
-                  {ad.cta} <span aria-hidden="true">↗</span>
+                  {ad.cta}
                 </NativeLink>
               </article>
             ))}
@@ -104,7 +103,7 @@ export default function FirstCommutePage() {
           </dl>
         </section>
         <details className="shell credits"><summary>Image credits</summary><p>The cycling scene was generated for this fictional studio.</p></details>
-        <NextCase href="/spiegelruh" title="Spiegelruh" />
+        <NextCase href="/spiegelruh" />
       </main>
       <PageFooter />
     </>

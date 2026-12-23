@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { ContactNote } from "@/components/contact-note";
-import { EditorialTitle } from "@/components/editorial-title";
 import { pageMetadata } from "@/lib/page-metadata";
+import { publicPath } from "@/lib/paths";
 import { CopyEmail } from "@/components/copy-email";
 import { NativeLink } from "@/components/native-link";
 import { SiteHeader } from "@/components/site-header";
@@ -17,11 +18,10 @@ export default function ContactPage() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main-content" className="portfolio-contact">
+      <main id="main-content" className="portfolio-contact" data-room="gold">
         <section className="shell write-me">
           <div className="contact-email-card">
-            <p className="portfolio-eyebrow">Contact</p>
-            <EditorialTitle text="Get in touch." />
+            <h1>Say hello</h1>
             <a
               href="mailto:dccchidera@gmail.com"
               className="contact-email-address"
@@ -33,7 +33,7 @@ export default function ContactPage() {
                 href="mailto:dccchidera@gmail.com"
                 className="portfolio-button"
               >
-                Write an email ↗
+                Write an email
               </a>
               <CopyEmail />
             </div>
@@ -43,6 +43,14 @@ export default function ContactPage() {
               Open to remote or hybrid work · Full UK right to work
             </p>
           </div>
+          <Image
+            src={publicPath("/photos/laugh-830.webp")}
+            alt="Daniel Christopher laughing beside a stair railing"
+            width={830}
+            height={830}
+            loading="eager"
+            fetchPriority="high"
+          />
           <ContactNote />
         </section>
         <nav
@@ -72,16 +80,16 @@ export default function ContactPage() {
           <NativeLink href="/cv">
             <span className="portfolio-eyebrow">CV</span>
             <strong>
-              View CV <span aria-hidden="true">↗</span>
+              View CV
             </strong>
           </NativeLink>
         </nav>
         <div className="shell contact-next">
           <NativeLink href="/work" className="portfolio-text-link">
-            Explore the projects ↗
+            Explore the projects
           </NativeLink>
           <NativeLink href="/profile" className="portfolio-text-link">
-            More about me ↗
+            More about me
           </NativeLink>
         </div>
       </main>

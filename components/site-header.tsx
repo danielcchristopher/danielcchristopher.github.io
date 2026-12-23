@@ -1,5 +1,4 @@
 "use client";
-import { useLens } from "./glass-controls";
 import { tilt } from "./tilt";
 import { flushSync } from "react-dom";
 import { useState, useRef, useEffect } from "react";
@@ -7,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { NativeLink as Link } from "./native-link";
 import { cueFor, prime, listen, play, silence } from "@/lib/sound";
 import { Mark, Arrow } from "./mark";
-import { ThemeSwitch } from "./theme-switch";
 import { portfolioProjects, matches } from "@/lib/portfolio-projects";
 const nav = [
   ["Home", "/"],
@@ -22,9 +20,7 @@ export function SiteHeader() {
   const [query, search] = useState("");
   const [menu, setMenu] = useState(false);
   const panel = useRef<HTMLDialogElement>(null);
-  const bar = useRef<HTMLElement>(null);
 
-  useLens(bar);
   function show(isMenu = false) {
     const dialog = panel.current;
     if (!dialog) return;
@@ -51,31 +47,6 @@ export function SiteHeader() {
         show();
       }
     };
-    const chapters = [
-      ...document.querySelectorAll<HTMLElement>(".films .feature"),
-    ];
-    const tabs = [
-      ...document.querySelectorAll<HTMLAnchorElement>(".reel-index a"),
-    ];
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      bar.current?.classList.toggle("floating", window.scrollY > 50);
-      if (!chapters.length) return;
-      const index = chapters.reduce(
-        (last, c, i) =>
-          c.getBoundingClientRect().top < innerHeight * 0.52 ? i : last,
-        0,
-      );
-      tabs.forEach((tab, i) => {
-        if (i === index && !tab.hasAttribute("aria-current"))
-          tab.setAttribute("aria-current", "location");
-        if (i !== index) tab.removeAttribute("aria-current");
-      });
-    };
-    const scroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
     const resume = () => {
       try {
         const on = sessionStorage.getItem("sound") === "yes";
@@ -84,7 +55,6 @@ export function SiteHeader() {
       } catch {}
     };
     resume();
-    scroll();
     function chime(e: Event) {
       if (!e.isTrusted || !(e.target instanceof Element)) return;
       const control = e.target.closest("a,button,summary,#inspect");
@@ -121,12 +91,9 @@ export function SiteHeader() {
     window.addEventListener("pageshow", resume);
     window.addEventListener("keydown", key);
     window.addEventListener("click", chime);
-    window.addEventListener("scroll", scroll, { passive: true });
     return () => {
-      cancelAnimationFrame(frame);
       window.removeEventListener("keydown", key);
       window.removeEventListener("click", chime);
-      window.removeEventListener("scroll", scroll);
       window.removeEventListener("pageshow", resume);
       document.removeEventListener("visibilitychange", hide);
       window.removeEventListener("pointerdown", chime);
@@ -154,14 +121,17 @@ export function SiteHeader() {
   const results = portfolioProjects.filter((p) => matches(p, query));
   return (
     <>
-      <header ref={bar} className={"mast " + (path === "/" ? "over" : "")}>
-        <Link href="/" className="dc" aria-label="Daniel Christopher home">
+      <header className="bar">
+        <Link href="/" className="who" aria-label="Daniel Christopher home">
           <Mark />
         </Link>
-        <nav className="capsule" aria-label="Main navigation">
-          <i className="liquid" aria-hidden="true" />
-          {items}
+        <nav aria-label="Main navigation">
+          {items.slice(1, 3)}
+          <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>
+            Contact
+          </Link>
           <button
+            type="button"
             className="finder"
             aria-label="Search projects"
             aria-haspopup="dialog"
@@ -169,58 +139,30 @@ export function SiteHeader() {
             onClick={() => show()}
           >
             <svg
-              width="18"
-              height="18"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.8"
               aria-hidden="true"
             >
               <circle cx="10" cy="10" r="7" />
               <path d="m15 15 6 6" />
             </svg>
           </button>
-        </nav>
-        <div className="utilities">
           <button
-            className="sound"
-            title={sound ? "Mute sound" : "Enable sound"}
-            aria-label={sound ? "Sound on" : "Sound off"}
-            aria-pressed={sound}
-            onClick={() => {
-              listen(!sound, true);
-              setSound(!sound);
-              try {
-                sessionStorage.setItem("sound", sound ? "no" : "yes");
-              } catch {}
-            }}
-          >
-            <span aria-hidden="true">
-              {[5, 12, 19, 9, 15, 6].map((h) => (
-                <i key={h} style={{ height: h }} />
-              ))}
-            </span>
-            <span>Sound {sound ? "on" : "off"}</span>
-          </button>
-          <Link href="/cv" className="smallCV">
-            CV
-          </Link>
-          <Link
-            href="/contact"
-            className="talk"
-            aria-current={path === "/contact" ? "page" : undefined}
-          >
-            Contact <Arrow size={16} />
-          </Link>
-          <button
+            type="button"
             aria-haspopup="dialog"
             className="burger"
             onClick={() => show(true)}
           >
             Menu
           </button>
-        </div>
+          <Link href="/cv" className="act" aria-current={path === "/cv" ? "page" : undefined}>
+            CV
+          </Link>
+        </nav>
       </header>
       <dialog
         ref={panel}
@@ -236,13 +178,6 @@ export function SiteHeader() {
       >
         <div>
           <div className="quick-head">
-            {menu && (
-              <svg className="menu-weave" aria-hidden="true" viewBox="0 0 320 72" preserveAspectRatio="none">
-                {Array.from({ length: 18 }, (_, i) => (
-                  <path key={i} d={`M0 ${70-i*2} C100 ${90-i*6} 175 ${-65+i*8} 320 ${55-i*4}`} />
-                ))}
-              </svg>
-            )}
             <strong>{menu ? "Menu" : "Find a project"}</strong>
             <button onClick={() => panel.current?.close()}>Close ×</button>
           </div>
@@ -261,7 +196,7 @@ export function SiteHeader() {
           />
           {(!menu || query) && (
             <div className="matches">
-              <span role="status">{results.length} projects</span>
+              <span role="status">{results.length} {results.length === 1 ? "project" : "projects"}</span>
               {results.map((p) => (
                 <Link href={p.href} key={p.id}>
                   {p.title}
@@ -271,7 +206,20 @@ export function SiteHeader() {
             </div>
           )}
           <div className="preferences">
-            Appearance <ThemeSwitch />
+            <button
+              type="button"
+              className="sound"
+              aria-pressed={sound}
+              onClick={() => {
+                listen(!sound, true);
+                setSound(!sound);
+                try {
+                  sessionStorage.setItem("sound", sound ? "no" : "yes");
+                } catch {}
+              }}
+            >
+              Sound {sound ? "on" : "off"}
+            </button>
           </div>
         </div>
       </dialog>

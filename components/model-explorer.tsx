@@ -89,7 +89,7 @@ function ModelFallback({ mode }: { mode: Mode }) {
           y1={points[a][1]}
           x2={points[b][0]}
           y2={points[b][1]}
-          stroke="#83b7d8"
+          stroke="#c9a668"
           strokeOpacity=".5"
           strokeWidth="2"
         />
@@ -103,8 +103,8 @@ function ModelFallback({ mode }: { mode: Mode }) {
             width="38"
             height="38"
             rx="5"
-            fill="#9bd4f5"
-            stroke="#e4f5ff"
+            fill="#e9bf72"
+            stroke="#fff3d6"
             strokeWidth="2"
           />
         ) : (
@@ -113,8 +113,8 @@ function ModelFallback({ mode }: { mode: Mode }) {
             cx={x}
             cy={y}
             r={mode === "network" ? 13 : 20}
-            fill={i % 2 ? "#c8f582" : "#9bd4f5"}
-            stroke="#e4f5ff"
+            fill={i % 2 ? "#f8f5ee" : "#e9bf72"}
+            stroke="#fff3d6"
             strokeWidth="2"
           />
         ),
@@ -154,7 +154,7 @@ function ModelFallback({ mode }: { mode: Mode }) {
           key={label.text}
           x={label.x}
           y={label.y}
-          fill="#e8f1fb"
+          fill="#f8f5ee"
           fontSize="18"
           textAnchor="middle"
         >
@@ -204,7 +204,12 @@ export function ModelExplorer({
 
     async function initialize() {
       try {
-        const T = await import("three");
+        // Canvas text needs the loaded font, under the name next/font gives it.
+        const font = `500 38px ${getComputedStyle(document.documentElement).getPropertyValue("--font-brand") || "sans-serif"}`;
+        const [T] = await Promise.all([
+          import("three"),
+          document.fonts.load(font).catch(() => []),
+        ]);
         if (disposed || !host) return;
         const renderer = new T.WebGLRenderer({
           alpha: true,
@@ -217,7 +222,7 @@ export function ModelExplorer({
           return resource;
         };
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-        renderer.setClearColor(0x0b1420, 0);
+        renderer.setClearColor(0x090909, 0);
         renderer.outputColorSpace = T.SRGBColorSpace;
         renderer.domElement.setAttribute("aria-hidden", "true");
         host.appendChild(renderer.domElement);
@@ -225,17 +230,17 @@ export function ModelExplorer({
         const camera = new T.PerspectiveCamera(38, 1, 0.1, 60);
         camera.position.set(0, 1, 10);
         camera.lookAt(0, 0, 0);
-        scene.add(new T.HemisphereLight(0xd8ffff, 0x132239, 2.8));
+        scene.add(new T.HemisphereLight(0xfff6e4, 0x2a2115, 2.8));
         const key = new T.DirectionalLight(0xffffff, 4);
         key.position.set(-3, 5, 4);
         scene.add(key);
-        const fill = new T.DirectionalLight(0x73dfed, 3);
+        const fill = new T.DirectionalLight(0xffcf8a, 3);
         fill.position.set(4, 1, -2);
         scene.add(fill);
         const model = new T.Group();
         model.rotation.set(0.06, -0.18, 0);
         scene.add(model);
-        const colours = [0x9fd5ee, 0xc8f582, 0xa9a5ff];
+        const colours = [0xe9bf72, 0xf8f5ee, 0xb07f3f];
         const sphere = keep(new T.SphereGeometry(1, 32, 20));
         const materials = colours.map((color) =>
           keep(
@@ -248,7 +253,7 @@ export function ModelExplorer({
         );
         const connectorMaterial = keep(
           new T.MeshStandardMaterial({
-            color: 0x7193a5,
+            color: 0xa08c68,
             metalness: 0.3,
             roughness: 0.5,
           }),
@@ -301,10 +306,10 @@ export function ModelExplorer({
           canvas.height = 96;
           const ctx = canvas.getContext("2d");
           if (!ctx) return;
-          ctx.font = "500 38px Arial";
+          ctx.font = font;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillStyle = "#eef5fa";
+          ctx.fillStyle = "#f8f5ee";
           ctx.fillText(text, 384, 48);
           const texture = keep(new T.CanvasTexture(canvas));
           texture.colorSpace = T.SRGBColorSpace;
@@ -386,7 +391,7 @@ export function ModelExplorer({
           label("Hidden layer", 0, -2, 0);
           label("Churn score", 2.1, -2, 0);
         }
-        const grid = new T.GridHelper(8, 16, 0x29434e, 0x1a2b39);
+        const grid = new T.GridHelper(8, 16, 0x4a3d28, 0x262019);
         grid.position.y = -2.55;
         scene.add(grid);
         keep(grid.geometry);
@@ -637,7 +642,7 @@ export function ModelExplorer({
         <strong>{modelInfo[mode].caption}</strong>
         <p>{modelInfo[mode].detail}</p>
         <NativeLink href={`/work/${modelInfo[mode].path}#evidence`}>
-          Read the supporting case ↗
+          Read the supporting case
         </NativeLink>
       </div>
     </section>

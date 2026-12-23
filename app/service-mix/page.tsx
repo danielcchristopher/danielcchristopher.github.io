@@ -19,10 +19,10 @@ export default function ServiceMixPage() {
         <CaseOpening edition="meal"
           back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
           category="Independent public data analysis · Python"
-          title={<>Restaurant <em>service mix.</em></>}
+          title={<>Restaurant <em>service mix</em></>}
           brief="How do lunch and dinner bills differ?"
           artwork={<Instrument kind={"service"}/>}
-          action={{ href: "#evidence", label: "Inspect the comparison ↓" }}
+          action={{ href: "#evidence", label: "Inspect the comparison" }}
           contribution={<>
             <p>I compared 244 public example bills. The mean bill per cover was 7.32 for lunch and 8.11 for dinner. These sample differences do not establish profitability or justify a staffing change.</p>
             <p>Public Plotly educational sample, not transactions collected by me. Currency, margins and achieved business outcomes are not established.</p>
@@ -90,7 +90,7 @@ export default function ServiceMixPage() {
                 className="portfolio-text-link"
                 href="https://github.com/danielcchristopher/danielcchristopher.github.io/tree/main/projects/restaurant-service-analysis"
               >
-                Inspect the code and reproduction steps ↗
+                Inspect the code and reproduction steps
               </a>
             </div>
           </details>
@@ -105,7 +105,7 @@ export default function ServiceMixPage() {
             </p>
           </section>
         </section>
-        <NextCase href="/olist-reconstruction" title="Olist, revisited" />
+        <NextCase href="/olist-reconstruction" />
       </main>
       <PageFooter />
     </>

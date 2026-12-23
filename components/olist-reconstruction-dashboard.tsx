@@ -133,8 +133,8 @@ export function OlistReconstructionDashboard() {
         <h2 id="olist-findings-title">What the data shows</h2>
         <ul aria-live="polite">
           <li>{busiestMonth ? <>{formatMonth(busiestMonth[0])} was busiest with <strong>{fmtInt.format(busiestMonth[1])} orders</strong>; <strong>{readableRate(busiestRate)}</strong> of eligible deliveries arrived after estimate, versus <strong>{readableRate(lateRate)}</strong> overall.</> : 'Busiest month: n/a.'}</li>
-          <li>{highestRateMonth ? <>Among months with at least {fmtInt.format(500)} eligible deliveries, {formatMonth(highestRateMonth.month)} had the highest after estimate rate at <strong>{readableRate(highestRateMonth.rate)}</strong>, <strong>{rateMultiple} times</strong> the overall rate.</> : 'Highest monthly after estimate rate: n/a.'}</li>
-          <li>{highestRateState && lowestRateState ? <>Among the {states.length === 10 ? 'ten' : fmtInt.format(states.length)} shown states, {highestRateState.name} had the highest after estimate rate at <strong>{readableRate(highestRateState.rate)}</strong>, versus {lowestRateState.name} at <strong>{readableRate(lowestRateState.rate)}</strong>, the lowest.</> : 'State after estimate comparison: n/a.'}</li>
+          <li>{highestRateMonth ? <>Among months with at least {fmtInt.format(500)} eligible deliveries, {formatMonth(highestRateMonth.month)} had the highest late delivery rate at <strong>{readableRate(highestRateMonth.rate)}</strong>, <strong>{rateMultiple} times</strong> the overall rate.</> : 'Highest monthly late delivery rate: n/a.'}</li>
+          <li>{highestRateState && lowestRateState ? <>Among the {states.length === 10 ? 'ten' : fmtInt.format(states.length)} shown states, {highestRateState.name} had the highest late delivery rate at <strong>{readableRate(highestRateState.rate)}</strong>, versus {lowestRateState.name} at <strong>{readableRate(lowestRateState.rate)}</strong>, the lowest.</> : 'State after estimate comparison: n/a.'}</li>
         </ul>
         <p className="olist-dash__footnote">Descriptive patterns only; they show where to look, not why it happened.</p>
       </section>
@@ -207,7 +207,7 @@ export function OlistReconstructionDashboard() {
               </table>
             </div>
           </details>
-          {trendMetric === 'late' && <p className="olist-dash__legend"><span aria-hidden="true" />Striped bars show months above the period’s overall after estimate rate ({readableRate(lateRate)}).</p>}
+          {trendMetric === 'late' && <p className="olist-dash__legend"><span aria-hidden="true" />Striped bars show months above the period’s overall late delivery rate ({readableRate(lateRate)}).</p>}
           <p className="olist-dash__footnote">A month is assigned by purchase date. The data begin and end with sparsely populated months; do not treat those edges as full trading periods. Delivery comparisons use only delivered orders with both delivery and estimated dates, and monthly rates are not shown for months with fewer than {MIN_RATED_DELIVERIES} eligible deliveries.</p>
         </section>
 

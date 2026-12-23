@@ -39,7 +39,7 @@ export function CaseEvidenceVisual({ slug }: CaseEvidenceVisualProps) {
         <div className="visual-result-strip">
           <div><span>Indirect effect</span><strong>.303</strong></div>
           <div><span>95% bootstrap interval</span><strong>[.199, .422]</strong></div>
-          <div><span>Direct coefficient</span><strong>.048 · p = .552</strong></div>
+          <div><span>Direct coefficient · p = .552</span><strong>.048</strong></div>
         </div>
         <p className="visual-caveat">Cross sectional association; causal inference falls outside the study design.</p>
       </figure>

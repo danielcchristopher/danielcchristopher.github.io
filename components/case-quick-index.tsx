@@ -2,23 +2,20 @@ import { NativeLink } from '@/components/native-link';
 
 const caseRows = [
   {
-    number: '01',
-    name: 'Credit Risk Analytics',
+    name: 'Loan affordability',
     href: '/credit-risk',
     question: 'Which factors are associated with loan affordability risk?',
-    found: 'Loan size and income mattered most; credit score and interest rate showed no significant effect.',
+    found: 'Loan size and income had the largest coefficients, partly because the ratio is built from them. Credit score and interest rate were not significant.',
     ownership: 'Four person team',
   },
   {
-    number: '02',
-    name: 'Decision Intelligence',
+    name: 'Decision modelling',
     href: '/decisions',
     question: 'Which store configuration best supports the management objective?',
     found: 'Tested margin scenarios from 60% to 70% before recommending a store location and setup.',
     ownership: 'Four person team',
   },
   {
-    number: '03',
     name: 'Customer Intelligence',
     href: '/research-case',
     question: 'Is the link between AI personalised shopping and customer loyalty carried by trust?',
@@ -26,24 +23,21 @@ const caseRows = [
     ownership: 'Individual dissertation',
   },
   {
-    number: '04',
-    name: 'Data Management',
+    name: 'Data management',
     href: '/sql',
     question: 'How can clearer data structure support reliable reporting?',
     found: 'Almost all delivery fees were missing; we designed a six table database for reliable reporting.',
     ownership: 'Four person team',
   },
   {
-    number: '05',
-    name: 'Predictive Analytics',
+    name: 'Gym membership churn',
     href: '/churn',
     question: 'Which of three prediction methods best spots gym members at risk of leaving?',
     found: 'A neural network spotted likely leavers best, 95.6% accurate on held back checking data.',
     ownership: 'Individual project',
   },
   {
-    number: '06',
-    name: 'Ecommerce Business Intelligence',
+    name: 'Ecommerce reporting',
     href: '/powerbi',
     question: 'How can ecommerce data spread across linked tables support reliable reporting?',
     found: 'Inconsistent data had to be cleaned before delivery, seller and customer figures could be compared.',
@@ -56,7 +50,6 @@ export function CaseQuickIndex() {
     <section className="quick-index" aria-labelledby="quick-index-title">
       <div className="shell quick-index-heading" data-reveal>
         <div>
-          <p className="overline">Case index · quick comparison</p>
           <h2 id="quick-index-title">Six case studies compared in one view.</h2>
         </div>
         <p>
@@ -72,9 +65,8 @@ export function CaseQuickIndex() {
           <span role="columnheader">Ownership</span>
         </div>
         {caseRows.map((item) => (
-          <article className="quick-index-row" role="row" key={item.number}>
+          <article className="quick-index-row" role="row" key={item.href}>
             <div role="cell" data-label="Case">
-              <span>{item.number}</span>
               <NativeLink href={item.href}>{item.name}</NativeLink>
             </div>
             <p role="cell" data-label="Business question">{item.question}</p>
@@ -89,7 +81,6 @@ export function CaseQuickIndex() {
           Two cases are individual and four are team projects. Team work had no fixed
           specialist roles and is described as the team’s output throughout.
         </p>
-        <NativeLink href="/work">Open the full case index</NativeLink>
       </div>
     </section>
   );

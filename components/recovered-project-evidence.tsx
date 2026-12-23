@@ -107,7 +107,7 @@ export function RecoveredProjectEvidence({ slug }: { slug: string }) {
         </div>
         <p>
           The neural network’s 4.42% validation error corresponds to approximately
-          95.6% validation accuracy. The recovered slides also contain separate
+          95.6% validation accuracy. The slides also contain separate
           train, validate and test ROC plots and a lift chart; these do not establish
           a separately reported numerical test accuracy.
         </p>
