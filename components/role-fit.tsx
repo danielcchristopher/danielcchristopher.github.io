@@ -51,7 +51,7 @@ const roles = [
     strengths: ['Data quality', 'Statistical analysis', 'Model validation'],
     evidence: [
       {
-        name: 'Customer Intelligence',
+        name: 'Personalisation, trust & loyalty',
         detail: 'Survey quality, regression and mediation analysis',
         ownership: 'Individual work',
         href: '/research-case',
@@ -71,7 +71,7 @@ const roles = [
     strengths: ['Customer research', 'Survey design', 'Insight communication'],
     evidence: [
       {
-        name: 'Customer Intelligence',
+        name: 'Personalisation, trust & loyalty',
         detail: 'AI personalisation, trust and loyalty research',
         ownership: 'Individual dissertation',
         href: '/research-case',

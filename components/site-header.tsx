@@ -1,11 +1,11 @@
 "use client";
 import { tilt } from "./tilt";
 import { flushSync } from "react-dom";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { NativeLink as Link } from "./native-link";
-import { cueFor, prime, listen, play, silence } from "@/lib/sound";
-import { Mark, Arrow } from "./mark";
+import { audible, cueFor, prime, listen, onSound, play, silence, toggleSound } from "@/lib/sound";
+import { Mark, Arrow, Blocks } from "./mark";
 import { portfolioProjects, matches } from "@/lib/portfolio-projects";
 const nav = [
   ["Home", "/"],
@@ -16,7 +16,7 @@ const nav = [
 export function SiteHeader() {
   useEffect(tilt, []);
   const path = usePathname()?.replace(/\/$/, "") || "/";
-  const [sound, setSound] = useState(false);
+  const sound = useSyncExternalStore(onSound, audible, () => false);
   const [query, search] = useState("");
   const [menu, setMenu] = useState(false);
   const panel = useRef<HTMLDialogElement>(null);
@@ -49,9 +49,7 @@ export function SiteHeader() {
     };
     const resume = () => {
       try {
-        const on = sessionStorage.getItem("sound") === "yes";
-        listen(on);
-        setSound(on);
+        listen(sessionStorage.getItem("sound") === "yes");
       } catch {}
     };
     resume();
@@ -130,6 +128,10 @@ export function SiteHeader() {
           <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>
             Contact
           </Link>
+          <Link href="/#play" className="toy">
+            <Blocks />
+            Play
+          </Link>
           <button
             type="button"
             className="finder"
@@ -185,6 +187,8 @@ export function SiteHeader() {
             <nav>
               {items}
               <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</Link>
+              <a href="mailto:dccchidera@gmail.com">Email me</a>
+              <Link href="/#play" onClick={() => panel.current?.close()}>Play a quick game</Link>
             </nav>
           )}
           <input
@@ -193,6 +197,9 @@ export function SiteHeader() {
             aria-label="Project search"
             value={query}
             onChange={(e) => search(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && query) panel.current?.querySelector<HTMLElement>(".matches a")?.click();
+            }}
           />
           {(!menu || query) && (
             <div className="matches">
@@ -210,13 +217,7 @@ export function SiteHeader() {
               type="button"
               className="sound"
               aria-pressed={sound}
-              onClick={() => {
-                listen(!sound, true);
-                setSound(!sound);
-                try {
-                  sessionStorage.setItem("sound", sound ? "no" : "yes");
-                } catch {}
-              }}
+              onClick={toggleSound}
             >
               Sound {sound ? "on" : "off"}
             </button>

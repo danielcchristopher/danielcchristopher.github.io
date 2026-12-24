@@ -67,7 +67,6 @@ export const portfolioProjects: PortfolioProject[] = [
     keywords:
       "German deutsch copywriting attribution social media mirror content",
     priority: 4,
-    demo: "/spiegelruh/#spiegelruh-hero",
     title: "Spiegelruh",
     category: "Marketing",
     summary:
@@ -108,7 +107,6 @@ export const portfolioProjects: PortfolioProject[] = [
     id: "olist",
     keywords: "python analytics dashboard Power BI ecommerce",
     priority: 3,
-    demo: "/olist-reconstruction/#olist-findings-title",
     title: "Olist, revisited",
     category: "Research and analysis",
     summary:

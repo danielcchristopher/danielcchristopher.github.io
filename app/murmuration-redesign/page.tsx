@@ -11,7 +11,7 @@ const changes = [
   ["Two clear paths.", "The first screen offers “Book an introduction” for credit unions and “Find your credit union” for members."],
   ["Jamie’s journey.", "Home follows one fictional member through four steps from application to approved membership, so visitors see how the platform works instead of reading claims."],
   ["Sourced figures.", "Sector figures come from the Bank of England’s published credit union statistics, with the source shown. Pricing and ownership details come from Murmuration’s own pages and are attributed as their proposed model."],
-  ["Honest demos.", "Booking an introduction and finding a credit union each end with “Demo complete. Nothing was sent or booked.” The loan planner is labelled illustrative, and nothing is tracked or collected."],
+  ["Honest demos.", "Booking an introduction and finding a credit union each end with “Demo complete. Nothing was sent or booked.” The loan planner is labelled illustrative. The cookie banner is part of the concept, and nothing is tracked or collected."],
   ["Motion with a choice.", "There are light and dark themes, motion can be paused and reduced motion is respected. Live starlings fly over a real photo of a murmuration at Brighton’s West Pier, and a double click stills them."],
 ] as const;
 
@@ -36,7 +36,7 @@ export default function MurmurationRedesignPage() {
           brief="Compare the page for staff choosing software with the one for members looking for their credit union."
           artwork={<Audience detailed />}
           action={{ href: "/murmuration/", label: "Explore the website ↗", newTab: true, describedBy: "murmuration-new-tab" }}
-          contribution="I set the direction, wrote the brief and made the design and content decisions across eight pages, then checked each change made with Codex and Claude."
+          contribution="I set the direction, wrote the brief and made the design and content decisions across eight pages, then checked every change."
         />
         <section className="shell campaign-section" aria-labelledby="murmuration-video">
           <h2 id="murmuration-video">The walkthrough</h2>
@@ -79,7 +79,7 @@ export default function MurmurationRedesignPage() {
 
         <section className="shell campaign-section" aria-labelledby="murmuration-made">
           <h2 id="murmuration-made">How it was made</h2>
-          <p>I set the direction, wrote the brief, made the design and content decisions and checked every change. The code was written with AI coding assistants, Codex and Claude. Automated axe checks for WCAG 2.1 AA pass on all eight pages, though automated checks are not a full audit, and first load is about 170 KB on a laptop.</p>
+          <p>I set the direction, wrote the brief, made the design and content decisions and checked every change. Automated axe checks for WCAG 2.1 AA pass on all eight pages, though automated checks are not a full audit, and first load is about 170 KB on a laptop.</p>
           <p>
             <NativeLink className="portfolio-text-link" href="/murmuration/" target="_blank" rel="noopener noreferrer" aria-describedby="murmuration-new-tab">
               Explore the website

@@ -38,7 +38,7 @@ export default function OlistReconstructionPage() {
           artwork={<Pulse/>}
           action={{ href: "#olist-findings-title", label: "Explore the findings" }}
           contribution={<>
-            <p>Our MSc team cleaned 98,582 orders for the original Power BI report. I rebuilt the analysis in Python, with AI coding assistance, to explore delivery timing, categories and customer geography.</p>
+            <p>Our MSc team cleaned 98,582 orders for the original Power BI report. I rebuilt the analysis in Python to explore delivery timing, categories and customer geography.</p>
             <p>I’d next break down the March rate by seller, carrier and location.</p>
           </>}
         />

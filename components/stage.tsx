@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
+import * as tower from "@/lib/tower";
+import type { Shot } from "./studio";
 
 type State = {
   arrived: number;
@@ -29,6 +31,7 @@ export function Stage() {
         studio = openStudio(stage);
       } catch {
         // No graphics chip, so the still pictures stay in place.
+        document.documentElement.dataset.flat = "";
         return;
       }
       const spots = [...document.querySelectorAll<HTMLElement>(".spot")];
@@ -38,7 +41,10 @@ export function Stage() {
         eye = { x: 0, y: 0 };
       let frame = 0,
         last = 0,
-        held: { spot: HTMLElement; x: number } | null = null;
+        held: { spot: HTMLElement; x: number } | null = null,
+        // A block of the tower between two fingers: where it was taken, and which way it slides.
+        hand: { x: number; y: number; at: number; from: number; dx: number; dy: number; near: number } | null = null;
+      const taken = new Map<Element, Shot>();
 
       function draw(now: number) {
         frame = 0;
@@ -55,7 +61,7 @@ export function Stage() {
         };
         eye.x = follow(eye.x, still ? 0 : finger.x, 5);
         eye.y = follow(eye.y, still ? 0 : finger.y, 5);
-        const shots = [];
+        const shots: Shot[] = [];
         let busy = false;
         // Whatever is on screen when the studio opens is already in its place.
         const first = !states.size;
@@ -92,21 +98,28 @@ export function Stage() {
           }
           // -1 as it enters from below, 1 as it leaves at the top.
           const phase = still ? 0 : 1 - (2 * (box.top + box.height / 2)) / innerHeight;
-          const upright = shape === "orders";
-          shots.push({
+          const upright = shape === "orders",
+            game = shape === "tower";
+          if (game && tower.step(step, still)) moving = true;
+          const shot: Shot = {
             id: shape!,
             box,
             turn:
-              s.turn + s.spin + eye.x * (upright ? 0.1 : 0.22) +
-              (upright ? 0 : phase * 0.35 - (1 - s.arrived) * 1.5),
-            span: span?.split(",").map(Number),
+              s.turn + s.spin + eye.x * (game ? 0 : upright ? 0.1 : 0.22) +
+              (upright ? 0 : (game ? 0 : phase * 0.35) - (1 - s.arrived) * 1.5),
+            // The camera backs away as the tower grows, with room above it for a block in the air.
+            span: game ? [3.4, tower.height() + 1.7] : span?.split(",").map(Number),
+            middle: game ? tower.height() * 0.42 + 0.2 : undefined,
+            across: game && box.width > 860 ? 0.68 : 0.5,
             phase: roll ? phase * 1.4 : 0,
             x: eye.x,
             y: eye.y,
             act: s.act,
             pick: s.pick,
             light: s.light,
-          });
+          };
+          shots.push(shot);
+          taken.set(spot, shot);
           spot.dataset.live = "";
         }
         studio.draw(shots);
@@ -120,7 +133,21 @@ export function Stage() {
         studio.size(stage.clientWidth, stage.clientHeight, Math.min(devicePixelRatio, 2));
         wake();
       };
+      // The block under the pointer, when that is the tower.
+      const find = (spot: Element | null, { clientX, clientY }: PointerEvent) => {
+        const shot = spot && taken.get(spot);
+        return shot?.id === "tower" ? studio.point({ ...shot, box: spot!.getBoundingClientRect() }, clientX, clientY) : null;
+      };
       const point = (e: PointerEvent) => {
+        if (!e.isPrimary) return;
+        const over = (e.target as Element).closest?.<HTMLElement>('[data-shape="tower"]');
+        if (hand) {
+          const { x, y, dx, dy, from } = hand;
+          tower.pull(from + ((e.clientX - x) * dx + (e.clientY - y) * dy) / Math.max(dx * dx + dy * dy, 3600));
+        } else if (over && !held && e.pointerType === "mouse") {
+          tower.mark(find(over, e)?.id ?? -1);
+          over.style.cursor = tower.bright() < 0 ? "" : "pointer";
+        }
         if (held) {
           const s = states.get(held.spot)!;
           const by = (e.clientX - held.x) * 0.011;
@@ -137,8 +164,12 @@ export function Stage() {
       // Any object that is not a link can be turned by hand.
       const grab = (e: PointerEvent) => {
         const spot = (e.target as Element).closest<HTMLElement>(".spot");
-        if (!spot || !states.has(spot) || spot.closest("a, li")) return;
-        held = { spot, x: e.clientX };
+        // Only the first finger or the main button takes hold.
+        if (!e.isPrimary || e.button || e.ctrlKey || !spot || !states.has(spot) || spot.closest("a, li")) return;
+        const hit = find(spot, e);
+        if (hit && tower.grab(hit.id)) hand = { ...hit, x: e.clientX, y: e.clientY, at: e.timeStamp, from: tower.blocks[hit.id].out };
+        else held = { spot, x: e.clientX };
+        wake();
         if (e.pointerType === "mouse") e.preventDefault();
       };
       // A picture in the archive becomes the real object when someone points at it.
@@ -146,12 +177,17 @@ export function Stage() {
         const spot = (e.target as Element).closest("li")?.querySelector<HTMLElement>(".spot[data-resting]");
         if (spot) delete spot.dataset.resting;
       };
-      const drop = () => {
-        held = null;
+      const drop = (e: Event) => {
+        const { type, timeStamp, clientX, clientY, isPrimary } = e as PointerEvent;
+        if (isPrimary === false) return;
+        // A tap slides the block out towards the visitor. Scrolling away cancels, and lets go.
+        if (hand) tower.drop(type === "pointerup" && timeStamp - hand.at < 500 && Math.hypot(clientX - hand.x, clientY - hand.y) < 8 ? hand.near : 0);
+        held = hand = null;
         wake();
       };
       // Lost graphics memory brings the still pictures back.
       const lost = () => {
+        document.documentElement.dataset.flat = "";
         close();
         close = () => {};
         spots.forEach((spot) => delete spot.dataset.live);
@@ -181,9 +217,11 @@ export function Stage() {
         [stage, "webglcontextlost", lost],
       ];
       events.forEach(([target, name, act]) => target.addEventListener(name, act));
+      const quiet = tower.subscribe(wake);
       close = () => {
         cancelAnimationFrame(frame);
         frame = 1;
+        quiet();
         watch.disconnect();
         events.forEach(([target, name, act]) => target.removeEventListener(name, act));
         studio.close();
@@ -191,7 +229,8 @@ export function Stage() {
     }
     // The words and pictures come first. Nothing turns until someone moves, so the
     // studio waits for that, and a visitor who only reads the opening never downloads it.
-    const wanted = ["scroll", "pointermove", "pointerdown", "keydown", "wake"];
+    const thrifty = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    const wanted = thrifty ? ["pointerdown", "keydown"] : ["scroll", "pointermove", "pointerdown", "keydown", "wake"];
     const go = () => {
       // Loading while the doors swing would make them stutter. They send "wake" afterwards.
       if (document.documentElement.dataset.gate) return;
@@ -200,7 +239,7 @@ export function Stage() {
     };
     const begin = () => {
       wanted.forEach((name) => addEventListener(name, go, { passive: true }));
-      if (scrollY) go();
+      if (scrollY && !thrifty) go();
     };
     if (document.readyState === "complete") begin();
     else addEventListener("load", begin, { once: true });

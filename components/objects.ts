@@ -121,7 +121,7 @@ export function model(id: string) {
         -0.62 + 0.75 * p + 0.28 * x,
         -0.09 + 0.16 * p,
       );
-      load.position.y = 0.32 + 0.52 * Math.max(0, -p) ** 2 + 0.28 * act;
+      load.position.y = 0.32 + 0.3 * Math.min(1, Math.max(0, -p)) ** 2 + 0.28 * act;
       wheels.forEach((w) => (w.rotation.z = -p * 5 - act * tau * 2));
     };
   } else if (id === "spiegelruh") {

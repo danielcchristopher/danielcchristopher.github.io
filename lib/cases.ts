@@ -89,7 +89,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'customer-intelligence',
-    name: 'Customer Intelligence',
+    name: 'Personalisation, trust & loyalty',
     label: 'Individual MSc dissertation',
     title: 'Examining trust in the relationship between personalisation and loyalty',
     lead:
@@ -141,7 +141,7 @@ export const cases: CaseStudy[] = [
     approach: [
       'Our team defined the business problem and reviewed the organisation’s data management context.',
       'We mapped the movement of data with a data flow diagram and modelled the relational structure with an entity relationship diagram.',
-      'We translated the ERD into a normalised six table schema with primary and foreign keys and a recorded_at timestamp on each dependent table, so fees, availability and ratings could be tracked over time.',
+      'We translated the ERD into a normalised six table schema with primary and foreign keys and a timestamp on each dependent table, so fees, availability and ratings could be tracked over time.',
       'We wrote seven analytical queries, including window functions to rank merchants by rating within each city and aggregations to segment performance by price tier.',
     ],
     evidence:
@@ -191,7 +191,7 @@ export const cases: CaseStudy[] = [
     improvement:
       'Publish each DAX measure with a test against the cleaned data, and extend the delivery analysis to compare late delivery rates by seller and region.',
     contribution:
-      'Four of us shared the Power BI model, DAX measures and dashboard pages. I later rebuilt the analysis in Python with AI coding assistance so readers could check the delivery figures without the original dashboard.',
+      'Four of us shared the Power BI model, DAX measures and dashboard pages. I later rebuilt the analysis in Python so readers could check the delivery figures without the original dashboard.',
     tools: ['Power BI', 'Power Query', 'DAX', 'Data preparation', 'Ecommerce reporting'],
   },
   {

@@ -104,17 +104,15 @@ const design = {
     "Promotion",
     "Scan",
   ],
-  churn: [
-    "Validation error",
-    "Neural network",
-    "Logistic regression",
-    "Decision tree",
-  ],
+  churn: ["Who left", "New, short contract", "New, longer contract", "A little longer", "Long standing"],
   powerbi: ["98,582 cleaned orders", "Delivery", "Sellers", "Reviews"],
   decision: ["Margin scenarios", "60%", "65%", "70%"],
   service: ["Mean spend · 244 bills", "Per bill", "Per diner"],
 } as const;
 type Kind = keyof typeof design;
+// Members and leavers in four groups from the decision tree, on the 1,198 members kept back for validation.
+const leavers = [[309, 236], [114, 18], [177, 41], [598, 22]];
+const share = (group: number) => Math.round((leavers[group][1] / leavers[group][0]) * 100) + "%";
 const notes = {
   trust: [
     "The indirect estimate through trust was .303.",
@@ -136,9 +134,10 @@ const notes = {
     "Repeated observations would help separate lasting changes from a single snapshot.",
   ],
   churn: [
-    "Lowest validation error. The cost of missing a leaver still matters.",
-    "This model offers a more interpretable comparison.",
-    "The tree had the highest error rate on validation data.",
+    "236 of these 309 members left.",
+    "18 of these 114 members left.",
+    "41 of these 177 members left.",
+    "22 of these 598 members left.",
   ],
   powerbi: [
     "Compare deliveries with their estimated dates.",
@@ -196,19 +195,15 @@ export function Instrument({ kind }: { kind: Kind }) {
         )}
         {kind === "churn" && (
           <>
-            {[4.42, 6.18, 10.52].map((v, j) => (
-              <div className="race" key={v}>
-                <span>
-                  {options[j]} <b>{v.toFixed(2)}%</b>
-                </span>
-                <i data-picked={i === j} style={{ width: (v / 12) * 100 + "%" }} />
-              </div>
-            ))}
-            <div className="axis">
-              <span>0%</span>
-              <span>6%</span>
-              <span>12%</span>
+            <div className="leavers">
+              {leavers.map(([members], j) => (
+                <i key={members} data-picked={i === j} style={{ flexGrow: members, height: share(j) }}>
+                  <b>{share(j)}</b>
+                  <span>{options[j]}</span>
+                </i>
+              ))}
             </div>
+            <p>The 1,198 members kept back for checking. Width shows how many, height shows the share who left.</p>
           </>
         )}
         {kind === "service" && (
@@ -323,7 +318,7 @@ export function Instrument({ kind }: { kind: Kind }) {
               ? "−.488"
               : "+.767"
             : kind === "churn"
-              ? [4.42, 6.18, 10.52][i] + "%"
+              ? share(i) + " left."
               : kind === "service"
                 ? i
                   ? "Lunch 7.32. Dinner 8.11."
@@ -358,9 +353,10 @@ export function Instrument({ kind }: { kind: Kind }) {
             : "The first path links perceived personalisation with trust.")}
         {kind === "churn" &&
           [
-            "The gap to logistic regression is 1.76 percentage points.",
-            "The gap to the decision tree is 4.34 percentage points.",
-            "The gap to the neural network is 6.10 percentage points.",
+            "They are about a quarter of the members and three quarters of the leavers.",
+            "Just as new, but on a longer contract, and far fewer left.",
+            "Fewer leave once they have settled in.",
+            "Half of all the members, and only 7% of the leavers.",
           ][i]}
         {kind === "powerbi" &&
           [

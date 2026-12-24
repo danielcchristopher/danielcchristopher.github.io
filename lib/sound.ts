@@ -63,8 +63,15 @@ export function silence() {
   generation++;
   release(true);
 }
+const ears = new Set<() => void>();
+export const onSound = (fn: () => void) => {
+  ears.add(fn);
+  return () => void ears.delete(fn);
+};
+export const audible = () => enabled;
 export function listen(on: boolean, audition = false) {
   enabled = on;
+  ears.forEach((fn) => fn());
   if (!on) {
     silence();
     return;
@@ -121,6 +128,41 @@ export function play(c: Cue) {
   } catch {
     /* Audio is optional. */
   }
+}
+export function toggleSound() {
+  listen(!enabled, true);
+  try {
+    sessionStorage.setItem("sound", enabled ? "yes" : "no");
+  } catch {}
+}
+let crack: AudioBuffer | undefined,
+  struck = 0;
+// Two blocks of wood meeting: a short crack through the two notes a small block rings at.
+export function knock(force: number) {
+  const ctx = wake();
+  if (!ctx || !master || document.hidden || ctx.currentTime - struck < 0.035) return;
+  struck = ctx.currentTime;
+  if (!crack) {
+    crack = ctx.createBuffer(1, ctx.sampleRate * 0.12, ctx.sampleRate);
+    const wave = crack.getChannelData(0);
+    for (let i = 0; i < wave.length; i++) wave[i] = (Math.random() * 2 - 1) * Math.exp((-i / wave.length) * 9);
+  }
+  const voice = ctx.createBufferSource(),
+    pitch = 0.85 + 0.4 * Math.random();
+  voice.buffer = crack;
+  for (const [note, loud] of [
+    [560, 5],
+    [1480, 2.4],
+  ]) {
+    const ring = ctx.createBiquadFilter(),
+      gain = ctx.createGain();
+    ring.type = "bandpass";
+    ring.frequency.value = note * pitch;
+    ring.Q.value = 9;
+    gain.gain.value = loud * Math.min(1, force);
+    voice.connect(ring).connect(gain).connect(master);
+  }
+  voice.start();
 }
 export function cueFor(control: Element): Cue {
   if (control.matches(".quick nav a")) return "shift";

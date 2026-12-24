@@ -11,7 +11,7 @@ import { ProjectVisual } from "@/components/project-visual";
 import type { ProjectVisualKind } from "@/lib/portfolio-projects";
 export const metadata = pageMetadata(
   "Marketing projects",
-  "Audience research and campaign proposals from Daniel Christopher’s Digital Marketing degree. Flock Together, Nando’s, Mailchimp and Peaky Blinders, plus a final project on AI and Generation Z marketing.",
+  "Audience research and campaign proposals from Daniel Christopher’s Digital Marketing degree: Flock Together, Nando’s, Mailchimp and Peaky Blinders.",
   "/bcu/",
 );
 const visual: Record<string, ProjectVisualKind> = {
@@ -95,6 +95,11 @@ export default function BcuPage() {
                 <ProjectVisual kind={visual[project.id]} />
               </div>
               <p className="marketing-scope">{scope[project.id]}</p>
+              {project.id === "mailchimp" && (
+                <NativeLink href="/#play" className="portfolio-text-link">
+                  Play the tower of blocks
+                </NativeLink>
+              )}
               <details className="portfolio-disclosure">
                 <summary>
                   <span>

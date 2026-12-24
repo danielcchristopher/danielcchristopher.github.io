@@ -68,58 +68,7 @@ export function CaseEvidenceVisual({ slug }: CaseEvidenceVisualProps) {
           <div><span>Dataset</span><strong>4,000 records</strong></div>
           <div><span>Partition</span><strong>40 / 30 / 30</strong></div>
         </div>
-        <div className="network-explainer">
-          <div>
-            <span>Conceptual model map</span>
-            <strong>How a feedforward network transforms customer attributes into a churn score</strong>
-          </div>
-          <p>
-            Each hidden unit combines weighted inputs, applies a nonlinear activation and
-            passes the resulting representation forward. Training adjusts the connection
-            weights to reduce classification error on the training partition, while the
-            validation partition tests generalisation during model comparison.
-          </p>
-        </div>
-        <div
-          className="neural-network-map"
-          role="img"
-          aria-label="Conceptual feedforward neural network with customer attributes entering an input layer, weighted connections feeding a hidden representation, and a churn probability output"
-        >
-          <div className="network-layer network-layer--input">
-            <small>Input layer</small>
-            <div className="network-nodes" aria-hidden="true">
-              <i /><i /><i /><i />
-            </div>
-            <strong>Customer attributes</strong>
-            <span>Membership length · contract · visits · usage</span>
-          </div>
-          <div className="network-links network-links--first" aria-hidden="true">
-            <i /><i /><i /><i /><i />
-            <span>weights</span>
-          </div>
-          <div className="network-layer network-layer--hidden">
-            <small>Hidden representation</small>
-            <div className="network-nodes" aria-hidden="true">
-              <i /><i /><i /><i /><i />
-            </div>
-            <strong>Weighted activation</strong>
-            <span>Nonlinear combinations of the input features</span>
-          </div>
-          <div className="network-links network-links--second" aria-hidden="true">
-            <i /><i /><i /><i />
-            <span>weights</span>
-          </div>
-          <div className="network-layer network-layer--output">
-            <small>Output layer</small>
-            <div className="network-nodes" aria-hidden="true"><i /></div>
-            <strong>Churn score</strong>
-            <span>Probability used for classification</span>
-          </div>
-        </div>
-        <p className="network-caveat">
-          Conceptual schematic based on the modelling method. The submitted evidence does
-          not expose the exact SAS network topology or learned weights.
-        </p>
+        <p className="visual-caveat">The tree made the most mistakes of the three, but it is the only one that shows its reasons. The groups at the top of this page come from it.</p>
       </figure>
     );
   }

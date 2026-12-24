@@ -17,7 +17,7 @@ export function GablePhoto({ decorative = false, eager = false }: { decorative?:
     <picture>
       <source
         srcSet={`${publicPath("/editions/commute680.webp")} 680w, ${publicPath("/editions/commute1440.webp")} 1440w`}
-        sizes={decorative ? "(max-width: 860px) 62vw, 24vw" : "100vw"}
+        sizes={decorative ? "(max-width: 860px) 56vw, 24vw" : "100vw"}
       />
       <Image
         src={publicPath("/editions/commute1440.webp")}
@@ -35,7 +35,7 @@ export function FirstCommuteArtwork({ variant }: { variant: keyof typeof commute
 
   return (
     <div className={`campaign-art campaign-art--first-commute campaign-art--${variant}`}>
-      {variant === "first_ride" && <GablePhoto decorative />}
+      <GablePhoto decorative />
       <div className="campaign-art-copy">
         <span>Gable Cycle Studio</span>
         <strong>{ad.headline}</strong>

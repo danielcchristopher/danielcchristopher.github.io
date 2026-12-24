@@ -69,3 +69,12 @@ export function Arrow({
     </svg>
   );
 }
+// A small stack of blocks with the gold one still in it. It marks every way into the game.
+export function Blocks() {
+  return (
+    <svg className="blocks" aria-hidden="true" width="20" height="23" viewBox="0 0 20 23">
+      <path d="M2 0h16v5H2zM2 12h16v5H2zM2 18h16v5H2z" />
+      <path d="M7 6h16v5H7z" />
+    </svg>
+  );
+}

@@ -32,7 +32,7 @@ export function PageFooter({ compact = false }: { compact?: boolean }) {
             />
           </div>
         )}
-        <details><summary>Privacy</summary><p>I count clicks on the planner, CV, contact page and email links. Vercel processes requests, including network information, and the counter stores only totals. It uses no cookies and respects Do Not Track and Global Privacy Control.</p></details>
+        <details><summary>Privacy</summary><p>I count clicks on the planner, CV, contact page and email links. Vercel processes requests, including network information, and the counter stores only totals. It uses no cookies and respects Do Not Track and Global Privacy Control. The route planner demo loads its map and fonts from other companies, who see your network address when you open it.</p></details>
         <div className="end-links">
           <Link href="/" aria-label="Daniel Christopher home">
             <Mark />
