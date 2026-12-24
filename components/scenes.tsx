@@ -1,4 +1,5 @@
 "use client";
+import { Lens } from "./lens";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { FirstCommuteArtwork } from "./campaign-creative";
 import { chartSpan, columnAt } from "@/lib/order-columns";
@@ -91,8 +92,8 @@ export function MonthDial() {
           const lock = slider.current!.closest<HTMLElement>(".land-lock")!;
           let shown = -1;
           const walk = ({ progress }: { progress: number }) => {
-            // March arrives early and stays for the last part.
-            const next = Math.min(march, Math.round(progress * 1.25 * march));
+            // March arrives early and stays for the last part. Whoever jumps straight here starts with it.
+            const next = location.hash === "#data" ? march : Math.min(march, Math.round(progress * 1.25 * march));
             if (taken.current || next === shown) return;
             shown = next;
             pick(next);
@@ -195,6 +196,7 @@ export function CarrierQuote() {
 
 export function CommuteAds() {
   return (
+    <Lens>
     <div className="ads">
       {(["first_ride", "questions"] as const).map((id) => (
         <figure key={id}>
@@ -203,5 +205,6 @@ export function CommuteAds() {
         </figure>
       ))}
     </div>
+    </Lens>
   );
 }

@@ -50,7 +50,7 @@ export const operationalProjects: OperationalProject[] = [
     ],
     validation: 'A reproducible Node check covers 1,080 trip reconciliation cases across three scenarios, five price pairs, four plans and both allocations. It also checks account totals, eligibility, service shortfalls, ties and crossover prices. Internal consistency does not establish operational accuracy.',
     limitations: [
-      'Orders, costs and timings are simulated. This is independent work, with no actual Kinaxia operational data or customer profitability findings.',
+      'Orders, costs and timings are simulated, so the figures say nothing about a real operator or its customers.',
       'Contribution excludes overheads. Two alternative cost allocations test assumptions; they do not prove actual account profitability.',
       'Regional geography, town centres and replay are illustrative. Optional street traces use a car profile, so they are not verified HGV directions or live tracking.',
       'Real use would require agreed Finance definitions, reconciled invoices and delivery evidence, and additional operating constraints such as driver breaks.',

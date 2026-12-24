@@ -15,8 +15,7 @@ export const metadata: Metadata = {
   ...pageMetadata(
     "Olist ecommerce dashboard",
     "Interactive, aggregate only Olist ecommerce dashboard built in Python from the eight table cleaned workbook of an MSc team Power BI project.",
-    "/olist-reconstruction/",
-    {url:"/og-olist.jpg",alt:"Olist delivery comparison"},
+    "/olist-reconstruction/"
   ),
 };
 
@@ -29,7 +28,7 @@ export default function OlistReconstructionPage() {
       <SiteHeader />
       <main id="main-content">
         <CaseOpening edition="olist"
-          back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
+          back={{ href: "/work/?interest=data#projects", label: "Data" }}
           category="Independent rebuild · MSc team project data"
           title={<>Olist, <em>revisited</em></>}
           brief={march2018Deliveries ? <>
@@ -39,7 +38,6 @@ export default function OlistReconstructionPage() {
           action={{ href: "#olist-findings-title", label: "Explore the findings" }}
           contribution={<>
             <p>Our MSc team cleaned 98,582 orders for the original Power BI report. I rebuilt the analysis in Python to explore delivery timing, categories and customer geography.</p>
-            <p>I’d next break down the March rate by seller, carrier and location.</p>
           </>}
         />
         <section
@@ -50,14 +48,12 @@ export default function OlistReconstructionPage() {
         </section>
         <section className="shell olist-reconstruction__closing">
           <p className="overline">What I would test next</p>
-          <h2>A dashboard points to a question; it does not answer why.</h2>
+          <h2>Order volume alone does not explain March.</h2>
           <p>
-            Add the payments table to compare delivery performance with order
-            value; break the March 2018 delivery pattern down by seller, carrier
-            and location; then test whether late deliveries lower review scores.
-            The rates shown here are descriptive, so the next step is to find
-            the drivers behind them.
-          </p>
+            November 2017 had more orders, 7,451 against 7,188, but a lower
+              late rate: 14.3% against 21.4%. Next I would compare sellers
+              and regions.
+            </p>
           <p>
             <a
               className="arrow-link"

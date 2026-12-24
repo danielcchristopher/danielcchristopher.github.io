@@ -234,11 +234,6 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
 .contact-email-card h2 { margin: 0 0 var(--space-1); font-size: var(--type-subhead); }
 .contact-email-address { display: inline-block; color: var(--link); text-decoration: underline; text-underline-offset: .2em; font-weight: 650; overflow-wrap: anywhere; margin-bottom: var(--space-2); }
 .contact-email-card p { color: var(--secondary-label); }
-.contact-secondary { display: grid; align-content: start; }
-.contact-secondary > a { display: grid; gap: var(--space-1); border-top: 1px solid var(--separator); padding: var(--space-2) 0; }
-.contact-secondary > a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
-.contact-secondary strong { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--link); font-weight: 650; }
-.contact-next { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .cv-page .portfolio-page-intro { max-width: var(--content); }
 .cv-pages { padding-block: 0 var(--space-5); }
 .cv-pages picture { display: block; width: min(100%, 540px); border: 1px solid var(--separator); }
@@ -445,34 +440,6 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
   font-size: 12px;
   color: var(--secondary-label);
 }
-.contribution-bar-row {
-  display: grid;
-  grid-template-columns: 135px 1fr 80px;
-  gap: 18px;
-  align-items: center;
-  margin: 15px 0;
-  font-size: 13px;
-}
-.contribution-bar-row > div {
-  height: 16px;
-  border-radius: var(--portfolio-radius);
-  overflow: hidden;
-  background: color-mix(in srgb, var(--label) 5%, transparent);
-}
-.contribution-bar-row i {
-  display: block;
-  height: 100%;
-  border-radius: var(--portfolio-radius);
-  background: var(--accent);
-}
-.contribution-bar-row:nth-of-type(1) i {
-  background: #7d9b51;
-}
-.contribution-bar-row strong {
-  text-align: right;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
 .project-contribution-chart p {
   font-size: 14px;
   line-height: 1.7;
@@ -547,16 +514,6 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
   .project-contribution-chart {
     padding: 20px;
   }
-  .contribution-bar-row {
-    grid-template-columns: 1fr 75px;
-    gap: 9px;
-  }
-  .contribution-bar-row > span {
-    grid-column: 1 / -1;
-  }
-  .contribution-bar-row > div {
-    height: 14px;
-  }
   .project-planning-note {
     padding: 20px;
     gap: 15px;
@@ -604,39 +561,6 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
   color: var(--secondary-label);
   margin: 20px 0;
 }
-.study-layout {
-  display: grid;
-  grid-template-columns: 175px minmax(0, 1fr);
-  align-items: start;
-  gap: 55px;
-  padding-block: 25px 45px;
-}
-.study-layout .case-index {
-  position: sticky;
-  top: 95px;
-  margin: 0;
-  padding: 0;
-}
-.study-layout .case-index nav {
-  display: grid;
-  gap: 7px;
-}
-.study-layout .case-index a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 38px;
-  font-size: 13px;
-  padding: 8px;
-  border-radius: var(--portfolio-radius);
-}
-.study-layout .case-index a.active {
-  color: var(--link);
-  background: color-mix(in srgb, var(--accent) 7%, var(--background));
-}
-.study-body {
-  min-width: 0;
-}
 .study-section {
   padding: 25px 0 30px;
   border-bottom: 1px solid var(--separator);
@@ -648,66 +572,10 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
   letter-spacing: -0.03em;
   margin: 10px 0 18px;
 }
-.study-body .portfolio-disclosure {
-  margin-block: 20px;
-}
-.study-body .portfolio-disclosure .case-visual {
-  padding: 22px;
-}
-.study-body .portfolio-disclosure h3 {
-  font-size: 21px;
-  line-height: 1.4;
-  margin: 24px 0 12px;
-}
-.study-method {
-  padding-left: 20px;
-  color: var(--secondary-label);
-}
-.study-method li {
-  padding-left: 8px;
-  margin-bottom: 16px;
-  font-size: 15px;
-  line-height: 1.8;
-}
-.study-implications {
-  display: grid;
-  gap: 13px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.study-implications li {
-  padding: 17px 19px;
-  font-size: 14px;
-  line-height: 1.8;
-  border: 1px solid var(--separator);
-  border-radius: var(--portfolio-radius);
-}
 @media (max-width: 760px) {
   .study-result {
     font-size: 14px;
     margin-bottom: 18px;
-  }
-  .study-layout {
-    grid-template-columns: 1fr;
-    gap: 15px;
-    padding-top: 10px;
-  }
-  .study-layout .case-index {
-    position: static;
-    overflow-x: auto;
-  }
-  .study-layout .case-index nav {
-    display: flex;
-    gap: 5px;
-    min-width: max-content;
-  }
-  .study-layout .case-index > p {
-    display: none;
-  }
-  .study-layout .case-index a {
-    min-height: 44px;
-    border: 1px solid var(--separator);
   }
   .study-facts {
     gap: 18px;
@@ -773,20 +641,6 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
 .about-detail {
   padding-bottom: 60px;
 }
-.about-timeline {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-.about-timeline article {
-  border-left: 2px solid var(--accent);
-  padding-left: 18px;
-}
-.about-timeline span {
-  font-size: 13px;
-  color: var(--secondary-label);
-}
-.about-timeline h3,
 .about-tool-grid h3 {
   font-size: 19px;
   line-height: 1.4;
@@ -799,9 +653,6 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
 }
 .about-detail .role-fit {
   padding: 10px 0;
-}
-.about-detail .role-fit-heading h2 {
-  font-size: 27px;
 }
 .about-closing {
   display: grid;
@@ -824,7 +675,6 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
   .about-education-grid article {
     padding: 22px;
   }
-  .about-timeline,
   .about-tool-grid {
     grid-template-columns: 1fr;
     gap: 20px;

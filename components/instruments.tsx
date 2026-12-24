@@ -1,4 +1,5 @@
 "use client";
+import { Parcels } from "./parcels";
 import { useState } from "react";
 import {
   monthTrend,
@@ -91,7 +92,6 @@ export function Pulse() {
     </section>
   );
 }
-
 const design = {
   trust: ["Indirect association", "Trust", "Interval"],
   thesis: ["139 UK shoppers", "Personalisation", "Loyalty"],
@@ -105,7 +105,7 @@ const design = {
     "Scan",
   ],
   churn: ["Who left", "New, short contract", "New, longer contract", "A little longer", "Long standing"],
-  powerbi: ["98,582 cleaned orders", "Delivery", "Sellers", "Reviews"],
+  powerbi: ["Rows in eight tables", "Delivery", "Sellers", "Reviews"],
   decision: ["Margin scenarios", "60%", "65%", "70%"],
   service: ["Mean spend · 244 bills", "Per bill", "Per diner"],
 } as const;
@@ -297,17 +297,7 @@ export function Instrument({ kind }: { kind: Kind }) {
           </svg>
         )}
         {kind === "powerbi" && (
-          <div className="layers">
-            {options.map((o, j) => (
-              <i
-                key={o}
-                style={{ translate: (i === j ? 12 : 0) + "% 0" }}
-                data-picked={i === j}
-              >
-                {o}
-              </i>
-            ))}
-          </div>
+          <Parcels picked={["Orders", "Sellers", "Reviews"][i]} />
         )}
       </div>
       <p aria-live="polite">

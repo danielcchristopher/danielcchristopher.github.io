@@ -4,6 +4,7 @@ import { add, batch, gold, ink, kit, mint, pearl, tau } from "./object-kit";
 import type { Part, Pose } from "./object-kit";
 import { campaigns } from "./objects-campaigns";
 import { data } from "./objects-data";
+import { life } from "./objects-life";
 import { research } from "./objects-research";
 
 const { sin, cos, PI } = Math;
@@ -11,7 +12,7 @@ export function model(id: string) {
   const root = new T.Group();
   const tools = kit(root);
   const { solid, box, disc, hoop } = tools;
-  const build = data[id] ?? campaigns[id] ?? research[id];
+  const build = data[id] ?? campaigns[id] ?? research[id] ?? life[id];
   let pose: Pose;
   if (build) pose = build(tools);
   else if (id === "murmuration") {
@@ -127,6 +128,24 @@ export function model(id: string) {
   } else if (id === "spiegelruh") {
     const pink = 0xc88374,
       edge = 0xffc7ad;
+    // The glass keeps a sky of its own, so it never turns black, and the ring of light around it follows the level.
+    const sky = document.createElement("canvas");
+    sky.width = sky.height = 256;
+    const pen = sky.getContext("2d")!;
+    const fade = pen.createLinearGradient(30, 0, 226, 256);
+    fade.addColorStop(0, "#fffdfb");
+    fade.addColorStop(0.42, "#cfc2cc");
+    fade.addColorStop(0.5, "#f3ebef");
+    fade.addColorStop(1, "#7d6c82");
+    pen.fillStyle = fade;
+    pen.fillRect(0, 0, 256, 256);
+    const reflection = new T.CanvasTexture(sky);
+    reflection.colorSpace = T.SRGBColorSpace;
+    const glass = new T.MeshPhysicalMaterial({ color: 0x5c5862, metalness: 1, roughness: 0.04, emissive: 0xffffff, emissiveMap: reflection });
+    const ring = new T.MeshBasicMaterial({ toneMapped: false });
+    const off = new T.Color(0x847a80),
+      soft = new T.Color(0xffd49a),
+      bright = new T.Color(0xfffaee);
     const hinge = add(root, new T.Group(), 0, -0.76, -0.76);
     for (const top of [0, 1]) {
       const half = add(hinge, new T.Group());
@@ -135,16 +154,10 @@ export function model(id: string) {
       disc(body, 1.16, 0.14, pink);
       hoop(body, 1.104, 0.07, edge);
       disc(body, 1.065, 0.035, 0x412326, 0, 0, 0.08);
-      disc(
-        body,
-        1.004,
-        0.04,
-        top ? 0xebe1e0 : 0xaa7376,
-        0,
-        0,
-        0.106,
-        top ? 0.98 : 0.62,
-      );
+      if (top) {
+        add(body, new T.Mesh(new T.CircleGeometry(1.004, 96), glass), 0, 0, 0.126);
+        add(body, new T.Mesh(new T.RingGeometry(0.88, 0.985, 96), ring), 0, 0, 0.132);
+      } else disc(body, 1.004, 0.04, 0xaa7376, 0, 0, 0.106, 0.62);
       hoop(body, 1.018, 0.023, 0xffedd7, 0, 0, 0.125);
       if (!top) {
         half.rotation.x = PI / 2;
@@ -152,7 +165,9 @@ export function model(id: string) {
       }
     }
     box(hinge, 0.62, 0.17, 0.22, 0.08, edge);
-    pose = (p, x, y, act) => {
+    pose = (p, x, y, act, _, light) => {
+      glass.emissiveIntensity = 0.2 + 0.6 * light;
+      ring.color.lerpColors(off, soft, Math.min(light * 5, 1)).lerp(bright, Math.min(Math.max(light - 0.2, 0) / 0.8, 1));
       root.rotation.set(0.34 + 0.16 * y, -0.46 + 0.35 * x + 0.48 * p, 0.13);
       hinge.children[0].rotation.x = PI / 2;
       const open = -0.27 + 0.99 * Math.max(-p, 0) ** 2 + 0.17 * y;

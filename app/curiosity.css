@@ -14,11 +14,9 @@
   stroke-dasharray: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .dc:hover .monogram path {
-    animation: trace 1.04s cubic-bezier(0.3, 0, 0.21, 1) backwards;
-  }
-  .dc:hover .monogram path {
-    animation-name: redraw;
+  /* The logo writes itself again under the pointer. */
+  .who:is(:hover, :focus-visible) .monogram path {
+    animation: redraw 1.04s cubic-bezier(0.3, 0, 0.21, 1) backwards;
   }
   @keyframes trace {
     from {
@@ -533,17 +531,6 @@
     translate: -80%;
   }
 }
-.spiegelruh-mirror {
-  transform: perspective(650px) rotateY(-9deg);
-  background-size: 145% 100%;
-  transition:
-    background-position 0.6s,
-    transform 0.75s var(--ease-out);
-}
-[data-tilt="true"] .spiegelruh-mirror {
-  transform: perspective(650px) rotateX(-20deg) rotateY(21deg);
-  background-position: 100%;
-}
 .campaign-art .tilt {
   display: block;
   margin-top: 8px;
@@ -609,25 +596,6 @@ body:has(.simple-nav) :is(.tilt, .parcel, .sculpt span, .finish) {
 .lid {
   transform: rotateX(108deg);
 }
-.chapters {
-  background: #152052;
-  color: #f6f5ef;
-  padding: clamp(22px, 5vw, 90px);
-  margin-bottom: 70px;
-}
-.chapter-bar,
-.stops {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.chapters h2 {
-  font-size: clamp(25px, 3.5vw, 64px);
-  letter-spacing: -0.05em;
-  margin: 0;
-}
-.chapters button,
 .repair {
   background: none;
   min-height: 44px;
@@ -637,75 +605,6 @@ body:has(.simple-nav) :is(.tilt, .parcel, .sculpt span, .finish) {
   border: 0;
   color: inherit;
   padding: 0;
-}
-.chapter-bar button,
-.chapter-leaf a {
-  text-underline-offset: 0.3em;
-  text-decoration: underline;
-}
-.stops {
-  position: relative;
-  margin: clamp(28px, 5vw, 96px) 0 30px;
-}
-.stops:before,
-.stops i {
-  content: "";
-  position: absolute;
-  inset: 4px 22px auto;
-  height: 2px;
-  background: #8191c0;
-}
-.stops i {
-  background: #93dafa;
-  transform-origin: left;
-  transition: scale 0.6s var(--ease-out);
-}
-.stops button {
-  position: relative;
-  padding-top: 24px;
-  color: #d3dbff;
-}
-.stops button:before {
-  content: "";
-  background: #152052;
-  border: 2px solid #8a9bcd;
-  width: 11px;
-  height: 11px;
-  position: absolute;
-  left: 50%;
-  translate: -50%;
-  top: -2px;
-  border-radius: 50%;
-}
-.stops [aria-pressed="true"]:before {
-  background: #fff;
-  border-color: #fff;
-  outline: 1px solid white;
-  outline-offset: 4px;
-}
-.chapter-leaf {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-  min-height: 130px;
-}
-.chapter-leaf h3 {
-  font:
-    italic 450 clamp(32px, 6vw, 118px)/1 Edition,
-    serif;
-  letter-spacing: -0.065em;
-  animation: cut 0.54s var(--ease-out);
-  margin: 0;
-}
-.chapter-leaf p {
-  max-width: 37ch;
-  margin: 0;
-}
-.chapter-leaf a {
-  display: inline-block;
-  color: #cadcff;
 }
 .repair {
   display: grid;
@@ -733,10 +632,6 @@ body:has(.simple-nav) :is(.tilt, .parcel, .sculpt span, .finish) {
     float: none;
     width: 65%;
     margin-bottom: 32px;
-  }
-  .chapter-bar button {
-    font-size: 12px;
-    max-width: 90px;
   }
 }
 .cv-pages {
@@ -793,7 +688,7 @@ body:has(.simple-nav) :is(.tilt, .parcel, .sculpt span, .finish) {
     animation: unpack 0.66s var(--ease-out);
   }
 }
-body:has(.simple-nav) :is(.chapters, .repair) {
+body:has(.simple-nav) :is(.repair) {
   display: none;
 }
 .instrument {

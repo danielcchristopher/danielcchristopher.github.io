@@ -48,7 +48,7 @@ const mediationNotes: Record<MediationStep, { label: string; value: string; titl
   },
   limits: {
     label: 'Interpretation',
-    value: 'Non-causal',
+    value: 'Not causal',
     title: 'The study supports association, not causation.',
     body: 'The cross sectional design measures relationships at one point in time. It cannot prove that personalisation caused later changes in trust or loyalty.',
   },
@@ -99,7 +99,7 @@ export function InteractiveEvidenceLab() {
           <div className="lab-chart" role="group" aria-label={`Validation ${metric === 'error' ? 'misclassification' : 'accuracy'} comparison for three churn models`}>
             <div className="lab-chart-heading">
               <span>{metric === 'error' ? 'Validation misclassification' : 'Derived validation accuracy'}</span>
-              <small>Percent</small>
+              <small>Per cent</small>
             </div>
             <div className="lab-bars">
               {models.map((model) => {

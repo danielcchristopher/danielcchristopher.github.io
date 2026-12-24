@@ -9,10 +9,12 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { publicPath } from "@/lib/paths";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
+import { Spot } from "@/components/spot";
+import { Stage } from "@/components/stage";
 import { SiteHeader } from "@/components/site-header";
 export const metadata = pageMetadata(
   "About",
-  "Meet Daniel Christopher: a Manchester based graduate with a background in Digital Marketing, Business Analytics and independent digital projects.",
+  "Meet Daniel Christopher: campaigns, websites, apps, research and data work in English and German, from Manchester.",
   "/profile/",
 );
 export default function ProfilePage() {
@@ -21,6 +23,7 @@ export default function ProfilePage() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+      <Stage />
       <SiteHeader />
       <main id="main-content" className="about-page">
         <section className="shell about-opening" id="about">
@@ -29,7 +32,7 @@ export default function ProfilePage() {
               I’m <em>Daniel.</em>
             </h1>
             <p className="about-lead">
-              I write campaigns in English and German, build digital tools and study how people make decisions.
+              I write campaigns in English and German, build websites and apps, and study how people make decisions. I also work security shifts and do skits on camera.
             </p>
             <p>
               For Spiegelruh, a fictional brand, I wrote a pitch and a video script in my first language. For my master’s dissertation, I asked 139 UK shoppers how they felt about personalisation and trust.
@@ -59,7 +62,8 @@ export default function ProfilePage() {
             />
           </figure>
         </section>
-        <Chapters/><section className="shell about-education" id="education">
+        <Chapters />
+        <section className="shell about-education" id="education">
           <h2>Education</h2>
           <div className="about-education-grid">
             <article id="marketing-foundation">
@@ -73,10 +77,10 @@ export default function ProfilePage() {
                 digital measurement.
               </p>
               <NativeLink
-                href="/work?interest=marketing#projects"
+                href="/work?interest=campaigns#projects"
                 className="portfolio-text-link"
               >
-                See the marketing projects
+                See the campaigns
               </NativeLink>
             </article>
             <article>
@@ -90,15 +94,52 @@ export default function ProfilePage() {
                 statistics, data management and decision modelling.
               </p>
               <NativeLink
-                href="/work?interest=research#projects"
+                href="/work?interest=data#projects"
                 className="portfolio-text-link"
               >
-                See the research and analysis
+                See the data projects
               </NativeLink>
             </article>
           </div>
         </section>
-        <section className="training" id="training" aria-labelledby="training-title">
+        <section className="jobs" id="experience" aria-labelledby="jobs-title">
+          <Spot shape="torch" act={1} turn={-1.15} />
+          <h2 id="jobs-title">Shift work</h2>
+          <p>
+            Security and hospitality taught me to stay calm, use my own
+            initiative and look after people.
+          </p>
+          <ol>
+            <li>
+              <h3>Security Officer</h3>
+              <p>
+                Constant Security Services, sites across Greater Manchester.
+                October 2025 to now.
+              </p>
+              <p>
+                I am SIA licensed and often work alone. I control access, watch
+                the CCTV and help staff, students and visitors. I write the
+                report, so the next shift knows what happened.
+              </p>
+            </li>
+            <li>
+              <h3>Hospitality Host</h3>
+              <p>
+                Manchester United, Old Trafford. August 2023 to February 2024.
+              </p>
+              <p>
+                I looked after guests in the matchday hospitality suites, as
+                part of the floor team.
+              </p>
+            </li>
+            <li>
+              <h3>Food Production Operative</h3>
+              <p>Greggs, Openshaw, through an agency. August 2023 to December 2024.</p>
+              <p>I worked shifts, picking and packing bread accurately.</p>
+            </li>
+          </ol>
+        </section>
+        <section className="training" data-kind="camera" id="training" aria-labelledby="training-title">
           <Image
             src={publicPath("/photos/gym-1449.webp")}
             alt="Daniel Christopher in a black training top, one fist raised, under a yellow Front Line Fit sign"
@@ -133,61 +174,11 @@ export default function ProfilePage() {
           <div className="training-set">
             <GymClip name="set" />
             <p>
-              I do skits in the gym too, and this is me on set for one. Call it
-              the soft launch of my modelling career.
+              I do skits in the gym too. This is me on set for one.
             </p>
           </div>
         </section>
         <section className="shell about-detail">
-          <details className="portfolio-disclosure" id="background" open>
-            <summary>
-              <span>
-                <strong>My story and experience</strong>
-                <small>
-                  Germany, Manchester and the route into my projects
-                </small>
-              </span>
-              <span aria-hidden="true">+</span>
-            </summary>
-            <div>
-              <div className="about-timeline" id="journey">
-                <article>
-                  <span>2004 to 2017</span>
-                  <h3>Growing up in Germany</h3>
-                  <p>
-                    German is my first language. I moved to the UK in 2017.
-                  </p>
-                </article>
-                <article>
-                  <span>2017 to 2022</span>
-                  <h3>School and college in Manchester</h3>
-                  <p>
-                    St Peter’s RC High School, followed by two years at Xaverian
-                    College.
-                  </p>
-                </article>
-                <article>
-                  <span>2022 to 2026</span>
-                  <h3>Marketing, then analytics</h3>
-                  <p>
-                    My university team proposed a campaign concept for Mailchimp. In Manchester I designed my own survey on customer trust.
-                  </p>
-                </article>
-                <article id="experience">
-                  <span>October 2025 to now</span>
-                  <h3>Security Officer</h3>
-                  <p>
-                    I work for Constant Security Services at sites across Greater Manchester. I record incidents and write handover notes for the next shift.
-                  </p>
-                </article>
-              </div>
-              <p id="milestones">
-                I also maintain my German through regular language practice,
-                with more than 600 consecutive Duolingo days recorded in
-                September 2026.
-              </p>
-            </div>
-          </details>
           <details className="portfolio-disclosure" id="toolkit">
             <summary>
               <span>
@@ -233,7 +224,7 @@ export default function ProfilePage() {
             <summary>
               <span>
                 <strong>Skills and project evidence</strong>
-                <small>Explore relevant roles or match a job description</small>
+                <small>Pick a kind of work, or match a job description</small>
               </span>
               <span aria-hidden="true">+</span>
             </summary>
@@ -242,9 +233,8 @@ export default function ProfilePage() {
               <section id="skills-match">
                 <h3>Match a role to the evidence.</h3>
                 <p>
-                  This tool matches words in a job description to portfolio
-                  examples. It is a guide to relevant work, not a hiring
-                  assessment.
+                  Paste a job description and this finds projects that use the
+                  same words. It is a shortcut, not a score.
                 </p>
                 <SkillMatch />
               </section>

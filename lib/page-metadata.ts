@@ -1,14 +1,13 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { publicPath } from "@/lib/paths";
 
-export function pageMetadata(
-  title: string,
-  description: string,
-  path: string,
-  image = { url: "/identity/share.jpg", alt: "Daniel Christopher’s portfolio" },
-): Metadata {
+export function pageMetadata(title: string, description: string, path: string): Metadata {
   const canonical = publicPath(path);
-  const imagePath = publicPath(image.url);
+  // A shared link shows the page's own first screen, when there is a picture of it.
+  const own = `/share/${path.split("/").filter(Boolean).join("-")}.jpg`;
+  const imagePath = publicPath(existsSync(join(process.cwd(), "public", own)) ? own : "/identity/share.jpg");
   return {
     title,
     description,
@@ -25,7 +24,7 @@ export function pageMetadata(
           url: imagePath,
           width: 1200,
           height: 630,
-          alt: image.alt,
+          alt: `${title}, by Daniel Christopher`,
         },
       ],
     },

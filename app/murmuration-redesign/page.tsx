@@ -19,7 +19,6 @@ export const metadata = pageMetadata(
   "Murmuration, reimagined | Website redesign concept",
   "Independent redesign concept for a UK credit union banking software company, with separate paths for credit unions and members. Not affiliated.",
   "/murmuration-redesign/",
-  { url: "/murmuration/assets/preview.jpg", alt: "Murmuration redesign concept by Daniel Christopher" },
 );
 
 export default function MurmurationRedesignPage() {
@@ -30,7 +29,7 @@ export default function MurmurationRedesignPage() {
       <main id="main-content" className="marketing-case">
         <span id="murmuration-new-tab" hidden>Opens in a new tab</span>
         <CaseOpening edition="pier"
-          back={{ href: "/work/?interest=digital#projects", label: "Digital builds" }}
+          back={{ href: "/work/?interest=websites#projects", label: "Websites" }}
           category="Independent redesign · unaffiliated"
           title={<>Murmuration</>}
           brief="Compare the page for staff choosing software with the one for members looking for their credit union."

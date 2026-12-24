@@ -27,7 +27,7 @@ export default function CottonAndCrumbPage() {
       <SiteHeader />
       <main id="main-content" className="marketing-case">
         <CaseOpening edition="bake"
-          back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
+          back={{ href: "/work/?interest=websites#projects", label: "Websites" }}
           category="Independent project · fictional Manchester bakery"
           title={<>Cotton <em>&amp; Crumb</em></>}
           brief="A social post, welcome email and preorder journey for Saturday sourdough in New Islington."
@@ -118,10 +118,10 @@ export default function CottonAndCrumbPage() {
           <div>
             <h2>A fictional business, built properly.</h2>
             <p>
-              There is no real bakery, no real orders and no payments. The
-              project shows how I approach a small business online end to end:
-              brand and tone of voice, design direction, ordering rules, motion,
-              accessibility and performance.
+              The bakery is fictional, but the ordering works: pick a day and a
+              30 minute slot. No money changes hands. I took it end to end, from
+              the brand and its tone of voice to the ordering rules, motion and
+              accessibility.
             </p>
           </div>
         </section>
@@ -183,7 +183,7 @@ export default function CottonAndCrumbPage() {
             Explore the bakery website
           </NativeLink>
           <NativeLink href="/contact" className="arrow-link">
-            Discuss a digital or marketing project
+            Talk to me about a project
           </NativeLink>
         </section>
         <details className="shell credits"><summary>Image credits</summary><p>The bag scene and pastries are generated artwork. The shop demo uses photography from Unsplash.</p></details>

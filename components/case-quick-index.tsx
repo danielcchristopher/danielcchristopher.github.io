@@ -53,7 +53,7 @@ export function CaseQuickIndex() {
           <h2 id="quick-index-title">Six case studies compared in one view.</h2>
         </div>
         <p>
-          Each row gives the business question, what the work found and who did it, before you open the full case study.
+          Each row has the question, the finding and who did the work.
         </p>
       </div>
 
@@ -78,8 +78,8 @@ export function CaseQuickIndex() {
 
       <div className="shell quick-index-note" data-reveal>
         <p>
-          Two cases are individual and four are team projects. Team work had no fixed
-          specialist roles and is described as the team’s output throughout.
+          I did two of these alone. The other four were team projects where we shared
+          the work, so I describe them as ours.
         </p>
       </div>
     </section>

@@ -10,7 +10,7 @@ import { InteractiveEvidenceLab } from "@/components/interactive-evidence-lab";
 import { CaseQuickIndex } from "@/components/case-quick-index";
 export const metadata = pageMetadata(
   "Projects",
-  "Explore digital tools, marketing concepts, customer research and analytical projects by Daniel Christopher.",
+  "Campaigns, websites, apps, research and data projects by Daniel Christopher, each with its own case.",
   "/work/",
 );
 export default function WorkPage() {
@@ -30,10 +30,7 @@ export default function WorkPage() {
         <Ribbons />
         <header>
           <h1>Work</h1>
-          <p>
-            {portfolioProjects.length} projects in marketing, analytics and
-            digital builds.
-          </p>
+          <p>Pick a colour, or just scroll.</p>
         </header>
         <section id="projects" aria-labelledby="browse-title">
           <ProjectIndex />

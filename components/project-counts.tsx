@@ -5,6 +5,8 @@ export function ProjectCounts() {
   useEffect(() => {
     function count(event: MouseEvent) {
       if (
+        // Test copies on a computer are not visits.
+        /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
         navigator.doNotTrack === "1" ||
         ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl) ||
         !(event.target instanceof Element)
