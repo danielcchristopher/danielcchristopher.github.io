@@ -1,10 +1,11 @@
 import { publicPath } from "@/lib/paths";
-import { Deck } from "@/components/archive-deck";
+import { Ribbons } from "@/components/ribbons";
+import { Stage } from "@/components/stage";
 import { portfolioProjects } from "@/lib/portfolio-projects";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
-import { ProjectGallery } from "@/components/project-gallery";
+import { ProjectIndex } from "@/components/project-index";
 import { InteractiveEvidenceLab } from "@/components/interactive-evidence-lab";
 import { CaseQuickIndex } from "@/components/case-quick-index";
 export const metadata = pageMetadata(
@@ -24,25 +25,21 @@ export default function WorkPage() {
         itemListElement:portfolioProjects.map((item,i)=>({"@type":"ListItem",position:i+1,name:item.title,
           url:new URL(publicPath(item.href),"https://danielcchristopher.github.io").href}))
       })}}/>
-      <main id="main-content" className="projects-page">
-        <section className="shell portfolio-page-intro">
-          <div>
-            <h1 className="portfolio-title">
-              Work<sup>({portfolioProjects.length})</sup>
-            </h1>
-            <p>Websites, campaigns, prototypes and research.</p>
-          </div>
-          <Deck />
-        </section>
-        <section
-          className="shell portfolio-projects"
-          id="projects"
-          aria-labelledby="browse-title"
-        >
-          <ProjectGallery />
+      <Stage />
+      <main id="main-content" className="fx archive">
+        <Ribbons />
+        <header>
+          <h1>Work</h1>
+          <p>
+            {portfolioProjects.length} projects in marketing, analytics and
+            digital builds.
+          </p>
+        </header>
+        <section id="projects" aria-labelledby="browse-title">
+          <ProjectIndex />
         </section>
         <section className="shell portfolio-supporting">
-          <h2>Looking for the supporting detail?</h2>
+          <h2>More about the MSc projects</h2>
           <details className="portfolio-disclosure" id="case-index">
             <summary>
               <span>

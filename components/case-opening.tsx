@@ -1,5 +1,17 @@
 import type { ReactNode } from "react";
+import { Cover } from "@/components/cover";
 import { NativeLink } from "@/components/native-link";
+import { Spot } from "@/components/spot";
+import { Stage } from "@/components/stage";
+import { shapeFor } from "@/lib/order-columns";
+import { portfolioProjects } from "@/lib/portfolio-projects";
+
+// The names the older artwork styles use for each project.
+const projectFor: Record<string, string> = {
+  bake: "bakery", cycle: "first-commute", pier: "murmuration", olist: "olist", meal: "service",
+  mirror: "spiegelruh", dispatch: "route", planner: "planner", loans: "loan", trust: "trust",
+  powerbi: "powerbi", data: "sql", churn: "churn", decision: "decisions",
+};
 
 export function CaseOpening({
   edition,
@@ -11,7 +23,7 @@ export function CaseOpening({
   action,
   contribution,
 }: {
-  edition?: string;
+  edition: string;
   back: { href: string; label: string };
   category: string;
   title: ReactNode;
@@ -25,21 +37,20 @@ export function CaseOpening({
   };
   contribution?: ReactNode;
 }) {
+  const project = portfolioProjects.find((p) => p.id === projectFor[edition])!;
   return (
-    <header data-edition={edition} className="shell case-opening">
-      <div className="case-opening-intro">
-        <NativeLink className="portfolio-text-link case-back" href={back.href}>
-          ← {back.label}
-        </NativeLink>
-        <p className="portfolio-eyebrow">{category}</p>
-        <h1 className="portfolio-title">{title}</h1>
-        <p className="case-brief">{brief}</p>
-      </div>
-      <div className="case-opening-artwork">{artwork}</div>
+    <header data-edition={edition} data-project={project.id} className="case-opening">
+      <Stage />
+      <div className="case-top">
+        <Spot shape={shapeFor(project.id)} first />
+        <div className="case-opening-intro">
+          <h1>{title}</h1>
+          <p className="case-brief">{brief}</p>
+          <p className="case-kind">{category}</p>
       <div className="case-opening-action" data-cue={({
         bake:"paper", thesis:"turn", cycle:"shift", pier:"flight", olist:"glass", meal:"confirm", mirror:"identity",
         loans:"paper", trust:"touch", powerbi:"glass", data:"next", churn:"filter", decision:"turn"
-      } as Record<string,string>)[edition ?? ""]}>
+      } as Record<string,string>)[edition]}>
         <NativeLink
           href={action.href}
           className="portfolio-button"
@@ -49,7 +60,13 @@ export function CaseOpening({
         >
           {action.label}
         </NativeLink>
+        <NativeLink className="portfolio-text-link case-back" href={back.href}>
+          More {back.label.toLowerCase()}
+        </NativeLink>
       </div>
+        </div>
+      </div>
+      <div className="case-opening-artwork">{artwork}</div>
       {contribution && (
         <div className="case-opening-contribution">{contribution}</div>
       )}
@@ -57,13 +74,18 @@ export function CaseOpening({
   );
 }
 
-export function NextCase({ href, title }: { href: string; title: string }) {
+export function NextCase({ href }: { href: string }) {
+  const project = portfolioProjects.find((p) => p.href === href)!;
   return (
-    <nav className="shell next-case" aria-label="Next case study">
-      <p className="portfolio-eyebrow">Next case</p>
-      <NativeLink href={href} className="portfolio-text-link">
-        {title} <span aria-hidden="true">↗</span>
-      </NativeLink>
+    <nav className="next-case" data-project={project.id} aria-label="Next project">
+      <div>
+        <p className="which">Next project</p>
+        <p className="next-title">
+          <NativeLink href={href}>{project.title}</NativeLink>
+        </p>
+        <p>{project.summary}</p>
+      </div>
+      <Cover project={project} />
     </nav>
   );
 }

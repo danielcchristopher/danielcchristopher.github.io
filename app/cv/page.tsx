@@ -7,7 +7,7 @@ import { NativeLink } from "@/components/native-link";
 
 export const metadata = pageMetadata(
   "CV",
-  "One page CV for Daniel Christopher: MSc Business Analytics (Merit) and BA (Hons) Digital Marketing, 2:1, with analytics, digital marketing and digital build projects.",
+  "One page CV for Daniel Christopher: MSc Business Analytics (Merit) and BA (Hons) Digital Marketing, 2:1, four analytics projects, skills and work experience.",
   "/cv/",
   { url: "/og-cv.jpg", alt: "Daniel Christopher’s one page CV" },
 );
@@ -24,7 +24,7 @@ export default function CvPage() {
       <main id="main-content" className="cv-page">
         <section className="shell portfolio-page-intro">
           <h1 className="portfolio-title">
-            My <em>CV.</em>
+            My CV
           </h1>
           <p>
             MSc Business Analytics (Merit) and BA (Hons) Digital Marketing, 2:1.
@@ -48,7 +48,7 @@ export default function CvPage() {
               Open searchable PDF ↗
             </a>
             <NativeLink href="/work" className="portfolio-text-link">
-              See the projects ↗
+              See the projects
             </NativeLink>
           </div>
         </section>

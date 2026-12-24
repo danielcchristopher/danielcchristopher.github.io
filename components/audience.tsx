@@ -69,19 +69,19 @@ export function Audience({ detailed = false }: { detailed?: boolean }) {
             {index ? (
               <>
                 <NativeLink href="/murmuration/members.html#loan-title">
-                  Plan a loan ↗
+                  Plan a loan
                 </NativeLink>
                 <NativeLink href="/murmuration/members.html#cta-title">
-                  Find a credit union ↗
+                  Find a credit union
                 </NativeLink>
               </>
             ) : (
               <>
                 <NativeLink href="/murmuration/platform.html">
-                  See the platform ↗
+                  See the platform
                 </NativeLink>
                 <NativeLink href="/murmuration/switching.html">
-                  Plan a switch ↗
+                  Plan a switch
                 </NativeLink>
               </>
             )}

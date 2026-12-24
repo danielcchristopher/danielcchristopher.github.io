@@ -31,14 +31,14 @@ export default function OlistReconstructionPage() {
         <CaseOpening edition="olist"
           back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
           category="Independent rebuild · MSc team project data"
-          title={<>Olist, <em>revisited.</em></>}
+          title={<>Olist, <em>revisited</em></>}
           brief={march2018Deliveries ? <>
             <strong>{formatDeliveryRate(march2018Deliveries.late / march2018Deliveries.eligible)}</strong> of eligible March 2018 deliveries arrived after the estimate, compared with <strong>{formatDeliveryRate(allLate / allEligible)}</strong> across all months.
           </> : "An independent Python rebuild of an ecommerce dashboard covering 98,582 orders."}
           artwork={<Pulse/>}
-          action={{ href: "#olist-findings-title", label: "Explore the findings ↓" }}
+          action={{ href: "#olist-findings-title", label: "Explore the findings" }}
           contribution={<>
-            <p>Our MSc team cleaned 98,582 orders for the original Power BI report. I rebuilt the analysis in Python to explore delivery timing, categories and customer geography.</p>
+            <p>Our MSc team cleaned 98,582 orders for the original Power BI report. I rebuilt the analysis in Python, with AI coding assistance, to explore delivery timing, categories and customer geography.</p>
             <p>I’d next break down the March rate by seller, carrier and location.</p>
           </>}
         />
@@ -65,14 +65,14 @@ export default function OlistReconstructionPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Inspect the reproducible Python analysis and tests ↗
+              Inspect the reproducible Python analysis and tests
             </a>
           </p>
           <NativeLink className="portfolio-text-link" href="/powerbi">
-            View the original team case ↗
+            View the original team case
           </NativeLink>
         </section>
-        <NextCase href="/dissertation" title="Personalisation, trust & loyalty" />
+        <NextCase href="/dissertation" />
       </main>
       <PageFooter />
     </>

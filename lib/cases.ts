@@ -18,11 +18,11 @@ export type CaseStudy = {
 export const cases: CaseStudy[] = [
   {
     slug: 'loan-affordability',
-    name: 'Credit Risk Analytics',
+    name: 'Loan affordability',
     label: 'Four person MSc team project',
     title: 'Testing which factors drive loan affordability risk',
     lead:
-      'Our team built a credit risk business case around Nationwide and analysed 44,986 public loan records in SPSS, auditing the data before using correlation and multiple regression to test which factors drove the loan to income ratio.',
+      'Our team built a credit risk business case around Nationwide and analysed 44,986 public loan records in SPSS, auditing the data before using correlation and multiple regression to test which factors were linked to the loan to income ratio.',
     facts: [
       { value: '44,986', label: 'Loan records analysed' },
       { value: '.617', label: 'Model R²' },
@@ -40,7 +40,7 @@ export const cases: CaseStudy[] = [
     evidence:
       'The model explained 61.7% of the variance in the loan to income ratio (R² = .617; F(12, 44973) = 6040.23, p < .001). Loan amount was the strongest predictor (β = .767) and income the strongest protective factor (β = −.488). Interest rate (p = .151) and credit score (p = .272) were not significant once the other factors were included. The diagnostics showed nonnormal, heteroscedastic residuals, standardised residuals of up to 27 and high VIFs for age (13.8) and employment experience (10.7), so individual coefficients need careful reading.',
     implications: [
-      'Size loans relative to income first: exposure and repayment capacity explained affordability pressure far better than credit profile alone.',
+      'Size loans relative to income first: loan amount and income had the largest coefficients, partly because the ratio is built from them.',
       'Look beyond income thresholds, because some higher income borrowers still carried high loan to income ratios.',
       'Clean implausible records before modelling, and report diagnostics next to coefficients so decision makers know how much weight each result can carry.',
     ],
@@ -54,7 +54,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'decision-intelligence',
-    name: 'Decision Intelligence',
+    name: 'Decision modelling',
     label: 'Four person MSc team project',
     title: 'Comparing scenarios and optimisation for a management decision',
     lead:
@@ -73,7 +73,7 @@ export const cases: CaseStudy[] = [
       'We used optimisation to compare location and store configuration choices before making a recommendation.',
     ],
     evidence:
-      'Assessor feedback confirmed systematic data checking, appropriate cleaning, a useful interactive dashboard, a correct optimisation model and a justified recommendation. The submission received a provisional group mark of 75.',
+      'Assessor feedback confirmed systematic data checking, appropriate cleaning, a useful interactive dashboard, a correct optimisation model and a justified recommendation. The submission received a group mark of 75.',
     implications: [
       'Put the management decision at the centre of the dashboard rather than treating every metric as equally important.',
       'Use scenarios to make the effect of changing assumptions visible before committing to a recommendation.',
@@ -121,12 +121,12 @@ export const cases: CaseStudy[] = [
     improvement:
       'A longitudinal or experimental follow up could test temporal order and causal mechanisms using a broader probability based sample and verified behavioural outcomes.',
     contribution:
-      'This was confirmed individual work. I designed the study, prepared and quality checked the data, ran the analysis and translated the findings into recommendations. Raw participant data is not published.',
+      'I did this on my own. I designed the study, prepared and quality checked the data, ran the analysis and translated the findings into recommendations. Raw participant data is not published.',
     tools: ['Qualtrics', 'SPSS', 'PROCESS Model 4', 'Python figures', 'Research ethics'],
   },
   {
     slug: 'process-redesign',
-    name: 'Data Management',
+    name: 'Data management',
     label: 'Four person MSc team project',
     title: 'Translating business data flows into a relational SQL prototype',
     lead:
@@ -161,7 +161,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'ecommerce-bi',
-    name: 'Ecommerce Business Intelligence',
+    name: 'Ecommerce reporting',
     label: 'Four person MSc team project',
     title: 'Preparing ecommerce data for delivery and customer reporting',
     lead:
@@ -196,7 +196,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: 'predictive-analytics',
-    name: 'Predictive Analytics',
+    name: 'Gym membership churn',
     label: 'Individual MSc project',
     title: 'Comparing churn models to support targeted retention decisions',
     lead:
@@ -216,7 +216,7 @@ export const cases: CaseStudy[] = [
       'Translated the model output into risk tiers, monitoring and responsible use recommendations.',
     ],
     evidence:
-      'The neural network produced the lowest validation misclassification at 4.42%, equivalent to 95.6% validation accuracy. Logistic regression recorded 6.18% and the decision tree 10.52% validation misclassification. The displayed tree highlighted membership length, contract length and visit behaviour among its strongest drivers.',
+      'The neural network produced the lowest validation misclassification at 4.42%, equivalent to 95.6% validation accuracy. Logistic regression recorded 6.18% and the decision tree 10.52% validation misclassification. Guessing that nobody leaves would have been right 73.5% of the time. The displayed tree highlighted membership length, contract length and visit behaviour among its strongest drivers.',
     implications: [
       'Use risk tiers to guide interventions rather than treating every flagged member in the same way.',
       'Watch early tenure and declining visit signals and connect scores to appropriately timed CRM workflows.',

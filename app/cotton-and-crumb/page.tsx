@@ -50,7 +50,7 @@ export default function CottonAndCrumbPage() {
                 Picking up bread on Saturday? Reserve a country loaf by 8 pm on Friday, choose a half hour slot and collect from the counter on Old Mill Street. We’ll have your loaf ready when you get here.
               </p>
               <p>Tap the link in our bio to choose a slot.</p>
-              <NativeLink className="portfolio-text-link" href={socialPreorder}>Choose a collection slot in the demo ↗</NativeLink>
+              <NativeLink className="portfolio-text-link" href={socialPreorder}>Choose a collection slot in the demo</NativeLink>
             </article>
             <article className="campaign-letter">
               <h3>Welcome email</h3>
@@ -84,7 +84,7 @@ export default function CottonAndCrumbPage() {
             <dd>Record the first time a bake card enters view for each item in a session. Include the item ID in the GA4 items array. Use campaign tags to distinguish social and email.</dd>
             <dt><code>start_preorder</code></dt>
             <dd>Record the first entry to the preorder step with an item in the basket, including when someone adds their first item from the order page. Send the variant and entry route.</dd>
-            <dt><code>confirm_demo_preorder</code></dt>
+            <dt><code>confirm_demo_<wbr />preorder</code></dt>
             <dd>Record only when the local receipt is created, once per demo order. Send item IDs and variant. Keep names, emails and receipt references out of analytics.</dd>
             <dt>Primary metric</dt>
             <dd>Share of preorder start sessions that reach a demo confirmation. Compare the current instructions with the new line, using a stable session split and the same campaign traffic and slot availability.</dd>
@@ -100,7 +100,7 @@ export default function CottonAndCrumbPage() {
             </figcaption>
             <video
               src={publicPath("/media/cotton-and-crumb-demo.mp4")}
-              poster={publicPath("/previews/cotton-and-crumb.jpg")}
+              poster={publicPath("/previews/cotton-and-crumb.webp")}
               controls
               muted
               playsInline
@@ -130,7 +130,7 @@ export default function CottonAndCrumbPage() {
           aria-label="Website build details"
         >
           <article>
-            <span>01 / Brand</span>
+            <span>Brand</span>
             <h2>Designing the shop counter.</h2>
             <p>
               The first version looked like every other bakery template, so I
@@ -140,7 +140,7 @@ export default function CottonAndCrumbPage() {
             </p>
           </article>
           <article>
-            <span>02 / Ordering</span>
+            <span>Ordering</span>
             <h2>A preorder flow with real rules.</h2>
             <p>
               Customers choose a collection day and a 30 minute slot, with an
@@ -152,7 +152,7 @@ export default function CottonAndCrumbPage() {
             </p>
           </article>
           <article>
-            <span>03 / Engineering</span>
+            <span>Engineering</span>
             <h2>Static pages, then hydrated.</h2>
             <p>
               Built with Vite, React 19, TypeScript, Tailwind CSS v4, React
@@ -162,7 +162,7 @@ export default function CottonAndCrumbPage() {
             </p>
           </article>
           <article>
-            <span>04 / Quality</span>
+            <span>Quality</span>
             <h2>Accessible and fast on mobile.</h2>
             <p>
               Measured locally on the production build, Lighthouse on mobile
@@ -180,14 +180,14 @@ export default function CottonAndCrumbPage() {
             Shared stock, payments and email confirmations would need a backend.
           </p>
           <NativeLink href="/bakery/" className="arrow-link">
-            Explore the bakery website ↗
+            Explore the bakery website
           </NativeLink>
           <NativeLink href="/contact" className="arrow-link">
-            Discuss a digital or marketing project ↗
+            Discuss a digital or marketing project
           </NativeLink>
         </section>
         <details className="shell credits"><summary>Image credits</summary><p>The bag scene and pastries are generated artwork. The shop demo uses photography from Unsplash.</p></details>
-        <NextCase href="/dissertation" title="Personalisation, trust & loyalty" />
+        <NextCase href="/dissertation" />
       </main>
       <PageFooter />
     </>

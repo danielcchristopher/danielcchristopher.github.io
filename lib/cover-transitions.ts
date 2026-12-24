@@ -2,39 +2,32 @@
 // Native links, scroll restoration and the back button keep their normal behaviour.
 export const coverTransitions = String.raw`
 (() => {
-  const film = new URLSearchParams(location.search).get('view')==='film';
-  if (film) document.documentElement.dataset.earlyFilm='';
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+  const inView = (e) => {
+    const r = e.getBoundingClientRect();
+    return r.width && r.top < innerHeight && r.bottom > 0;
+  };
+  // A project's picture travels between the page that links to it and its own page.
   function pair(transition, other) {
     if (!transition || !other || quiet.matches) return;
     const target = new URL(other, location.href);
-    if(target.origin !== location.origin || target.pathname === location.pathname) return;
-    let art;
-    const matches = a => a.pathname === target.pathname && a.hash === target.hash;
-    const cover = [...document.querySelectorAll('.project-tile-link, .story h3 a, .strip a, .archive-glimpse, .sleeve-controls a')].find(a=>{
-      if(!matches(a)) return false;
-      const rect = a.getBoundingClientRect();
-      return rect.top < innerHeight && rect.bottom > 0 && rect.right > 0 && rect.left < innerWidth;
+    if (target.origin !== location.origin || target.pathname === location.pathname) return;
+    const art = [...document.querySelectorAll('main a')]
+      .filter((a) => a.pathname === target.pathname && a.hash === target.hash)
+      .map((a) => a.closest('.next-case, .shelf li, section')?.querySelector('.cover, .spot'))
+      .concat(document.querySelector('.case-top .spot, .study .follow .spot'))
+      .find((e) => e && inView(e));
+    if (!art) return;
+    // The live object is drawn on a separate canvas, so its still picture makes the journey.
+    delete art.dataset.live;
+    art.style.viewTransitionName = 'folio-cover';
+    transition.finished.finally(() => {
+      art.style.removeProperty('view-transition-name');
+      // Wakes the stage, so the still and the live object never overlap.
+      dispatchEvent(new Event('resize'));
     });
-    if (cover) {
-      if (cover.closest('.story')) art=cover.closest('.feature').querySelector('figure,.decision,.data-pane');
-      else if (cover.closest('.deck')) art=cover.closest('.deck').querySelector('.sleeves [aria-pressed="true"]');
-      else if (!cover.closest('.compact-list')) art=cover.firstElementChild;
-    } else if (target.pathname.endsWith('/work/') || target.pathname === '/') {
-      art=document.querySelector('.case-opening-artwork, .marketing-project:target .evidence-preview');
-    }
-    if (!art || !art.getClientRects().length) return;
-    art.style.viewTransitionName='folio-cover';
-    transition.finished.finally(()=>art.style.removeProperty('view-transition-name'));
   }
-  addEventListener('pageswap',event=>pair(event.viewTransition,event.activation?.entry?.url));
-  addEventListener('pagereveal',event=>{
-    const previous=window.navigation?.activation?.from?.url;
-    if (film && previous && history.state?.filmCover===previous) {
-      const tile=[...document.querySelectorAll('.project-tile-link')].find(a=>a.href===previous);
-      if(tile) tile.closest('.project-grid').scrollLeft=tile.parentElement.offsetLeft;
-    }
-    pair(event.viewTransition,previous);
-  });
+  addEventListener('pageswap', (event) => pair(event.viewTransition, event.activation?.entry?.url));
+  addEventListener('pagereveal', (event) => pair(event.viewTransition, window.navigation?.activation?.from?.url));
 })();
 `;

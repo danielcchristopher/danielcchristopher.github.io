@@ -6,7 +6,6 @@ import { CaseEvidenceVisual } from "@/components/case-evidence-visual";
 import { AffordabilitySimulator } from "@/components/affordability-simulator";
 import { RecoveredProjectEvidence } from "@/components/recovered-project-evidence";
 import { OriginalProjectFigures } from "@/components/original-project-figures";
-import { CaseNavigator } from "@/components/case-navigator";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -92,6 +91,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
     "decision-intelligence": "decision",
   };
   const summary = projectSummaries[slug];
+  const alone = slug === "customer-intelligence" || slug === "predictive-analytics";
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -105,7 +105,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           title={project.name}
           brief={summary.headline}
           artwork={<Instrument kind={visual[slug]}/>}
-          action={{ href: "#evidence", label: "Results and evidence ↓" }}
+          action={{ href: "#evidence", label: "Results and evidence" }}
           contribution={<>
             <p className="study-result">{summary.result}</p>
             <p id="project-contribution"><strong>My contribution.</strong> {project.contribution}</p>
@@ -130,170 +130,112 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   : "Team coursework. Proposed models and reporting are not claimed as achieved commercial results."}
           </p>
         </section>
-        <div className="shell study-layout">
-          <CaseNavigator />
-          <div className="study-body">
-            <section className="study-section" id="question">
-              <p className="portfolio-eyebrow">The brief</p>
-              <h2>{summary.headline}</h2>
-              <p>{project.question}</p>
+        <section className="shell campaign-section" id="question" aria-labelledby="question-title">
+          <h2 id="question-title">The question</h2>
+          <p>{project.question}</p>
+          <h3>{caseStories[slug][0]}</h3>
+          <p className="case-text">{caseStories[slug][1]}</p>
+          <h3>{caseStories[slug][2]}</h3>
+          <p className="case-text">{caseStories[slug][3]}</p>
+        </section>
+        <section className="shell campaign-section" id="approach" aria-labelledby="approach-title">
+          <h2 id="approach-title">{alone ? "How I did it" : "How we did it"}</h2>
+          <p>{project.lead}</p>
+          <ol className="case-steps">
+            {project.approach.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </section>
+        <section className="shell campaign-section" id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">What the analysis showed</h2>
+          <p>{project.evidence}</p>
+          <div className="case-evidence">
+            <CaseEvidenceVisual slug={slug} />
+            {slug === "loan-affordability" && <AffordabilitySimulator />}
+            {slug === "ecommerce-bi" && (
+              <NativeLink
+                href="/olist-reconstruction"
+                className="portfolio-button"
+              >
+                Explore the independent dashboard rebuild
+              </NativeLink>
+            )}
+            <RecoveredProjectEvidence slug={slug} />
+            <OriginalProjectFigures slug={slug} />
+            {slug === "customer-intelligence" && (
+              <a
+                className="portfolio-text-link"
+                href="https://github.com/danielcchristopher/danielcchristopher.github.io/blob/main/docs/Dissertation%20Research%20Brief.md"
+              >
+                Read the dissertation brief
+              </a>
+            )}
+            {slug === "process-redesign" && (
+              <a
+                className="portfolio-text-link"
+                href="https://github.com/danielcchristopher/danielcchristopher.github.io/blob/main/docs/SQL%20Proposed%20Data%20Dictionary.md"
+              >
+                Inspect the proposed data dictionary
+              </a>
+            )}
+            {slug !== "ecommerce-bi" && slug !== "loan-affordability" && (
               <details className="portfolio-disclosure">
                 <summary>
                   <span>
-                    <strong>Context and interpretation</strong>
-                    <small>The reasoning behind the work</small>
+                    <strong>Explore the model in 3D</strong>
+                    <small>
+                      Conceptual structure with explanatory labels
+                    </small>
                   </span>
                   <span aria-hidden="true">+</span>
                 </summary>
                 <div>
-                  <h3>{caseStories[slug][0]}</h3>
-                  <p>{caseStories[slug][1]}</p>
-                  <h3>{caseStories[slug][2]}</h3>
-                  <p>{caseStories[slug][3]}</p>
+                  <ModelExplorer
+                    initialMode={
+                      slug === "customer-intelligence"
+                        ? "trust"
+                        : slug === "predictive-analytics"
+                          ? "network"
+                          : slug === "process-redesign"
+                            ? "data"
+                            : "decision"
+                    }
+                  />
                 </div>
               </details>
-            </section>
-            <details className="portfolio-disclosure" id="approach">
-              <summary>
-                <span>
-                  <strong>Approach and method</strong>
-                  <small>Data preparation, analysis and checks</small>
-                </span>
-                <span aria-hidden="true">+</span>
-              </summary>
-              <div>
-                <p>{project.lead}</p>
-                <ol className="study-method">
-                  {project.approach.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ol>
-              </div>
-            </details>
-            <details className="portfolio-disclosure" id="evidence">
-              <summary>
-                <span>
-                  <strong>Results and original evidence</strong>
-                  <small>
-                    Reported findings, source figures and interactive tools
-                  </small>
-                </span>
-                <span aria-hidden="true">+</span>
-              </summary>
-              <div>
-                <CaseEvidenceVisual slug={slug} />
-                <p>{project.evidence}</p>
-                {slug === "loan-affordability" && <AffordabilitySimulator />}
-                {slug === "ecommerce-bi" && (
-                  <NativeLink
-                    href="/olist-reconstruction"
-                    className="portfolio-button"
-                  >
-                    Explore the independent dashboard rebuild ↗
-                  </NativeLink>
-                )}
-                <RecoveredProjectEvidence slug={slug} />
-                <OriginalProjectFigures slug={slug} />
-                {slug === "customer-intelligence" && (
-                  <a
-                    className="portfolio-text-link"
-                    href="https://github.com/danielcchristopher/danielcchristopher.github.io/blob/main/docs/Dissertation%20Research%20Brief.md"
-                  >
-                    Read the dissertation brief ↗
-                  </a>
-                )}
-                {slug === "process-redesign" && (
-                  <a
-                    className="portfolio-text-link"
-                    href="https://github.com/danielcchristopher/danielcchristopher.github.io/blob/main/docs/SQL%20Proposed%20Data%20Dictionary.md"
-                  >
-                    Inspect the proposed data dictionary ↗
-                  </a>
-                )}
-                {slug !== "ecommerce-bi" && slug !== "loan-affordability" && (
-                  <details className="portfolio-disclosure">
-                    <summary>
-                      <span>
-                        <strong>Explore the model in 3D</strong>
-                        <small>
-                          Conceptual structure with explanatory labels
-                        </small>
-                      </span>
-                      <span aria-hidden="true">+</span>
-                    </summary>
-                    <div>
-                      <ModelExplorer
-                        initialMode={
-                          slug === "customer-intelligence"
-                            ? "trust"
-                            : slug === "predictive-analytics"
-                              ? "network"
-                              : slug === "process-redesign"
-                                ? "data"
-                                : "decision"
-                        }
-                      />
-                    </div>
-                  </details>
-                )}
-              </div>
-            </details>
-            <section className="study-section" id="implications">
-              <p className="portfolio-eyebrow">Proposed next steps</p>
-              <h2>What the findings could inform.</h2>
-              <ul className="study-implications">
-                {project.implications.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              {slug === "loan-affordability" && (
-                <p className="study-scope">
-                  These coursework suggestions are not validated lending rules.
-                  Additional affordability evidence and an appropriate risk
-                  outcome would be needed.
-                </p>
-              )}
-            </section>
-            <section className="study-section" id="limits">
-              <p className="portfolio-eyebrow">Scope</p>
-              <h2>How far the evidence goes.</h2>
-              <p>{project.limitations}</p>
-            </section>
-            <details className="portfolio-disclosure" id="next-iteration">
-              <summary>
-                <span>
-                  <strong>What I would improve next</strong>
-                  <small>Further validation and development</small>
-                </span>
-                <span aria-hidden="true">+</span>
-              </summary>
-              <div>
-                <p>{project.improvement}</p>
-              </div>
-            </details>
-            <details className="portfolio-disclosure" id="contribution">
-              <summary>
-                <span>
-                  <strong>My contribution and tools</strong>
-                  <small>Ownership and supporting technology</small>
-                </span>
-                <span aria-hidden="true">+</span>
-              </summary>
-              <div>
-                <a className="portfolio-text-link" href="#project-contribution">Review my contribution ↑</a>
-                <ul className="operational-tools">
-                  {project.tools.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
-              </div>
-            </details>
+            )}
           </div>
-        </div>
+        </section>
+        <section className="shell campaign-section" id="implications" aria-labelledby="implications-title">
+          <h2 id="implications-title">What the findings could inform</h2>
+          <ul className="case-steps">
+            {project.implications.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          {slug === "loan-affordability" && (
+            <p className="case-text">
+              These coursework suggestions are not validated lending rules.
+              Additional affordability evidence and an appropriate risk
+              outcome would be needed.
+            </p>
+          )}
+        </section>
+        <section className="shell campaign-section" id="limits" aria-labelledby="limits-title">
+          <h2 id="limits-title">Limits, and what I would improve</h2>
+          <p className="case-text">{project.limitations}</p>
+          <p className="case-text" id="next-iteration">{project.improvement}</p>
+          <ul className="operational-tools" id="contribution" aria-label="Tools used">
+            {project.tools.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+        </section>
         {slug === "customer-intelligence" ? (
-          <NextCase href="/olist-reconstruction" title="Olist, revisited" />
+          <NextCase href="/olist-reconstruction" />
         ) : (
-          <NextCase href={casePath(nextProject.slug)} title={nextProject.name} />
+          <NextCase href={nextProject.slug === "customer-intelligence" ? "/dissertation" : casePath(nextProject.slug)} />
         )}
       </main>
       <PageFooter />

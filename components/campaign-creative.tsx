@@ -15,7 +15,10 @@ const commuteAds = {
 export function GablePhoto({ decorative = false, eager = false }: { decorative?: boolean; eager?: boolean }) {
   return (
     <picture>
-      <source media="(max-width: 600px)" srcSet={publicPath("/editions/commute680.webp")} />
+      <source
+        srcSet={`${publicPath("/editions/commute680.webp")} 680w, ${publicPath("/editions/commute1440.webp")} 1440w`}
+        sizes={decorative ? "(max-width: 860px) 62vw, 24vw" : "100vw"}
+      />
       <Image
         src={publicPath("/editions/commute1440.webp")}
         alt={decorative ? "" : "A cyclist in a chartreuse jacket riding past a brick warehouse"}

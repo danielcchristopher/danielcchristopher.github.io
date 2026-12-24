@@ -38,13 +38,12 @@ export default function MurmurationRedesignPage() {
           action={{ href: "/murmuration/", label: "Explore the website ↗", newTab: true, describedBy: "murmuration-new-tab" }}
           contribution="I set the direction, wrote the brief and made the design and content decisions across eight pages, then checked each change made with Codex and Claude."
         />
-
         <section className="shell campaign-section" aria-labelledby="murmuration-video">
           <h2 id="murmuration-video">The walkthrough</h2>
           <figure className="case-video">
             <video
               src={publicPath("/media/murmuration-walkthrough.mp4")}
-              poster={publicPath("/media/murmuration-walkthrough-poster.jpg")}
+              poster={publicPath("/media/murmuration-walkthrough-poster.webp")}
               controls
               playsInline
               preload="none"
@@ -83,12 +82,12 @@ export default function MurmurationRedesignPage() {
           <p>I set the direction, wrote the brief, made the design and content decisions and checked every change. The code was written with AI coding assistants, Codex and Claude. Automated axe checks for WCAG 2.1 AA pass on all eight pages, though automated checks are not a full audit, and first load is about 170 KB on a laptop.</p>
           <p>
             <NativeLink className="portfolio-text-link" href="/murmuration/" target="_blank" rel="noopener noreferrer" aria-describedby="murmuration-new-tab">
-              Explore the website <span aria-hidden="true">↗</span>
+              Explore the website
             </NativeLink>
           </p>
           <p className="campaign-note">An independent concept, not affiliated with or endorsed by Murmuration Solutions. Photo of a murmuration at Brighton’s West Pier by Hamish Duncan on Unsplash.</p>
         </section>
-        <NextCase href="/cotton-and-crumb" title="Cotton & Crumb" />
+        <NextCase href="/cotton-and-crumb" />
       </main>
       <PageFooter />
     </>

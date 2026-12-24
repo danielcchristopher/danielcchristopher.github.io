@@ -1,4 +1,6 @@
 import {Chapters} from "@/components/chapters";
+import { GymClip } from "@/components/gym-clip";
+import { Sculpture } from "@/components/sculpture";
 import Image from "next/image";
 import { SkillMatch } from "@/components/skill-match";
 import { RoleFit } from "@/components/role-fit";
@@ -23,7 +25,6 @@ export default function ProfilePage() {
       <main id="main-content" className="about-page">
         <section className="shell about-opening" id="about">
           <div>
-            <p className="portfolio-eyebrow">About</p>
             <h1 className="portfolio-title">
               I’m <em>Daniel.</em>
             </h1>
@@ -35,10 +36,10 @@ export default function ProfilePage() {
             </p>
             <div className="portfolio-inline-actions">
               <NativeLink href="/work" className="portfolio-button">
-                Explore my projects ↗
+                Explore my projects
               </NativeLink>
               <NativeLink href="/cv" className="portfolio-text-link">
-                View CV ↗
+                View CV
               </NativeLink>
             </div>
             <ul className="about-facts">
@@ -48,22 +49,18 @@ export default function ProfilePage() {
             </ul>
           </div>
           <figure>
-            <picture className="editorial-portrait">
-              <source type="image/webp" srcSet={`${publicPath("/daniel-portrait-small.webp")} 192w, ${publicPath("/daniel-portrait-medium.webp")} 320w, ${publicPath("/daniel-portrait.webp")} 1000w`} sizes="(max-width: 760px) 280px, 490px" />
-              <Image
-                src={publicPath("/daniel-portrait.webp")}
-                alt="Daniel Christopher wearing a black suit on a staircase"
-                width={1000}
-                height={1500}
-                sizes="(max-width: 760px) 280px, 490px"
-                loading="eager"
-              />
-            </picture>
-            <figcaption>Daniel Christopher · Manchester</figcaption>
+            <Image
+              src={publicPath("/photos/stairs-760.webp")}
+              alt="Daniel Christopher with arms crossed on a staircase, looking at the camera"
+              width={760}
+              height={1140}
+              loading="eager"
+              fetchPriority="high"
+            />
           </figure>
         </section>
         <Chapters/><section className="shell about-education" id="education">
-          <h2>Education.</h2>
+          <h2>Education</h2>
           <div className="about-education-grid">
             <article id="marketing-foundation">
               <p className="portfolio-eyebrow">
@@ -79,7 +76,7 @@ export default function ProfilePage() {
                 href="/work?interest=marketing#projects"
                 className="portfolio-text-link"
               >
-                See the marketing projects ↗
+                See the marketing projects
               </NativeLink>
             </article>
             <article>
@@ -96,9 +93,49 @@ export default function ProfilePage() {
                 href="/work?interest=research#projects"
                 className="portfolio-text-link"
               >
-                See the research and analysis ↗
+                See the research and analysis
               </NativeLink>
             </article>
+          </div>
+        </section>
+        <section className="training" id="training" aria-labelledby="training-title">
+          <Image
+            src={publicPath("/photos/gym-1449.webp")}
+            alt="Daniel Christopher in a black training top, one fist raised, under a yellow Front Line Fit sign"
+            width={1449}
+            height={1146}
+            sizes="(max-width: 860px) 100vw, 60vw"
+          />
+          <div className="training-words">
+            <h2 id="training-title">Over seven years in the gym.</h2>
+            <p>
+              The gym is a big part of my life. HYROX, Fighting Fit, or just a
+              normal session. Here’s what it taught me.
+            </p>
+          </div>
+          <dl>
+            <div>
+              <dt>Patience</dt>
+              <dd>Nothing happens in a week. You keep turning up anyway, and one day it shows. I’m fine with work that takes a while.</dd>
+              <dd><GymClip name="think" /></dd>
+            </div>
+            <div>
+              <dt>Long term dopamine</dt>
+              <dd>Quick wins are nice, but they wear off. I’d rather put the work in now and feel good about it later.</dd>
+              <dd><GymClip name="bench" /></dd>
+            </div>
+            <div>
+              <dt>Skills first</dt>
+              <dd>Get the movement right, then add the weight. I pick up new tools the same way: basics first, harder stuff after.</dd>
+              <dd><GymClip name="press" /></dd>
+            </div>
+          </dl>
+          <div className="training-set">
+            <GymClip name="set" />
+            <p>
+              I do skits in the gym too, and this is me on set for one. Call it
+              the soft launch of my modelling career.
+            </p>
           </div>
         </section>
         <section className="shell about-detail">
@@ -137,10 +174,10 @@ export default function ProfilePage() {
                   </p>
                 </article>
                 <article id="experience">
-                  <span>Joined in October 2025</span>
+                  <span>October 2025 to now</span>
                   <h3>Security Officer</h3>
                   <p>
-                    At Constant Security Services in Manchester I recorded incidents and wrote handover notes for the next shift.
+                    I work for Constant Security Services at sites across Greater Manchester. I record incidents and write handover notes for the next shift.
                   </p>
                 </article>
               </div>
@@ -172,7 +209,7 @@ export default function ProfilePage() {
                   <h3>Research and analysis</h3>
                   <p>
                     SPSS, Qualtrics, SAS Enterprise Miner, SQL, Excel, Power BI,
-                    Python (Pandas) and Microsoft Office.
+                    Python (Pandas, using AI coding tools) and Microsoft Office.
                   </p>
                 </div>
               </div>
@@ -214,10 +251,9 @@ export default function ProfilePage() {
             </div>
           </details>
           <div className="about-closing" id="profile-contact">
-            <h2>Have a project or opportunity in mind?</h2>
-            <NativeLink href="/contact" className="portfolio-button">
-              Get in touch ↗
-            </NativeLink>
+            <div className="monogram-stand">
+              <Sculpture />
+            </div>
           </div>
         </section>
       </main>

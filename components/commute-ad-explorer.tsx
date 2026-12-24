@@ -60,7 +60,7 @@ export function CommuteAdExplorer() {
         </EvidenceFrame>
         <div className="commute-preview-action">
           <NativeLink className="portfolio-text-link" href={ad ? firstCommuteAdLink(ad.id) : "/first-commute/#social-ads"}>
-            {ad?.cta ?? "See both ads in the case study"} <span aria-hidden="true">↗</span>
+            {ad?.cta ?? "See both ads in the case study"}
           </NativeLink>
         </div>
       </div>

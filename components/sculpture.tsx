@@ -48,7 +48,7 @@ export function Sculpture() {
         className="finish"
         data-cue="glass"
       >
-        {["Gold", "Blue", "Silver"].map((f) => (
+        {["Gold", "Silver"].map((f) => (
           <button
             key={f}
             onClick={() => choose(f.toLowerCase())}

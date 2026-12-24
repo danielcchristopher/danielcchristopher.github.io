@@ -1,3 +1,4 @@
+import { Headlines } from "@/components/headlines";
 import { coverTransitions } from "@/lib/cover-transitions";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -21,17 +22,12 @@ import "./silk.css";
 import "./scroll-score.css";
 import "./sequence.css";
 import "./studies.css";
+import "./finish.css";
+import "./stage.css";
 import { ProjectCounts } from "@/components/project-counts";
 
-const space = localFont({
-  src: "../public/fonts/space-grotesk-700.woff2",
-  weight: "700",
-  style: "normal",
-  variable: "--font-display",
-  display: "swap",
-});
 const manrope = localFont({
-  src: "../public/fonts/manrope-variable.woff2",
+  src: "../public/fonts/manrope-latin.woff2",
   weight: "200 800",
   style: "normal",
   variable: "--font-brand",
@@ -41,12 +37,12 @@ const manrope = localFont({
 const siteUrl = "https://danielcchristopher.github.io";
 
 const siteDescription =
-  "Meet Daniel Christopher, based in Manchester. Explore interactive tools, websites, campaigns in German and customer research, with the decisions behind each project.";
+  "Daniel Christopher, Manchester. Digital marketing backed by business analytics: campaigns in English and German, customer research and data analysis, with the evidence behind each project.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Daniel Christopher | Portfolio",
+    default: "Daniel Christopher | Digital marketing and analytics portfolio",
     template: "%s | Daniel Christopher",
   },
   description: siteDescription,
@@ -62,7 +58,7 @@ export const metadata: Metadata = {
     apple: publicPath("/identity/avatar.png"),
   },
   openGraph: {
-    title: "Daniel Christopher | Portfolio",
+    title: "Daniel Christopher | Digital marketing and analytics portfolio",
     description: siteDescription,
     type: "website",
     url: `${siteUrl}${publicPath("/")}`,
@@ -79,7 +75,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daniel Christopher | Portfolio",
+    title: "Daniel Christopher | Digital marketing and analytics portfolio",
     description: siteDescription,
     images: [`${siteUrl}${publicPath("/identity/share.jpg")}`],
   },
@@ -128,17 +124,11 @@ export default function RootLayout({
     <html
       data-theme="gold"
       lang="en"
-      className={`${space.variable} ${manrope.variable}`}
+      className={manrope.variable}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{__html:coverTransitions}}/>
-        <script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==='/'||location.pathname.endsWith('index.html')){if(sessionStorage.getItem('visited'))document.documentElement.dataset.return='yes';sessionStorage.setItem('visited','1')}}catch{}`}}/>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=sessionStorage.getItem('portfolio-theme');if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'gold'}catch(e){}`,
-          }}
-        />
       </head>
       <body className="portfolio-site">
         <script
@@ -146,6 +136,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         {children}
+        <Headlines />
         <ProjectCounts />
       </body>
     </html>

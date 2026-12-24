@@ -46,7 +46,7 @@ export function OriginalProjectFigures({ slug }: { slug: string }) {
         </a>
         <p className="visual-caveat">Source: original SAS ROC screenshot recovered from the submitted gym churn presentation.</p>
         <h3>Cumulative lift on the training partition</h3>
-        <p>This recovered lift chart is labelled TRAIN; it should not be presented as a validation or test result.</p>
+        <p>This lift chart uses the training data, so it does not show how the models perform on new members.</p>
         <a href={publicPath('/evidence/sas-cumulative-lift.jpg')} target="_blank" rel="noopener noreferrer" aria-label="Open the original SAS cumulative lift chart at full size">
           <Image src={publicPath('/evidence/sas-cumulative-lift.jpg')} alt="Original SAS cumulative lift chart labelled Data Role equals TRAIN, comparing the three churn classifiers by depth." width={710} height={363} sizes="(max-width: 760px) 100vw, 900px" loading="lazy" style={imageStyle}/>
         </a>

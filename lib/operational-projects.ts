@@ -23,7 +23,7 @@ export const operationalProjects: OperationalProject[] = [
   {
     slug: 'route-and-margin',
     name: 'Route & Margin',
-    context: 'Independent case study for Kinaxia',
+    context: 'Independent case study',
     basis: 'Entirely simulated data',
     summary: 'A dispatch and contribution demonstration that connects a vehicle fault, the cover decision, delivery recovery and the customer outcome.',
     question: 'Which cover plan meets the service target while preserving the strongest contribution?',
@@ -55,7 +55,7 @@ export const operationalProjects: OperationalProject[] = [
       'Regional geography, town centres and replay are illustrative. Optional street traces use a car profile, so they are not verified HGV directions or live tracking.',
       'Real use would require agreed Finance definitions, reconciled invoices and delivery evidence, and additional operating constraints such as driver breaks.',
     ],
-    contribution: 'I framed the operational and commercial questions, developed the demonstration with AI assistance, and directed repeated refinement of the interface, assumptions and verification. The work is presented as a decision prototype rather than an achieved business result.',
+    contribution: 'I chose the questions, built the demo with AI assistance, and kept refining the interface, assumptions and checks. The work is presented as a decision prototype rather than an achieved business result.',
     tools: ['JavaScript', 'Three.js', 'Leaflet', 'Scenario modelling', 'Cost allocation'],
     documentation: 'https://github.com/danielcchristopher/danielcchristopher.github.io/tree/main/projects/route-and-margin',
     demo: '/demos/RouteAndMargin.html',
@@ -75,12 +75,12 @@ export const operationalProjects: OperationalProject[] = [
       { value: 'Estimate', label: 'Distance and time basis' },
     ],
     approach: [
-      { title: 'Reconstruct the recorded sequence', detail: 'Use actual visit start times to establish the recorded order for each technician. Keep that sequence distinct from measured road distance or GPS tracking.' },
+      { title: 'Reconstruct the recorded sequence', detail: 'Use the made up visit start times to set the recorded order for each technician. Keep that sequence distinct from measured road distance or GPS tracking.' },
       { title: 'Compare alternatives fairly', detail: 'Compare a better order for the same technician with an alternative that redistributes work between the available technicians. Make the common distance rules and appointment assumptions visible.' },
       { title: 'Make the geography inspectable', detail: 'Connect postcode districts, territories, visit sequences and a day replay. A separate technician view explains the next stop, booked slot and proposed checks.' },
       { title: 'Keep the planner in the decision', detail: 'Use the comparisons to identify questions for planners, including stock checks, workload distribution and territory coverage. Treat modelled reductions as hypotheses for a trial.' },
     ],
-    finding: 'The prototype makes the difference between visit sequencing and workload redistribution inspectable. Its outputs are estimated comparisons under shared assumptions. They are not verified reductions in road mileage, labour cost or required headcount.',
+    finding: 'You can see the difference between changing the order of visits and moving visits to another technician. Its outputs are estimated comparisons under shared assumptions. They are not verified reductions in road mileage, labour cost or required headcount.',
     validation: 'The public planner uses made up data, and a separate four visit example shows how assignments and visit order change. Operational validation would require real road times, stock availability, shift rules and a trial with planners.',
     limitations: [
       'The public demo is illustrative. It does not use the private assessment records. This is independent work from interview preparation.',

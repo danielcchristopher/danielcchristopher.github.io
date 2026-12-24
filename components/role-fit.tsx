@@ -11,13 +11,13 @@ const roles = [
     strengths: ['Data auditing', 'Regression and diagnostics', 'KPI reporting'],
     evidence: [
       {
-        name: 'Credit Risk Analytics',
+        name: 'Loan affordability',
         detail: '44,986 loan records, multiple regression (R² .617)',
         ownership: 'Four person team',
         href: '/credit-risk',
       },
       {
-        name: 'Ecommerce Business Intelligence',
+        name: 'Ecommerce reporting',
         detail: 'Nine table Power BI model with DAX measures',
         ownership: 'MSc team project',
         href: '/powerbi',
@@ -31,13 +31,13 @@ const roles = [
     strengths: ['Problem framing', 'Scenario modelling', 'Stakeholder ready recommendations'],
     evidence: [
       {
-        name: 'Decision Intelligence',
+        name: 'Decision modelling',
         detail: 'Dashboard, 60 to 70% margin scenarios and optimisation',
         ownership: 'Four person team',
         href: '/decisions',
       },
       {
-        name: 'Data Management',
+        name: 'Data management',
         detail: 'Business process, DFD, ERD and SQL prototype',
         ownership: 'Four person team',
         href: '/sql',
@@ -57,7 +57,7 @@ const roles = [
         href: '/research-case',
       },
       {
-        name: 'Predictive Analytics',
+        name: 'Gym membership churn',
         detail: 'Three classifiers compared on 4,000 records',
         ownership: 'Individual work',
         href: '/churn',
@@ -117,7 +117,7 @@ const roles = [
         href: '/work#shopify-transformation',
       },
       {
-        name: 'Predictive Analytics',
+        name: 'Gym membership churn',
         detail: 'Three classifiers compared with validation led interpretation',
         ownership: 'Individual project',
         href: '/churn',

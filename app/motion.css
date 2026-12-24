@@ -12,8 +12,7 @@
   background: #06070b;
 }
 .flow,
-.flow:after,
-.shutters {
+.flow:after {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -21,17 +20,6 @@
 .flow {
   z-index: -1;
   overflow: hidden;
-}
-.portrait {
-  position: absolute;
-  width: max(106vw, 135svh);
-  max-width: none;
-  height: auto;
-  left: 75%;
-  top: 15%;
-  transform: translate(-38%, -17%);
-  filter: grayscale(0) brightness(.97) contrast(1.03);
-  mask-image: linear-gradient(90deg, transparent 0%, black 36%);
 }
 .flow:after {
   content: "";
@@ -98,28 +86,7 @@
 .intro a:hover svg {
   translate: 0 6px;
 }
-.shutters {
-  display: flex;
-  transform: skewX(9deg) scaleX(1.25);
-}
-.shutters i {
-  flex: 1;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .shutters i {
-    animation: open-shutter 1.05s var(--ease-out) backwards;
-    transform-origin: left;
-    background: #06070b;
-    transform: scaleX(0);
-  }
-  @keyframes open-shutter {
-    from {
-      transform: scaleX(1.015);
-    }
-    to {
-      transform: scaleX(0);
-    }
-  }
   .lettering path {
     stroke-dasharray: 1;
     animation: ink 0.3s ease-in-out backwards;
@@ -150,12 +117,6 @@
     min-height: max(660px, 100svh, 121vw);
     padding-top: max(310px, 64vw);
     --side: 5vw;
-  }
-  .portrait {
-    width: max(180vw, 90svh);
-    left: 58%;
-    top: 13%;
-    mask-image: none;
   }
   .flow:after {
     background:
@@ -194,7 +155,6 @@
 }
 .links,
 .links a,
-.chapter-title a,
 .journey a {
   display: flex;
   align-items: center;
@@ -203,7 +163,6 @@
   font-size: 16px;
   min-height: 44px;
 }
-.showcase,
 .index,
 .journey {
   padding-block: clamp(65px, 8vw, 124px);
@@ -211,22 +170,11 @@
 .motion h2 {
   font-size: clamp(42px, 6.7vw, 108px);
 }
-.chapter-title {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: clamp(20px, 3vw, 50px);
-  border-bottom: 1px solid var(--separator);
-}
-.chapter-title a,
 .links a,
 .journey li a {
   width: fit-content;
   border-bottom: 1px solid var(--separator);
 }
-.chapter-title a:hover,
 .links a:hover,
 .journey li a:hover,
 .index > a:hover,
@@ -263,18 +211,10 @@
   margin: 10px 0 19px;
 }
 .motion small,
-.motion figcaption,
-.eyeline {
+.motion figcaption {
   color: var(--secondary-label);
   display: block;
   font-size: 14px;
-}
-.eyeline {
-  display: flex;
-  color: var(--link);
-  letter-spacing: 0.03em;
-  gap: 14px;
-  align-items: center;
 }
 .links {
   flex-wrap: wrap;
@@ -568,12 +508,6 @@
     outline: 2px solid Highlight;
   }
 }
-.eyeline span {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.07em;
-  font-size: 1.7em;
-  line-height: 1;
-}
 .story blockquote {
   margin: 0;
   font-size: 1.4em;
@@ -592,20 +526,13 @@
 .links a:nth-child(2) {
   color: var(--link);
 }
-.links a:hover,
-.chapter-title a:hover {
+.links a:hover {
   border-color: currentColor;
 }
 .motion figcaption {
   font-size: 13px;
 }
-.index .chapter-title {
-  border: 0;
-}
 @media (max-width: 920px) {
-  .chapter-title {
-    margin: 0;
-  }
   .feature {
     gap: 24px;
   }
@@ -631,19 +558,11 @@
   .intro {
     padding-bottom: 18px;
   }
-  .portrait {
-    top: 18%;
-  }
   .intro p {
     max-width: 46vw;
     font-size: 15px;
   }
 }
-@media (min-aspect-ratio: 17/10) {
-  .portrait {
-    top: 16%;
-  }
-}
 @media (prefers-reduced-motion:no-preference){
-html[data-return] .opening .shutters i,html[data-return] .opening .lettering path{animation:none}
+html[data-return] .opening .lettering path{animation:none}
 }

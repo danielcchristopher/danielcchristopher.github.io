@@ -30,12 +30,12 @@ export function ModelPreview({ mode }: { mode: PreviewMode }) {
         />
       </div>
       <div className="model-controls">
-        <NativeLink href={caseHref}>Open the interactive 3D view ↗</NativeLink>
+        <NativeLink href={caseHref}>Open the interactive 3D view</NativeLink>
       </div>
       <div className="model-note">
         <strong>{info.caption}</strong>
         <p>{info.detail}</p>
-        <NativeLink href={caseHref}>Read the supporting case ↗</NativeLink>
+        <NativeLink href={caseHref}>Read the supporting case</NativeLink>
       </div>
     </section>
   );

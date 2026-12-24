@@ -149,7 +149,7 @@ export function AffordabilitySimulator() {
       </div>
 
       <div className="afford-sim__swings">
-        <p className="afford-sim__eyebrow">Largest possible effect of each input across the ranges above · blue lowers the ratio</p>
+        <p className="afford-sim__eyebrow">Largest possible effect of each input across the ranges above · gold bars lower the ratio</p>
         {swings.map((item) => (
           <div key={item.label} className="afford-sim__swing">
             <span>{item.label}</span>

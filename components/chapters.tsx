@@ -95,7 +95,7 @@ export function Chapters() {
   const [step, go] = useState(0),
     [de, translate] = useState(false);
   return (
-    <section className="shell chapters" lang={de ? "de" : "en"}>
+    <section className="chapters" data-project={["spiegelruh", "murmuration", "mailchimp", "trust"][step]} lang={de ? "de" : "en"}>
       <div className="chapter-bar">
         <h2>{de ? "Mein Weg" : "My journey"}</h2>
         <button
@@ -159,8 +159,7 @@ export function Chapters() {
                     "Explore the team project",
                     "Read the research",
                   ])[step]
-            }{" "}
-            ↗
+            }
           </a>
         </div>
       </div>

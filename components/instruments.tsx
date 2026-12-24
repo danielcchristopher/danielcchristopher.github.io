@@ -75,7 +75,7 @@ export function Pulse() {
           →
         </button>
       </div>
-      <h3>Largest customer states · all months</h3>
+      <h3 aria-level={2}>Largest customer states · all months</h3>
       <div className="dial">
         {["São Paulo", "Rio de Janeiro", "Minas Gerais"].map((s, j) => (
           <button key={s} aria-pressed={j === k} onClick={() => select(j)}>
@@ -121,8 +121,8 @@ const notes = {
     "The 95% bootstrap interval runs from .199 to .422. This survey cannot establish cause.",
   ],
   thesis: [
-    "Perceived personalisation and trust had a positive association (B = .575).",
-    "Trust and loyalty were positively associated (B = .526). The links are statistical, not causal.",
+    "Perceived personalisation and trust had a positive association (B = .575).",
+    "Trust and loyalty were positively associated (B = .526). The links are statistical, not causal.",
   ],
   loans: [
     "The loan amount is also the numerator in the outcome ratio.",
@@ -161,7 +161,7 @@ export function Instrument({ kind }: { kind: Kind }) {
   const amount = 60 + 5 * i;
   return (
     <section className={"instrument lab-" + kind} aria-label={title}>
-      <h3>{title}</h3>
+      <h3 aria-level={2}>{title}</h3>
       <div className="dial">
         {options.map((o, j) => (
           <button key={o} onClick={() => select(j)} aria-pressed={i === j}>
@@ -173,9 +173,20 @@ export function Instrument({ kind }: { kind: Kind }) {
         {kind === "loans" && (
           <>
             <strong key={i}>{i ? "−.488" : "+.767"}</strong>
-            <div className="coefficient">
-              <i style={{ scale: (i ? -0.488 : 0.767) + " 1" }} />
-            </div>
+            {([[0.767, "+.767"], [-0.488, "−.488"]] as const).map(([v, text], j) => (
+              <div className="coefficient" key={text}>
+                <span style={v < 0 ? { left: "50%" } : { right: "50%" }}>
+                  {options[j]} <b>{text}</b>
+                </span>
+                <i
+                  data-picked={i === j}
+                  style={{
+                    width: Math.abs(v) * 50 + "%",
+                    [v < 0 ? "right" : "left"]: "50%",
+                  }}
+                />
+              </div>
+            ))}
             <div className="axis">
               <span>−1</span>
               <span>0</span>
@@ -183,43 +194,56 @@ export function Instrument({ kind }: { kind: Kind }) {
             </div>
           </>
         )}
-        {kind === "churn" &&
-          [4.42, 6.18, 10.52].map((val, j) => (
-            <div className="race" key={val} data-picked={i === j}>
-              <span>
-                {options[j]} <b>{val.toFixed(2)}%</b>
-              </span>
-              <i style={{ width: (val / 12) * 100 + "%" }} />
-            </div>
-          ))}
-        {kind === "service" && (
-          <div key={i} className="settings">
-            {(i ? [7.32, 8.11] : [17.17, 20.8]).map((v, j) => (
-              <div key={j}>
-                <span
-                  style={{
-                    background:
-                      "conic-gradient(#fe8652 " +
-                      (100 * v) / 24 +
-                      "%,#fbdeba 0)",
-                  }}
-                >
-                  <b>{v.toFixed(2)}</b>
+        {kind === "churn" && (
+          <>
+            {[4.42, 6.18, 10.52].map((v, j) => (
+              <div className="race" key={v}>
+                <span>
+                  {options[j]} <b>{v.toFixed(2)}%</b>
                 </span>
-                {j ? "Dinner" : "Lunch"}
+                <i data-picked={i === j} style={{ width: (v / 12) * 100 + "%" }} />
               </div>
             ))}
-          </div>
+            <div className="axis">
+              <span>0%</span>
+              <span>6%</span>
+              <span>12%</span>
+            </div>
+          </>
+        )}
+        {kind === "service" && (
+          <>
+            {(i ? [7.32, 8.11] : [17.17, 20.8]).map((v, j) => (
+              <div className="race" key={j}>
+                <span>
+                  {j ? "Dinner" : "Lunch"} <b>{v.toFixed(2)}</b>
+                </span>
+                <i data-picked={j === 1} style={{ width: (v / 24) * 100 + "%" }} />
+              </div>
+            ))}
+            <div className="axis">
+              <span>0</span>
+              <span>12</span>
+              <span>24</span>
+            </div>
+          </>
         )}
         {kind === "trust" && (
           <>
             <strong key={i}>{i ? ".199 to .422" : ".303"}</strong>
             <div className="interval">
-              <i style={{ transform: i ? "scaleX(1)" : "scaleX(0.02)" }} />
+              <i
+                style={
+                  i
+                    ? { left: "39.8%", width: "44.6%" }
+                    : { left: 0, width: "60.6%" }
+                }
+              />
               <b />
             </div>
             <div className="axis">
               <span>0</span>
+              <span>.25</span>
               <span>.5</span>
             </div>
           </>
@@ -253,7 +277,7 @@ export function Instrument({ kind }: { kind: Kind }) {
         {kind === "data" && (
           <svg viewBox="0 0 420 212" className="spokes">
             {options.map((o, j) => (
-              <g key={o} opacity={i === j ? 1 : 0.52}>
+              <g key={o} opacity={i === j ? 1 : 0.72}>
                 <path
                   key={String(i)}
                   strokeWidth={i === j ? 4 : 1}

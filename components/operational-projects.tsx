@@ -29,7 +29,7 @@ export function OperationalProjects() {
               <OperationalFlow project={project} />
               <small className="operational-basis">{project.basis}</small>
               <div className="operational-actions">
-                <NativeLink className="arrow-link" href={`/projects/${project.slug}`}>Read the case study ↗</NativeLink>
+                <NativeLink className="arrow-link" href={`/projects/${project.slug}`}>Read the case study</NativeLink>
                 {project.demo && <NativeLink className="operational-demo-link" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label="Open Route and Margin demo in a new tab">Open demo ↗</NativeLink>}
               </div>
             </article>

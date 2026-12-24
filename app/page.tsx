@@ -1,273 +1,298 @@
-import { PlanningComparison } from "@/components/planning-comparison";
-import { ScrollScore, CampaignLine } from "@/components/scroll-score";
-import { Reel } from "@/components/showreel";
-import { StudioStage } from "@/components/studio-stage";
-import { PrintWheel } from "@/components/kinetic";
-import { Audience } from "@/components/audience";
+import type { CSSProperties } from "react";
 import Image from "next/image";
+import { Audience } from "@/components/audience";
+import { GymClip } from "@/components/gym-clip";
+import { Lettering } from "@/components/flow";
 import { NativeLink as Link } from "@/components/native-link";
-import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
-import { Flow, Lettering } from "@/components/flow";
-import { Arrow } from "@/components/mark";
-import { Decision } from "@/components/decision";
-import { highlights } from "@/lib/portfolio-projects";
+import { CarrierQuote, CommuteAds, MonthDial, Steps, TrustSwitch } from "@/components/scenes";
+import { SiteHeader } from "@/components/site-header";
+import { Spot } from "@/components/spot";
+import { Gate } from "@/components/gate";
+import { Stage } from "@/components/stage";
 import { publicPath } from "@/lib/paths";
-import { OlistDeliveryArtwork } from "@/components/olist-delivery-artwork";
+import { chartSpan } from "@/lib/order-columns";
+import { monthTrend } from "@/lib/olist-reconstruction-data";
+import { portfolioProjects } from "@/lib/portfolio-projects";
 
-const archiveImages: Record<string, string> = {
-  bakery: "/editions/loaf680.webp",
-  "first-commute": "/editions/commute680.webp",
-  trust: "/editions/research.svg",
-};
-const features = {
-  planner: { title: "Mobile Route Planner", type: "Independent prototype", text: "Four visits, two technicians. Would you change the order of the stops or swap jobs between them? I built this planner to compare both options. Try all three plans with sample visits.", demo: "Open the route planner" },
-  murmuration: {
-    title: "Murmuration",
-    type: "Website design",
-    text: "Staff are choosing banking software. Members just want to find their credit union. For this independent redesign, I built two ways in. Switch between them to see what changes.",
-    demo: "Explore website",
-  },
-  route: {
-    title: "Route & Margin",
-    type: "Interactive prototype",
-    text: "A vehicle breaks down with 26 orders still to deliver. I built a simulation to compare four responses. Try a lower carrier quote and see when it pays to hire help.",
-    demo: "Try the full demo",
-  },
-  spiegelruh: {
-    title: "Spiegelruh",
-    type: "Campaign in German",
-    text: "I wrote a launch campaign for a fictional folding mirror brand in my first language. I then used a sample report to choose which creator to brief again.",
-    demo: "Try the light levels",
-  },
-  olist: {
-    title: "Olist, revisited",
-    type: "Data analysis",
-    text: "In my Python reconstruction, 21.4% of eligible deliveries for orders placed in March 2018 arrived late. The overall rate was 8.1%. Slide through the months to find the next biggest spike.",
-    demo: "Explore the data",
-  },
-} as const;
+const march = monthTrend.findIndex(([month]) => month === "2018-03");
+const shown = ["trust", "first-commute", "murmuration", "spiegelruh", "olist", "route"];
+const more = portfolioProjects.filter((p) => !shown.includes(p.id));
+
 export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+      <Gate />
+      <Stage />
       <SiteHeader />
-      <ScrollScore />
-      <main id="main-content" className="motion">
-        <section className="opening" aria-labelledby="plain-intro-title">
-          <Flow />
-          <span id="home-new-tab" hidden>Opens in a new tab</span>
-          <svg className="handover" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-            {Array.from({length:22},(_,i)=><path key={i} pathLength="1" d={`M-20 ${180-i*3} C380 ${218-i*6} 720 ${-94+i*18} 1220 ${122-i*4}`}/>)}
-          </svg>
-          <h1 id="plain-intro-title" aria-label="Daniel Christopher">
-            <span className="visually-hidden">Daniel </span>
-            <Lettering />
-            <span className="family">
-              {Array.from("Christopher").map((c, i) => (
-                <span key={i} style={{ animationDelay: 160 + i * 44 + "ms" }}>
-                  {c}
-                </span>
-              ))}
-            </span>
+      <main id="main-content" className="fx">
+        <section className="open">
+          <picture>
+            <source media="(max-width: 860px)" type="image/avif" srcSet={publicPath("/photos/tux-phone.avif")} width={680} height={870} />
+            <source type="image/avif" srcSet={publicPath("/photos/tux-wide.avif")} />
+            <img
+              className="figure"
+              src={publicPath("/photos/tux-wide.webp")}
+              alt="Daniel Christopher in a dinner jacket on a staircase"
+              width={1000}
+              height={1500}
+              fetchPriority="high"
+            />
+          </picture>
+          <h1>
+            <span className="visually-hidden">Daniel </span>Christopher
           </h1>
-          <div className="intro">
-            <p>
-              I grew up in Germany. Now in Manchester, I write campaigns in
-              English and German, build digital tools and study how people make
-              decisions.
+          <Lettering />
+          <div className="open-words">
+            <p className="claim">
+              Digital marketing, backed by <span className="gold">business analytics.</span>
             </p>
-            <div className="hero-actions">
-              <Reel />
-              <a href="#work">
-                Selected work <Arrow turn={135} size={24} />
-              </a>
+            <div>
+              <p>
+                I write campaigns in English and German, and I analyse the data
+                that shows what to change next.
+              </p>
+              <p className="proof">
+                MSc Business Analytics, Merit. BA Digital Marketing, 2:1. Based in Manchester.
+              </p>
+            </div>
+            <div className="ways">
+              <Link href="/cv" className="act">
+                View CV
+              </Link>
+              <a href="#marketing">Marketing work</a>
+              <a href="#analytics">Analytics work</a>
             </div>
           </div>
         </section>
-        <section
-          id="work"
-          className="showcase"
-          aria-labelledby="selected-work-title"
-        >
-          <div className="folio-cut">
-            <StudioStage />
-            <div className="shell chapter-title">
-              <h2 id="selected-work-title">
-                Selected <em>work</em>
-              </h2>
-              <Link href="/work">
-                All projects <Arrow />
+
+        <section className="tale room" data-project="trust" data-scene="" id="work" aria-labelledby="trust-title">
+          <div className="words">
+            <p className="which">
+              <strong>Personalisation, trust &amp; loyalty</strong> MSc dissertation
+            </p>
+            <h2 id="trust-title">Between personalisation and loyalty, there is trust.</h2>
+            <p>
+              For my MSc dissertation I surveyed 139 UK online shoppers. Once trust was in the model, the direct link between personalisation and loyalty was small and no longer significant.
+            </p>
+            <dl className="paths">
+              <div>
+                <dt>Through trust</dt>
+                <dd>.303</dd>
+              </div>
+              <div style={{ "--long": 0.048 / 0.303 } as CSSProperties}>
+                <dt>Direct, not significant</dt>
+                <dd>.048</dd>
+              </div>
+            </dl>
+            <p>
+              So before spending more on personalisation, I would tell shoppers
+              why they see a product and measure trust next to repeat purchases.
+              A survey shows a link, not a cause.
+            </p>
+            <TrustSwitch />
+            <Link href="/dissertation" className="read">
+              Read the dissertation case
+            </Link>
+          </div>
+          <Spot shape="trust" />
+        </section>
+
+        <section className="ride room day" data-project="first-commute" id="marketing" aria-labelledby="commute-title">
+          <p className="which">
+              <strong>First Commute</strong> Marketing campaign
+            </p>
+            <h2 id="commute-title">Two ads for people who rarely cycle to work.</h2>
+          <Spot shape="first-commute" turn={-0.18} roll />
+          <div className="ride-story">
+            <div>
+              <p>
+                First Commute is my campaign for Gable, a fictional Manchester
+                cycle studio. One ad pictures the ride. The other answers the
+                practical worries. Both lead to the same booking page, so a
+                pilot would compare the ideas and nothing else.
+              </p>
+              <Link href="/first-commute" className="read">
+                Read the campaign case
+              </Link>
+              <Link href="/first-commute/demo/" className="read">
+                Try the booking demo
               </Link>
             </div>
+            <CommuteAds />
           </div>
-          <div className="films">
-            <nav className="reel-index" aria-label="Selected projects">
-              {highlights.filter(p => p.id in features).map((p, i) => (
-                <a href={"#scene-" + p.id} key={p.id} data-cue="filter">
-                  <span>0{i + 1}</span>
-                  {features[p.id as keyof typeof features].title}
-                </a>
-              ))}
-            </nav>
-            {highlights.filter(p => p.id in features).map((project, i) => {
-              const { title, type, text, demo } =
-                features[project.id as keyof typeof features];
-              return (
-                <article
-                  key={project.id}
-                  id={"scene-" + project.id}
-                  className={"feature project-" + project.id}
-                >
-                  <div className="sculpture" aria-hidden="true" data-sculpture={project.id}>
-                    <Image src={publicPath("/sculpture/" + project.id + ".webp")} alt="" width={1100} height={780} />
-                  </div>
-                  <div className="story">
-                    <div className="eyeline">
-                      <span>0{i + 1}</span> {type}
-                    </div>
-                    <h3>
-                      <Link href={project.href}>{title}</Link>
-                    </h3>
-                    {project.id === "spiegelruh" && <CampaignLine />}
-                    <p>{text}</p>
+        </section>
 
-                    <div className="links">
-                      <Link href={project.href}>
-                        Read the case <Arrow size={17} />
-                      </Link>
-                      <Link href={project.demo!}>
-                        {demo} <Arrow size={17} />
-                      </Link>
-                    </div>
-                  </div>
-                  {project.id === "murmuration" ? (
-                    <Audience />
-                  ) : project.id === "route" ? (
-                    <Decision />
-                  ) : project.id === "planner" ? (
-                    <div className="planner-panel"><PlanningComparison /></div>
-                  ) : project.id === "olist" ? (
-                    <div className="data-pane">
-                      <OlistDeliveryArtwork interactive explore />
-                    </div>
-                  ) : (
-                    <figure>
-                      <Link
-                        href={project.href}
-                        className={"scene " + project.id}
-                      >
-                        <picture>
-                          <source
-                            media="(max-width: 650px)"
-                            srcSet={publicPath("/covers/spiegelruh760.webp")}
-                          />
-                          <Image
-                            width={1200}
-                            height={675}
-                            src={publicPath(
-                              "/covers/" + project.visual + ".webp",
-                            )}
-                            alt="Concept artwork of the Spiegelruh mirror with a glowing rim"
-                          />
-                        </picture>
-                      </Link>
-                    </figure>
-                  )}
-                </article>
-              );
-            })}
+        <section className="site room" data-project="murmuration" aria-labelledby="site-title">
+          <div>
+            <p className="which">
+              <strong>Murmuration, reimagined</strong> Website design
+            </p>
+            <h2 id="site-title">One credit union website, two ways in.</h2>
+            <p>
+              Staff are choosing banking software. Members just want to find
+              their credit union. For this independent redesign I built a
+              landing page for each. Switch between them to see what changes.
+            </p>
+            <Link href="/murmuration-redesign" className="read">
+              Read the design case
+            </Link>
+            <Link href="/murmuration/" className="read">
+              Explore the website
+            </Link>
           </div>
+          <Audience />
         </section>
-        <PrintWheel />
-        <section className="journey" id="experience">
-          <div className="shell">
-            <div>
-              <div className="eyeline">About me</div>
-              <h2>
-                From Germany
-                <br />
-                to Manchester
+
+        <section className="dawn room" data-project="spiegelruh" data-scene="" aria-labelledby="mirror-title">
+          <Steps>
+            <div data-step="" data-light="0.03" data-turn="-0.75">
+              <p className="which">
+              <strong>Spiegelruh</strong> Campaign in German
+            </p>
+            <h2 id="mirror-title" lang="de">
+                „Morgens ist es hier ziemlich dunkel.“
               </h2>
-              <p>
-                I moved to Manchester from Germany in Year 8. I studied digital
-                marketing in Birmingham and business analytics in Manchester.
-                For my dissertation, I analysed 139 survey responses from UK
-                shoppers about personalisation and trust.
-              </p>
-              <div className="links">
-                <Link href="/profile">
-                  My background <Arrow />
-                </Link>
-                <Link href="/cv">
-                  View CV <Arrow />
-                </Link>
-              </div>
             </div>
-            <ol>
-              <li>
-                <small>2022 to 2024 · Birmingham City University</small>
-                <h3>BA (Hons) Digital Marketing</h3>
-                <Link href="/bcu">
-                  2:1 · See the campaigns <Arrow size={15} />
-                </Link>
-              </li>
-              <li>
-                <small>2025 to 2026 · Manchester Metropolitan University</small>
-                <h3>MSc Business Analytics</h3>
-                <Link href="/dissertation">
-                  Merit · Read the dissertation <Arrow size={15} />
-                </Link>
-              </li>
-              <li>
-                <small>Joined October 2025 · Constant Security Services</small>
-                <h3>Security Officer</h3>
-                <p>
-                  Shift work, incident recording and handovers in Manchester.
-                </p>
-              </li>
-            </ol>
+            <div data-step="" data-light="1" data-turn="-0.4">
+              <p className="line">“It’s quite dark here in the mornings.”</p>
+              <p>
+                That line opens my launch for Spiegelruh, a fictional folding
+                mirror. German is my first language, so I wrote the script, the
+                email and the creator brief in it.
+              </p>
+              <p>
+                In the sample report, Jule brought the most visits but Mara’s
+                visitors bought more often. I would brief Mara again.
+              </p>
+              <Link href="/spiegelruh" className="read">
+                Read the launch case
+              </Link>
+            </div>
+          </Steps>
+          <Spot shape="spiegelruh" light={0.03} turn={-0.75} />
+        </section>
+
+        <section className="land room" data-project="olist" data-scene="" id="analytics" aria-labelledby="orders-title">
+          <p className="which">
+              <strong>Olist, revisited</strong> Data analysis
+            </p>
+            <h2 id="orders-title">More than one in five deliveries came late in March 2018.</h2>
+          <div className="land-track">
+            <div className="land-lock">
+              <Spot shape="orders" span={[chartSpan, 3.8]} turn={0} pick={march} />
+              <MonthDial />
+            </div>
+          </div>
+          <div className="land-words">
+            <p>
+              Each column is a month, as tall as its orders. The gold cap is the
+              share that came late. Slide to another month.
+            </p>
+            <p>
+              My MSc team cleaned 98,582 Olist orders for a Power BI report,
+              then I rebuilt the analysis in Python. Overall 8.1% were late, so
+              March 2018 is where I would start asking questions.
+            </p>
+            <Link href="/olist-reconstruction" className="read">
+              Read the delivery case
+            </Link>
           </div>
         </section>
-        <section className="shell index" aria-labelledby="further-work-title">
-          <div className="chapter-title">
-            <h2 id="further-work-title">Elsewhere in the archive</h2>
-            <Link href="/work">
-              All projects <Arrow />
+
+        <section className="tale flip room day" data-project="route" aria-labelledby="route-title">
+          <div className="words">
+            <p className="which">
+              <strong>Route &amp; Margin</strong> Interactive prototype
+            </p>
+            <h2 id="route-title">A van breaks down. Is outside help worth the price?</h2>
+            <p>
+              Route &amp; Margin is my simulation of a delivery shift with 26
+              orders still to go. Both plans arrive on time, so the answer
+              depends on the carrier’s quote. Move it and watch the decision
+              change at £304.38.
+            </p>
+            <CarrierQuote />
+            <p className="note">Simulated orders and costs, with a £135 reserve callout.</p>
+            <Link href="/projects/route-and-margin" className="read">
+              Read the decision case
+            </Link>
+            <Link href="/demos/RouteAndMargin.html" className="read">
+              Open the full demo
             </Link>
           </div>
-          {highlights.filter(p => !(p.id in features)).map((p) => (
-            <Link
-              key={p.id}
-              href={p.href}
-              className="archive-glimpse"
-              data-cue="paper"
-            >
-              {archiveImages[p.id] && (
-                <Image
-                  width={172}
-                  height={108}
-                  alt=""
-                  loading="lazy"
-                  src={publicPath(archiveImages[p.id])}
-                />
-              )}
-              <strong>{p.title}</strong>
-              <span>
-                {p.category === "Research and analysis"
-                  ? "Research"
-                  : p.category}
-              </span>
-              <Arrow />
+          <Spot shape="route" turn={-0.55} roll />
+        </section>
+
+        <section className="rest" aria-labelledby="more-title">
+          <header>
+            <h2 id="more-title">{more.length} more projects</h2>
+            <Link href="/work" className="read">
+              See all {portfolioProjects.length} projects
             </Link>
-          ))}
-          <Link id="toolkit-title" href="/profile#toolkit">
-            <strong>Tools I’ve used</strong>
-            <span>Skills and training</span>
-            <Arrow />
-          </Link>
+          </header>
+          <ul className="shelf small">
+            {more.map((p) => (
+              <li key={p.id} data-project={p.id}>
+                <Spot shape={p.id} resting sizes="(max-width: 860px) 38vw, 22vw" />
+                <h3>
+                  <Link href={p.href}>{p.title}</Link>
+                </h3>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="me" aria-labelledby="me-title">
+          <Image
+            src={publicPath("/photos/sofa-1320.webp")}
+            alt="Daniel Christopher resting an arm on a gold velvet sofa"
+            width={1320}
+            height={1645}
+            sizes="(max-width: 760px) 100vw, 50vw"
+          />
+          <div>
+            <h2 id="me-title">From Germany to Manchester</h2>
+            <p>
+              I grew up speaking German and moved to Manchester in Year 8. I studied marketing in Birmingham to learn how campaigns work,
+              then analytics in Manchester to learn whether they do.
+            </p>
+            <ul>
+              <li>
+                <Link href="/dissertation">MSc Business Analytics, Merit</Link>
+                <span>Manchester Metropolitan University, 2025 to 2026</span>
+              </li>
+              <li>
+                <Link href="/bcu">BA (Hons) Digital Marketing, 2:1</Link>
+                <span>Birmingham City University, 2022 to 2024</span>
+              </li>
+              <li>
+                <Link href="/profile#experience">Security Officer</Link>
+                <span>Constant Security Services, October 2025 to now</span>
+              </li>
+            </ul>
+            <Link href="/profile" className="read">
+              More about me
+            </Link>
+          </div>
+        </section>
+
+        <section className="gym" aria-labelledby="gym-title">
+          <GymClip name="row" />
+          <div>
+            <h2 id="gym-title">Over seven years in the gym.</h2>
+            <p>
+              HYROX, Fighting Fit, or just a normal session. The gym taught me
+              to keep turning up before the results show.
+            </p>
+            <p>I do skits in the gym too. You can see me on set on my About page.</p>
+            <Link href="/profile#training" className="read">
+              What training taught me
+            </Link>
+          </div>
         </section>
       </main>
       <PageFooter />
