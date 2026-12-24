@@ -155,6 +155,8 @@ export function openStudio(canvas: HTMLCanvasElement) {
   }
   const ray = new T.Raycaster();
   return {
+    renderer,
+    reflections: scene.environment,
     size(width: number, height: number, ratio: number) {
       renderer.setPixelRatio(ratio);
       renderer.setSize(width, height, false);

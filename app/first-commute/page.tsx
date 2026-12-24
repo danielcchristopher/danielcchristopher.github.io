@@ -1,5 +1,6 @@
 import { FirstCommuteArtwork,GablePhoto } from "@/components/campaign-creative";
 import { CaseOpening, NextCase } from "@/components/case-opening";
+import { Lens } from "@/components/lens";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -29,6 +30,7 @@ export default function FirstCommutePage() {
         />
 <div className="shell"><section id="social-ads" className="commute-case-creative" aria-labelledby="first-commute-social">
               <h2 id="first-commute-social">Two ads, one workshop</h2>
+              <Lens>
               <div className="commute-ad-pair">
                 {socialAds.map((ad) => (
                   <figure key={ad.id}>
@@ -39,7 +41,7 @@ export default function FirstCommutePage() {
                   </figure>
                 ))}
               </div>
-
+              </Lens>
             </section></div>
         <section className="shell campaign-section" aria-labelledby="first-commute-approach">
           <h2 id="first-commute-approach">Why these two ads?</h2>

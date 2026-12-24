@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { loadGsap } from "@/lib/gsap";
 
 // Only headings that React never redraws, because splitting replaces their text nodes for a moment.
-const sections = [".tale", ".ride", ".site", ".dawn", ".land", ".rest", ".me", ".gym", ".training", ".campaign-section", ".steps", ".advice", ".evidence", ".method", ".end"];
+const sections = [".rest", ".me", ".training", ".campaign-section", ".steps", ".advice", ".evidence", ".method", ".end"];
 
 // Section headings arrive word by word as they come into view.
 export function Headlines() {

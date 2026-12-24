@@ -9,10 +9,10 @@ export function Rail({ kinds }: { kinds: { kind: string; name: string }[] }) {
     const spy = new IntersectionObserver((seen) => seen.forEach((s) => s.isIntersecting && setHere(s.target.id)), {
       rootMargin: "-50% 0px",
     });
-    document.querySelectorAll("main > *, footer").forEach((part) => spy.observe(part));
+    document.querySelectorAll("main > :not(.hall), .hall > [id], footer").forEach((part) => spy.observe(part));
     return () => spy.disconnect();
   }, []);
-  const shown = here === "play" || here === "more" || kinds.some(({ kind }) => kind === here);
+  const shown = ["play", "hall", "jobs", "more"].includes(here) || kinds.some(({ kind }) => kind === here);
   return (
     <div className="rail" data-shown={shown || undefined} aria-hidden="true">
       {kinds.map(({ kind, name }) => (

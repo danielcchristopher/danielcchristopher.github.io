@@ -7,15 +7,17 @@ import { NativeLink } from "./native-link";
 const rooms = [
   { at: ".open", name: "The first screen" },
   { at: "#play", name: "The tower" },
+  { at: "#hall", name: "The entrance" },
   { at: "#campaigns", name: "First Commute", kind: "campaigns", href: "/first-commute" },
   { at: "#websites", name: "Murmuration", kind: "websites", href: "/murmuration-redesign" },
   { at: "#apps", name: "Route & Margin", kind: "apps", href: "/projects/route-and-margin" },
   { at: "#research", name: "the dissertation", kind: "research", href: "/dissertation" },
   { at: "#data", name: "Olist", kind: "data", href: "/olist-reconstruction" },
   { at: "#german", name: "Spiegelruh", kind: "German", href: "/spiegelruh" },
-  { at: ".rest", name: "The project list" },
   { at: "#shifts", name: "Shift work", kind: "shift work" },
   { at: "#camera", name: "The gym", kind: "skits" },
+  { at: "#jobs", name: "My job list" },
+  { at: ".rest", name: "The project list" },
   { at: ".visit", name: "This report" },
 ];
 const kinds = rooms.filter(({ kind }) => kind);
@@ -167,7 +169,7 @@ export function Visit() {
             <dt>What happened</dt>
             <dd>
               You have been on this page for {time(all)} and have seen {kinds.length - missed.length} of my {kinds.length} kinds of work.
-              {total[longest] > 0 && ` After the first screen, ${rooms[longest].name.replace(/^The/, "the")} was on screen longest, for ${time(total[longest])}.`}
+              {total[longest] > 0 && ` After the first screen, ${rooms[longest].name.replace(/^(The|My)/, (word) => word.toLowerCase())} was on screen longest, for ${time(total[longest])}.`}
               {report.blocks > 0 && ` Your best tower is ${report.blocks} ${report.blocks === 1 ? "block" : "blocks"}.`}
             </dd>
           </div>

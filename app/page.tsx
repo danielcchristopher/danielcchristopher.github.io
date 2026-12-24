@@ -1,28 +1,22 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
-import { Audience } from "@/components/audience";
-import { Takes } from "@/components/gym-clip";
 import { Blocks } from "@/components/mark";
 import { Lettering } from "@/components/flow";
 import { NativeLink as Link } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
-import { CarrierQuote, CommuteAds, MonthDial, Steps, TrustSwitch } from "@/components/scenes";
 import { Sheen } from "@/components/sheen";
 import { Rail } from "@/components/rail";
 import { Range } from "@/components/range";
 import { SiteHeader } from "@/components/site-header";
 import { Spot } from "@/components/spot";
 import { Gate } from "@/components/gate";
+import { Hall } from "@/components/hall";
 import { Stage } from "@/components/stage";
 import { Tower } from "@/components/tower";
 import { Visit } from "@/components/visit";
 import { publicPath } from "@/lib/paths";
 import { facts } from "@/lib/tower-facts";
-import { chartSpan } from "@/lib/order-columns";
-import { monthTrend } from "@/lib/olist-reconstruction-data";
 import { portfolioProjects } from "@/lib/portfolio-projects";
 
-const march = monthTrend.findIndex(([month]) => month === "2018-03");
 // Every kind of work on this page, in the order it comes, and an object that stands for it.
 const range = [
   { kind: "campaigns", name: "Campaigns", shape: "first-commute" },
@@ -125,183 +119,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="ride room day" data-project="first-commute" data-kind="campaigns" id="campaigns" aria-labelledby="commute-title">
-          <p className="which">
-              <strong>First Commute</strong> Marketing campaign
-            </p>
-            <h2 id="commute-title">Two ads for people who rarely cycle to work.</h2>
-          <Spot shape="first-commute" turn={-0.18} roll />
-          <div className="ride-story">
-            <div>
-              <p>
-                First Commute is my campaign for Gable, a fictional Manchester
-                cycle studio. One ad pictures the ride. The other answers the
-                practical worries. Both lead to the same booking page, so a
-                pilot would compare the ideas and nothing else.
-              </p>
-              <Link href="/first-commute" className="read">
-                Read the campaign case
-              </Link>
-              <Link href="/first-commute/demo/" className="read">
-                Try the booking demo
-              </Link>
-            </div>
-            <CommuteAds />
-          </div>
-        </section>
+        <Hall />
 
-        <section className="site room" data-project="murmuration" data-kind="websites" id="websites" aria-labelledby="site-title">
-          <div>
-            <p className="which">
-              <strong>Murmuration, reimagined</strong> Website design
-            </p>
-            <h2 id="site-title">One website for credit unions, two ways in.</h2>
-            <p>
-              Staff are choosing banking software. Members just want to find
-              their credit union. In my independent redesign, each gets its own
-              landing page. Switch between them to see what changes.
-            </p>
-            <Link href="/murmuration-redesign" className="read">
-              Read the design case
-            </Link>
-            <Link href="/murmuration/" className="read">
-              Explore the website
-            </Link>
-          </div>
-          <Audience />
-        </section>
-
-        <section className="tale flip room day" data-project="route" data-kind="apps" id="apps" aria-labelledby="route-title">
-          <div className="words">
-            <p className="which">
-              <strong>Route &amp; Margin</strong> Interactive prototype
-            </p>
-            <h2 id="route-title">A van breaks down. Is outside help worth the price?</h2>
-            <p>
-              Route &amp; Margin is my simulation of a delivery shift with 26
-              orders still to go. Both plans arrive on time, so the answer
-              depends on the carrier’s quote. Move it and watch the decision
-              change at £304.38.
-            </p>
-            <CarrierQuote />
-            <p className="note">Simulated orders and costs, with a £135 reserve callout.</p>
-            <div className="ways">
-              <Link href="/projects/route-and-margin">Read the decision case</Link>
-              <Link href="/demos/RouteAndMargin.html">Open the full demo</Link>
-            </div>
-          </div>
-          <Spot shape="route" turn={-0.55} roll />
-        </section>
-
-        <section className="tale room" data-project="trust" data-scene="" data-kind="research" id="research" aria-labelledby="trust-title">
-          <div className="words">
-            <p className="which">
-              <strong>Personalisation, trust &amp; loyalty</strong> MSc dissertation
-            </p>
-            <h2 id="trust-title">Between personalisation and loyalty, there is trust.</h2>
-            <p>
-              For my MSc dissertation I surveyed 139 UK online shoppers. Once trust was in the model, the direct link between personalisation and loyalty was small and no longer significant.
-            </p>
-            <dl className="paths">
-              <div>
-                <dt>Runs through trust</dt>
-                <dd>.303</dd>
-              </div>
-              <div style={{ "--long": 0.048 / 0.303 } as CSSProperties}>
-                <dt>Left over, not significant</dt>
-                <dd>.048</dd>
-              </div>
-            </dl>
-            <p>
-              So before spending more on personalisation, I would tell shoppers
-              why they see a product and measure trust next to repeat purchases.
-              A survey shows a link, not a cause.
-            </p>
-            <TrustSwitch />
-            <Link href="/dissertation" className="read">
-              Read the dissertation case
-            </Link>
-          </div>
-          <Spot shape="trust" />
-        </section>
-
-        <section className="land room" data-project="olist" data-scene="" data-kind="data" id="data" aria-labelledby="orders-title">
-          <p className="which">
-              <strong>Olist, revisited</strong> Data analysis
-            </p>
-            <h2 id="orders-title">More than one in five deliveries came late in March 2018.</h2>
-          <div className="land-track">
-            <div className="land-lock">
-              <Spot shape="orders" span={[chartSpan, 3.8]} turn={0} pick={march} />
-              <MonthDial />
-            </div>
-          </div>
-          <div className="land-words">
-            <p>
-              Each column is a month, as tall as its orders. The gold cap is the
-              share that came late. Slide to another month.
-            </p>
-            <p>
-              My MSc team cleaned 98,582 Olist orders for a Power BI report,
-              then I rebuilt the analysis in Python. Overall 8.1% were late, so
-              March 2018 is where I would start asking questions.
-            </p>
-            <Link href="/olist-reconstruction" className="read">
-              Read the delivery case
-            </Link>
-          </div>
-        </section>
-
-        <section className="dawn room" data-project="spiegelruh" data-scene="" data-kind="german" id="german" aria-labelledby="mirror-title">
-          <Steps>
-            <div data-step="" data-light="0.03" data-turn="-0.75">
-              <p className="which">
-              <strong>Spiegelruh</strong> Campaign in German
-            </p>
-            <h2 id="mirror-title" lang="de">
-                „Morgens ist es hier ziemlich dunkel.“
-              </h2>
-            </div>
-            <div data-step="" data-light="1" data-turn="-0.4">
-              <p className="line">“It’s quite dark here in the mornings.”</p>
-              <p>
-                That line opens my launch for Spiegelruh, a fictional folding
-                mirror. German is my first language, so I wrote the script, the
-                email and the creator brief in it.
-              </p>
-              <p>
-                The creators and the report are made up. Jule brought the most
-                visits, but Mara’s visitors bought more often, so I would brief
-                Mara again.
-              </p>
-              <Link href="/spiegelruh" className="read">
-                Read the launch case
-              </Link>
-            </div>
-          </Steps>
-          <Spot shape="spiegelruh" light={0.03} turn={-0.75} />
-        </section>
-
-        <section className="rest" id="more" aria-labelledby="more-title">
-          <header>
-            <h2 id="more-title">{more.length} more projects</h2>
-            <Link href="/work" className="read">
-              See all {portfolioProjects.length} projects
-            </Link>
-          </header>
-          <ul className="shelf small">
-            {more.map((p) => (
-              <li key={p.id} data-project={p.id}>
-                <Spot shape={p.id} resting sizes="(max-width: 860px) 38vw, 22vw" />
-                <h3>
-                  <Link href={p.href}>{p.title}</Link>
-                </h3>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="me" data-kind="shifts" id="shifts" aria-labelledby="me-title">
+        <section className="me" data-kind="shifts" id="jobs" aria-labelledby="me-title">
           <picture>
             <source type="image/avif" srcSet={publicPath("/photos/orange-sofa.avif")} />
             <img
@@ -348,26 +168,25 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="gym" data-kind="camera" id="camera" aria-labelledby="gym-title">
-          <Takes />
-          <div>
-            <p className="which">
-              <strong>On camera</strong> Skits and training
-            </p>
-            <h2 id="gym-title">Over seven years in the gym. Now with a camera.</h2>
-            <p>
-              HYROX, Fighting Fit, or just a normal session. The gym taught me
-              to keep turning up before the results show.
-            </p>
-            <p>
-              I do skits there too, and this is me on set for one. Call it the
-              soft launch of my modelling career.
-            </p>
-            <Link href="/profile#training" className="read">
-              What training taught me
+        <section className="rest" id="more" aria-labelledby="more-title">
+          <header>
+            <h2 id="more-title">{more.length} more projects</h2>
+            <Link href="/work" className="read">
+              See all {portfolioProjects.length} projects
             </Link>
-          </div>
+          </header>
+          <ul className="shelf small">
+            {more.map((p) => (
+              <li key={p.id} data-project={p.id}>
+                <Spot shape={p.id} resting sizes="(max-width: 860px) 38vw, 22vw" />
+                <h3>
+                  <Link href={p.href}>{p.title}</Link>
+                </h3>
+              </li>
+            ))}
+          </ul>
         </section>
+
         <Visit />
       </main>
       <Rail kinds={range.map(({ kind, name }) => ({ kind, name }))} />
