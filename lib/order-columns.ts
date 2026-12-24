@@ -1,8 +1,6 @@
 import { monthTrend } from "./olist-reconstruction-data";
 
-export const columnStep = 0.4;
-// Units across the order chart, with a little air at each side.
-export const chartSpan = monthTrend.length * columnStep + 0.2;
+const columnStep = 0.4;
 export const columnAt = (month: number) =>
   (month - (monthTrend.length - 1) / 2) * columnStep;
 

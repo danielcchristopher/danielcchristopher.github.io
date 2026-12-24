@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { pacer } from "@/lib/pace";
 import * as tower from "@/lib/tower";
 import type { Shot } from "./studio";
 
@@ -16,44 +17,91 @@ type State = {
   low: number;
 };
 
-// One canvas in front of the page draws every visible .spot in its own place.
-// It only draws while something moves, and nothing moves on its own for long.
+// One canvas in front of the page draws every visible .spot in its own place, and the hall behind its words.
+// It only draws while something moves. The films in the hall are all that moves on its own, and they can be stopped.
 export function Stage() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const stage = canvas.current!;
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const thrifty = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    // The hall is one large scene. It is fetched when a visitor comes near, unless they are saving data: then photographs do.
+    const section = document.querySelector<HTMLElement>(".hall");
+    if (section && thrifty) section.dataset.still = "";
     let live = true,
       close = () => {};
 
     async function start() {
       const { openStudio } = await import("./studio");
       if (!live) return;
-      let studio: ReturnType<typeof openStudio>;
-      try {
-        studio = openStudio(stage);
-      } catch {
-        // No graphics chip, so the still pictures stay in place.
-        document.documentElement.dataset.flat = "";
-        return;
-      }
+      const studio = openStudio(stage);
       const spots = [...document.querySelectorAll<HTMLElement>(".spot")];
       const states = new Map<HTMLElement, State>();
       const built = new Set<string>();
       const finger = { x: 0, y: 0 },
         eye = { x: 0, y: 0 };
       let frame = 0,
+        idle = 0,
         last = 0,
+        stirred = 0,
         held: { spot: HTMLElement; x: number; hit?: { id: number; near: number } | null; at: number[] } | null = null,
         // A block of the tower between two fingers: where it was taken, and which way it slides.
         hand: { x: number; y: number; at: number; from: number; dx: number; dy: number; near: number } | null = null;
       const taken = new Map<Element, Shot>();
+      let hall: ReturnType<typeof import("./hall-scene").openHall> | undefined,
+        ratio = Math.min(devicePixelRatio, 2),
+        weak = false;
+      // A whole room costs more than one object, so it is drawn a little coarser.
+      const pace = pacer(Math.min(ratio, 1.5));
+      const door = new IntersectionObserver(
+        async ([entry]) => {
+          if (!entry.isIntersecting) return;
+          door.disconnect();
+          try {
+            const { openHall } = await import("./hall-scene");
+            if (!live) return;
+            ratio = Math.min(ratio, 1.5);
+            // A canvas loses its picture when its size changes, so the next one follows at once.
+            fit();
+            draw(performance.now());
+            const next = openHall(studio.renderer, studio.reflections, section!);
+            await next.ready;
+            if (!live) return next.close();
+            hall = next;
+            // The window may have changed in the meantime.
+            hall.measure();
+            section!.dataset.live = "";
+            wake();
+          } catch {
+            section!.dataset.still = "";
+          }
+        },
+        { rootMargin: "250% 0px" },
+      );
+      if (section && !thrifty) door.observe(section);
 
       function draw(now: number) {
+        // When it is called directly, the next picture may already be on its way.
+        cancelAnimationFrame(frame);
+        clearTimeout(idle);
         frame = 0;
-        const step = Math.min(0.05, (now - last) / 1000);
+        const real = (now - last) / 1000,
+          step = Math.min(0.05, Math.max(0, real));
         last = now;
-        const still = calm.matches;
+        const still = calm.matches,
+          room = hall && section!.getBoundingClientRect(),
+          inside = room && room.bottom > 1 && room.top < innerHeight - 1,
+          // With the films stopped and a visitor who only reads, a look now and then is enough. It says nothing about speed.
+          reading = section?.dataset.films === "off" && now - stirred > 2500;
+        if (inside && !still && !weak && !reading) {
+          // Fewer pixels before fewer pictures a second, and no walk at all where even that is too much.
+          const next = pace(real);
+          if ((weak = next.weak)) section!.dataset.weak = "";
+          if (next.ratio !== ratio) {
+            ratio = next.ratio;
+            fit();
+          }
+        }
         const ease = (from: number, to: number, pace: number) =>
           still || Math.abs(to - from) < 0.0008 ? to : from + (to - from) * (1 - Math.exp(-step * pace));
         let moving = false;
@@ -131,15 +179,27 @@ export function Stage() {
           spot.dataset.live = "";
         }
         studio.draw(shots);
-        if (moving && shots.length + Number(busy) && !document.hidden) wake();
+        if (inside) hall!.draw(room, step, eye, still || weak);
+        else hall?.rest();
+        if (document.hidden) return;
+        if ((inside && !still && !weak && !reading) || (moving && shots.length + Number(busy))) wake();
+        else if (inside) idle = window.setTimeout(wake, 250);
       }
       function wake() {
-        if (frame) return;
-        frame = requestAnimationFrame(draw);
+        clearTimeout(idle);
+        if (!frame) frame = requestAnimationFrame(draw);
       }
-      const size = () => {
-        studio.size(stage.clientWidth, stage.clientHeight, Math.min(devicePixelRatio, 2));
+      const stir = () => {
+        stirred = performance.now();
         wake();
+      };
+      const fit = () => {
+        studio.size(stage.clientWidth, stage.clientHeight, ratio);
+        hall?.measure();
+      };
+      const size = () => {
+        fit();
+        stir();
       };
       // The block under the pointer, when that is the tower.
       const find = (spot: Element | null, { clientX, clientY }: PointerEvent) => {
@@ -167,7 +227,7 @@ export function Stage() {
           finger.x = (e.clientX / innerWidth) * 2 - 1;
           finger.y = 1 - (e.clientY / innerHeight) * 2;
         }
-        wake();
+        stir();
       };
       // Any object that is not a link can be turned by hand.
       const grab = (e: PointerEvent) => {
@@ -199,6 +259,7 @@ export function Stage() {
       // Lost graphics memory brings the still pictures back.
       const lost = () => {
         document.documentElement.dataset.flat = "";
+        live = false;
         close();
         close = () => {};
         spots.forEach((spot) => delete spot.dataset.live);
@@ -207,7 +268,7 @@ export function Stage() {
       const watch = new MutationObserver((changes) => {
         // Filtering the archive swaps its pictures.
         if (changes.some((c) => c.type === "childList")) spots.splice(0, spots.length, ...document.querySelectorAll<HTMLElement>(".spot"));
-        wake();
+        stir();
       });
       watch.observe(document.querySelector("main")!, {
         subtree: true,
@@ -216,7 +277,7 @@ export function Stage() {
       });
       const events: [EventTarget, string, EventListener][] = [
         [window, "resize", size],
-        [window, "scroll", wake],
+        [window, "scroll", stir],
         [window, "pointermove", point as EventListener],
         [window, "pointerdown", grab as EventListener],
         [window, "pointerover", rouse],
@@ -231,22 +292,25 @@ export function Stage() {
       const quiet = tower.subscribe(wake);
       close = () => {
         cancelAnimationFrame(frame);
+        clearTimeout(idle);
         frame = 1;
         quiet();
         watch.disconnect();
+        door.disconnect();
         events.forEach(([target, name, act]) => target.removeEventListener(name, act));
+        hall?.close();
         studio.close();
       };
     }
     // The words and pictures come first. Nothing turns until someone moves, so the
     // studio waits for that, and a visitor who only reads the opening never downloads it.
-    const thrifty = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     const wanted = thrifty ? ["pointerdown", "keydown"] : ["scroll", "pointermove", "pointerdown", "keydown", "wake"];
     const go = () => {
       // Loading while the doors swing would make them stutter. They send "wake" afterwards.
       if (document.documentElement.dataset.gate) return;
       wanted.forEach((name) => removeEventListener(name, go));
-      if (live) start();
+      // No graphics chip, or the studio never arrived: the still pictures stay in place.
+      if (live) start().catch(() => (document.documentElement.dataset.flat = ""));
     };
     const begin = () => {
       wanted.forEach((name) => addEventListener(name, go, { passive: true }));

@@ -237,21 +237,6 @@ body main#main-content.fx { padding: 0; }
 }
 .ways a:not(.act):hover, .read:hover { text-underline-offset: 4px; }
 
-/* Words on one side, the object on the other. */
-.tale {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 70px);
-  min-height: 100svh;
-  padding: clamp(88px, 9vh, 110px) var(--edge-gap) clamp(50px, 9vh, 110px);
-}
-.tale.flip .spot { order: -1; }
-.tale .spot { height: min(84vh, 56vw); margin-right: calc(-0.6 * var(--edge-gap)); }
-.tale.flip .spot { margin: 0 0 0 calc(-0.6 * var(--edge-gap)); }
-.tale .words { display: flex; flex-wrap: wrap; gap: 22px; }
-.tale .words > * { flex: 0 0 100%; min-width: 0; }
-.tale .words > .read { flex: 0 1 auto; margin-right: 12px; }
 .fx .note { font-size: 15px; }
 
 /* Controls */
@@ -269,12 +254,6 @@ body main#main-content.fx { padding: 0; }
 }
 .switch button:hover { border-color: var(--words); }
 .switch button[aria-pressed="true"] { background: var(--words); border-color: var(--words); color: var(--night); }
-.paths { margin: 0; display: grid; gap: 16px; }
-.paths div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 16px; }
-.paths dt { color: color-mix(in oklab, var(--quiet), var(--words) 45%); }
-.paths dd { margin: 0; font: 560 28px/1 var(--display); font-variant-numeric: tabular-nums; }
-.paths div::after { content: ""; width: calc(100% * var(--long, 1)); grid-column: 1 / -1; height: 10px; border-radius: 5px; background: var(--lamp-gold); }
-.paths div + div::after { background: var(--quiet); }
 .dial { display: grid; gap: 14px; }
 .dial output { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 20px; }
 .dial output strong { font: 560 clamp(56px, 6.5vw, 96px)/0.86 var(--display); letter-spacing: -0.055em; min-width: 3.4ch; }
@@ -285,20 +264,6 @@ body main#main-content.fx { padding: 0; }
 .fx input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--words) 35%, transparent); }
 .fx input[type="range"]::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -13px; border-radius: 50%; background: var(--lamp-gold); border: 5px solid var(--night); box-shadow: 0 0 0 2px var(--lamp-gold); }
 .fx input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--lamp-gold); border: 5px solid var(--night); box-shadow: 0 0 0 2px var(--lamp-gold); }
-.quote dl { margin: 0; display: flex; gap: 32px; }
-.quote dt { color: var(--quiet); font-size: 16px; }
-.quote dd { margin: 0; font: 560 28px/1.2 var(--display); font-variant-numeric: tabular-nums; }
-.quote [data-best] dd { color: var(--lamp-gold); }
-.ads { display: grid; grid-template-columns: 9fr 16fr; gap: 16px; align-items: end; max-width: 500px; }
-.ads figure { margin: 0; }
-.ads figure:first-child .campaign-art { aspect-ratio: 9 / 16; grid-template: minmax(0, 1.15fr) auto / 1fr; }
-.ads figure:first-child picture { grid-area: 1 / 1; }
-.ads figure:first-child .campaign-art-copy { grid-area: 2 / 1; }
-.ads figure:last-child .campaign-art { aspect-ratio: 1; align-content: center; }
-.ads .campaign-art { border-radius: 14px; min-height: 0; }
-.ads figure:first-child strong { font-size: 20px; }
-.ads p { color: inherit; }
-.ads figcaption { padding-top: 10px; font-size: 15px; color: var(--quiet); }
 .photo { margin: 0; }
 .photo img { display: block; width: 100%; height: auto; border-radius: 14px; }
 
@@ -333,38 +298,6 @@ body main#main-content.fx { padding: 0; }
 .me li span { color: var(--quiet); }
 .me li p { margin: 4px 0 0; }
 
-/* The bicycle crosses the screen as you scroll past it. */
-.ride { padding: clamp(88px, 11vh, 130px) 0 clamp(60px, 11vh, 130px); overflow-x: clip; }
-.ride h2 { padding-inline: var(--edge-gap); font-size: clamp(40px, 6.6vw, 108px); max-width: 1300px; }
-.ride .spot { height: min(76vh, 52vw); width: 64vw; margin-top: -3vh; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .ride .spot { animation: ride linear both; animation-timeline: view(); }
-  }
-}
-@keyframes ride { from { translate: -26vw 0; } to { translate: 62vw 0; } }
-.ride-story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 5vw; padding-inline: var(--edge-gap); }
-.ride-story > div:first-child { display: grid; gap: 14px; justify-items: start; }
-.ride .ads { max-width: none; gap: 3vw; }
-
-/* It opens before sunrise and the lamp comes up as you scroll. */
-.dawn { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); padding-left: var(--edge-gap); }
-.dawn .spot { position: sticky; top: 0; height: 100vh; }
-.dawn .steps > * { min-height: 92vh; justify-items: start; }
-.dawn .steps > :last-child { min-height: 66vh; }
-.dawn h2 { font-size: clamp(38px, 6vw, 96px); margin-right: -6vw; }
-.dawn .line { font: 560 clamp(28px, 3.4vw, 54px)/1.08 var(--display); letter-spacing: -0.035em; color: var(--words); }
-
-/* The whole width becomes the chart, and the slider is its axis. */
-.land { --chart: calc((100vw - 2 * var(--edge-gap)) * 3.8 / 8.2); padding: clamp(88px, 12vh, 140px) var(--edge-gap) clamp(70px, 12vh, 140px); }
-.land h2 { font-size: clamp(40px, 6.4vw, 104px); max-width: 13em; }
-.land .spot { height: var(--chart); margin-top: 1vw; }
-.land .dial { position: relative; }
-/* The first months are the short ones, which leaves room for the figure. */
-.land .dial output { position: absolute; left: 0; top: calc(-1 * var(--chart) + 2vw); display: grid; gap: 10px; pointer-events: none; }
-.land .dial output strong { font-size: clamp(64px, 11vw, 176px); }
-.land-words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: start; gap: 4vw; margin-top: 26px; }
-
 /* The last word */
 .portfolio-site .end { overflow: clip; background: #e6c68f; --words: #14100a; --quiet: #3d2f16; color: var(--words); color-scheme: light; padding-top: clamp(60px, 9vw, 130px); }
 .portfolio-site .end.full { padding-top: 0; }
@@ -383,7 +316,7 @@ body main#main-content.fx { padding: 0; }
 .end-links a:first-child, [data-theme="gold"] .end .end-links .monogram, .end-links .monogram path { color: var(--words); }
 .end-links { border-color: #14100a59; font-weight: 600; }
 .end-links a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.end :focus-visible, .day :focus-visible { outline-color: #14100a; }
+.end :focus-visible { outline-color: #14100a; }
 
 @media (max-width: 860px) {
   .fx { font-size: 17px; }
@@ -400,21 +333,7 @@ body main#main-content.fx { padding: 0; }
   .range-words { padding: 76px var(--edge-gap) 0; gap: 10px; }
   .range h2 { font-size: 11.4vw; white-space: nowrap; margin: 0; }
   .piano { width: 132vw; margin: -5vw 0 0 3vw; }
-  .tale { grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 0; padding-block: 40px 50px; }
-  .tale .spot, .tale.flip .spot { order: -1; height: 88vw; margin-inline: -12px; }
   .dial output strong { font-size: 60px; }
-  .ride .spot { width: 100vw; height: 78vw; margin-top: 0; }
-  .ride-story { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .ride .ads { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .ride .ads figure:first-child { width: 62%; }
-  .ride .ads figure:last-child { width: 78%; margin-left: auto; }
-  .dawn { grid-template-columns: minmax(0, 1fr); padding-inline: var(--edge-gap); }
-  .dawn .steps > * { min-height: 58svh; align-content: start; padding-top: 24px; }
-  .dawn h2 { margin-right: 0; }
-  .land-words { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .land .spot { margin: 14px -8px 0; }
-  .land .dial output { position: static; display: flex; order: 1; }
-  .land .dial output strong { font-size: 72px; }
   .shelf { grid-template-columns: minmax(0, 1fr); }
   .shelf .all { justify-content: center; }
   .shelf.small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
@@ -487,7 +406,7 @@ body main#main-content.fx { padding: 0; }
 @media (max-width: 860px) {
   .follow { grid-template-columns: minmax(0, 1fr); gap: 0; }
   /* The shape stays in view and the words pass beneath it. */
-  .follow .spot, .dawn .spot {
+  .follow .spot {
     order: -1;
     z-index: 1;
     top: 0;
@@ -625,16 +544,6 @@ html:has(main[data-room="gold"]) main :is(a, p, strong, span, button) { color: i
 /* Which project, and what kind. */
 .fx .which { font-size: 17px; line-height: 1.4; color: var(--quiet); }
 .fx .which strong { font-weight: 700; color: var(--words); margin-right: 0.5em; }
-.ride .which { padding: 0 var(--edge-gap) 18px; max-width: none; }
-.land > .which { padding-bottom: 18px; }
-
-
-.site { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; gap: 5vw; min-height: 92svh; padding: clamp(88px, 10vh, 120px) var(--edge-gap) clamp(60px, 10vh, 120px); }
-.site > div { display: flex; flex-wrap: wrap; gap: 22px; }
-.site > div > * { flex: 0 0 100%; }
-.site > div > .read { flex: 0 1 auto; margin-right: 12px; }
-.site h2 { font-size: clamp(36px, 4.2vw, 68px); }
-.site figure { margin: 0; min-width: 0; border-radius: 24px; overflow: clip; }
 
 .rest > header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 30px; }
 .shelf.small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(26px, 3vw, 48px) clamp(14px, 1.8vw, 28px); }
@@ -646,17 +555,13 @@ html:has(main[data-room="gold"]) main :is(a, p, strong, span, button) { color: i
 .cover .spot { height: 100%; aspect-ratio: auto; }
 
 /* Training: the ember of its key, and the yellow on the gym wall. */
-.gym, .training { --sign: #f2cf2c; color: #f6f1e8; }
+.training { --sign: #f2cf2c; color: #f6f1e8; }
 .clip { position: relative; margin: 0; }
 .clip > :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .clip > video { position: absolute; inset: 0; }
 .clip button { position: absolute; left: 16px; bottom: 16px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: #0b0a09d9; color: #f6f1e8; font: 600 16px var(--font-brand), sans-serif; cursor: pointer; }
 .clip button:hover { background: #0b0a09; }
-.gym { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 5vw; padding-left: var(--edge-gap); background: radial-gradient(ellipse 58vw 78vh at 40% 52%, var(--lit), transparent) #2b1008; }
-.gym .clip > :is(img, video) { height: min(100svh, 52vw); aspect-ratio: auto; object-position: 50% 45%; }
-.gym > div:not(.takes) { display: grid; gap: 22px; padding-block: 88px 60px; }
-.gym h2, .portfolio-site .training h2 { font-size: clamp(40px, 6.2vw, 100px); line-height: 0.98; letter-spacing: -0.045em; }
-.gym .read { text-decoration-color: var(--sign); }
+.portfolio-site .training h2 { font-size: clamp(40px, 6.2vw, 100px); line-height: 0.98; letter-spacing: -0.045em; }
 .training { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 5vw; margin-top: clamp(50px, 8vw, 110px); padding-bottom: clamp(60px, 9vw, 120px); background: radial-gradient(ellipse 70vw 60vh at 84% 0, var(--lit), transparent), radial-gradient(ellipse 90vw 70vh at 30% 78%, #7a2c12, transparent) #2b1008; font-size: 18px; line-height: 1.6; }
 .training > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .training-words { align-self: center; display: grid; gap: 22px; padding: 50px var(--edge-gap) 50px 0; }
@@ -672,13 +577,8 @@ html:has(main[data-room="gold"]) main :is(a, p, strong, span, button) { color: i
 .portfolio-site .training-set p { font: 560 clamp(28px, 3.4vw, 54px)/1.12 var(--title-font); letter-spacing: -0.035em; color: #f6f1e8; max-width: 15em; text-wrap: balance; }
 
 @media (max-width: 860px) {
-  .follow .spot, .dawn .spot { top: var(--header-height); }
-  .site { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 30px; }
+  .follow .spot { top: var(--header-height); }
   .shelf.small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gym { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0; }
-  .gym > .takes { order: 0; }
-  .gym .clip > :is(img, video) { height: auto; aspect-ratio: 4 / 5; }
-  .gym > div:not(.takes) { padding: 34px var(--edge-gap) 54px; }
   .training { grid-template-columns: minmax(0, 1fr); font-size: 17px; }
   .training-words { padding: 34px var(--edge-gap) 0; }
   .training dl { grid-template-columns: minmax(0, 1fr); gap: 44px; }
@@ -717,25 +617,8 @@ html:has(main[data-room="gold"]) main :is(a, p, strong, span, button) { color: i
 :is([data-project="service"], main:has(.case-opening[data-project="service"])) { --tone: #0b2514; --lit: #1b5c35; }
 /* A lamp stands behind the object, so the colour is brightest there and falls away. */
 .room { --at: 74% 48%; --night: var(--tone); --quiet: #ddd8dc; background: radial-gradient(ellipse 62vw 78vh at var(--at), var(--lit), transparent) var(--tone); color: var(--words); }
-.land.room { --at: 50% 58%; }
-.site.room { --at: 66% 50%; }
 .follow.room { background: radial-gradient(ellipse 62vw 78vh at var(--at), var(--lit), transparent) fixed var(--tone); }
-/* Two rooms have the blinds open. */
-.day { --words: #10140c; --quiet: #2c3323; --line: #10140c4d; --lamp-gold: #10140c; color-scheme: light; }
-.ride.day { --night: #c3dc58; background: radial-gradient(ellipse 70vw 70vh at 46% 44%, #e4f39a, transparent) #b7d443; }
-.tale.day { --night: #8fcfd9; --quiet: #1c3236; background: radial-gradient(ellipse 62vw 78vh at 26% 48%, #dcf4f6, transparent) #7ac3cf; }
-/* The mirror's room starts before sunrise. Its lamp comes up with the scroll. */
-.dawn.room { position: relative; background: #14060c; }
-.dawn.room::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#4d1c33, #84364f 55%, #934049); }
-.dawn > * { position: relative; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .dawn.room::before { animation: dawn linear both; animation-timeline: view(); animation-range: cover 22% cover 50%; }
-  }
-}
-@keyframes dawn { from { opacity: 0; } to { opacity: 1; } }
 @property --night { syntax: "<color>"; inherits: true; initial-value: #0b0a09; }
-@keyframes sunrise { from { --night: #14060c; } to { --night: #7a3049; } }
 .shelf .spot, .cover { background: radial-gradient(circle at 50% 44%, var(--lit), var(--tone) 82%); }
 .shelf.small .spot { border-radius: 18px; }
 /* The colour carries on down the page, deeper, and panels are cut from the same cloth. */
@@ -785,11 +668,6 @@ dt code { overflow-wrap: normal; font-size: 0.86em; }
 @media (max-width: 860px) {
   .follow.room { background: var(--night); }
   .follow.room .spot { background: radial-gradient(ellipse 62% 46% at 50% 50%, var(--lit), transparent), linear-gradient(var(--night) 88%, transparent); }
-  .dawn.room { --night: #7a3049; background: var(--night); }
-  .dawn.room::before { content: none; }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) { .dawn.room { animation: sunrise linear both; animation-timeline: view(); animation-range: cover 16% cover 44%; } }
-  }
 }
 .portfolio-site main .case-visual { padding: clamp(18px, 2.4vw, 32px); }
 
@@ -962,11 +840,6 @@ dt code { overflow-wrap: normal; font-size: 0.86em; }
 .elsewhere strong { font: 560 clamp(24px, 2.2vw, 36px)/1.25 var(--title-font); letter-spacing: -0.03em; }
 @media (hover: hover) { .elsewhere a:hover { padding-left: 14px; } }
 
-/* The chart holds still while the scroll walks through the months, where the window is tall enough to show it all. */
-@media (min-width: 861px) and (max-aspect-ratio: 19/10) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .land-track { height: calc(var(--chart) + 1vw + 58px + 130vh); }
-  .land-lock { position: sticky; top: max(var(--header-height), calc((100vh - var(--chart) - 1vw - 58px) / 2)); }
-}
 /* Gold ribbons on the open side of the Work page. */
 .ribbons { position: absolute; top: 0; right: 0; width: 100%; height: 390px; pointer-events: none; opacity: 0; transition: opacity 1.4s; }
 .ribbons[data-live] { opacity: 1; }
@@ -1022,13 +895,11 @@ main:not(.fx, .about-page) ~ .end h2 { font-size: clamp(40px, 4.8vw, 76px); }
   .portfolio-site .operational-table table { min-width: 0; }
   .portfolio-site .operational-table :is(th, td) { padding: 12px 10px; }
   /* The object needs solid colour behind all of it, then a short fade. */
-  .follow .spot, .dawn .spot { height: 36svh; background: var(--night); box-shadow: 0 -64px 0 var(--night); }
+  .follow .spot { height: 36svh; background: var(--night); box-shadow: 0 -64px 0 var(--night); }
   .fx .follow .spot { background: radial-gradient(62% 46%, var(--lit), transparent), var(--night); }
-  .follow, .dawn { overflow: clip; }
-  :is(.follow, .dawn) .spot::after { content: ""; position: absolute; inset: 100% 0 auto; height: 72px; background: linear-gradient(var(--night), transparent); visibility: visible !important; }
+  .follow { overflow: clip; }
+  .follow .spot::after { content: ""; position: absolute; inset: 100% 0 auto; height: 72px; background: linear-gradient(var(--night), transparent); visibility: visible !important; }
   .follow .steps > * { min-height: 46svh; }
-  .dawn .steps > * { min-height: 34svh; }
-  .dawn .steps > :last-child { min-height: 0; padding-bottom: 60px; }
 }
 .portfolio-site .case-evidence :is(.visual-caveat, .afford-sim__eyebrow, .afford-sim__note, .afford-sim__swing > *, .afford-sim__slider *, .afford-sim__choices button) { font-size: 15px; line-height: 1.5; letter-spacing: 0; text-transform: none; text-align: left; }
 .portfolio-site .operational-tools li { font-size: 15px; padding: 8px 14px; border-radius: 99px; }
@@ -1115,7 +986,7 @@ html:has(main[data-room="gold"]) .bar::before { background: #f6e6c6; box-shadow:
 .open-words .play:hover { background: var(--lamp-gold); color: var(--night) !important; }
 .play:hover .blocks path + path { fill: currentColor; }
 /* A link lands a room edge to edge: this cancels the offset the header needs elsewhere. */
-.fx :is(.game, .range, .room, .me, .gym), .climb, .jobs, .training { scroll-margin-top: -105px; }
+.fx :is(.game, .range, .room, .me, .hall > [id]), .climb, .jobs, .training { scroll-margin-top: -105px; }
 .game { overflow-anchor: none; position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-content: center; gap: 30px 5vw; min-height: 100svh; padding: clamp(88px, 10vh, 120px) var(--edge-gap) clamp(50px, 10vh, 120px); overflow: clip; }
 .game.room { --at: 68% 50%; --tone: #4a1408; --lit: #b5431c; }
 @media (max-height: 720px) { .game .which { display: none; } }
@@ -1192,10 +1063,10 @@ html:has(main[data-room="gold"]) .bar::before { background: #f6e6c6; box-shadow:
 .instrument-face .leavers + p { margin: 12px 0 0; font-size: 15px; color: var(--quiet); }
 /* The square ad: the wheel and the road, then the words. */
 .campaign-social-artwork--questions .campaign-art { aspect-ratio: 1; }
-:is(.ads figure:last-child, .campaign-social-artwork--questions) .campaign-art { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); align-content: stretch; padding: 0; overflow: clip; }
-.ads figure:last-child picture, .campaign-social-artwork--questions picture { grid-area: 1 / 1; min-height: 0; }
-.ads figure:last-child picture img, .campaign-social-artwork--questions picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
-.ads figure:last-child .campaign-art-copy, .campaign-social-artwork--questions .campaign-art-copy { grid-area: 2 / 1; margin: 0; padding: clamp(14px, 5cqi, 26px); }
+.campaign-social-artwork--questions .campaign-art { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); align-content: stretch; padding: 0; overflow: clip; }
+.campaign-social-artwork--questions picture { grid-area: 1 / 1; min-height: 0; }
+.campaign-social-artwork--questions picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
+.campaign-social-artwork--questions .campaign-art-copy { grid-area: 2 / 1; margin: 0; padding: clamp(14px, 5cqi, 26px); }
 .portfolio-site .campaign-art--questions::after { content: none; }
 @media (max-width: 760px) { .portfolio-site .commute-ad-pair { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 .portfolio-site .campaign-art--bakery { aspect-ratio: 1; width: min(100%, 480px); }
@@ -1225,7 +1096,6 @@ html:has(main[data-room="gold"]) .bar::before { background: #f6e6c6; box-shadow:
 [data-kind="camera"] { --lit: #a03a17; --key: #ff6a38; }
 /* A key in that colour stands in front of the name of the work. */
 .kind::before, section[data-kind] .which::before { content: ""; display: inline-block; vertical-align: -0.28em; width: 9px; height: 1.4em; margin-right: 0.6em; border-radius: 1px 1px 3px 3px; background: var(--key); }
-.day .which::before { background: var(--lit); }
 .kind + .kind { margin-left: 1em; }
 .band { display: flex; gap: 2px; }
 .band > * { position: relative; flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-start; min-width: 0; min-height: 64px; padding: 0 clamp(12px, 1.2vw, 22px); border: 0; border-radius: 0; background: var(--lit); color: #fff; font: 600 17px/1.2 var(--font-brand), sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: flex-grow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.25s; }
@@ -1276,7 +1146,6 @@ html:has(main[data-room="gold"]) .bar::before { background: #f6e6c6; box-shadow:
   .rail a[data-here] { width: 38px; height: 112px; justify-content: center; padding: 0; writing-mode: vertical-rl; color: #15110d; }
   .rail:hover a { width: 116px; padding: 0 0 0 14px; justify-content: start; writing-mode: horizontal-tb; color: #15110d; }
   .rail:hover a:hover { width: 132px; }
-  .gym .takes .switch { right: 54px; }
 }
 /* About: the same kinds, each opening a room with a question and where to look. */
 .fit { display: grid; gap: 22px; }
@@ -1293,16 +1162,9 @@ html:has(main[data-room="gold"]) .bar::before { background: #f6e6c6; box-shadow:
 
 /* Short laptop screens: the name moves up and the line under it stays on one row. */
 @media (max-width: 380px) { .portfolio-site .open-words > .ways .act { padding-inline: 14px; } .open-words .play { gap: 7px; } }
-/* Two clips in one place. */
-.takes { position: relative; order: 1; }
-.takes .switch { position: absolute; z-index: 2; right: 18px; bottom: 18px; }
-.takes .switch button { min-height: 44px; background: #101211d9; color: #f6f1e8; border-color: #f6f1e866; }
-.takes .switch button[aria-pressed="true"] { background: #f6f1e8; color: #101211; }
 
 /* The gold lens over the ads. */
 button.act { border: 0; font-family: var(--font-brand), sans-serif; cursor: pointer; }
-.ads .campaign-art-copy strong { text-wrap: balance; }
-.ads figure:first-child .campaign-art-copy strong { font-size: 10.5cqi; }
 #under-the-ads dt span { display: block; margin-left: 0; }
 @media (max-width: 700px) { .follow .steps > header { padding-top: 64px; } }
 .lens-stand { display: grid; justify-items: start; gap: 22px; }
@@ -1418,7 +1280,6 @@ button.act { border: 0; font-family: var(--font-brand), sans-serif; cursor: poin
 /* Twice as wide as the torch needs, so its light has somewhere to go. */
 .jobs > .spot { position: absolute; top: 0; right: calc(3vw - min(16vw, 205px)); width: min(68vw, 870px); height: min(26vw, 330px); pointer-events: none; }
 .jobs > :not(.spot) { position: relative; }
-.takes > .spot { position: absolute; z-index: 2; left: -130px; bottom: 60px; width: 280px; aspect-ratio: 1; pointer-events: none; }
 .portfolio-site .campaign-art--spiegelruh { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; transition: background 0.6s; }
 .portfolio-site .campaign-art--spiegelruh[data-light="low"] { background: #b7a3ba; }
 .portfolio-site .campaign-art--spiegelruh[data-light="high"] { background: #fff3ea; }
@@ -1426,7 +1287,6 @@ button.act { border: 0; font-family: var(--font-brand), sans-serif; cursor: poin
 .thousand .switch { flex-wrap: wrap; }
 @media (max-width: 860px) {
   .jobs > .spot { position: relative; inset: auto; width: calc(100% + 2 * var(--edge-gap) + 90px); height: 220px; margin: -50px calc(-1 * var(--edge-gap) - 90px) 10px calc(-1 * var(--edge-gap)); }
-  .takes > .spot { left: auto; right: -4px; top: 8px; bottom: auto; width: 170px; }
   .campaign-art--spiegelruh .spot { width: 150%; margin: -10% -30% -10% -20%; }
   .roads { grid-template: none / 82px minmax(0, 1fr); }
   .roads > b, .roads > b:nth-of-type(odd), .roads > b:last-of-type { grid-column: 1 / -1; grid-row: auto; display: block; }
@@ -1446,3 +1306,70 @@ button.act { border: 0; font-family: var(--font-brand), sans-serif; cursor: poin
   .barbells dd > span { gap: 1px; padding: 0 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .piano .key { opacity: 0.85; } .thousand path { animation: none; } .parcels i { transition: none; } }
+
+/* The hall: one place with a giant screen for every kind of work. The page scrolls, and the visitor walks. */
+.hall { --foot: clamp(20px, 5svh, 56px); position: relative; overflow: clip; background: #050403; }
+.hall > [id] { position: relative; display: grid; height: var(--stop, var(--long, 125svh)); overflow: var(--crop, visible); }
+.hall > header { --long: 220svh; }
+.hall > article:last-of-type { --long: 190svh; }
+.hall > [id] > * { grid-area: 1 / 1; min-width: 0; }
+.hall .words { position: sticky; z-index: 4; bottom: var(--foot); align-self: end; display: grid; justify-items: start; gap: 16px; width: clamp(300px, 29vw, 480px); margin-left: var(--edge-gap); }
+/* The shade behind the words runs out on every side, so that no edge shows while they move. */
+.hall .words::before { content: ""; position: absolute; z-index: -1; inset: -170px -170px -170px calc(-1 * var(--edge-gap)); background: radial-gradient(ellipse farthest-side at 34% 50%, #050403f2, #050403e0 40%, #0504038c 66%, #05040300); pointer-events: none; }
+.hall :is(h2, h3) { margin: 0; font: 560 clamp(32px, 3.3vw, 58px)/1.02 var(--display); letter-spacing: -0.045em; color: var(--words); text-wrap: balance; }
+.hall h2 { font-size: clamp(44px, 6vw, 108px); }
+.hall header .words { width: min(60vw, 900px); }
+.hall .words p { font-size: 18px; line-height: 1.5; color: #e2dbcf; text-wrap: pretty; }
+.hall header p { text-wrap: balance; }
+.hall .words .dial { width: 100%; gap: 4px; }
+.hall .words .dial strong { font-size: clamp(44px, 4.4vw, 72px); }
+.hall .words .dial span { color: #e2dbcf; }
+.hall .switch button { background: #0b0a09b3; border-color: #f6f1e88c; }
+.hall .switch button[aria-pressed="true"] { background: var(--key); border-color: var(--key); color: #0b0a09; }
+.hall .switch { display: var(--tool, flex); flex-wrap: wrap; }
+.hall label { padding-bottom: 6px; }
+.hall .switch > span, .hall label { flex-basis: 100%; font-size: 17px; font-weight: 600; color: var(--words); }
+.hall-films { display: var(--tool, grid); place-items: center; position: sticky; z-index: 5; top: calc(100dvh - 44px - var(--foot)); width: 44px; height: 44px; margin: 0 var(--edge-gap) -44px auto; padding: 0; border: 1px solid #f6f1e88c; border-radius: 50%; background: #0b0a09b3; color: var(--words); cursor: pointer; }
+.hall-films svg { width: 20px; fill: currentColor; }
+.hall[data-weak] .hall-films { --tool: none; }
+@media (prefers-reduced-motion: reduce) { .hall-films { --tool: none; } }
+/* What a screen shows, for whoever cannot see it. The photographs bring their own words. */
+.hall-tells { display: var(--tool, block); }
+.hall-look { display: none; }
+.hall[data-live] [data-here] > .hall-look { display: block; position: fixed; z-index: 2; inset: 0; overflow: hidden; color: transparent; font-size: 0; clip-path: polygon(0 0); }
+/* The words of a stop are there while you stand in front of it. */
+.hall[data-live] .words { opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.hall[data-live] > :is([data-here], :has(:focus-visible)) > .words { opacity: 1; pointer-events: auto; transition-duration: 0.6s; }
+/* A low window, such as a phone on its side or a page at four times its size: the words scroll with the page, so none are cut off. */
+@media (max-height: 500px) {
+  .hall { --foot: 10px; }
+  .hall > article[id] { height: auto; min-height: var(--stop, var(--long, 125svh)); }
+  .hall .words { gap: 7px; width: 41vw; }
+  .hall article .words { position: relative; bottom: 0; align-self: start; margin-block: 80px 40px; }
+  .hall[data-live] article .words { opacity: 1; pointer-events: auto; }
+  .hall h3 { font-size: 25px; }
+  .hall h2 { font-size: 40px; }
+  .hall .words p, .hall .words .dial span { font-size: 15px; line-height: 1.35; }
+  .hall .words .dial strong { font-size: 32px; }
+}
+@media (max-height: 500px) and (max-width: 600px) {
+  .hall .words, .hall header .words { width: auto; margin-right: var(--edge-gap); }
+  .hall header p { padding-right: 60px; }
+}
+/* Where there is no 3D, photographs of the hall stand in for it, and the buttons that change its screens go. No shade falls on the next photograph. */
+.hall-still { display: var(--still, none); position: absolute; inset: 0; }
+.hall-still img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+:is([data-flat] .hall, .hall[data-still]) { --still: block; --tool: none; --stop: max(100svh, 600px); --crop: clip; }
+@media (scripting: none) { .hall { --still: block; --tool: none; --stop: max(100svh, 600px); --crop: clip; } .hall :is(input, label) { display: none; } }
+@media (orientation: portrait) { .hall-still img { object-position: 50% 14%; } }
+/* On paper only the words are left. */
+@media print {
+  .hall > [id] { --stop: auto; padding-block: 18px; break-inside: avoid; }
+  .hall .words, .hall[data-live] .words { position: static; opacity: 1; width: auto; }
+  .hall :is(.hall-look, .hall-still, .switch, .hall-films, input, label), .hall .words::before { display: none !important; }
+}
+@media (max-width: 860px) and (min-height: 501px), (max-width: 860px) and (orientation: portrait) {
+  .hall .words, .hall header .words { width: auto; margin-inline: var(--edge-gap); gap: 12px; }
+  .hall :is(header p, .ways) { padding-right: 60px; }
+  .hall .words::before { inset: -70px calc(-1 * var(--edge-gap)) -60svh; background: linear-gradient(#05040300, #050403d9 95px, #050403 430px); }
+}
