@@ -40,7 +40,9 @@ export default function ContactPage() {
             <p>
               Manchester, UK
               <br />
-              Open to remote or hybrid work · Full UK right to work
+              Available immediately · Open to remote or hybrid work
+              <br />
+              Full UK right to work · Full UK driving licence
             </p>
           </div>
           <Image

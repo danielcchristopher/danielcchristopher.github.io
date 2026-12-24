@@ -3,8 +3,8 @@ import { Mark } from "./mark";
 /* Runs before first paint. Home only, once per visit, never with reduced motion or a section link. */
 const script = `(()=>{const r=document.documentElement;try{if(sessionStorage.gate||location.hash||matchMedia("(prefers-reduced-motion:reduce)").matches)return;sessionStorage.gate=1}catch{return}
 r.dataset.gate="shut";const on=["click","keydown","wheel","touchmove"];const light=e=>r.style.setProperty("--light",e.clientX+"px");
-const open=e=>{on.forEach(e=>removeEventListener(e,open));removeEventListener("pointermove",light);clearTimeout(t);r.dataset.gate="open";setTimeout(()=>{delete r.dataset.gate;r.style.removeProperty("--light");if(e||scrollY)setTimeout(()=>dispatchEvent(new Event("wake")),2300)},1450)};
-const t=setTimeout(()=>open(),4500);on.forEach(e=>addEventListener(e,open,{passive:true}));addEventListener("pointermove",light,{passive:true})})()`;
+const open=e=>{on.forEach(e=>removeEventListener(e,open));removeEventListener("pointermove",light);clearTimeout(t);r.dataset.gate="open";document.querySelector(".gate").inert=true;setTimeout(()=>{delete r.dataset.gate;r.style.removeProperty("--light");if(e||scrollY)setTimeout(()=>dispatchEvent(new Event("wake")),2300)},1450)};
+const t=setTimeout(()=>open(),2600);on.forEach(e=>addEventListener(e,open,{passive:true}));addEventListener("pointermove",light,{passive:true})})()`;
 
 /* Both doors carry the whole picture and show their own half of it. */
 const door = (

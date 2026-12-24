@@ -32,7 +32,7 @@ export default function ProfilePage() {
               I write campaigns in English and German, build digital tools and study how people make decisions.
             </p>
             <p>
-              For Spiegelruh, I wrote a pitch and a video script in my first language. For my master’s dissertation, I asked 139 UK shoppers how they felt about personalisation and trust.
+              For Spiegelruh, a fictional brand, I wrote a pitch and a video script in my first language. For my master’s dissertation, I asked 139 UK shoppers how they felt about personalisation and trust.
             </p>
             <div className="portfolio-inline-actions">
               <NativeLink href="/work" className="portfolio-button">
@@ -209,7 +209,7 @@ export default function ProfilePage() {
                   <h3>Research and analysis</h3>
                   <p>
                     SPSS, Qualtrics, SAS Enterprise Miner, SQL, Excel, Power BI,
-                    Python (Pandas, using AI coding tools) and Microsoft Office.
+                    Python (Pandas) and Microsoft Office.
                   </p>
                 </div>
               </div>
@@ -217,7 +217,7 @@ export default function ProfilePage() {
               <ul>
                 <li>Google Data Analytics Professional Certificate</li>
                 <li>Google Analytics (GA4)</li>
-                <li>HackerRank SQL (Basic)</li>
+                <li id="hackerrank">HackerRank SQL (Basic)</li>
                 <li>DMI Certified Digital Marketing Associate</li>
                 <li>HubSpot Content Marketing</li>
               </ul>

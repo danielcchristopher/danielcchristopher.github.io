@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { Audience } from "@/components/audience";
 import { GymClip } from "@/components/gym-clip";
+import { Blocks } from "@/components/mark";
 import { Lettering } from "@/components/flow";
 import { NativeLink as Link } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
@@ -10,6 +11,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Spot } from "@/components/spot";
 import { Gate } from "@/components/gate";
 import { Stage } from "@/components/stage";
+import { Tower } from "@/components/tower";
 import { publicPath } from "@/lib/paths";
 import { chartSpan } from "@/lib/order-columns";
 import { monthTrend } from "@/lib/olist-reconstruction-data";
@@ -56,13 +58,17 @@ export default function Home() {
                 that shows what to change next.
               </p>
               <p className="proof">
-                MSc Business Analytics, Merit. BA Digital Marketing, 2:1. Based in Manchester.
+                MSc Business Analytics, Merit. BA Digital Marketing, 2:1. Based in Manchester, available immediately.
               </p>
             </div>
             <div className="ways">
               <Link href="/cv" className="act">
                 View CV
               </Link>
+              <a href="#play" className="act play">
+                <Blocks />
+                Play a quick game
+              </a>
               <a href="#marketing">Marketing work</a>
               <a href="#analytics">Analytics work</a>
             </div>
@@ -80,11 +86,11 @@ export default function Home() {
             </p>
             <dl className="paths">
               <div>
-                <dt>Through trust</dt>
+                <dt>Runs through trust</dt>
                 <dd>.303</dd>
               </div>
               <div style={{ "--long": 0.048 / 0.303 } as CSSProperties}>
-                <dt>Direct, not significant</dt>
+                <dt>Left over, not significant</dt>
                 <dd>.048</dd>
               </div>
             </dl>
@@ -99,6 +105,27 @@ export default function Home() {
             </Link>
           </div>
           <Spot shape="trust" />
+        </section>
+
+        <section className="game room" id="play" aria-labelledby="play-title">
+          <div>
+            <p className="which">
+              <strong>The tower</strong> A game
+            </p>
+            <h2 id="play-title">Can you keep it standing?</h2>
+            <Tower />
+            <p className="note tower-flat">This browser cannot draw the tower in 3D, so this is a picture of it.</p>
+          </div>
+          <Spot shape="tower" turn={-0.7} sizes="(max-width: 860px) 100vw, 60vw" />
+          <div>
+            <p className="note">
+              My team at Birmingham City University explained a Mailchimp
+              campaign idea with a tower of wooden blocks. This one you can play.
+            </p>
+            <Link href="/bcu#mailchimp" className="read">
+              See that project
+            </Link>
+          </div>
         </section>
 
         <section className="ride room day" data-project="first-commute" id="marketing" aria-labelledby="commute-title">
@@ -217,12 +244,10 @@ export default function Home() {
             </p>
             <CarrierQuote />
             <p className="note">Simulated orders and costs, with a £135 reserve callout.</p>
-            <Link href="/projects/route-and-margin" className="read">
-              Read the decision case
-            </Link>
-            <Link href="/demos/RouteAndMargin.html" className="read">
-              Open the full demo
-            </Link>
+            <div className="ways">
+              <Link href="/projects/route-and-margin">Read the decision case</Link>
+              <Link href="/demos/RouteAndMargin.html">Open the full demo</Link>
+            </div>
           </div>
           <Spot shape="route" turn={-0.55} roll />
         </section>

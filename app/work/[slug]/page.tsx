@@ -73,7 +73,7 @@ export async function generateMetadata({
 
   if (!project) return {};
 
-  return pageMetadata(project.name, project.lead, `/work/${slug}/`);
+  return pageMetadata(project.name, project.lead, `${casePath(slug)}/`);
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {

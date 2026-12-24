@@ -55,7 +55,7 @@ export const operationalProjects: OperationalProject[] = [
       'Regional geography, town centres and replay are illustrative. Optional street traces use a car profile, so they are not verified HGV directions or live tracking.',
       'Real use would require agreed Finance definitions, reconciled invoices and delivery evidence, and additional operating constraints such as driver breaks.',
     ],
-    contribution: 'I chose the questions, built the demo with AI assistance, and kept refining the interface, assumptions and checks. The work is presented as a decision prototype rather than an achieved business result.',
+    contribution: 'I chose the questions, built the demo and kept refining the interface, assumptions and checks. The work is presented as a decision prototype rather than an achieved business result.',
     tools: ['JavaScript', 'Three.js', 'Leaflet', 'Scenario modelling', 'Cost allocation'],
     documentation: 'https://github.com/danielcchristopher/danielcchristopher.github.io/tree/main/projects/route-and-margin',
     demo: '/demos/RouteAndMargin.html',

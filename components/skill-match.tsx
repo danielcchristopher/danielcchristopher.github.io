@@ -14,7 +14,7 @@ const skills: Skill[] = [
     keywords: ['sql', 'database', 'queries', 'query', 'relational', 'data model', 'schema', 't-sql', 'postgres', 'mysql', 'bigquery', 'snowflake'],
     proof: [
       { title: 'Data management', detail: 'Normalised six table schema with primary and foreign keys, plus seven queries using joins, window functions and aggregation.', ownership: 'Four person team', href: '/sql' },
-      { title: 'HackerRank SQL (Basic)', detail: 'Certified 2025.', ownership: 'Certification', href: '/profile' },
+      { title: 'HackerRank SQL (Basic)', detail: 'Certified 2025.', ownership: 'Certification', href: '/profile#hackerrank' },
     ],
   },
   {
@@ -49,7 +49,7 @@ const skills: Skill[] = [
     keywords: ['statistic', 'statistics', 'statistical', 'regression', 'spss', 'hypothesis', 'significance', 'correlation', 'quantitative', 'econometric', 'modelling', 'modeling'],
     proof: [
       { title: 'Loan affordability', detail: '12 predictor regression on 44,986 loan records (R² .617) with full diagnostics, plus an interactive what if model.', ownership: 'Four person team', href: '/credit-risk' },
-      { title: 'Customer Intelligence dissertation', detail: 'Reliability testing, factor analysis, robust regression and bootstrapped mediation in reproducible SPSS syntax.', ownership: 'Individual', href: '/research-case' },
+      { title: 'Personalisation, trust & loyalty dissertation', detail: 'Reliability testing, factor analysis, robust regression and bootstrapped mediation in reproducible SPSS syntax.', ownership: 'Individual', href: '/research-case' },
     ],
   },
   {
@@ -101,7 +101,7 @@ const skills: Skill[] = [
     label: 'Research & customer insight',
     keywords: ['survey', 'research', 'customer insight', 'consumer', 'segmentation', 'qualtrics', 'market research', 'user research'],
     proof: [
-      { title: 'Customer Intelligence dissertation', detail: 'Ethically approved survey of 139 UK online shoppers on personalisation, trust and loyalty.', ownership: 'Individual', href: '/research-case' },
+      { title: 'Personalisation, trust & loyalty dissertation', detail: 'Ethically approved survey of 139 UK online shoppers on personalisation, trust and loyalty.', ownership: 'Individual', href: '/research-case' },
       { title: 'BCU marketing projects', detail: 'Audience research and campaign planning for brands including Nando’s and Mailchimp.', ownership: 'Undergraduate', href: '/bcu' },
     ],
   },

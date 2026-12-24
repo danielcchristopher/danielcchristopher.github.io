@@ -73,7 +73,7 @@ export default function SpiegelruhPage() {
           category="German launch · fictional brand"
           title={<em>Spiegelruh</em>}
           brief="A German creator campaign for a compact makeup mirror, made for small or dimly lit spaces."
-          artwork={<figure className="vanity"><Image src={publicPath("/covers/spiegelruh.webp")} alt="Concept mirror in a sunlit room" width={1200} height={675} priority/></figure>}
+          artwork={<figure className="vanity"><Image src={publicPath("/covers/spiegelruh.webp")} alt="Concept mirror in a sunlit room" width={1200} height={675}/></figure>}
           action={{ href: "#spiegelruh-hero", label: "See the German creative" }}
           contribution="I chose three creator angles, wrote the campaign in German and built a sample report to decide who should get a second brief."
         />
@@ -116,7 +116,7 @@ export default function SpiegelruhPage() {
               Hättest du Lust auf ein bezahltes Reel mit Spiegelruh? Die Idee: Du zeigst den Spiegel an deinem üblichen Platz und schaltest einmal durch die drei Stufen. Wie du die Szene erzählst, entscheidest du.
             </p>
             <p>
-              Wenn das zu dir passt, schick mir gern dein Honorar für das Reel. Der Kampagnenlink soll sieben Tage lang in deinem Profil stehen. Den Entwurf gehen wir vorher gemeinsam durch.
+              Wenn das zu dir passt, nenn mir gern dein Honorar für das Reel. Der Kampagnenlink soll sieben Tage lang in deinem Profil stehen. Den Entwurf gehen wir vorher gemeinsam durch.
             </p>
             <p>Liebe Grüße<br />Daniel von Spiegelruh</p>
           </article>
@@ -129,7 +129,7 @@ export default function SpiegelruhPage() {
             <dt>Ziel</dt>
             <dd>Zeig gleich zu Beginn, wie der Spiegel an einem kleinen oder schlecht beleuchteten Schminkplatz eingesetzt werden kann. Der Link im Profil führt zur Produktseite.</dd>
             <dt>Format</dt>
-            <dd>Ein Reel im Hochformat, 20 bis 30 Sekunden, mit deutschen Untertiteln. Lass den Kampagnenlink ab Veröffentlichung sieben Tage lang in deinem Profil stehen. Rechte für eine mögliche weitere Nutzung vorab separat vereinbaren.</dd>
+            <dd>Ein Reel im Hochformat, 20 bis 30 Sekunden, mit deutschen Untertiteln. Lass den Kampagnenlink ab der Veröffentlichung sieben Tage lang in deinem Profil stehen. Rechte für eine mögliche weitere Nutzung vorab separat vereinbaren.</dd>
             <dt>Inhalt</dt>
             <dd>Am eigenen Schminkplatz zeigen, wie sich das Licht umschalten und der Spiegel zuklappen lässt. Bei allen drei Stufen dieselbe Kamerabelichtung verwenden. Keine Wirkungsversprechen, Hautvergleiche oder retuschierten Ergebnisse.</dd>
             <dt>Freigabe</dt>
@@ -195,7 +195,7 @@ export default function SpiegelruhPage() {
           </table>
           <dl className="campaign-plan">
             <dt>Messung</dt>
-            <dd>Besuche sind Sitzungen über den jeweiligen Link im Profil. Per UTM erfasse ich Plattform, Kampagne und Profil. Die Kaufrate gibt an, welcher Anteil dieser Sitzungen zu einem Kauf geführt hat. Im Beispiel finden alle zugeordneten Käufe in der jeweiligen Klicksitzung statt. Jede dieser Sitzungen enthält eine Bestellung über {currency.format(samplePrice)}. Umsatz ist der zugeordnete Bruttowarenwert ohne Versand, vor Retouren.</dd>
+            <dd>Besuche sind Sitzungen über den jeweiligen Link im Profil. Per UTM erfasse ich Plattform, Kampagne und Profil. Die Kaufrate gibt an, welcher Anteil dieser Sitzungen zu einem Kauf geführt hat. Im Beispiel finden alle zugeordneten Käufe in der jeweiligen Klicksitzung statt. Jede Sitzung mit Kauf enthält genau eine Bestellung über {currency.format(samplePrice)}. Umsatz ist der zugeordnete Bruttowarenwert ohne Versand, vor Retouren.</dd>
             <dt>Zuordnung</dt>
             <dd>Je Bestellung zählt der letzte Klick auf einen markierten Profillink innerhalb von sieben Tagen. Jede Bestellnummer zählt nur einmal. Aufrufe ohne Klick, fehlende Einwilligung, geteilte Links und Gerätewechsel können die Zuordnung verzerren. Wie viele Käufe die Kampagne zusätzlich ausgelöst hat, müsste ein separater Test zeigen.</dd>
             <dt>Entscheidung</dt>

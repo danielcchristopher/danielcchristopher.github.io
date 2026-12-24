@@ -12,7 +12,7 @@ export function LoanRiskVisual({ compact = false }: { compact?: boolean }) {
   return (
     <figure className={`case-visual case-visual--models${compact ? ' case-visual--compact' : ''}`} aria-labelledby={captionId}>
       <figcaption id={captionId}>
-        <span>Standardised coefficients (|β|) · 44,986 records</span>
+        <span>Standardised coefficients (β) · 44,986 records</span>
         <strong>What was linked to the loan to income ratio.</strong>
       </figcaption>
       <div className="model-bars">

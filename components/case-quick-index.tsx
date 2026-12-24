@@ -16,7 +16,7 @@ const caseRows = [
     ownership: 'Four person team',
   },
   {
-    name: 'Customer Intelligence',
+    name: 'Personalisation, trust & loyalty',
     href: '/research-case',
     question: 'Is the link between AI personalised shopping and customer loyalty carried by trust?',
     found: 'Personalisation was linked to loyalty largely through trust, in a survey of 139 shoppers.',

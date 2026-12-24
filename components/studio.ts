@@ -50,6 +50,9 @@ export type Shot = {
   pick: number;
   // 0 is before sunrise, 1 is the full studio.
   light: number;
+  // How far across the picture the object stands, and the height the camera looks at.
+  across?: number;
+  middle?: number;
 };
 
 export function openStudio(canvas: HTMLCanvasElement) {
@@ -107,11 +110,46 @@ export function openStudio(canvas: HTMLCanvasElement) {
         radius: Math.hypot(max.x - min.x, max.z - min.z) / 2,
         tall: (max.y - min.y) / 2,
       };
+      // The blocks can land anywhere on the floor.
+      if (id === "tower") object.radius = 3.6;
       cache.set(id, object);
       scene.add(object.turn);
     }
     return object;
   }
+  // Poses the object and points the camera at it.
+  function aim({ id, box, turn, span, phase, x, y, act, pick, light, across = 0.5, middle: eye }: Shot) {
+    const object = get(id);
+    cache.forEach((o) => (o.turn.visible = o === object));
+    object.pose(phase, x, y, act, pick);
+    // Things stand upright in the studio. Only paper planes keep their own bank.
+    if (id !== "murmuration") object.turn.children[0].rotation.set(0, 0, 0);
+    object.turn.rotation.set(0, turn, 0);
+    floor.visible = id !== "murmuration";
+    floor.position.y = object.low - 0.01;
+    reach.value = object.radius * (id === "route" ? 1.2 : 1.7);
+    const wide = id === "tower" ? 4.6 : 3.4;
+    if (key.shadow.camera.right !== wide) {
+      Object.assign(key.shadow.camera, { left: -wide, right: wide, top: wide, bottom: -wide });
+      key.shadow.camera.updateProjectionMatrix();
+    }
+    const aspect = box.width / box.height,
+      half = Math.tan((camera.fov * Math.PI) / 360);
+    const lift = id === "tower" ? 0.2 : span ? 0.13 : 0.22 + 0.05 * y;
+    const far = span
+      ? Math.max(span[1], span[0] / aspect) / 2 / half
+      : Math.max((object.tall + object.radius * Math.sin(lift)) / half, (object.radius * 0.94) / half / aspect) + object.radius * 0.45;
+    camera.aspect = aspect;
+    const middle = eye ?? (span ? 0 : object.middle),
+      aside = (1 - 2 * across) * far * half * aspect;
+    camera.position.set(aside, middle + far * Math.sin(lift), far * Math.cos(lift));
+    camera.lookAt(aside, middle, 0);
+    camera.updateProjectionMatrix();
+    scene.environmentIntensity = 0.06 + 0.94 * light;
+    key.intensity = 2.4 * light;
+    return object;
+  }
+  const ray = new T.Raycaster();
   return {
     size(width: number, height: number, ratio: number) {
       renderer.setPixelRatio(ratio);
@@ -123,33 +161,32 @@ export function openStudio(canvas: HTMLCanvasElement) {
       renderer.setScissorTest(false);
       renderer.clear();
       renderer.setScissorTest(true);
-      for (const { id, box, turn, span, phase, x, y, act, pick, light } of shots) {
-        const object = get(id);
-        cache.forEach((o) => (o.turn.visible = o === object));
-        object.pose(phase, x, y, act, pick);
-        // Things stand upright in the studio. Only paper planes keep their own bank.
-        if (id !== "murmuration") object.turn.children[0].rotation.set(0, 0, 0);
-        object.turn.rotation.set(0, turn, 0);
-        floor.visible = id !== "murmuration";
-        floor.position.y = object.low - 0.01;
-        reach.value = object.radius * 1.7;
-        const aspect = box.width / box.height,
-          half = Math.tan((camera.fov * Math.PI) / 360);
-        const lift = span ? 0.13 : 0.22 + 0.05 * y;
-        const far = span
-          ? Math.max(span[1], span[0] / aspect) / 2 / half
-          : Math.max((object.tall + object.radius * Math.sin(lift)) / half, (object.radius * 0.94) / half / aspect) + object.radius * 0.45;
-        camera.aspect = aspect;
-        const middle = span ? 0 : object.middle;
-        camera.position.set(0, middle + far * Math.sin(lift), far * Math.cos(lift));
-        camera.lookAt(0, middle, 0);
-        camera.updateProjectionMatrix();
-        scene.environmentIntensity = 0.06 + 0.94 * light;
-        key.intensity = 2.4 * light;
+      for (const shot of shots) {
+        const { box } = shot;
+        aim(shot);
         renderer.setViewport(box.left, height - box.top - box.height, box.width, box.height);
         renderer.setScissor(box.left, height - box.top - box.height, box.width, box.height);
         renderer.render(scene, camera);
       }
+    },
+    // Which block is under the pointer, and which way its length runs on screen in pixels.
+    point(shot: Shot, x: number, y: number) {
+      const { box } = shot,
+        { turn } = aim(shot);
+      turn.updateMatrixWorld(true);
+      camera.updateMatrixWorld();
+      ray.setFromCamera(new T.Vector2(((x - box.left) / box.width) * 2 - 1, 1 - ((y - box.top) / box.height) * 2), camera);
+      const hit = ray.intersectObject(turn)[0];
+      if (hit?.instanceId === undefined) return null;
+      const place = new T.Matrix4();
+      (hit.object as T.InstancedMesh).getMatrixAt(hit.instanceId, place);
+      place.premultiply(hit.object.matrixWorld);
+      const from = new T.Vector3().setFromMatrixPosition(place),
+        to = new T.Vector3().setFromMatrixColumn(place, 2).add(from);
+      const near = to.distanceTo(camera.position) < from.distanceTo(camera.position) ? 1 : -1;
+      from.project(camera);
+      to.project(camera);
+      return { id: hit.instanceId, dx: ((to.x - from.x) * box.width) / 2, dy: ((from.y - to.y) * box.height) / 2, near };
     },
     close() {
       cache.forEach(({ turn }) =>

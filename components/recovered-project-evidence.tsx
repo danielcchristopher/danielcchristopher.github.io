@@ -97,17 +97,7 @@ export function RecoveredProjectEvidence({ slug }: { slug: string }) {
         <p>
           I trained and compared decision tree, logistic regression and neural
           network classifiers on 4,000 gym membership records using a
-          40% training, 30% validation and 30% test split. The submitted
-          presentation reports the following validation misclassification rates:
-        </p>
-        <div className="visual-result-strip">
-          <div><span>Decision tree</span><strong>10.52%</strong></div>
-          <div><span>Logistic regression</span><strong>6.18%</strong></div>
-          <div><span>Neural network</span><strong>4.42%</strong></div>
-        </div>
-        <p>
-          The neural network’s 4.42% validation error corresponds to approximately
-          95.6% validation accuracy. The slides also contain separate
+          40% training, 30% validation and 30% test split. The slides also contain separate
           train, validate and test ROC plots and a lift chart; these do not establish
           a separately reported numerical test accuracy.
         </p>

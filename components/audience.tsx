@@ -32,7 +32,7 @@ export function Audience({ detailed = false }: { detailed?: boolean }) {
           src={publicPath("/murmuration/assets/brighton-murmuration-1000.webp")}
         />
         <Flock side={index} />
-        <NativeLink href={screen.href} className="scene murmuration">
+        <NativeLink href={screen.href} className="scene murmuration" aria-label="Explore the Murmuration website">
           <Image
             src={publicPath(screen.image)}
             key={screen.label}

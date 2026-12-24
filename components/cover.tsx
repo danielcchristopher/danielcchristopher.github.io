@@ -4,18 +4,14 @@ import { publicPath } from "@/lib/paths";
 import type { PortfolioProject } from "@/lib/portfolio-projects";
 import { Spot } from "./spot";
 
-// The work itself. Projects that are only figures keep their 3D object.
-const photos = ["murmuration", "first-commute", "spiegelruh", "route", "bakery", "campaign", "churn", "loans", "planner", "powerbi", "decision"];
-const drawings = ["nature", "research", "peaky"];
-const pictureFor = (kind: string) =>
-  photos.includes(kind) ? `/covers/small/${kind}.webp` : drawings.includes(kind) ? `/editions/${kind}.svg` : undefined;
+// The three photographed campaigns keep their photograph. Everything else shows its own 3D object.
+const photos = ["first-commute", "spiegelruh", "bakery"];
 
 export function Cover({ project, first = false }: { project: PortfolioProject; first?: boolean }) {
-  const picture = pictureFor(project.visual);
   return (
     <div className="cover" data-project={project.id}>
-      {picture ? (
-        <Image src={publicPath(picture)} alt="" width={900} height={600} />
+      {photos.includes(project.visual) ? (
+        <Image src={publicPath(`/covers/small/${project.visual}.webp`)} alt="" width={900} height={600} />
       ) : (
         <Spot shape={shapeFor(project.id)} first={first} resting sizes="(max-width: 860px) 100vw, 30vw" />
       )}

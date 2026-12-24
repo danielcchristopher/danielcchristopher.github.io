@@ -24,7 +24,7 @@ export const bcuProjects = [
     skills: 'Audience research · Competitor analysis · Survey questions · Research synthesis',
   },
   {
-    id: 'nandos', title: 'Nando’s Consumer Research',
+    id: 'nandos', title: 'Nando’s customer research',
     ownership: 'Team research coursework',
     summary: 'Survey, observational and secondary research into the restaurant customer experience.',
     question: 'What could different research methods reveal about restaurant customers and their dining experience?',

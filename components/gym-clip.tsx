@@ -19,7 +19,8 @@ export function GymClip({ name }: { name: keyof typeof clips }) {
   useEffect(() => {
     const film = video.current;
     if (!film) return;
-    stopped.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    stopped.current =
+      matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) film.pause();
       else if (!stopped.current) film.play().catch(() => {});

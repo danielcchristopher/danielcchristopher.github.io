@@ -2,6 +2,7 @@ import * as T from "three";
 import { columnAt } from "@/lib/order-columns";
 import { monthTrend } from "@/lib/olist-reconstruction-data";
 import { add, gold, pearl, type Build } from "./object-kit";
+import { tower } from "./objects-tower";
 
 const { max, min } = Math;
 
@@ -24,4 +25,4 @@ const orders: Build = ({ root, box }) => {
   };
 };
 
-export const data: Record<string, Build> = { orders };
+export const data: Record<string, Build> = { orders, tower };
