@@ -143,27 +143,29 @@ body main#main-content.fx { padding: 0; }
 .fx p { margin: 0; max-width: 34em; color: var(--quiet); text-wrap: pretty; }
 .gold { color: var(--lamp-gold); }
 
-/* The first screen: words on black, and the photograph seen through the open door beside them. */
+/* The first screen: the photograph comes out of the black, and the name crosses the sleeve. */
 .open {
-  --n: min(10.3vw, 17.4svh);
+  --n: min(11vw, 17.6svh);
+  --u: max(1vw, 1.5svh);
   position: relative;
   display: grid;
-  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 42vw;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
   height: 100svh;
   min-height: 600px;
   margin-top: calc(-1 * var(--header-height));
   overflow: clip;
   background: linear-gradient(transparent calc(100% - 180px), #010101); /* into the black of the piano */
 }
-.open-photo { position: relative; grid-column: 2; min-height: 0; overflow: clip; box-shadow: -1px 0 #ffe4b466; }
-.open .figure { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 24%; pointer-events: none; }
+.open-photo { position: relative; grid-area: 1 / 1; min-height: 0; overflow: clip; background: var(--night); mask: linear-gradient(#000 46%, #000c 62%, #0005 82%, transparent); }
+.open-photo > * { position: absolute; left: calc(63vw - 27.7 * var(--u)); top: calc(max(11.5svh, 76px) - 13.1 * var(--u)); width: calc(66 * var(--u)); aspect-ratio: 1400 / 1568; }
+.open .figure { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 40% 12%; pointer-events: none; }
 .open-photo::after { content: ""; position: absolute; inset: 0 0 auto; height: 120px; background: linear-gradient(#0b0a09c9, transparent); pointer-events: none; }
-/* Light on the gold wall behind him. The mask is the wall, so it never touches him. */
-.sheen { position: absolute; inset: 0; overflow: clip; mix-blend-mode: color-dodge; mask: url("/photos/tux-wall.webp") 50% 24% / cover no-repeat; pointer-events: none; }
-.sheen::before { content: ""; position: absolute; left: 0; top: 0; width: 80vh; height: 80vh; margin: -40vh; border-radius: 50%; background: radial-gradient(closest-side, #c9a679, #97713f 30%, #4d371a66 64%, transparent); translate: var(--x, 30vw) var(--y, 24vh); }
+/* Light on the gold wall only: a picture blacks out the rest, and black adds no light. It fades to black too, because Safari turns see through edges into bright dots. */
+.sheen { overflow: clip; background: #000; mix-blend-mode: color-dodge; pointer-events: none; }
+.sheen::before { content: ""; position: absolute; left: 0; top: 0; width: 100vh; height: 100vh; margin: -50vh; background: radial-gradient(closest-side, #ab8a60, #7f6035 28%, #1a1308 62%, #000); translate: var(--x, 40vw) var(--y, 30vh); }
+.sheen::after { content: ""; position: absolute; inset: 0; background: url("/photos/tux-shade.webp") 0 0 / 100% 100% no-repeat; }
+@media print, (forced-colors: active) { .sheen { display: none; } } /* both can turn the black white, which would wipe out the photograph */
 .open-words { position: relative; z-index: 3; grid-area: 1 / 1; align-self: end; display: grid; justify-items: start; gap: clamp(8px, 1.3svh, 14px); padding: 0 0 clamp(20px, 4svh, 40px) var(--edge-gap); }
-/* The light from the doorway, on the wall the name is written on. */
-.open::before { content: ""; position: absolute; inset: 0 42vw 0 0; background: radial-gradient(38vw 80svh at 100% 42%, #6e491b80, #3a260d40 46%, transparent 76%); mask: linear-gradient(#000 calc(100% - 200px), transparent calc(100% - 60px)); pointer-events: none; }
 .open h1 { margin: calc(-0.42 * var(--n)) 0 clamp(12px, 2.8svh, 30px) -0.06em; font-size: var(--n); font-weight: 560; letter-spacing: -0.065em; line-height: 0.95; white-space: nowrap; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .open .lettering { position: relative; z-index: 1; left: auto; bottom: auto; display: block; width: calc(4.5 * var(--n)); height: auto; margin-left: calc(-0.16 * var(--n)); }
 /* One pen, four strokes. */
@@ -386,11 +388,9 @@ body main#main-content.fx { padding: 0; }
 @media (max-width: 860px) {
   .fx { font-size: 17px; }
   .open { --n: 18.2vw; grid-template: minmax(58vw, 1fr) auto auto / minmax(0, 1fr); height: auto; min-height: 100svh; }
-  .open::before { display: none; }
-  .open-photo { grid-area: 1 / 1; box-shadow: none; }
-  .open .figure { object-position: 40% 12%; }
-  .open-photo::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, #0b0a09cc 72%, #0b0a09); }
-  .sheen { mask: url("/photos/tux-wall-phone.webp") 40% 12% / cover no-repeat; }
+  .open-photo { mask: linear-gradient(#000 52%, #000a 72%, transparent 96%); }
+  .open-photo > * { inset: 0; width: auto; aspect-ratio: auto; }
+  .sheen::after { background: url("/photos/tux-shade-phone.webp") 40% 12% / cover no-repeat; }
   .open-words { grid-area: 2 / 1; margin-top: -24vw; padding: 0 var(--edge-gap) 22px; gap: 10px; }
   .open .lettering { width: 78vw; margin-left: -2vw; }
   .range { grid-template: none / minmax(0, 1fr); }
@@ -539,7 +539,7 @@ body.portfolio-site main#main-content:not(.fx) { padding-top: 0; }
 .portfolio-site .about-opening { width: auto; max-width: none; margin: 0; padding: 0 0 0 var(--edge-gap); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 6vw; }
 .about-opening h1, .write-me h1 { font-size: clamp(56px, 9vw, 136px) !important; line-height: 0.92; margin: 0; }
 .about-opening figure { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-.portfolio-site .about-opening figure img { display: block; width: 100%; max-width: none; max-height: none; height: min(88vh, 60vw); object-fit: cover; object-position: 50% 22%; border-radius: 0; }
+.portfolio-site .about-opening figure img { display: block; width: 100%; max-width: none; max-height: none; height: min(88vh, 60vw); object-fit: cover; object-position: 50% 22%; border-radius: 0; mask: linear-gradient(90deg, transparent 8%, #0004 20%, #000d 32%, #000 40%); }
 
 .portfolio-site .write-me { width: auto; max-width: none; margin: 0; padding: 4vh var(--edge-gap) 60px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 5vw; align-items: center; }
 .write-me > img { width: 100%; height: auto; border-radius: 50%; }
@@ -549,10 +549,10 @@ body.portfolio-site main#main-content:not(.fx) { padding-top: 0; }
   .case-top { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 30px; }
   .case-top .spot { grid-area: auto; height: 42svh; margin: -10px -20px 0; }
   .portfolio-site .case-top .case-opening-intro { grid-area: auto; gap: 16px; }
-  .portfolio-site .about-opening { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 26px; }
+  .portfolio-site .about-opening { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0; }
   .about-opening > div { padding-inline: var(--edge-gap); }
   .about-opening figure { order: -1; }
-  .portfolio-site .about-opening figure img { height: auto; aspect-ratio: 4 / 5; }
+  .portfolio-site .about-opening figure img { height: auto; aspect-ratio: 4 / 5; mask: linear-gradient(#000 64%, transparent 98%); }
   .portfolio-site .write-me { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -616,7 +616,8 @@ html:has(main[data-room="gold"]) main :is(a, p, strong, span, button) { color: i
 .portfolio-site .bar { position: sticky; top: 0; background: none; }
 .bar::before { content: ""; position: absolute; z-index: -1; inset: 8px calc(var(--edge-gap) - 24px); border-radius: 99px; background: var(--night); }
 @supports (animation-timeline: scroll()) {
-  .bar::before { animation: settle linear both; animation-timeline: scroll(root); animation-range: 0 140px; }
+  /* important, because it is a fade and not a movement: it stays when motion is reduced */
+  .bar::before { animation: settle linear both !important; animation-timeline: scroll(root) !important; animation-range: 0 140px !important; }
 }
 @keyframes settle { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 760px) { .bar::before { inset: 5px 8px; } }
@@ -1139,16 +1140,15 @@ html:has(main[data-room="gold"]) .bar::before { background: #f6e6c6; box-shadow:
 .tower-flat, [data-flat] .tower { display: none; }
 [data-flat] .tower-flat { display: block; }
 @media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
-  .open { --n: min(8.4vw, 17svh); grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 40vw; height: 100svh; min-height: 0; }
-  .open::before { display: none; }
-  .open-photo { grid-area: 1 / 2; }
-  .open-photo::before { display: none; }
+  .open { --n: min(8.4vw, 17svh); grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: 100svh; min-height: 0; }
+  .open-photo > * { inset: calc(76px - 13.1 * var(--u)) auto auto calc(63vw - 27.7 * var(--u)); width: calc(66 * var(--u)); aspect-ratio: 1400 / 1568; }
+  .sheen::after { background: url("/photos/tux-shade.webp") 0 0 / 100% 100% no-repeat; }
   .open-words { grid-area: 1 / 1; margin: 0; padding-bottom: 10px; gap: 4px; }
   .open h1 { margin-bottom: 6px; }
   .open .lettering { width: calc(3.6 * var(--n)); margin-left: calc(-0.16 * var(--n)); }
   .open-words .claim { font-size: 20px; }
   .open-words .proof { display: none; }
-  .fx .open .band { grid-area: 2 / 1 / 3 / 3; display: flex; }
+  .fx .open .band { grid-area: 2 / 1; display: flex; }
   .fx .open .band > * { min-height: 38px; padding: 0 8px; font-size: 13px; }
   .fx .open-words .ways { flex-wrap: nowrap; }
   .fx .open-words .act { min-height: 44px; padding: 8px 16px; font-size: 15px; white-space: nowrap; }
@@ -1241,7 +1241,7 @@ html:has(main[data-room="gold"]) .bar::before { background: #f6e6c6; box-shadow:
 .band > :is(:hover, :focus-visible) { z-index: 1; }
 @media (max-width: 860px) {
   .open .band { grid-area: 3 / 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .open .band > * { min-height: 50px; padding: 0 10px; font-size: 15px; }
+  .open .band > * { min-height: 50px; padding: 0 8px; font-size: min(15px, 3.75vw); }
   .band img { display: none !important; }
 }
 .fit .band { flex-wrap: wrap; width: 100%; border-radius: 16px; overflow: clip; }

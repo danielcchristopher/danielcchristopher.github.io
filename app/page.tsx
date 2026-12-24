@@ -50,14 +50,14 @@ export default function Home() {
         <section className="open">
           <div className="open-photo">
             <picture>
-              <source media="(max-width: 860px)" type="image/avif" srcSet={publicPath("/photos/tux-phone.avif")} width={860} height={962} />
-              <source type="image/avif" srcSet={publicPath("/photos/tux-wide.avif")} />
+              <source media="(max-width: 860px) and (min-height: 501px), (max-width: 860px) and (orientation: portrait)" type="image/avif" srcSet={publicPath("/photos/tux-fade-phone.avif")} width={860} height={1100} />
+              <source type="image/avif" srcSet={publicPath("/photos/tux-fade.avif")} />
               <img
                 className="figure"
-                src={publicPath("/photos/tux-wide.webp")}
+                src={publicPath("/photos/tux-fade.webp")}
                 alt="Daniel Christopher in a dinner jacket on a staircase with a ribbed gold wall"
-                width={1162}
-                height={2000}
+                width={1400}
+                height={1568}
                 fetchPriority="high"
               />
             </picture>
