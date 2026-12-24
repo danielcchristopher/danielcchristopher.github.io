@@ -81,12 +81,6 @@
   .months {
     font-size: 12px;
   }
-  .data-pane .olist-artwork {
-    padding: 6px;
-  }
-  .data-pane .olist-artwork-note {
-    min-height: 3em;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .opening .lettering {
@@ -219,11 +213,6 @@
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-.portfolio-contact .contact-secondary {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4%;
-  margin-bottom: 42px;
-}
 @media (max-width: 850px) {
   .write-me {
     grid-template-columns: 100%;
@@ -246,10 +235,6 @@
   }
   .post {
     margin-inline: 3%;
-  }
-  .portfolio-contact .contact-secondary {
-    grid-template-columns: 100%;
-    gap: 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -1,16 +1,34 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { NativeLink as Link } from "./native-link";
-import { matches, portfolioProjects } from "@/lib/portfolio-projects";
+import { kinds, matches, oneOf, outsideUniversity, portfolioProjects, type PortfolioProject } from "@/lib/portfolio-projects";
 import { Cover } from "./cover";
+import { publicPath } from "@/lib/paths";
 
-const categories = [
-  { key: "", label: "All", match: undefined },
-  { key: "marketing", label: "Marketing", match: "Marketing" },
-  { key: "research", label: "Analytics", match: "Research and analysis" },
-  { key: "digital", label: "Digital builds", match: "Digital builds" },
-  { key: "coursework", label: "Coursework", match: "Coursework" },
-] as const;
+// The same eight kinds of work as on the first screen. Six are projects, two live on the About page.
+const band = [
+  { key: "", label: "All", fits: () => true },
+  ...kinds.map((kind) => ({ key: kind.toLowerCase(), label: kind as string, fits: (p: PortfolioProject) => p.kinds.includes(kind) })),
+];
+const elsewhere = [
+  { key: "shifts", label: "Shift work", href: "/profile#experience" },
+  { key: "camera", label: "On camera", href: "/profile#training" },
+];
+const own = { key: "own", label: "Outside university", fits: outsideUniversity };
+/** The object that steps up behind each label. */
+const shapes: Record<string, string> = {
+  campaigns: "first-commute",
+  websites: "murmuration",
+  apps: "route",
+  research: "trust",
+  data: "orders",
+  german: "spiegelruh",
+  shifts: "torch",
+  camera: "clapper",
+};
+const shape = (key: string) =>
+  // eslint-disable-next-line @next/next/no-img-element
+  shapes[key] && <img src={publicPath(`/objects/${shapes[key]}-450.avif`)} alt="" width={450} height={450} loading="lazy" />;
 const ordered = [...portfolioProjects].sort(
   (a, b) => (a.priority ?? 99) - (b.priority ?? 99),
 );
@@ -36,33 +54,37 @@ export function ProjectIndex() {
   const search = useSyncExternalStore(subscribe, () => location.search, () => "");
   const params = new URLSearchParams(search);
   const query = params.get("q") ?? "";
-  const { key, label, match } =
-    categories.find((c) => c.key === params.get("interest")) ?? categories[0];
-  const projects = ordered.filter(
-    (p) =>
-      (match === "Coursework"
-        ? (p.basis.includes("MSc") && !p.basis.startsWith("Independent")) ||
-          /coursework|proposal/.test(p.basis)
-        : !match || p.category === match || p.alsoIn === match) &&
-      matches(p, query),
-  );
+  const { key, label, fits } = [...band, own].find((f) => f.key === params.get("interest")) ?? band[0];
+  const projects = ordered.filter((p) => fits(p) && matches(p, query));
   return (
     <>
       <noscript>
         <style>{".finding{display:none!important}"}</style>
       </noscript>
       <div className="finding">
-        <div className="switch" role="group" aria-label="Filter projects">
-          {categories.map((c) => (
+        <div className="band" role="group" aria-label="Filter projects">
+          {band.map((f) => (
             <button
               type="button"
-              key={c.key}
-              aria-pressed={key === c.key}
+              key={f.key}
+              data-kind={f.key || undefined}
+              aria-pressed={key === f.key}
               aria-controls="project-results"
-              onClick={() => browse({ interest: c.key })}
+              onClick={() => browse({ interest: f.key })}
             >
-              {c.label}
+              {shape(f.key)}
+              <b>{ordered.filter(f.fits).length}</b> {f.label}
             </button>
+          ))}
+          {elsewhere.map((f) => (
+            <Link key={f.key} href={f.href} data-kind={f.key}>
+              {shape(f.key)}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+                <path d="M6 18 18 6M8 6h10v10" />
+              </svg>
+              {f.label}
+              <span className="visually-hidden">, on the About page</span>
+            </Link>
           ))}
         </div>
         <input
@@ -72,11 +94,20 @@ export function ProjectIndex() {
           value={query}
           onChange={(e) => browse({ q: e.target.value }, true)}
         />
+        <button
+          type="button"
+          className="chip"
+          aria-pressed={key === own.key}
+          aria-controls="project-results"
+          onClick={() => browse({ interest: key === own.key ? "" : own.key })}
+        >
+          {own.label}
+        </button>
         <p role="status">
           {projects.length} {projects.length === 1 ? "project" : "projects"}
         </p>
       </div>
-      <div id="project-results">
+      <div id="project-results" data-kind={key in shapes ? key : undefined}>
         <h2 className="visually-hidden" id="browse-title">
           {label === "All" ? "All projects" : label}
         </h2>
@@ -85,7 +116,11 @@ export function ProjectIndex() {
             <li key={p.id} data-project={p.id}>
               <Cover project={p} first={!i} />
               <p className="which">
-                {p.category === "Research and analysis" ? "Analytics" : p.category}
+                {p.kinds.map((kind) => (
+                  <span key={kind} className="kind" data-kind={kind.toLowerCase()}>
+                    {oneOf[kind]}{" "}
+                  </span>
+                ))}
               </p>
               <h3>
                 <Link href={p.href}>{p.title}</Link>
@@ -102,7 +137,9 @@ export function ProjectIndex() {
         </ul>
           {!projects.length && (
             <div className="none">
-              <p>Nothing matches “{query}”.</p>
+              <p>
+                No project matches “{query}”. My jobs, training and certificates are on <Link href="/profile#experience">the About page</Link>.
+              </p>
               <button type="button" className="act" onClick={() => browse({ interest: "", q: "" })}>
                 Show all projects
               </button>

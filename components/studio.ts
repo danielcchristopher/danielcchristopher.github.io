@@ -50,6 +50,10 @@ export type Shot = {
   pick: number;
   // 0 is before sunrise, 1 is the full studio.
   light: number;
+  // Where the camera stands to keep a fallen tower in the picture: how far back, to the side and down.
+  far?: number;
+  pan?: number;
+  low?: number;
   // How far across the picture the object stands, and the height the camera looks at.
   across?: number;
   middle?: number;
@@ -73,7 +77,7 @@ export function openStudio(canvas: HTMLCanvasElement) {
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.02;
   Object.assign(key.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 16 });
-  const shade = new T.ShadowMaterial({ opacity: 0.5 });
+  const shade = new T.ShadowMaterial({ opacity: 0.5, depthWrite: false });
   // The shadow fades out before it reaches the edge of its picture.
   const reach = { value: 1 };
   shade.onBeforeCompile = (shader) => {
@@ -96,8 +100,8 @@ export function openStudio(canvas: HTMLCanvasElement) {
       made.turn.traverse((m) => {
         if (m instanceof T.Mesh) m.castShadow = m.receiveShadow = true;
       });
-      made.pose(0, 0, 0, 1, -9);
-      made.pose(0, 0, 0, 0, -9);
+      made.pose(0, 0, 0, 1, -9, 1);
+      made.pose(0, 0, 0, 0, -9, 1);
       made.turn.children[0].rotation.set(0, 0, 0);
       made.turn.updateMatrixWorld(true);
       const { min, max } = new T.Box3().setFromObject(made.turn);
@@ -118,17 +122,17 @@ export function openStudio(canvas: HTMLCanvasElement) {
     return object;
   }
   // Poses the object and points the camera at it.
-  function aim({ id, box, turn, span, phase, x, y, act, pick, light, across = 0.5, middle: eye }: Shot) {
+  function aim({ id, box, turn, span, phase, x, y, act, pick, light, across = 0.5, middle: eye, far: back = 0, pan = 0, low = 0 }: Shot) {
     const object = get(id);
     cache.forEach((o) => (o.turn.visible = o === object));
-    object.pose(phase, x, y, act, pick);
+    object.pose(phase, x, y, act, pick, light);
     // Things stand upright in the studio. Only paper planes keep their own bank.
     if (id !== "murmuration") object.turn.children[0].rotation.set(0, 0, 0);
     object.turn.rotation.set(0, turn, 0);
     floor.visible = id !== "murmuration";
     floor.position.y = object.low - 0.01;
-    reach.value = object.radius * (id === "route" ? 1.2 : 1.7);
-    const wide = id === "tower" ? 4.6 : 3.4;
+    reach.value = object.radius * (id === "route" ? 1.05 : 1.7);
+    const wide = id === "tower" ? (back ? 7 : 4.6) : 3.4;
     if (key.shadow.camera.right !== wide) {
       Object.assign(key.shadow.camera, { left: -wide, right: wide, top: wide, bottom: -wide });
       key.shadow.camera.updateProjectionMatrix();
@@ -137,11 +141,11 @@ export function openStudio(canvas: HTMLCanvasElement) {
       half = Math.tan((camera.fov * Math.PI) / 360);
     const lift = id === "tower" ? 0.2 : span ? 0.13 : 0.22 + 0.05 * y;
     const far = span
-      ? Math.max(span[1], span[0] / aspect) / 2 / half
-      : Math.max((object.tall + object.radius * Math.sin(lift)) / half, (object.radius * 0.94) / half / aspect) + object.radius * 0.45;
+      ? back + Math.max(span[1], span[0] / aspect) / 2 / half
+      : Math.max((object.tall + object.radius * Math.sin(lift)) / half, (object.radius * 0.94) / half / aspect) + object.radius * (id === "trust" ? 0.8 : 0.45);
     camera.aspect = aspect;
-    const middle = eye ?? (span ? 0 : object.middle),
-      aside = (1 - 2 * across) * far * half * aspect;
+    const middle = (eye ?? (span ? 0 : object.middle)) + low,
+      aside = pan + (1 - 2 * across) * far * half * aspect;
     camera.position.set(aside, middle + far * Math.sin(lift), far * Math.cos(lift));
     camera.lookAt(aside, middle, 0);
     camera.updateProjectionMatrix();
@@ -156,6 +160,25 @@ export function openStudio(canvas: HTMLCanvasElement) {
       renderer.setSize(width, height, false);
     },
     get,
+    // How the camera must move from its place to take in blocks that have rolled away.
+    fit({ box, turn, span = [1, 1], across = 0.5, middle = 0 }: Shot, blocks: { p: number[] }[]) {
+      const tan = Math.tan((camera.fov * Math.PI) / 360),
+        aspect = box.width / box.height;
+      const place = ([x, y, z]: number[]) => {
+        const near = z * Math.cos(turn) - x * Math.sin(turn);
+        return [x * Math.cos(turn) + z * Math.sin(turn), (y - middle) * 0.98 - near * 0.2, near * 0.98 + (y - middle) * 0.2];
+      };
+      const seen = blocks.map(({ p }) => place(p));
+      const centre = (k: number) => {
+        const all = seen.map((s) => s[k]).sort((a, b) => a - b);
+        return (all[2] + all[all.length - 3]) / 2;
+      };
+      const pan = centre(0),
+        low = centre(1);
+      const need = seen.map(([x, y, near]) => near + Math.max((Math.abs(x - pan) + 1.05) / (aspect * 2 * Math.min(across, 1 - across)), Math.abs(y - low) + 0.5) / tan);
+      // One that rolled off may leave the picture.
+      return { far: Math.max(0.01, need.sort((a, b) => b - a)[1] - Math.max(span[1], span[0] / aspect) / 2 / tan), pan, low };
+    },
     draw(shots: Shot[]) {
       const { height } = renderer.getSize(new T.Vector2());
       renderer.setScissorTest(false);

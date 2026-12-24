@@ -2,6 +2,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { publicPath } from "@/lib/paths";
+import { knock } from "@/lib/sound";
+import { Spot } from "./spot";
 
 const clips = {
   row: "Daniel pulling hard on a rowing machine in a gym studio",
@@ -57,5 +59,33 @@ export function GymClip({ name }: { name: keyof typeof clips }) {
         <span className="visually-hidden"> video: {clips[name]}</span>
       </button>
     </figure>
+  );
+}
+
+// Two clips in one place: the skit, and the training behind it.
+export function Takes() {
+  const [name, choose] = useState<keyof typeof clips>("set");
+  const [clap, setClap] = useState(false);
+  useEffect(() => {
+    if (!clap) return;
+    const up = setTimeout(() => setClap(false), 380);
+    return () => clearTimeout(up);
+  }, [clap]);
+  return (
+    <div className="takes">
+      <GymClip key={name} name={name} />
+      <Spot shape="clapper" act={clap ? 1 : 0} turn={-0.3} sizes="300px" />
+      <div className="switch" role="group" aria-label="Choose a clip">
+        {([["set", "On set"], ["row", "Training"]] as const).map(([key, label]) => (
+          <button key={key} type="button" aria-pressed={name === key} onClick={() => {
+              choose(key);
+              setClap(true);
+              knock(0.8);
+            }}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

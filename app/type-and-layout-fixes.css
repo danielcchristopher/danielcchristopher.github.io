@@ -10,9 +10,6 @@ main :is(p, li, dd, figcaption) { overflow-wrap: break-word; }
   line-height: 1.7;
   text-align: start;
 }
-.hero-title { max-width: 100%; line-height: 1.06; }
-.hero-title > span { display: block; min-width: 0; }
-.hero-title .secondary { max-width: min(100%, 34ch); font-size: clamp(1.65rem, 3.5vw, 3rem); line-height: 1.14; text-wrap: pretty; }
 
 /* Independent digital work: real site evidence, not a placeholder client case. */
 .site-build-intro h2,
@@ -38,13 +35,8 @@ main :is(p, li, dd, figcaption) { overflow-wrap: break-word; }
 /* Natural, consistent readable rhythm when scrolling on narrow screens. */
 @media (max-width: 900px) {
   .site-build-intro { grid-template-columns: minmax(0,1fr); }
-  .hero-title .secondary { max-width: 100%; }
 }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 2.5rem); }
   .site-build-grid { grid-template-columns: minmax(0,1fr); }
-}
-@media (max-width: 420px) {
-  .hero-title { font-size: clamp(2.6rem,11.5vw,3.4rem); }
-  .hero-title .secondary { font-size: clamp(1.65rem,7.3vw,2.2rem); letter-spacing: -.025em; line-height: 1.19; }
 }

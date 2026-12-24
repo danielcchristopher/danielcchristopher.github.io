@@ -1,189 +1,111 @@
-'use client';
+"use client";
+import { useState } from "react";
+import { NativeLink } from "@/components/native-link";
 
-import { useState } from 'react';
-import { NativeLink } from '@/components/native-link';
-
-const roles = [
+// The same eight kinds of work as the band on the first screen, each with a question it answers and where to look.
+const work = [
   {
-    id: 'performance',
-    label: 'Performance & risk',
-    headline: 'How much variation in the loan data could our model explain?',
-    strengths: ['Data auditing', 'Regression and diagnostics', 'KPI reporting'],
+    kind: "campaigns",
+    label: "Campaigns",
+    question: "How could a game of Jenga explain Mailchimp?",
+    skills: "Audience research, campaign planning, and writing in English and German.",
     evidence: [
-      {
-        name: 'Loan affordability',
-        detail: '44,986 loan records, multiple regression (R² .617)',
-        ownership: 'Four person team',
-        href: '/credit-risk',
-      },
-      {
-        name: 'Ecommerce reporting',
-        detail: 'Nine table Power BI model with DAX measures',
-        ownership: 'MSc team project',
-        href: '/powerbi',
-      },
+      ["First Commute", "Two ads, one booking page and a plan to compare them", "Own project, fictional studio", "/first-commute"],
+      ["Mailchimp campaign concept", "Audience research, customer journeys and creative planning", "Team coursework", "/bcu#mailchimp"],
     ],
   },
   {
-    id: 'business',
-    label: 'Business analysis',
-    headline: 'What happens to the plan when the margin changes?',
-    strengths: ['Problem framing', 'Scenario modelling', 'Stakeholder ready recommendations'],
+    kind: "websites",
+    label: "Websites",
+    question: "Can one website serve staff and members?",
+    skills: "Page structure, copy, and working demos you can click through.",
     evidence: [
-      {
-        name: 'Decision modelling',
-        detail: 'Dashboard, 60 to 70% margin scenarios and optimisation',
-        ownership: 'Four person team',
-        href: '/decisions',
-      },
-      {
-        name: 'Data management',
-        detail: 'Business process, DFD, ERD and SQL prototype',
-        ownership: 'Four person team',
-        href: '/sql',
-      },
+      ["Murmuration, reimagined", "Separate paths for credit unions and their members", "Independent redesign, unaffiliated", "/murmuration-redesign"],
+      ["Cotton & Crumb", "Social post, welcome email and preorder journey", "Own project, fictional bakery", "/cotton-and-crumb"],
     ],
   },
   {
-    id: 'data',
-    label: 'Data analytics',
-    headline: 'How did three models compare on gym membership churn?',
-    strengths: ['Data quality', 'Statistical analysis', 'Model validation'],
+    kind: "apps",
+    label: "Apps",
+    question: "What happens to the plan when a quote changes?",
+    skills: "Problem framing, scenario modelling and working prototypes.",
     evidence: [
-      {
-        name: 'Personalisation, trust & loyalty',
-        detail: 'Survey quality, regression and mediation analysis',
-        ownership: 'Individual work',
-        href: '/research-case',
-      },
-      {
-        name: 'Gym membership churn',
-        detail: 'Three classifiers compared on 4,000 records',
-        ownership: 'Individual work',
-        href: '/churn',
-      },
+      ["Route & Margin", "The better delivery plan changes with the quote", "Independent simulation", "/projects/route-and-margin"],
+      ["Mobile Route Planner", "Changes the order of a day of visits, with made up stops", "Independent prototype", "/projects/mobile-route-planner"],
     ],
   },
   {
-    id: 'insight',
-    label: 'Customer & CRM',
-    headline: 'What links personalisation, trust and loyalty?',
-    strengths: ['Customer research', 'Survey design', 'Insight communication'],
+    kind: "research",
+    label: "Research",
+    question: "What links personalisation, trust and loyalty?",
+    skills: "Survey design, observation, regression and mediation analysis.",
     evidence: [
-      {
-        name: 'Personalisation, trust & loyalty',
-        detail: 'AI personalisation, trust and loyalty research',
-        ownership: 'Individual dissertation',
-        href: '/research-case',
-      },
-      {
-        name: 'Digital marketing foundation',
-        detail: '2:1 BA (Hons), GA4 and customer research foundations',
-        ownership: 'Profile evidence',
-        href: '/profile#marketing-foundation',
-      },
+      ["Personalisation, trust & loyalty", "Survey of 139 UK online shoppers", "Individual dissertation", "/dissertation"],
+      ["Nando’s customer research", "Observation, surveys and secondary research", "Team coursework", "/bcu#nandos"],
     ],
   },
   {
-    id: 'marketing',
-    label: 'Digital marketing',
-    headline: 'How could a game of Jenga explain Mailchimp?',
-    strengths: ['Audience research', 'Content strategy', 'Campaign planning'],
+    kind: "data",
+    label: "Data",
+    question: "How did three models compare on gym membership churn?",
+    skills: "Data auditing, SQL, SPSS, SAS, Python and Power BI.",
     evidence: [
-      {
-        name: 'Digital Marketing BA',
-        detail: 'Market research, campaign methods, content and strategy',
-        ownership: '2:1 degree foundation',
-        href: '/profile#marketing-foundation',
-      },
-      {
-        name: 'Mailchimp campaign concept',
-        detail: 'Audience research, customer journeys and creative planning',
-        ownership: 'Team coursework',
-        href: '/bcu#mailchimp',
-      },
+      ["Gym membership churn", "Three classifiers compared on 4,000 records", "Individual work", "/churn"],
+      ["Loan affordability", "44,986 loan records, multiple regression (R² .617)", "Four person team", "/credit-risk"],
+      ["Decision modelling", "Dashboard, 60 to 70% margin scenarios and optimisation", "Four person team", "/decisions"],
     ],
   },
   {
-    id: 'technology',
-    label: 'Digital & AI',
-    headline: 'When is a prediction useful enough to act on?',
-    strengths: ['Technology evaluation', 'Model literacy', 'Responsible adoption'],
+    kind: "german",
+    label: "German",
+    question: "How do you launch a mirror that does not exist?",
+    skills: "German is my first language. I wrote the pitch and the video script in it.",
+    evidence: [["Spiegelruh", "A creator campaign, pitched and scripted in German", "Own project, fictional brand", "/spiegelruh"]],
+  },
+  {
+    kind: "shifts",
+    label: "Shift work",
+    question: "How does the next shift know what happened?",
+    skills: "Access control, CCTV, reports, daily logs and looking after guests.",
     evidence: [
-      {
-        name: 'Shopify transformation',
-        detail: 'Cloud scaling, merchant capability and responsible platform change',
-        ownership: 'Individual analysis',
-        href: '/work#shopify-transformation',
-      },
-      {
-        name: 'Gym membership churn',
-        detail: 'Three classifiers compared with validation led interpretation',
-        ownership: 'Individual project',
-        href: '/churn',
-      },
+      ["Security Officer", "Constant Security Services, October 2025 to now", "SIA licensed", "/profile#experience"],
+      ["Hospitality Host", "Matchday suites at Old Trafford", "Manchester United", "/profile#experience"],
     ],
+  },
+  {
+    kind: "camera",
+    label: "On camera",
+    question: "What do seven years in the gym look like?",
+    skills: "Training clips, and skits.",
+    evidence: [["The gym", "Clips from training, and from a skit on set", "My own", "/profile#training"]],
   },
 ];
 
 export function RoleFit() {
-  const [activeId, setActiveId] = useState(roles[0].id);
-  const active = roles.find((role) => role.id === activeId) ?? roles[0];
-
+  const [chosen, setChosen] = useState(work[0].kind);
+  const { kind, question, skills, evidence } = work.find((w) => w.kind === chosen)!;
   return (
-    <section className="role-fit" id="role-fit" aria-labelledby="role-fit-title">
-      <div className="shell role-fit-heading" data-reveal>
-        <h2 id="role-fit-title">Projects by role</h2>
+    <section className="fit" id="role-fit" aria-labelledby="role-fit-title">
+      <h3 id="role-fit-title">Projects by kind of work</h3>
+      <div className="band" role="group" aria-labelledby="role-fit-title">
+        {work.map((w) => (
+          <button key={w.kind} type="button" data-kind={w.kind} aria-pressed={w.kind === chosen} onClick={() => setChosen(w.kind)}>
+            {w.label}
+          </button>
+        ))}
       </div>
-
-      <div className="shell role-fit-shell" data-reveal>
-        <div className="role-fit-tabs" role="group" aria-label="Choose a role">
-          {roles.map((role, index) => (
-            <button
-              type="button"
-              id={`role-tab-${role.id}`}
-              aria-controls="role-fit-panel"
-              aria-pressed={active.id === role.id}
-              className={active.id === role.id ? 'active' : undefined}
-              onClick={() => setActiveId(role.id)}
-              key={role.id}
-            >
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              {role.label}
-            </button>
+      <div className="fit-room" data-kind={kind} aria-live="polite">
+        <h4>{question}</h4>
+        <p>{skills}</p>
+        <ul>
+          {evidence.map(([name, detail, whose, href]) => (
+            <li key={name}>
+              <NativeLink href={href}>{name}</NativeLink>
+              <span>{detail}</span>
+              <small>{whose}</small>
+            </li>
           ))}
-        </div>
-
-        <article
-          className="role-fit-panel"
-          id="role-fit-panel"
-          role="region"
-          aria-labelledby={`role-tab-${active.id}`}
-          data-role={active.id}
-          aria-live="polite"
-        >
-          <div className="role-fit-intro">
-            <span>{active.label}</span>
-            <h3>{active.headline}</h3>
-          </div>
-
-          <div className="role-strengths" aria-label="Relevant strengths">
-            {active.strengths.map((strength, index) => (
-              <div key={strength}><span>0{index + 1}</span><strong>{strength}</strong></div>
-            ))}
-          </div>
-
-          <div className="role-evidence">
-            <p>Related projects</p>
-            {active.evidence.map((item) => (
-              <NativeLink href={item.href} key={`${active.id}-${item.name}`}>
-                <div><strong>{item.name}</strong><span>{item.detail}</span></div>
-                <small>{item.ownership}</small>
-              </NativeLink>
-            ))}
-          </div>
-
-        </article>
+        </ul>
       </div>
     </section>
   );

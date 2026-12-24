@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
 export const metadata = pageMetadata(
   "Contact",
-  "Get in touch with Daniel Christopher about a project, analyst role, digital marketing opportunity or related work.",
+  "Get in touch with Daniel Christopher about a role, a project or a question, in English or German.",
   "/contact/",
 );
 export default function ContactPage() {
@@ -54,46 +54,41 @@ export default function ContactPage() {
             fetchPriority="high"
           />
           <ContactNote />
+          <nav aria-label="Links" className="elsewhere">
+            <a
+              href="https://www.linkedin.com/in/daniel-christopher-3a42a0254"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <strong>
+                LinkedIn <span aria-hidden="true">↗</span>
+              </strong>
+              Daniel Christopher
+            </a>
+            <a
+              href="https://github.com/danielcchristopher"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <strong>
+                GitHub <span aria-hidden="true">↗</span>
+              </strong>
+              danielcchristopher
+            </a>
+            <NativeLink href="/cv">
+              <strong>CV</strong>
+              One page
+            </NativeLink>
+            <NativeLink href="/work">
+              <strong>Work</strong>
+              All 18 projects
+            </NativeLink>
+            <NativeLink href="/profile">
+              <strong>About</strong>
+              My journey, jobs and the gym
+            </NativeLink>
+          </nav>
         </section>
-        <nav
-          aria-label="Professional links"
-          className="shell contact-secondary"
-        >
-          <a
-            href="https://www.linkedin.com/in/daniel-christopher-3a42a0254"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className="portfolio-eyebrow">LinkedIn</span>
-            <strong>
-              Daniel Christopher <span aria-hidden="true">↗</span>
-            </strong>
-          </a>
-          <a
-            href="https://github.com/danielcchristopher"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className="portfolio-eyebrow">GitHub</span>
-            <strong>
-              danielcchristopher <span aria-hidden="true">↗</span>
-            </strong>
-          </a>
-          <NativeLink href="/cv">
-            <span className="portfolio-eyebrow">CV</span>
-            <strong>
-              View CV
-            </strong>
-          </NativeLink>
-        </nav>
-        <div className="shell contact-next">
-          <NativeLink href="/work" className="portfolio-text-link">
-            Explore the projects
-          </NativeLink>
-          <NativeLink href="/profile" className="portfolio-text-link">
-            More about me
-          </NativeLink>
-        </div>
       </main>
       <PageFooter compact />
     </>

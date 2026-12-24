@@ -110,45 +110,6 @@
 }
 .spiegelruh-light-controls button[aria-pressed="true"] { background: #4b3253; color: #fff4fb; }
 .spiegelruh-light-controls button:focus-visible { outline-color: #4b3253; }
-.spiegelruh-mirror {
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 225px);
-  margin: 0 auto 11%;
-  aspect-ratio: 3 / 4;
-  border: clamp(3px, 1.8cqi, 9px) solid #513851;
-  border-radius: 48% 48% 31% 31%;
-  background: linear-gradient(145deg, #f6dfcc 14%, #d7aeb7 15% 28%, #f8e8dc 29% 48%, #b58fab 77%);
-}
-.spiegelruh-mirror::before {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 clamp(3px, 1.3cqi, 7px) #fff2df, 0 7px 25px #a9677d80;
-  background: #fff0d833;
-  opacity: var(--mirror-light);
-  content: "";
-}
-@media (prefers-reduced-motion: no-preference) {
-  .spiegelruh-mirror::before { transition: opacity var(--motion-reveal) var(--motion-out); }
-}
-.spiegelruh-mirror::after {
-  position: absolute;
-  z-index: -1;
-  inset: auto 36% -17%;
-  height: 24%;
-  border-radius: 30%;
-  transform: skew(-8deg);
-  background: #513851;
-  content: "";
-}
-.spiegelruh-mirror i {
-  position: absolute;
-  inset: auto 10% -21%;
-  height: 9%;
-  border-radius: 50%;
-  background: #513851;
-}
 
 .campaign-art--bakery {
   padding: 0;
@@ -348,7 +309,6 @@
 }
 @media (max-width: 420px) {
   .campaign-art--spiegelruh { grid-template-columns: minmax(0, 1fr) 31%; align-items: start; }
-  .spiegelruh-mirror { margin-top: var(--space-3); }
 }
 .evidence-preview > .campaign-art--bakery { min-height: 190px; }
 .first-commute-demo-back, .gable-text-button { min-height: 44px; display: inline-flex; align-items: center; color: var(--gable-green); text-decoration: underline; text-underline-offset: .2em; font-size: 13px; font-weight: 750; }

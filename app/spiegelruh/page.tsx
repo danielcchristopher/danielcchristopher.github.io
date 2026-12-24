@@ -52,14 +52,13 @@ const script = [
   ["0 bis 4 s", "Kamera bleibt am Schminkplatz. Das Deckenlicht ist an, der Spiegel noch aus.", "„Morgens ist es hier ziemlich dunkel.“", "Mein Schminkplatz um sieben"],
   ["4 bis 12 s", "Nahaufnahme der Taste. Nacheinander durch alle drei Lichtstufen schalten. Die Belichtung bleibt unverändert.", "„Mit einem Tipp schalte ich das Licht an. Mit dem nächsten wird’s heller.“", "Drei Lichtstufen"],
   ["12 bis 19 s", "Spiegel kippen, Wimperntusche auftragen und den Spiegel danach zuklappen.", "„Ich kippe ihn ein Stück zu mir. Nach dem Schminken klappe ich ihn zu.“", "Aufklappen. Einstellen. Zuklappen."],
-  ["19 bis 25 s", "Zurück zur Totalen. Produktname und den Hinweis zum Link im Profil einblenden.", "„Wenn du dir den Spiegel genauer ansehen willst, tippe auf den Link in meinem Profil.“", "Spiegelruh ansehen · Link im Profil"],
+  ["19 bis 25 s", "Zurück zur Totalen. Den Produktnamen und den Hinweis auf den Link im Profil einblenden.", "„Wenn du dir den Spiegel genauer ansehen willst, tippe auf den Link in meinem Profil.“", "Spiegelruh ansehen · Link im Profil"],
 ] as const;
 
 export const metadata = pageMetadata(
   "Spiegelruh | German creator launch",
   "Independent German market launch concept with original German campaign copy, three fictional creator profiles and a clearly labelled synthetic attribution report.",
-  "/spiegelruh/",
-  { url: "/og-spiegelruh.png", alt: "Spiegelruh German creator launch by Daniel Christopher" },
+  "/spiegelruh/"
 );
 
 export default function SpiegelruhPage() {
@@ -69,7 +68,7 @@ export default function SpiegelruhPage() {
       <SiteHeader />
       <main id="main-content" className="marketing-case">
         <CaseOpening edition="mirror"
-          back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
+          back={{ href: "/work/?interest=campaigns#projects", label: "Campaigns" }}
           category="German launch · fictional brand"
           title={<em>Spiegelruh</em>}
           brief="A German creator campaign for a compact makeup mirror, made for small or dimly lit spaces."
@@ -133,10 +132,10 @@ export default function SpiegelruhPage() {
             <dt>Inhalt</dt>
             <dd>Am eigenen Schminkplatz zeigen, wie sich das Licht umschalten und der Spiegel zuklappen lässt. Bei allen drei Stufen dieselbe Kamerabelichtung verwenden. Keine Wirkungsversprechen, Hautvergleiche oder retuschierten Ergebnisse.</dd>
             <dt>Freigabe</dt>
-            <dd>Erst Ablauf und Aussagen abstimmen, dann Rohschnitt, Untertitel, Caption, Musikrechte und Link im letzten Entwurf prüfen. Veröffentlichung erst nach schriftlicher Freigabe und eigenem Check durch den Creator.</dd>
+            <dd>Erst Ablauf und Aussagen abstimmen, dann Rohschnitt, Untertitel, Caption, Musikrechte und Link im letzten Entwurf prüfen. Veröffentlichung erst nach schriftlicher Freigabe und deinem eigenen Check.</dd>
             <dt>Kennzeichnung</dt>
             <dd>
-              „Werbung“ während des gesamten Reels gut lesbar einblenden und die Caption damit beginnen. Vorab die Platzierung im Hochformat und das Werkzeug für bezahlte Partnerschaften prüfen.
+              „Werbung“ während des gesamten Reels gut lesbar einblenden und die Caption damit beginnen. Vorab die Platzierung im Hochformat und das Label „Bezahlte Partnerschaft“ prüfen.
               {" "}<a href="https://www.die-medienanstalten.de/service/merkblaetter-und-leitfaeden/leitfaden-werbekennzeichnung-bei-online-medien/">Leitfaden der Medienanstalten</a>
             </dd>
           </dl>
@@ -197,11 +196,11 @@ export default function SpiegelruhPage() {
             <dt>Messung</dt>
             <dd>Besuche sind Sitzungen über den jeweiligen Link im Profil. Per UTM erfasse ich Plattform, Kampagne und Profil. Die Kaufrate gibt an, welcher Anteil dieser Sitzungen zu einem Kauf geführt hat. Im Beispiel finden alle zugeordneten Käufe in der jeweiligen Klicksitzung statt. Jede Sitzung mit Kauf enthält genau eine Bestellung über {currency.format(samplePrice)}. Umsatz ist der zugeordnete Bruttowarenwert ohne Versand, vor Retouren.</dd>
             <dt>Zuordnung</dt>
-            <dd>Je Bestellung zählt der letzte Klick auf einen markierten Profillink innerhalb von sieben Tagen. Jede Bestellnummer zählt nur einmal. Aufrufe ohne Klick, fehlende Einwilligung, geteilte Links und Gerätewechsel können die Zuordnung verzerren. Wie viele Käufe die Kampagne zusätzlich ausgelöst hat, müsste ein separater Test zeigen.</dd>
+            <dd>Je Bestellung zählt der letzte Klick auf einen getaggten Profillink innerhalb von sieben Tagen. Jede Bestellnummer zählt nur einmal. Aufrufe ohne Klick, fehlende Einwilligung, geteilte Links und Gerätewechsel können die Zuordnung verzerren. Wie viele Käufe die Kampagne zusätzlich ausgelöst hat, müsste ein separater Test zeigen.</dd>
             <dt>Entscheidung</dt>
             <dd>Mara für die nächste Runde auswählen. Über Maras Link war der Anteil der Besuche mit Kauf am höchsten. Jule bleibt für einen Vergleich auf Instagram im Rennen. Tessas Profil vorerst pausieren: Es bringt im Beispiel viele Besuche, aber wenige Käufe. TikTok, die reiseinteressierte Zielgruppe und der andere Einstieg können den Unterschied mit erklären.</dd>
             <dt>Vergleich im nächsten Test</dt>
-            <dd>Für Mara und Jule dieselbe Plattform, Platzierung, Zielgruppe, Laufzeit und dasselbe Budget wählen. Den Link, die Produktseite, den Preis und den Aufruf unverändert lassen. Dann lässt sich die Wirkung der beiden Videos besser vergleichen. Soll nur der Aufruf getestet werden, dafür zwei Fassungen desselben Reels verwenden.</dd>
+            <dd>Für Mara und Jule dieselbe Plattform, Platzierung, Zielgruppe, Laufzeit und dasselbe Budget wählen. Den Link, die Produktseite, den Preis und die Handlungsaufforderung unverändert lassen. Dann lässt sich die Wirkung der beiden Videos besser vergleichen. Soll nur die Handlungsaufforderung getestet werden, dafür zwei Fassungen desselben Reels verwenden.</dd>
           </dl>
         </section>
         <details className="shell credits"><summary>Image credits</summary><p>The mirror image is generated artwork for this fictional launch.</p></details>

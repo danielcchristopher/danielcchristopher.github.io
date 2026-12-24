@@ -1,6 +1,7 @@
 // Plays the tower without a screen: it must stand when left alone, keep the rules, and fall when it should.
 import assert from "node:assert/strict";
-import { H, again, blocks, free, look, step, take } from "../lib/tower.ts";
+import { H, again, blocks, factOn, free, look, step, take } from "../lib/tower.ts";
+import { facts } from "../lib/tower-facts.ts";
 
 const run = (seconds, still = false) => {
   for (let i = 0; i < seconds * 60; i++) step(1 / 60, still);
@@ -11,6 +12,9 @@ const move = (id, still) => {
   for (let i = 0; i < 600 && look().state === "ready" && look().moved === moved; i++) step(1 / 60, still);
 };
 const id = (row, slot) => blocks.findIndex((b) => b.row === row && b.slot === slot);
+
+const carried = Array.from({ length: 36 }, (_, i) => factOn(i)).filter((fact) => fact >= 0);
+assert.deepEqual(carried.sort((a, b) => a - b), facts.map((_, i) => i), "every fact sits on exactly one block");
 
 for (const still of [false, true]) {
   run(8, still);

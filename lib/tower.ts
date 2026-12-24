@@ -29,11 +29,16 @@ export type Block = {
   // Half the size of the upright box around it.
   far: number[];
   calm: number;
+  tipped?: boolean;
 };
 type View = {
   state: "asleep" | "ready" | "falling" | "fallen";
   moved: number;
   best: number;
+  // The best before this game.
+  before: number;
+  // The block that landed last.
+  last: number;
   choices: { id: number; label: string }[];
 };
 
@@ -56,16 +61,23 @@ let clock = 0,
 let carry = { id: 0, from: [0, 0, 0], clear: [0, 0, 0], q: [0, 0, 0, 1], row: 0, slot: 0 };
 let origin: { p: number[]; q: number[] }[] = [];
 export const gold = 7 * 3 + 2;
+// Which fact a block carries. The gold one has the first, and the ones in the middle have none.
+export const factOn = (id: number) => {
+  if (id === gold) return 0;
+  if (id % 3 === 1) return -1;
+  const place = Math.floor(id / 3) * 2 + (id % 3 ? 1 : 0);
+  return id > gold ? place : place + 1;
+};
 let marked = -1;
 
-let view: View = { state: "asleep", moved: 0, best: 0, choices: [] };
+let view: View = { state: "asleep", moved: 0, best: 0, before: 0, last: -1, choices: [] };
 const asleep = view;
 const listeners = new Set<() => void>();
 export const subscribe = (fn: () => void) => {
   listeners.add(fn);
   return () => void listeners.delete(fn);
 };
-export const recall = (best: number) => tell({ best });
+export const recall = (best: number) => tell({ best, before: best });
 export const look = () => view;
 export const lookAsleep = () => asleep;
 // The sound and the buzz belong to the page, so it hands them over.
@@ -121,6 +133,11 @@ function load(id: number) {
   return min(1, 0.06 + (1.05 * share * above.length) / blocks.length);
 }
 
+export const feel = (id: number) => {
+  const grip = load(id);
+  return grip < 0.2 ? "loose" : grip < 0.42 ? "snug" : "tight";
+};
+
 // Rows with gaps bend more, and the tower settles towards the side with less under it.
 let give = 1;
 function settle() {
@@ -168,9 +185,10 @@ function tipping() {
 
 /* The fall. Each block feels for contact at points along its edges. */
 const probes: number[][] = [];
-for (const x of [-1, 1])
-  for (const y of [-1, 1])
-    for (const z of [-1, -0.6, -0.2, 0.2, 0.6, 1]) probes.push([(x * W) / 2, (y * H) / 2, (z * D) / 2]);
+for (const y of [-1, 1]) {
+  for (const x of [-1, 1]) for (let z = -7; z < 8; z += 2) probes.push([(x * W) / 2, (y * H) / 2, (z * D) / 14]);
+  for (const z of [-1, 1]) probes.push([0, (y * H) / 2, (z * D) / 2]);
+}
 const ease = [12 / (H * H + D * D), 12 / (W * W + D * D), 12 / (W * W + H * H)];
 const moving = (b: Block | null) => (b && b.calm < 1 ? 1 : 0);
 
@@ -234,7 +252,7 @@ function bump(a: Block, b: Block | null, nx: number, ny: number, nz: number, dee
     vz -= b.v[2] + b.w[0] * by - b.w[1] * bx;
   }
   const speed = vx * nx + vy * ny + vz * nz,
-    lift = min(0.8, (max(0, deep - 0.005) * 0.12) / dt);
+    lift = min(0.6, (max(0, deep - 0.004) * 0.12) / dt);
   if (speed > lift) return;
   if (speed < -0.9) {
     if (!moving(a)) rouse(a);
@@ -261,35 +279,64 @@ function bump(a: Block, b: Block | null, nx: number, ny: number, nz: number, dee
 }
 const touching = (a: Block, b: Block) =>
   abs(a.p[1] - b.p[1]) < a.far[1] + b.far[1] && abs(a.p[0] - b.p[0]) < a.far[0] + b.far[0] && abs(a.p[2] - b.p[2]) < a.far[2] + b.far[2];
-// Do any of the points along a's edges sit inside b?
+// Two boxes push apart along the direction in which they overlap least: a face of either, or the cross of two edges.
+const half = [W / 2, H / 2, D / 2],
+  way = [0, 0, 0];
+let least = 0,
+  owner = 0;
+function apart(a: Block, b: Block, x: number, y: number, z: number, who: number) {
+  const l = sqrt(x * x + y * y + z * z);
+  if (l < 1e-3) return false;
+  x /= l;
+  y /= l;
+  z /= l;
+  const gap = (a.p[0] - b.p[0]) * x + (a.p[1] - b.p[1]) * y + (a.p[2] - b.p[2]) * z;
+  let deep = -abs(gap);
+  for (let k = 0; k < 3; k++)
+    deep += half[k] * (abs(a.m[k] * x + a.m[3 + k] * y + a.m[6 + k] * z) + abs(b.m[k] * x + b.m[3 + k] * y + b.m[6 + k] * z));
+  if (deep < 0) return true;
+  // Faces are preferred, because blocks rest on faces.
+  if (deep + (who === 2 ? 0.01 : 0) < least) {
+    least = deep;
+    owner = who;
+    const s = gap < 0 ? -1 : 1;
+    way[0] = s * x;
+    way[1] = s * y;
+    way[2] = s * z;
+  }
+  return false;
+}
 function press(a: Block, b: Block, dt: number) {
   const m = a.m,
-    n = b.m,
-    dx = a.p[0] - b.p[0],
-    dy = a.p[1] - b.p[1],
-    dz = a.p[2] - b.p[2];
-  for (let i = 0; i < probes.length; i++) {
-    const p = probes[i];
-    const x = dx + m[0] * p[0] + m[1] * p[1] + m[2] * p[2],
-      y = dy + m[3] * p[0] + m[4] * p[1] + m[5] * p[2],
-      z = dz + m[6] * p[0] + m[7] * p[1] + m[8] * p[2];
-    const ly = n[1] * x + n[4] * y + n[7] * z,
-      iy = H / 2 - abs(ly);
-    if (iy < 0) continue;
-    const lx = n[0] * x + n[3] * y + n[6] * z,
-      ix = W / 2 - abs(lx);
-    if (ix < 0) continue;
-    const lz = n[2] * x + n[5] * y + n[8] * z,
-      iz = D / 2 - abs(lz);
-    if (iz < 0) continue;
-    spot[0] = b.p[0] + x;
-    spot[1] = b.p[1] + y;
-    spot[2] = b.p[2] + z;
-    // Out through the nearest face.
-    const k = iy <= ix && iy <= iz ? 1 : ix <= iz ? 0 : 2,
-      way = (k === 1 ? ly : k ? lz : lx) < 0 ? -1 : 1;
-    bump(a, b, way * n[k], way * n[3 + k], way * n[6 + k], min(ix, iy, iz), dt);
+    n = b.m;
+  least = 9;
+  for (let k = 0; k < 3; k++) if (apart(a, b, m[k], m[3 + k], m[6 + k], 0) || apart(a, b, n[k], n[3 + k], n[6 + k], 1)) return;
+  for (let i = 0; i < 3; i++)
+    for (let j = 0; j < 3; j++)
+      if (apart(a, b, m[3 + i] * n[6 + j] - m[6 + i] * n[3 + j], m[6 + i] * n[j] - m[i] * n[6 + j], m[i] * n[3 + j] - m[3 + i] * n[j], 2)) return;
+  // The points of one block that are inside the other.
+  if (!inside(owner ? a : b, owner ? b : a, a, b, dt)) inside(owner ? b : a, owner ? a : b, a, b, dt);
+}
+function inside(one: Block, other: Block, a: Block, b: Block, dt: number) {
+  const m = one.m,
+    n = other.m,
+    [nx, ny, nz] = way,
+    s = other === b ? 1 : -1;
+  let reach = 0,
+    found = false;
+  for (let k = 0; k < 3; k++) reach += half[k] * abs(n[k] * nx + n[3 + k] * ny + n[6 + k] * nz);
+  for (const p of probes) {
+    const x = one.p[0] - other.p[0] + m[0] * p[0] + m[1] * p[1] + m[2] * p[2],
+      y = one.p[1] - other.p[1] + m[3] * p[0] + m[4] * p[1] + m[5] * p[2],
+      z = one.p[2] - other.p[2] + m[6] * p[0] + m[7] * p[1] + m[8] * p[2];
+    if (abs(n[1] * x + n[4] * y + n[7] * z) > H / 2 || abs(n[0] * x + n[3] * y + n[6] * z) > W / 2 || abs(n[2] * x + n[5] * y + n[8] * z) > D / 2) continue;
+    found = true;
+    spot[0] = other.p[0] + x;
+    spot[1] = other.p[1] + y;
+    spot[2] = other.p[2] + z;
+    bump(a, b, nx, ny, nz, min(least, reach - s * (x * nx + y * ny + z * nz)), dt);
   }
+  return found;
 }
 function tumble(dt: number) {
   for (const b of blocks) if (moving(b)) b.v[1] -= GRAVITY * dt;
@@ -304,17 +351,24 @@ function tumble(dt: number) {
       const b = blocks[j];
       if ((!moving(a) && !moving(b)) || !touching(a, b)) continue;
       press(a, b, dt);
-      press(b, a, dt);
     }
   }
-  // A heap gives up its last energy quickly.
-  const late = clock > 2.8,
-    tired = late ? 18 : clock > 1.9 ? 5 : 0.25;
+  // Falling wood loses its energy by itself. A little help stops the last rocking.
+  const tired = clock > 5.5 ? 8 : clock > 3 ? 2.5 : clock > 1.9 ? 1 : 0.25,
+    quiet = clock > 5.5 ? 0.5 : clock > 3 ? 0.12 : 0.05;
   for (const b of blocks) {
     if (!moving(b)) continue;
     const { p, q, v, w } = b;
     const fast = v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + 0.1 * (w[0] * w[0] + w[1] * w[1] + w[2] * w[2]);
-    b.calm = fast < (late ? 0.5 : 0.06) ? b.calm + dt * 2.5 : 0;
+    b.calm = fast < quiet ? b.calm + dt * 2.5 : 0;
+    // Nothing balances on its end for long: once it is quiet it tips over its thin side.
+    if (b.calm >= 1 && abs(b.m[5]) > 0.9 && !b.tipped) {
+      b.tipped = true;
+      b.calm = 0;
+      for (let k = 0; k < 3; k++) w[k] = 1.5 * b.m[3 * k];
+      v[0] = -w[2] * D * 0.5;
+      v[2] = w[0] * D * 0.5;
+    }
     for (let k = 0; k < 3; k++) {
       p[k] += v[k] * dt;
       v[k] *= 1 - tired * dt;
@@ -340,6 +394,7 @@ function fall({ row, axis, side, edge }: NonNullable<ReturnType<typeof tipping>>
     // The part above starts to roll over the edge it has passed.
     const roll = above ? side * (0.55 + 0.1 * Math.random()) : 0;
     b.v = [0, 0, 0];
+    b.tipped = false;
     b.v[axis] = roll * (b.p[1] - foot);
     b.v[1] = -roll * (b.p[axis] - edge);
     b.w = axis ? [roll, 0, 0] : [0, 0, -roll];
@@ -358,6 +413,7 @@ export function grab(id: number) {
   aim = blocks[id].out;
   alone = false;
   touched = true;
+  tell({});
   return true;
 }
 export function pull(to: number) {
@@ -369,21 +425,26 @@ export function drop(finish = 0) {
   if (finish) {
     alone = true;
     aim = (sign(blocks[held].out) || finish) * D;
-  } else held = marked = -1;
+  } else {
+    held = marked = -1;
+    tell({});
+  }
 }
+// A block chosen while another is on its way waits its turn.
+let waiting: [number, number] | null = null;
 export function take(id: number, way = 1) {
-  if (grab(id)) drop(way);
+  if (phase === "carry" || (alone && held >= 0)) waiting = [id, way];
+  else if (grab(id)) drop(way);
   tell({});
 }
+// Lights up the block under the pointer, or the one chosen from the list.
 export const mark = (id: number) => {
-  if (held >= 0) return false;
+  if (held >= 0) return;
   const next = free(id) ? id : -1;
-  if (next === marked) return false;
+  if (next === marked) return;
   marked = next;
-  return true;
+  tell({});
 };
-// Lights up a block chosen from the list.
-export const show = (id: number) => void (mark(id) && tell({}));
 export const bright = () => marked;
 
 function slide(dt: number) {
@@ -431,8 +492,11 @@ function land() {
   pace[1] += 0.09 * (Math.random() - 0.5);
   knock(0.55);
   const moved = view.moved + 1;
-  tell({ moved, best: max(view.best, moved) });
+  tell({ moved, best: max(view.best, moved), last: carry.id });
   list();
+  const then = waiting;
+  waiting = null;
+  if (then) take(...then);
 }
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const part = (t: number, a: number, b: number) => min(1, max(0, (t - a) / (b - a)));
@@ -473,8 +537,7 @@ function list() {
   tell({
     choices: blocks.flatMap((b, id) => {
       if (!free(id)) return [];
-      const grip = load(id);
-      return [{ id, label: `Row ${b.row + 1}, ${place[b.slot]}, ${grip < 0.2 ? "loose" : grip < 0.42 ? "snug" : "tight"}` }];
+      return [{ id, label: `Row ${b.row + 1}, ${place[b.slot]}, ${feel(id)}` }];
     }).sort((a, b) => blocks[a.id].row - blocks[b.id].row || blocks[a.id].slot - blocks[b.id].slot),
   });
 }
@@ -485,7 +548,8 @@ export function again() {
   phase = "build";
   clock = 0;
   marked = -1;
-  tell({ state: "ready", moved: 0, choices: [] });
+  waiting = null;
+  tell({ state: "ready", moved: 0, before: view.best, last: -1, choices: [] });
 }
 
 // The height the camera should take in, eased so that it follows the tower up.
@@ -493,18 +557,16 @@ export const height = () => shown;
 
 function tick(dt: number, still: boolean) {
   clock += dt;
-  const tall = (top + 1) * H,
-    // The camera steps back to take in the mess.
-    room = view.state === "ready" ? tall : tall + 1.3;
-  const next = still ? room : shown + (room - shown) * (1 - exp(-dt * 2.5));
-  const zooming = abs(room - next) > 0.002;
-  shown = zooming ? next : room;
+  const tall = (top + 1) * H;
+  const next = still ? tall : shown + (tall - shown) * (1 - exp(-dt * 2.5));
+  const zooming = abs(tall - next) > 0.002;
+  shown = zooming ? next : tall;
   if (phase === "down") return zooming;
   if (phase === "fall") {
     // The first moment is slowed down, because that is the good part.
     const slow = still ? 1 : 0.38 + 0.62 * smooth(part(clock, 0.35, 0.9));
     loudest = 0;
-    for (let i = 0; i < 2; i++) tumble((dt * slow) / 2);
+    for (let i = 0; i < 4; i++) tumble((dt * slow) / 4);
     if (loudest > 1.6) knock(min(1, loudest / 9));
     // The result can be read while the last blocks are still rocking.
     if (clock > 2.4 && view.state === "falling") tell({ state: "fallen" });

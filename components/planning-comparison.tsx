@@ -100,7 +100,7 @@ export function PlanningComparison() {
             D: [279, 105],
           };
           const [a, c] = pair.map((s) => positions[s]);
-          const ink = j ? "#974113" : "#123b98";
+          const ink = j ? "#f6f1e8" : "#e8c07a";
           return (
             <g key={j} fill={ink}>
               <path
@@ -131,7 +131,7 @@ export function PlanningComparison() {
                   key={s}
                   transform={"translate(" + positions[s].join(" ") + ")"}
                 >
-                  <circle r="15" stroke="#fff" strokeWidth="2" />
+                  <circle r="15" />
                   <text y="5" textAnchor="middle">
                     {s}
                   </text>
@@ -142,7 +142,7 @@ export function PlanningComparison() {
           );
         })}
       </svg>
-      <div className="planning-lanes" ref={lanes}>
+      <div className="planning-lanes visually-hidden" ref={lanes}>
         {plan.lanes.map((stops, index) => (
           <div className="planning-lane" key={index}>
             <span>Technician {index + 1}</span>

@@ -54,8 +54,9 @@ export default function BcuPage() {
           <div className="case-opening-intro">
           <h1>Marketing projects</h1>
           <p className="case-brief">
-            Audience research and campaign planning from my BA in Digital Marketing at Birmingham City University. These are
-            coursework proposals and my final project, with contributions and limits identified.
+            My teams at Birmingham City University surveyed 37 people, watched
+            customers in three Nando’s restaurants and explained Mailchimp with
+            a tower of blocks. The campaigns were proposals, not live work.
           </p>
           <nav
             className="marketing-jump-links print-index"
@@ -67,10 +68,10 @@ export default function BcuPage() {
             <a href="#peaky-blinders"><Image src={publicPath("/editions/peaky.svg")} alt="" width={48} height={60}/>Peaky Blinders</a>
           </nav>
           <NativeLink
-            href="/work?interest=marketing#projects"
+            href="/work?interest=campaigns#projects"
             className="portfolio-text-link"
           >
-            All marketing projects
+            All campaigns
           </NativeLink>
           </div>
         </section>

@@ -17,7 +17,7 @@ export default function ServiceMixPage() {
       <SiteHeader />
       <main id="main-content">
         <CaseOpening edition="meal"
-          back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
+          back={{ href: "/work/?interest=data#projects", label: "Data" }}
           category="Independent public data analysis · Python"
           title={<>Restaurant <em>service mix</em></>}
           brief="How do lunch and dinner bills differ?"

@@ -178,7 +178,7 @@ export function cueFor(control: Element): Cue {
   if (
     control.matches(".finder,.burger,summary") ||
     control.closest(
-      ".project-tile,.scene,.story,.next-case,.matches,.strip,.sleeve-controls a,.archive-glimpse,.chapter-leaf a",
+      ".project-tile,.scene,.story,.next-case,.matches,.strip,.sleeve-controls a,.archive-glimpse",
     )
   )
     return "open";

@@ -1,6 +1,7 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { D, H, W, blocks, bright, gold } from "@/lib/tower";
+import { D, H, W, blocks, bright, factOn, feel, gold } from "@/lib/tower";
+import { facts } from "@/lib/tower-facts";
 import { add, type Build } from "./object-kit";
 
 // Wood worked out from the inside: rings around the middle of a log, cut wherever a face falls.
@@ -33,20 +34,47 @@ vec3 wood(vec3 at, vec4 cut) {
   return colour * (1. - .2 * end);
 }`;
 
+// One line of the picture for every word, white on black. The wood goes dark where it is white.
+const words = facts.slice(1).map(([word]) => word);
+function letters() {
+  const sheet = document.createElement("canvas");
+  sheet.width = 512;
+  sheet.height = words.length * 64;
+  const pen = sheet.getContext("2d")!;
+  pen.fillRect(0, 0, sheet.width, sheet.height);
+  pen.fillStyle = "#fff";
+  pen.textAlign = "center";
+  pen.textBaseline = "middle";
+  pen.font = `700 40px ${getComputedStyle(document.documentElement).getPropertyValue("--font-brand") || "system-ui"}, sans-serif`;
+  words.forEach((word, i) => pen.fillText(word.split("").join("\u200a"), 256, i * 64 + 34, 440));
+  const picture = new T.CanvasTexture(sheet);
+  picture.anisotropy = 8;
+  return picture;
+}
+
 function timber() {
+  const sheet = { value: letters() };
   const paint = new T.MeshPhysicalMaterial({ roughness: 0.6, clearcoat: 0.18, clearcoatRoughness: 0.42 });
   paint.onBeforeCompile = (shader) => {
+    shader.uniforms.sheet = sheet;
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute vec4 cut;\nvarying vec3 vAt;\nvarying vec4 vCut;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvAt = position;\nvCut = cut;");
+      .replace("#include <common>", "#include <common>\nattribute vec4 cut;\nattribute float word;\nvarying vec3 vAt;\nvarying vec4 vCut;\nvarying float vWord;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvAt = position;\nvCut = cut;\nvWord = word;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\n" + grain)
-      .replace("#include <map_fragment>", "bool gilt = vCut.w > 1.5;\ndiffuseColor.rgb = gilt ? vec3(.76, .45, .11) : wood(vAt, vCut);")
+      .replace("#include <common>", "#include <common>\nuniform sampler2D sheet;\nvarying float vWord;\n" + grain)
+      .replace("#include <map_fragment>", `bool gilt = vCut.w > 1.5;
+diffuseColor.rgb = gilt ? vec3(.76, .45, .11) : wood(vAt, vCut);
+// The word is burnt into both long sides, the right way round on each.
+vec2 spell = vec2(.5 - sign(vAt.x) * vAt.z / ${D.toFixed(3)}, 1. - (vWord + .5 - vAt.y / ${H.toFixed(3)}) / ${words.length.toFixed(1)});
+float burnt = texture2D(sheet, spell).r * step(-.5, vWord) * step(${(W / 2 - 0.012).toFixed(3)}, abs(vAt.x));
+diffuseColor.rgb *= mix(vec3(1.), vec3(.16, .1, .07), burnt);`)
       .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nif (gilt) { metalnessFactor = 1.; roughnessFactor = .24; }");
   };
   return paint;
 }
 
+// A loose block lights up warm, a snug one amber and a tight one red.
+const glow: Record<string, [number, number, number]> = { loose: [1.5, 1.44, 1.24], snug: [1.55, 1.2, 0.66], tight: [1.5, 0.66, 0.46] };
 export const tower: Build = ({ root }) => {
   const block = new RoundedBoxGeometry(W - 0.007, H - 0.004, D, 3, 0.02);
   const cut = new Float32Array(blocks.length * 4);
@@ -58,6 +86,7 @@ export const tower: Build = ({ root }) => {
     cut.set([away * Math.cos(around), away * Math.sin(around), chance(i + 100), i === gold ? 2 : chance(i + 150)], i * 4);
   });
   block.setAttribute("cut", new T.InstancedBufferAttribute(cut, 4));
+  block.setAttribute("word", new T.InstancedBufferAttribute(new Float32Array(blocks.map((b, i) => factOn(i) - 1)), 1));
   const mesh = add(root, new T.InstancedMesh(block, timber(), blocks.length));
   mesh.frustumCulled = false;
   const place = new T.Matrix4(),
@@ -68,7 +97,7 @@ export const tower: Build = ({ root }) => {
   return () => {
     blocks.forEach(({ p, q }, i) => {
       mesh.setMatrixAt(i, place.compose(at.fromArray(p), way.fromArray(q), size));
-      mesh.setColorAt(i, tint.setScalar(i === bright() ? 1.4 : 1));
+      mesh.setColorAt(i, i === bright() ? tint.setRGB(...glow[feel(i)]) : tint.setScalar(1));
     });
     mesh.instanceMatrix.needsUpdate = mesh.instanceColor!.needsUpdate = true;
     // Pointing at a block needs to know where they all are now.

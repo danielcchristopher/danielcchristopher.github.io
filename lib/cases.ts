@@ -49,7 +49,7 @@ export const cases: CaseStudy[] = [
     improvement:
       'Use heteroscedasticity robust (HC3) standard errors, as I later did in my dissertation, remove one of the collinear age or experience variables, add t tests and ANOVA across borrower groups, and compare against a nonlinear model such as gradient boosting.',
     contribution:
-      'This was a four person team project with shared responsibilities, so the data audit, modelling and recommendations are described as our team’s work.',
+      'Four of us shared all of it, so I cannot claim one part as mine. It taught me a fix I later used in my dissertation: robust standard errors.',
     tools: ['SPSS', 'Multiple regression', 'Correlation', 'Regression diagnostics', 'Data quality', 'Credit risk'],
   },
   {
@@ -61,8 +61,7 @@ export const cases: CaseStudy[] = [
       'Our team audited and cleaned a business dataset, built an interactive management dashboard, tested margin scenarios and used optimisation to support a location and store configuration recommendation.',
     facts: [
       { value: '60 to 70%', label: 'Margin scenarios tested' },
-      { value: '4', label: 'Team members' },
-      { value: '1', label: 'Optimisation led recommendation' },
+      { value: '75', label: 'Group mark for the project' },
     ],
     question:
       'Which scenario and store configuration best supported the management objective, and how could the tradeoffs be made clear to regional directors?',
@@ -132,9 +131,9 @@ export const cases: CaseStudy[] = [
     lead:
       'Our team analysed a merchant data management problem, mapped flows and relationships, and documented a proposed relational SQL prototype.',
     facts: [
-      { value: 'DFD', label: 'Data movement mapped' },
-      { value: 'ERD', label: 'Relationships modelled' },
-      { value: 'SQL', label: 'Prototype executed' },
+      { value: '997', label: 'Of 1,000 merchants had no delivery fee recorded' },
+      { value: '6', label: 'Tables in the new design' },
+      { value: '7', label: 'Queries written to answer business questions' },
     ],
     question:
       'How could clearer data flows and relational structure support more reliable reporting for an Uber Eats style operating model?',

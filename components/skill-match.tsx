@@ -9,6 +9,39 @@ type Skill = { id: string; label: string; keywords: string[]; proof: Proof[] };
 /** Every proof point below is taken from the published case studies and CV. */
 const skills: Skill[] = [
   {
+    id: 'campaigns',
+    label: 'Campaigns & copywriting',
+    keywords: ['marketing', 'campaign', 'copywriter', 'copywriting', 'social media', 'newsletter', 'advertising', 'ads', 'content plan', 'content marketing', 'email marketing'],
+    proof: [
+      { title: 'First Commute', detail: 'Two ads, one booking page and a plan to compare them.', ownership: 'Own project, fictional studio', href: '/first-commute' },
+      { title: 'Cotton & Crumb', detail: 'Social post, welcome email and preorder journey.', ownership: 'Own project, fictional bakery', href: '/cotton-and-crumb' },
+    ],
+  },
+  {
+    id: 'websites',
+    label: 'Websites & apps',
+    keywords: ['web design', 'web designer', 'web developer', 'websites', 'landing page', 'typescript', 'next.js', 'front end', 'frontend', 'prototype', 'ux'],
+    proof: [
+      { title: 'Murmuration, reimagined', detail: 'Separate paths for credit unions and their members.', ownership: 'Independent redesign, unaffiliated', href: '/murmuration-redesign' },
+      { title: 'Route & Margin', detail: 'The better delivery plan changes with the quote.', ownership: 'Independent simulation', href: '/projects/route-and-margin' },
+    ],
+  },
+  {
+    id: 'german',
+    label: 'German',
+    keywords: ['german', 'deutsch', 'translation', 'translator', 'bilingual'],
+    proof: [{ title: 'Spiegelruh', detail: 'A creator campaign, pitched and scripted in German.', ownership: 'Own project, fictional brand', href: '/spiegelruh' }],
+  },
+  {
+    id: 'shifts',
+    label: 'Security & guests',
+    keywords: ['security officer', 'sia', 'cctv', 'access control', 'incident report', 'hospitality', 'guest', 'customer service'],
+    proof: [
+      { title: 'Security Officer', detail: 'Constant Security Services, October 2025 to now.', ownership: 'SIA licensed', href: '/profile#experience' },
+      { title: 'Hospitality Host', detail: 'Matchday suites at Old Trafford.', ownership: 'Manchester United', href: '/profile#experience' },
+    ],
+  },
+  {
     id: 'sql',
     label: 'SQL',
     keywords: ['sql', 'database', 'queries', 'query', 'relational', 'data model', 'schema', 't-sql', 'postgres', 'mysql', 'bigquery', 'snowflake'],
@@ -63,7 +96,7 @@ const skills: Skill[] = [
   {
     id: 'risk',
     label: 'Credit & risk',
-    keywords: ['risk', 'credit', 'lending', 'loan', 'affordability', 'financial services', 'bank', 'banking', 'finance', 'financial', 'arrears', 'collections', 'fraud'],
+    keywords: ['credit', 'risk analyst', 'risk analysis', 'risk model', 'lending', 'loan', 'affordability', 'financial services', 'banking', 'finance', 'financial', 'arrears', 'collections', 'fraud'],
     proof: [
       { title: 'Loan affordability', detail: 'Found that credit score and interest rate were not significant once loan size and income were included.', ownership: 'Four person team', href: '/credit-risk' },
     ],
@@ -71,7 +104,7 @@ const skills: Skill[] = [
   {
     id: 'quality',
     label: 'Data quality',
-    keywords: ['data quality', 'cleansing', 'cleaning', 'accuracy', 'validation', 'integrity', 'governance', 'reconciliation', 'audit', 'etl'],
+    keywords: ['data quality', 'cleansing', 'data cleaning', 'data accuracy', 'data validation', 'data integrity', 'data governance', 'reconciliation', 'etl'],
     proof: [
       { title: 'Data management', detail: 'Audited 1,000 merchant records: delivery fees missing for 99.7% and ratings for 58.2%.', ownership: 'Four person team', href: '/sql' },
       { title: 'Ecommerce reporting', detail: 'Fixed nulls, duplicates, orphaned keys and impossible delivery dates before reporting.', ownership: 'MSc team project', href: '/powerbi' },
@@ -81,7 +114,7 @@ const skills: Skill[] = [
   {
     id: 'performance',
     label: 'KPIs & performance',
-    keywords: ['kpi', 'kpis', 'performance', 'metrics', 'mi', 'management information', 'insight', 'insights', 'trend', 'trends', 'variance'],
+    keywords: ['analyst', 'analytics', 'data analysis', 'kpi', 'performance report', 'performance data', 'campaign performance', 'metrics', 'mi', 'management information', 'insight', 'insights', 'trend', 'trends', 'variance'],
     proof: [
       { title: 'Ecommerce reporting', detail: 'Report pages on delivery, sellers and customer satisfaction.', ownership: 'MSc team project', href: '/powerbi' },
       { title: 'Olist, revisited', detail: 'Monthly orders, late delivery rates and category and state breakdowns.', ownership: 'Independent follow on', href: '/olist-reconstruction' },
@@ -90,7 +123,7 @@ const skills: Skill[] = [
   {
     id: 'stakeholders',
     label: 'Stakeholder communication',
-    keywords: ['stakeholder', 'stakeholders', 'communication', 'communicate', 'present', 'presentation', 'presenting', 'non-technical', 'storytelling', 'business partner', 'collaborate', 'collaboration', 'collaborative'],
+    keywords: ['stakeholder', 'stakeholders', 'communication', 'communicate', 'presentation', 'presenting', 'non-technical', 'storytelling', 'business partner', 'collaborate', 'collaboration', 'collaborative'],
     proof: [
       { title: 'Gym membership churn', detail: 'Kept the decision tree alongside the best model so flags could be explained to nontechnical stakeholders.', ownership: 'Individual', href: '/churn' },
       { title: 'Ecommerce reporting', detail: 'Presented the dashboard in a 15 minute group talk.', ownership: 'MSc team project', href: '/powerbi' },
@@ -108,7 +141,7 @@ const skills: Skill[] = [
   {
     id: 'digital',
     label: 'Digital analytics',
-    keywords: ['ga4', 'google analytics', 'digital', 'marketing', 'campaign', 'a/b', 'ab test', 'seo', 'crm', 'ecommerce', 'e-commerce'],
+    keywords: ['ga4', 'google analytics', 'digital marketing', 'marketing', 'campaign', 'a/b', 'ab test', 'seo', 'crm', 'ecommerce', 'e-commerce'],
     proof: [
       { title: 'Profile and credentials', detail: 'Google Analytics (GA4), Google Data Analytics Professional Certificate and DMI Digital Marketing Associate.', ownership: 'Certifications', href: '/profile' },
       { title: 'BCU marketing projects', detail: 'Campaign, content and measurement planning from the BA in Digital Marketing.', ownership: 'Undergraduate', href: '/bcu' },
@@ -122,14 +155,15 @@ const patterns = skills.map((skill) =>
   new RegExp(`(?:^|[^a-z0-9])(?:${skill.keywords.map(escapeRegExp).join('|')})(?:s|es|ing|ed)?(?![a-z0-9])`));
 
 function matchSkills(text: string) {
-  const haystack = ` ${text.toLowerCase().replace(/\s+/g, ' ')} `;
+  // To excel at something is not the spreadsheet.
+  const haystack = ` ${text.toLowerCase().replace(/\s+/g, ' ').replace(/\bexcel (at|in|as|within)\b/g, '')} `;
   return skills.filter((_, index) => patterns[index].test(haystack));
 }
 
 export function SkillMatch() {
   const id = useId();
   const [text, setText] = useState('');
-  const [picked, setPicked] = useState<string>('sql');
+  const [picked, setPicked] = useState<string>('campaigns');
   const matched = useMemo(() => (text.trim().length > 20 ? matchSkills(text) : null), [text]);
   const shown = matched ?? skills.filter((skill) => skill.id === picked);
 
@@ -141,7 +175,7 @@ export function SkillMatch() {
           id={`${id}-jd`}
           rows={4}
           value={text}
-          placeholder="e.g. We’re looking for a graduate analyst with strong SQL and Excel, experience of Power BI dashboards and clear communication with stakeholders…"
+          placeholder="e.g. We’re looking for someone to plan campaigns, write in English and German, build landing pages and report on the results…"
           onChange={(event) => setText(event.target.value)}
         />
       </label>
@@ -149,8 +183,8 @@ export function SkillMatch() {
       {matched ? (
         <p className="skill-match__summary" aria-live="polite">
           {matched.length
-            ? `This role asks for ${matched.length} of the ${skills.length} skill areas I can evidence.`
-            : 'No matching skill areas found yet. Try pasting the full requirements list.'}
+            ? `This role asks for ${matched.length} of the ${skills.length} things I can show.`
+            : 'I found no match yet. Try pasting the whole advert, or pick a kind of work above.'}
           {text && (
             <button type="button" onClick={() => setText('')}>Clear</button>
           )}

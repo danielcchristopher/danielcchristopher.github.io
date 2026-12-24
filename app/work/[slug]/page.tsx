@@ -100,7 +100,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <SiteHeader />
       <main id="main-content" className="study-page">
         <CaseOpening edition={visual[slug]}
-          back={{ href: "/work/?interest=research#projects", label: "Analytics" }}
+          back={slug === "customer-intelligence" ? { href: "/work/?interest=research#projects", label: "Research" } : { href: "/work/?interest=data#projects", label: "Data" }}
           category={project.label}
           title={project.name}
           brief={summary.headline}

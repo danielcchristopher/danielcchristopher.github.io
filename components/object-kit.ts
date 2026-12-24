@@ -10,8 +10,9 @@ export const tau = 2 * PI,
   mint = 0x24bc99;
 export type Part = T.Object3D;
 // phase runs from -1 to 1 with scroll, x and y follow the pointer,
-// act eases between 0 and 1 as a control or the scroll asks, and pick names a column of the chart.
-export type Pose = (phase: number, x: number, y: number, act: number, pick: number) => void;
+// act eases between 0 and 1 as a control or the scroll asks, pick names a column of the chart
+// and light is the level the room is lit at, 1 as a rule.
+export type Pose = (phase: number, x: number, y: number, act: number, pick: number, light: number) => void;
 export type Build = (kit: Kit) => Pose;
 export type Kit = ReturnType<typeof kit>;
 

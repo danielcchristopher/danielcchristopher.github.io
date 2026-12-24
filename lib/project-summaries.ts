@@ -13,7 +13,7 @@ export const projectSummaries: Record<
     plain:
       "Our team asked what makes a loan hard for a borrower to afford. Loan size and income explained it far better than credit score or interest rate. We recommend sizing loans against income first. Coursework on public data, so links not causes.",
     result:
-      "Loan amount had a coefficient of .767 and income −.488. Both form part of the outcome ratio, so these associations need careful interpretation.",
+      "Loan size and income drove the result, partly because the ratio is built from them. I would not use this to decide who can repay.",
     takeaway:
       "Test assumed risk signals against the full model and report diagnostics alongside coefficients.",
     category: "Credit risk",
@@ -33,7 +33,7 @@ export const projectSummaries: Record<
     plain:
       "I asked which of three prediction methods best identifies gym members likely to leave. A neural network was the most accurate on data held back for checking. A gym could use that to target retention effort, but costs and further testing would need checking first. Coursework, not deployed.",
     result:
-      "The neural network had the lowest validation error of the three models at 4.42%. Costs and further testing would be needed before deployment.",
+      "New members on short contracts were about a quarter of the members I checked and three quarters of the leavers. I would focus there first.",
     takeaway:
       "Compare retention costs and test set performance before using churn scores operationally.",
     category: "Predictive modelling",

@@ -1,104 +1,88 @@
 "use client";
-import Image from "next/image";
+import { useRef, useState } from "react";
 import { publicPath } from "@/lib/paths";
-import { useState } from "react";
 const chapters = [
-  [
-    "Germany",
-    "Deutschland",
-    "I grew up speaking German. I used it to write the script and email for Spiegelruh.",
-    "Ich bin mit Deutsch als Muttersprache aufgewachsen. Für Spiegelruh habe ich das Drehbuch und die Mail auf Deutsch geschrieben.",
-    "/spiegelruh/",
-  ],
-  [
-    "Manchester",
-    "Manchester",
-    "I moved to Manchester in Year 8. I went to St Peter’s, then Xaverian College.",
-    "In der achten Klasse bin ich nach Manchester gezogen. Nach St Peter’s ging ich ans Xaverian College.",
-    "#journey",
-  ],
-  [
-    "Birmingham",
-    "Birmingham",
-    "At Birmingham City University, my team used a tower of wooden blocks to explain a Mailchimp campaign idea.",
-    "An der Birmingham City University haben wir unsere Kampagnenidee für Mailchimp mit einem Turm aus Holzklötzen erklärt.",
-    "/bcu/#mailchimp",
-  ],
-  [
-    "Manchester",
-    "Manchester",
-    "For my master’s dissertation I analysed survey responses from 139 UK shoppers about trust and personalisation.",
-    "Für meine Masterarbeit habe ich 139 Antworten zu Vertrauen und Personalisierung beim Onlineshopping in Großbritannien ausgewertet.",
-    "/dissertation/",
-  ],
+  {
+    year: "2004",
+    place: ["Germany", "Deutschland"],
+    story: [
+      "I grew up speaking German. I used it to write the script and email for Spiegelruh. I keep it fresh too: in September 2026 my Duolingo streak stood at more than 600 days.",
+      "Ich bin mit Deutsch als Muttersprache aufgewachsen. Für Spiegelruh habe ich das Drehbuch und die Mail auf Deutsch geschrieben. Und ich bleibe dran: Im September 2026 lag meine Serie auf Duolingo bei über 600 Tagen.",
+    ],
+    link: ["Read the campaign", "Zur Kampagne"],
+    href: "/spiegelruh/",
+  },
+  {
+    year: "2017",
+    place: ["Manchester", "Manchester"],
+    story: [
+      "I moved to Manchester in Year 8. I went to St Peter’s RC High School, then spent two years at Xaverian College.",
+      "2017 bin ich nach Manchester gezogen und dort in Year 8 eingestiegen. Nach der St Peter’s RC High School war ich zwei Jahre am Xaverian College.",
+    ],
+    link: ["See my degrees", "Zu meinen Abschlüssen"],
+    href: "#education",
+  },
+  {
+    year: "2022",
+    place: ["Birmingham", "Birmingham"],
+    story: [
+      "At Birmingham City University, my team used a tower of wooden blocks to explain a Mailchimp campaign idea.",
+      "An der Birmingham City University haben wir unsere Kampagnenidee für Mailchimp mit einem Turm aus Holzklötzen erklärt.",
+    ],
+    link: ["Explore the team project", "Zum Teamprojekt"],
+    href: "/bcu/#mailchimp",
+  },
+  {
+    year: "2025",
+    place: ["Manchester", "Manchester"],
+    story: [
+      "For my master’s dissertation I analysed survey responses from 139 UK shoppers about trust and personalisation.",
+      "Für meine Masterarbeit habe ich 139 Antworten zu Vertrauen und Personalisierung beim Onlineshopping in Großbritannien ausgewertet.",
+    ],
+    link: ["Read the research", "Zur Studie"],
+    href: "/dissertation/",
+  },
 ];
-function ChapterArt({ step }: { step: number }) {
-  if (step === 1)
-    return (
-      <svg
-        className="skyline"
-        viewBox="0 0 400 240"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.3"
-      >
-        <circle
-          cx="249"
-          cy="96"
-          r="64"
-          fill="#eac68b"
-          fillOpacity=".1"
-          strokeWidth=".7"
-        />
-        <path
-          pathLength="1"
-          d="M0 167H26V114H43V100H54V151H74V85H82L85 72L88 85H99V132H116V60H121V42H184V63H178V154H190V107H212V84H237V141H266V107L283 88V107H306V61L332 44V157H357V116H377V168H400M117 64H180M125 72V154M133 72V155M141 72V156M149 72V153M157 72V155M165 72V151M313 67V151M320 61V150M327 55V148"
-        />
-        <path
-          pathLength="1"
-          fill="#151722"
-          d="M0 151H400V192H382A46 34 0 0 0 290 192H270A64 34 0 0 0 142 192H122A46 34 0 0 0 30 192H0ZM0 145H400"
-        />
-        <path
-          pathLength="1"
-          d="M0 199H400M44 207H91M144 212H257M201 219H242M310 205H366M21 220H68"
-        />
-      </svg>
-    );
-  if (step === 3)
-    return (
-      <svg className="responses" viewBox="0 0 400 240">
-        {Array.from({ length: 139 }, (_, i) => (
-          <circle
-            key={i}
-            cx={32 + (i % 16) * 22.4}
-            cy={31 + Math.floor(i / 16) * 22.4}
-            r="5.8"
-            fill="currentColor"
-            style={{ animationDelay: i * 5 + "ms" }}
-          />
-        ))}
-      </svg>
-    );
-  return (
-    <Image
-      width={760}
-      height={430}
-      alt=""
-      src={publicPath(
-        step === 0 ? "/covers/spiegelruh760.webp" : "/covers/mailchimp.webp",
-      )}
-    />
-  );
+/** Four white step edges, measured in the 1333 by 1520 photograph: both ends of the upper line, the lower right corner, and how far above it a press still counts. */
+const edges = [
+  [652, 1221, 840, 1127, 858, 1152, 1.3],
+  [470, 1412, 940, 1165, 965, 1195, 0.5],
+  [600, 1487, 1073, 1205, 1105, 1240, 0.5],
+  [920, 1510, 1283, 1270, 1322, 1315, 0.5],
+];
+/** Lays a button along an edge. Lengths are hundredths of the photograph's width, so it fits at every size. */
+function along([x1, y1, x2, y2, x3, y3, above]: number[]) {
+  const length = Math.hypot(x2 - x1, y2 - y1),
+    [dx, dy] = [x3 - x2, y3 - y2],
+    depth = Math.hypot(dx, dy),
+    size = (n: number) => (n / 13.33).toFixed(3) + "cqw";
+  return {
+    right: ((1333 - x2 + above * dx) / 13.33).toFixed(3) + "%",
+    top: ((y2 - above * dy) / 15.2).toFixed(3) + "%",
+    width: size(length),
+    height: size(depth * (1 + above)),
+    paddingTop: size(depth * above),
+    fontSize: `max(12px, ${size(depth * 0.76)})`,
+    transform: `matrix(${[(x2 - x1) / length, (y2 - y1) / length, dx / depth, dy / depth].map((n) => n.toFixed(4)).join()},0,0)`,
+  };
 }
 export function Chapters() {
   const [step, go] = useState(0),
-    [de, translate] = useState(false);
+    [de, translate] = useState(false),
+    said = Number(de),
+    told = useRef<HTMLDivElement>(null);
+  // on a phone the story can still be below the screen when a step is pressed
+  const tell = (i: number) => {
+    go(i);
+    requestAnimationFrame(() => told.current?.scrollIntoView({ block: "nearest" }));
+  };
   return (
-    <section className="chapters" data-project={["spiegelruh", "murmuration", "mailchimp", "trust"][step]} lang={de ? "de" : "en"}>
-      <div className="chapter-bar">
-        <h2>{de ? "Mein Weg" : "My journey"}</h2>
+    <section className="climb" id="journey" lang={de ? "de" : "en"} aria-labelledby="climb-title">
+      <div className="climb-head">
+        <h2 id="climb-title">{de ? "Mein Weg" : "My journey"}</h2>
         <button
+          type="button"
+          className="act"
           lang={de ? "en" : "de"}
           data-cue="glass"
           onClick={() => translate(!de)}
@@ -106,62 +90,43 @@ export function Chapters() {
           {de ? "Read in English" : "Auf Deutsch lesen"}
         </button>
       </div>
-      <div
-        className="stops"
-        data-cue="shift"
-        role="group"
-        aria-label={de ? "Kapitel" : "Chapters"}
-      >
-        <i style={{ scale: step / 3 + " 1" }} />
-        {["2004", "2017", "2022", "2025"].map((year, i) => (
-          <button key={i} onClick={() => go(i)} aria-pressed={i === step}>
-            {year}
-          </button>
-        ))}
+      <div className="climb-photo">
+        <picture>
+          <source type="image/avif" srcSet={publicPath("/photos/steps.avif")} />
+          <img
+            src={publicPath("/photos/steps.webp")}
+            alt={de ? "Daniel Christopher steht auf einer Treppe und schaut die Stufen hinunter" : "Daniel Christopher standing on a staircase, looking down the steps"}
+            width={1333}
+            height={1520}
+            loading="lazy"
+          />
+        </picture>
+        <div role="group" aria-label={de ? "Kapitel" : "Chapters"} data-cue="shift">
+          {chapters.map((c, i) => (
+            <button key={c.year} type="button" style={along(edges[i])} aria-pressed={i === step} onClick={() => tell(i)}>
+              <span>
+                <b>{c.year}</b> <i>{c.place[said]}</i>
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="chapter-leaf" aria-live="polite">
-        <div className="chapter-art" key={step} aria-hidden="true">
-          <ChapterArt step={step} />
-        </div>
-        <div className="chapter-story">
-          <svg
-            key={step}
-            className="journey-icon"
-            viewBox="0 0 124 67"
-            aria-hidden="true"
-          >
-            <path
-              pathLength="1"
-              d={
-                [
-                  "M4 52H119M8 43V13Q34 7 59 18Q86 7 112 13V43Q85 39 59 48Q35 39 8 43M59 18V48M18 20L45 24M18 27L45 30M73 25L102 20M73 31L102 26",
-                  "M3 54H118M14 54V29H27V54M32 54V18L44 10V54M49 54V31H63V54M69 54V10L84 4V54M89 54V27L103 17V54M6 61H115",
-                  "M4 50H119M11 50V18H113V50M18 50V37A17 17 0 0 1 52 37V50M68 50V37A17 17 0 0 1 102 37V50M7 56H39M49 56H82M89 56H118M26 62H94",
-                  "M3 25L62 4L120 25L62 47Z M22 32V47Q61 68 102 47V32M62 25H112V48M108 56L112 48L116 56Z",
-                ][step]
-              }
-            />
-          </svg>
-          <h3 key={step + String(de)}>{chapters[step][Number(de)]}</h3>
-          <p>{chapters[step][2 + Number(de)]} </p>
-          <a href={publicPath(chapters[step][4])}>
-            {
-              (de
-                ? [
-                    "Zur Kampagne",
-                    "Zum Werdegang",
-                    "Zum Teamprojekt",
-                    "Zur Studie",
-                  ]
-                : [
-                    "Read the campaign",
-                    "See my background",
-                    "Explore the team project",
-                    "Read the research",
-                  ])[step]
-            }
-          </a>
-        </div>
+      <div className="climb-story" aria-live="polite" ref={told}>
+        {chapters.map(({ year, place, story, link, href }, i) => (
+          <div key={year} hidden={i !== step}>
+            <p className="climb-year" aria-hidden="true">
+              {year}
+            </p>
+            <h3>
+              {place[said]}
+              <span className="visually-hidden">, {year}</span>
+            </h3>
+            <p>{story[said]}</p>
+            <a className="read" href={href.startsWith("#") ? href : publicPath(href)}>
+              {link[said]}
+            </a>
+          </div>
+        ))}
       </div>
     </section>
   );

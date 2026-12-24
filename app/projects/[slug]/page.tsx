@@ -25,7 +25,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getOperationalProject(slug);
   return project
-    ? pageMetadata(project.name, project.summary, `/projects/${slug}/`,slug==="route-and-margin"?{url:"/og-route.jpg",alt:"Route and Margin simulation"}:undefined)
+    ? pageMetadata(project.name, project.summary, `/projects/${slug}/`)
     : {};
 }
 export default async function OperationalProjectPage({ params }: PageProps) {
@@ -77,7 +77,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
       <SiteHeader />
       <main id="main-content" className="visual-project-page">
         <CaseOpening edition={isRoute?"dispatch":"planner"}
-          back={{ href: "/work/?interest=digital#projects", label: "Digital builds" }}
+          back={{ href: "/work/?interest=apps#projects", label: "Apps" }}
           category={isRoute ? "Independent dispatch prototype" : "Independent planning prototype"}
           title={project.name}
           brief={isRoute
@@ -90,8 +90,8 @@ export default async function OperationalProjectPage({ params }: PageProps) {
           contribution={<>
             <p>{project.basis}</p>
             <p>{isRoute
-              ? "I built this independently with simulated orders, costs and timings. It shows no real Kinaxia data or results."
-              : "Independent follow on from a Kwik Fit interview assessment. The public planner runs on made up data. The assessment records stay private."}</p>
+              ? "The orders, costs and timings are simulated. The useful part is the tipping point: below a quote of £304.38, hire the carrier. Above it, send the reserve."
+              : "It grew out of an interview assessment. The public planner runs on made up data, and the assessment itself stays private."}</p>
             {!isRoute && <p><a className="portfolio-text-link" href="#planning-demo">Try the four visit comparison ↑</a></p>}
             {isRoute && <p>The demo includes a route schematic and run sheet. For a static view, see the comparison on this page or play the recording.</p>}
             <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence</a>

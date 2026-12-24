@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react';
 import { LoanRiskVisual } from '@/components/loan-risk-visual';
+import { Thousand } from '@/components/thousand';
 
 type CaseEvidenceVisualProps = {
   slug: string;
@@ -8,126 +10,100 @@ export function CaseEvidenceVisual({ slug }: CaseEvidenceVisualProps) {
   if (slug === 'loan-affordability') return <LoanRiskVisual />;
 
   if (slug === 'customer-intelligence') {
+    const road = (width: number, text: string, straight = false) => (
+      <span className="road" data-straight={straight || undefined} style={{ '--wide': width } as CSSProperties}>
+        <i aria-hidden="true" />
+        <em>{text}</em>
+      </span>
+    );
     return (
-      <figure className="case-visual case-visual--mediation" aria-labelledby="mediation-caption">
+      <figure className="case-visual" aria-labelledby="mediation-caption">
         <figcaption id="mediation-caption">
-          <span>Key relationship</span>
-          <strong>Trust carries the stronger signal.</strong>
+          <span>Each road is as wide as its coefficient</span>
+          <strong>Most of the link runs through trust.</strong>
         </figcaption>
-        <div className="mediation-map">
-          <div className="visual-node">
-            <span>Perceived</span>
-            <strong>Personalisation</strong>
-          </div>
-          <div className="visual-arrow">
-            <strong>B = .575</strong>
-            <span>to trust</span>
-          </div>
-          <div className="visual-node visual-node--signal">
-            <span>Mediator</span>
-            <strong>Trust</strong>
-          </div>
-          <div className="visual-arrow">
-            <strong>B = .526</strong>
-            <span>to loyalty</span>
-          </div>
-          <div className="visual-node">
-            <span>Outcome</span>
-            <strong>Loyalty</strong>
-          </div>
+        <div className="roads">
+          <b>Personalisation</b>
+          {road(0.575, '.575 to trust')}
+          <b>Trust</b>
+          {road(0.526, '.526 to loyalty')}
+          <b>Loyalty</b>
+          {road(0.048, '.048 direct', true)}
         </div>
         <div className="visual-result-strip">
-          <div><span>Indirect effect</span><strong>.303</strong></div>
+          <div><span>Through trust, both roads together</span><strong>.303</strong></div>
           <div><span>95% bootstrap interval</span><strong>[.199, .422]</strong></div>
-          <div><span>Direct coefficient · p = .552</span><strong>.048</strong></div>
+          <div><span>Direct, too small to tell apart from zero (p = .552)</span><strong>.048</strong></div>
         </div>
-        <p className="visual-caveat">Cross sectional association; causal inference falls outside the study design.</p>
+        <p className="visual-caveat">A survey at one point in time shows links. It cannot show what causes what.</p>
       </figure>
     );
   }
 
   if (slug === 'predictive-analytics') {
     return (
-      <figure className="case-visual case-visual--models" aria-labelledby="models-caption">
+      <figure className="case-visual" aria-labelledby="models-caption">
         <figcaption id="models-caption">
-          <span>Validation comparison</span>
-          <strong>Lower misclassification is better.</strong>
+          <span>One plate for each member in a hundred the model got wrong</span>
+          <strong>The lightest bar wins.</strong>
         </figcaption>
-        <div className="model-bars">
-          <div className="model-bar model-bar--tree">
-            <div><span>Decision tree</span><strong>10.52%</strong></div><i />
-          </div>
-          <div className="model-bar model-bar--logistic">
-            <div><span>Logistic regression</span><strong>6.18%</strong></div><i />
-          </div>
-          <div className="model-bar model-bar--neural">
-            <div><span>Neural network</span><strong>4.42%</strong></div><i />
-          </div>
-        </div>
-        <div className="visual-result-strip visual-result-strip--two">
-          <div><span>Dataset</span><strong>4,000 records</strong></div>
-          <div><span>Partition</span><strong>40 / 30 / 30</strong></div>
-        </div>
-        <p className="visual-caveat">The tree made the most mistakes of the three, but it is the only one that shows its reasons. The groups at the top of this page come from it.</p>
+        <dl className="barbells">
+          {([['Neural network', 4.42], ['Logistic regression', 6.18], ['Decision tree', 10.52], ['Guessing that nobody leaves', 26.46]] as const).map(([name, wrong], row) => (
+            <div key={name} data-guess={row === 3 || undefined}>
+              <dt>{name}</dt>
+              <dd>
+                <span aria-hidden="true">
+                  {Array.from({ length: Math.ceil(wrong) }, (_, i) => <i key={i} style={{ flexGrow: Math.min(1, wrong - i) }} />)}
+                  <u style={{ flexGrow: 27 - wrong }} />
+                </span>
+                <strong>{wrong}%</strong>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="visual-caveat">Checked on the 1,198 members I kept back. The tree made the most mistakes of the three, but its rules are the easiest to read. The groups at the top of this page come from it.</p>
       </figure>
     );
   }
 
   if (slug === 'ecommerce-bi') {
     return (
-      <figure className="case-visual case-visual--pipeline" aria-labelledby="bi-caption">
+      <figure className="case-visual" aria-labelledby="bi-caption">
         <figcaption id="bi-caption">
-          <span>Ecommerce BI · team coursework</span>
-          <strong>Reliable reporting starts with reliable joins.</strong>
+          <span>Ecommerce BI, team coursework</span>
+          <strong>Eight tables and a calendar became one report.</strong>
         </figcaption>
         <div className="visual-result-strip">
           <div><span>Cleaned order rows</span><strong>98,582</strong></div>
-          <div><span>Source sheets + date table</span><strong>8 + 1</strong></div>
-          <div><span>Reporting themes</span><strong>3</strong></div>
-        </div>
-        <div className="pipeline-map">
-          <div><span>01</span><strong>Assess</strong><small>Data quality</small></div>
-          <b aria-hidden="true">→</b>
-          <div><span>02</span><strong>Prepare</strong><small>Power Query</small></div>
-          <b aria-hidden="true">→</b>
-          <div><span>03</span><strong>Report</strong><small>Power BI / DAX</small></div>
+          <div><span>Source tables and a date table</span><strong>8 + 1</strong></div>
+          <div><span>Subjects: delivery, sellers, reviews</span><strong>3</strong></div>
         </div>
       </figure>
     );
   }
 
-  if (slug === 'process-redesign') {
-    return (
-      <figure className="case-visual case-visual--pipeline" aria-labelledby="pipeline-caption">
-        <figcaption id="pipeline-caption">
-          <span>Delivery path</span>
-          <strong>From business process to working SQL.</strong>
-        </figcaption>
-        <div className="pipeline-map">
-          <div><span>01</span><strong>Map movement</strong><small>DFD</small></div>
-          <b aria-hidden="true">→</b>
-          <div><span>02</span><strong>Model relationships</strong><small>ERD</small></div>
-          <b aria-hidden="true">→</b>
-          <div><span>03</span><strong>Build & query</strong><small>SQL</small></div>
-        </div>
-        <p className="visual-caveat">Scope: assessed four person team prototype; production deployment falls outside the project evidence.</p>
-      </figure>
-    );
-  }
+  if (slug === 'process-redesign') return <Thousand />;
 
   return (
-    <figure className="case-visual case-visual--decision" aria-labelledby="decision-caption">
+    <figure className="case-visual" aria-labelledby="decision-caption">
       <figcaption id="decision-caption">
-        <span>Decision system</span>
-        <strong>From audit to recommendation.</strong>
+        <span>Our group mark</span>
+        <strong>What the assessor confirmed.</strong>
       </figcaption>
-      <div className="decision-loop">
-        <div><span>01</span><strong>Audit</strong><small>Quality & cleaning</small></div>
-        <div><span>02</span><strong>Explore</strong><small>Interactive KPIs</small></div>
-        <div className="decision-loop__focus"><span>03</span><strong>Stress test</strong><small>60 to 70% margins</small></div>
-        <div><span>04</span><strong>Optimise</strong><small>Location & format</small></div>
+      <div className="marked">
+        <p>
+          <span className="visually-hidden">Group mark </span>75
+          <svg viewBox="0 0 200 130" aria-hidden="true">
+            <path pathLength="1" d="M152 21C112 3 44 8 21 46c-22 37 14 70 78 71 58 1 90-25 84-60C177 24 132 9 84 15" />
+          </svg>
+        </p>
+        <ul>
+          {['Checked the data systematically', 'Cleaned it properly', 'Built a dashboard people can use', 'Got the optimisation right', 'Justified the recommendation'].map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
       </div>
-      <p className="visual-caveat">Scope: assessed four person team model; the project produced a recommendation rather than realised commercial impact.</p>
+      <p className="visual-caveat">The feedback, in our own words. It was a model for an assessed brief, so no shop has opened because of it.</p>
     </figure>
   );
 }

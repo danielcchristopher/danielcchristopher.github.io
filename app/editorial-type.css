@@ -1,30 +1,10 @@
 body { font-family: var(--font-grotesk), system-ui, sans-serif; line-height: 1.6; }
-h1,
-h2,
-h3,
-.wordmark { font-family: var(--font-grotesk), system-ui, sans-serif; }
+h1, h2, h3 { font-family: var(--font-grotesk), system-ui, sans-serif; }
 h1, h2 { font-weight: 700; text-wrap: balance; }
-.hero-title { letter-spacing: -.055em; line-height: 1.06; }
-.hero-title .secondary { font-family: var(--display-serif); font-weight: 400; font-style: italic; letter-spacing: -.035em; line-height: 1.12; }
-.hero-title .secondary { margin-top: .22em; font-size: .66em; max-width: 1050px; }
 .overline { font-size: .875rem; }
-.wordmark { font-size: 1rem; letter-spacing: -.035em; }
 .case-facts strong { font-variant-numeric: tabular-nums; }
 .model-note, .model-note p { line-height: 1.65; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
 /* Audit fixes: control readability and navigation only. */
 .theme-switch { font-size: .875rem; min-height: 44px; }
-.command-search button { font-size: .875rem; min-width: 44px; min-height: 44px; }
-.command-dialog footer { font-size: .875rem; line-height: 1.5; }
 #next-iteration { scroll-margin-top: 124px; }
-@media (max-width: 480px) {
-  .command-search { grid-template-columns: minmax(0, 1fr) auto; }
-  .command-search > span { display: none; }
-}
-@media (max-width: 360px) {
-  .wordmark { font-size: .875rem; }
-}
-@media (max-width: 760px) {
-  .hero-title { font-size: clamp(2.65rem, 10vw, 4.2rem); letter-spacing: -.045em; line-height: 1.08; }
-  .hero-title .secondary { font-size: clamp(1.8rem, 7.5vw, 2.8rem); line-height: 1.2; }
-}

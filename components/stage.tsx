@@ -11,6 +11,9 @@ type State = {
   act: number;
   light: number;
   pick: number;
+  far: number;
+  pan: number;
+  low: number;
 };
 
 // One canvas in front of the page draws every visible .spot in its own place.
@@ -41,7 +44,7 @@ export function Stage() {
         eye = { x: 0, y: 0 };
       let frame = 0,
         last = 0,
-        held: { spot: HTMLElement; x: number } | null = null,
+        held: { spot: HTMLElement; x: number; hit?: { id: number; near: number } | null; at: number[] } | null = null,
         // A block of the tower between two fingers: where it was taken, and which way it slides.
         hand: { x: number; y: number; at: number; from: number; dx: number; dy: number; near: number } | null = null;
       const taken = new Map<Element, Shot>();
@@ -84,11 +87,12 @@ export function Stage() {
           }
           let s = states.get(spot);
           if (!s) {
-            s = { arrived: still || first ? 1 : 0, turn: +turn!, spin: 0, speed: 0, act: +act!, light: +light!, pick: pick ? +pick : -9 };
+            s = { arrived: still || first ? 1 : 0, turn: +turn!, spin: 0, speed: 0, act: +act!, light: +light!, pick: pick ? +pick : -9, far: 0, pan: 0, low: 0 };
             states.set(spot, s);
           }
           s.arrived = follow(s.arrived, 1, 2.6);
-          s.act = follow(s.act, +act!, 2.2);
+          // A clapperboard snaps. Everything else takes its time.
+          s.act = follow(s.act, +act!, shape === "clapper" ? 18 : 2.2);
           s.turn = follow(s.turn, +turn!, 2.4);
           s.light = follow(s.light, +light!, 3);
           s.pick = pick ? follow(s.pick, +pick, 9) : -9;
@@ -110,7 +114,7 @@ export function Stage() {
             // The camera backs away as the tower grows, with room above it for a block in the air.
             span: game ? [3.4, tower.height() + 1.7] : span?.split(",").map(Number),
             middle: game ? tower.height() * 0.42 + 0.2 : undefined,
-            across: game && box.width > 860 ? 0.68 : 0.5,
+            across: game && (box.width > 860 || innerHeight < 500) ? 0.68 : 0.5,
             phase: roll ? phase * 1.4 : 0,
             x: eye.x,
             y: eye.y,
@@ -118,6 +122,10 @@ export function Stage() {
             pick: s.pick,
             light: s.light,
           };
+          if (game) {
+            const { far, pan, low } = /^fall/.test(tower.look().state) ? studio.fit(shot, tower.blocks) : { far: 0, pan: 0, low: 0 };
+            Object.assign(shot, { far: (s.far = follow(s.far, far, 3)), pan: (s.pan = follow(s.pan, pan, 3)), low: (s.low = follow(s.low, low, 3)) });
+          }
           shots.push(shot);
           taken.set(spot, shot);
           spot.dataset.live = "";
@@ -168,7 +176,7 @@ export function Stage() {
         if (!e.isPrimary || e.button || e.ctrlKey || !spot || !states.has(spot) || spot.closest("a, li")) return;
         const hit = find(spot, e);
         if (hit && tower.grab(hit.id)) hand = { ...hit, x: e.clientX, y: e.clientY, at: e.timeStamp, from: tower.blocks[hit.id].out };
-        else held = { spot, x: e.clientX };
+        else held = { spot, x: e.clientX, hit, at: [e.clientX, e.clientY, e.timeStamp] };
         wake();
         if (e.pointerType === "mouse") e.preventDefault();
       };
@@ -181,7 +189,10 @@ export function Stage() {
         const { type, timeStamp, clientX, clientY, isPrimary } = e as PointerEvent;
         if (isPrimary === false) return;
         // A tap slides the block out towards the visitor. Scrolling away cancels, and lets go.
-        if (hand) tower.drop(type === "pointerup" && timeStamp - hand.at < 500 && Math.hypot(clientX - hand.x, clientY - hand.y) < 8 ? hand.near : 0);
+        const tapped = ([x, y, at]: number[]) => type === "pointerup" && timeStamp - at < 500 && Math.hypot(clientX - x, clientY - y) < 8;
+        if (hand) tower.drop(tapped([hand.x, hand.y, hand.at]) ? hand.near : 0);
+        // While one block is in the air, a tap on another chooses it to go next.
+        else if (held?.hit && tapped(held.at)) tower.take(held.hit.id, held.hit.near);
         held = hand = null;
         wake();
       };

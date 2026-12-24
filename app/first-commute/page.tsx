@@ -9,8 +9,7 @@ import { demoPath, firstCommuteAdLink, socialAds } from "@/lib/first-commute";
 export const metadata = pageMetadata(
   "First Commute at Gable Cycle Studio",
   "Independent campaign for a fictional Manchester cycling studio, with two social ads, an email, a mobile workshop booking demo and a measurement plan.",
-  "/first-commute/",
-  { url: "/og-first-commute.png", alt: "First Commute campaign by Daniel Christopher" },
+  "/first-commute/"
 );
 
 export default function FirstCommutePage() {
@@ -20,7 +19,7 @@ export default function FirstCommutePage() {
       <SiteHeader />
       <main id="main-content" className="marketing-case">
         <CaseOpening edition="cycle"
-          back={{ href: "/work/?interest=marketing#projects", label: "Marketing" }}
+          back={{ href: "/work/?interest=campaigns#projects", label: "Campaigns" }}
           category="Campaign for a fictional Manchester cycling studio"
           title={<>First <em>Commute</em></>}
           brief="A campaign to help Manchester apprentices plan their first ride to work."

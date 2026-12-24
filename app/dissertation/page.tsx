@@ -153,10 +153,9 @@ export default function DissertationPage() {
               out.
             </p>
             <p>
-              Trust should be included when personalisation performance is
-              assessed. Minimise data use, strengthen security and monitor trust
-              alongside verified behaviour. Test changes through staged
-              experiments before treating the relationship as causal.
+              If trust does not move in that test, I would stop there rather
+              than spend more on personalisation. My survey shows a link, not a
+              cause.
             </p>
             <Link href="/work/customer-intelligence" className="read">
               View the business case

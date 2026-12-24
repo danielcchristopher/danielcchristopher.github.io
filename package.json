@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "prebuild": "node --experimental-strip-types scripts/check-tower.mjs",
+    "prebuild": "node --experimental-strip-types scripts/check-tower.mjs && node --experimental-strip-types scripts/check-piano.mjs",
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

@@ -2,13 +2,16 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { audible, knock, onSound, toggleSound } from "@/lib/sound";
 import * as tower from "@/lib/tower";
+import { facts } from "@/lib/tower-facts";
+import { NativeLink } from "./native-link";
 
-const cheer = (moved: number) =>
-  moved > 19 ? "Nobody will believe you." : moved > 14 ? "You have done this before." : moved > 9 ? "It is starting to lean." : moved > 4 ? "Steady hands." : "";
+const cheer = (moved: number, goal: number) =>
+  moved > goal ? "Your best yet." : moved > 9 ? "It is starting to lean." : moved > 4 ? "Steady hands." : "";
+const feels = { loose: "Loose. It should slide.", snug: "Snug. Go slowly.", tight: "Tight. It will drag the tower with it." };
 
 // The score and the controls. The tower itself is a .spot that the stage draws.
 export function Tower() {
-  const { state, moved, best, choices } = useSyncExternalStore(tower.subscribe, tower.look, tower.lookAsleep);
+  const { state, moved, best, before, last, choices } = useSyncExternalStore(tower.subscribe, tower.look, tower.lookAsleep);
   const sound = useSyncExternalStore(onSound, audible, () => false);
   const [choice, choose] = useState(-1);
   const list = useRef<HTMLSelectElement>(null),
@@ -28,13 +31,19 @@ export function Tower() {
     } catch {}
   }, [best]);
   const down = state === "fallen";
+  const goal = Math.max(10, before);
+  const lit = state === "ready" ? tower.bright() : -1;
+  // Facts stay found when the tower falls.
+  const [found, find] = useState<number[]>([]);
+  const fact = last < 0 ? -1 : tower.factOn(last);
+  if (fact >= 0 && !found.includes(fact)) find([...found, fact]);
   // Whoever plays from the keyboard is taken to the way back in.
   useEffect(() => {
     if (down && list.current?.form?.contains(document.activeElement)) rebuild.current?.focus();
   }, [down]);
   // The chosen block lights up as soon as a rebuilt tower offers it.
   useEffect(() => {
-    if (document.activeElement === list.current) tower.show(chosen);
+    if (document.activeElement === list.current) tower.mark(chosen);
   }, [chosen]);
   return (
     <div className="tower">
@@ -45,13 +54,21 @@ export function Tower() {
             <>
               <strong>{moved}</strong>
               <span>
-                {down ? "It fell." : state === "falling" ? "There it goes." : `${moved === 1 ? "block" : "blocks"} moved. ${cheer(moved)}`}
-                <br />
-                {best > 0 && `Your best is ${best}.`}
+                {!down && state !== "falling" && fact >= 0 ? (
+                  <>
+                    {facts[fact][1]} <NativeLink href={facts[fact][2]}>See it</NativeLink>
+                  </>
+                ) : (
+                  <>
+                    {down ? "It fell." : state === "falling" ? "There it goes." : `${moved === 1 ? "block" : "blocks"} moved. ${cheer(moved, goal)}`}
+                    <br />
+                    {down ? moved > goal ? "Your best yet." : `Can you beat ${Math.max(10, best)}?` : moved <= goal && `Beat ${goal}.`} {down && found.length > 0 && `You read ${found.length} of ${facts.length} blocks.`}
+                  </>
+                )}
               </span>
             </>
           ) : (
-            "Pull a block out and it goes back on top. Drag it slowly, or just tap it. Start with the gold one."
+            "All 18 projects and three jobs are in here. Pull a block out to read about one, and it goes back on top. Start with the gold one."
           )}
         </output>
         {down && (
@@ -69,6 +86,9 @@ export function Tower() {
           </button>
         )}
       </div>
+      <p className="feel" aria-hidden="true" data-feel={lit < 0 ? undefined : tower.feel(lit)}>
+        {lit >= 0 && feels[tower.feel(lit)]}
+      </p>
       <button type="button" className="hush" data-quiet="" aria-pressed={sound} onClick={toggleSound}>
         Sound {sound ? "on" : "off"}
       </button>
@@ -85,7 +105,7 @@ export function Tower() {
           <select
             ref={list}
             value={chosen}
-            onFocus={() => tower.show(chosen)}
+            onFocus={() => tower.mark(chosen)}
             onChange={(e) => choose(Number(e.target.value))}
           >
             {choices.map(({ id, label }) => (

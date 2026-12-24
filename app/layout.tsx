@@ -24,6 +24,7 @@ import "./sequence.css";
 import "./studies.css";
 import "./finish.css";
 import "./stage.css";
+import { Seen } from "@/components/visit";
 import { ProjectCounts } from "@/components/project-counts";
 
 const manrope = localFont({
@@ -37,12 +38,12 @@ const manrope = localFont({
 const siteUrl = "https://danielcchristopher.github.io";
 
 const siteDescription =
-  "Daniel Christopher, Manchester. Digital marketing backed by business analytics: campaigns in English and German, customer research and data analysis, with the evidence behind each project.";
+  "Daniel Christopher, Manchester. Campaigns, websites, apps, research, data work and German copy, with the evidence behind each project and a game to play.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Daniel Christopher | Digital marketing and analytics portfolio",
+    default: "Daniel Christopher | Campaigns, websites, apps and data",
     template: "%s | Daniel Christopher",
   },
   description: siteDescription,
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
     apple: publicPath("/identity/avatar.png"),
   },
   openGraph: {
-    title: "Daniel Christopher | Digital marketing and analytics portfolio",
+    title: "Daniel Christopher | Campaigns, websites, apps and data",
     description: siteDescription,
     type: "website",
     url: `${siteUrl}${publicPath("/")}`,
@@ -75,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daniel Christopher | Digital marketing and analytics portfolio",
+    title: "Daniel Christopher | Campaigns, websites, apps and data",
     description: siteDescription,
     images: [`${siteUrl}${publicPath("/identity/share.jpg")}`],
   },
@@ -101,6 +102,11 @@ const personSchema = {
   ],
   knowsLanguage: ["en", "de"],
   knowsAbout: [
+    "Campaign planning",
+    "Copywriting in English and German",
+    "Web design",
+    "Prototyping",
+    "Survey research",
     "SQL",
     "Power BI",
     "DAX",
@@ -114,6 +120,9 @@ const personSchema = {
     "Content strategy",
   ],
 };
+
+// Pictures below the first screen (see stage.css) wait until it has loaded, or until someone scrolls.
+const firstThingsFirst = `{const go=()=>{document.documentElement.dataset.loaded=""};addEventListener("load",()=>setTimeout(go,300));addEventListener("scroll",go,{once:true})}`;
 
 export default function RootLayout({
   children,
@@ -129,6 +138,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{__html:coverTransitions}}/>
+        <script dangerouslySetInnerHTML={{ __html: firstThingsFirst }} />
       </head>
       <body className="portfolio-site">
         <script
@@ -138,6 +148,7 @@ export default function RootLayout({
         {children}
         <Headlines />
         <ProjectCounts />
+        <Seen />
       </body>
     </html>
   );

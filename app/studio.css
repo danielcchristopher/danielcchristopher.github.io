@@ -406,20 +406,6 @@ body:has(.simple-nav)
 .portfolio-site .project-grid:not(.compact-list) {
   gap: 56px 4vw;
 }
-.project-grid.compact-list {
-  display: block;
-}
-.compact-list .project-tile-link > :first-child {
-  display: none;
-}
-.compact-list .project-tile-link {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 0 6%;
-  padding: 22px 0;
-  border-top: 1px solid var(--separator);
-  align-items: center;
-}
 .portfolio-site .portfolio-disclosure {
   border-radius: 16px;
 }
@@ -441,9 +427,6 @@ body:has(.simple-nav)
 .portfolio-site .cv-pages {
   padding-bottom: 64px;
 }
-.portfolio-site .contact-next {
-  margin-bottom: 50px;
-}
 @media (max-width: 760px) {
   .portfolio-site .about-opening {
     display: flex;
@@ -456,9 +439,6 @@ body:has(.simple-nav)
   }
   .portfolio-site .about-opening img {
     aspect-ratio: 1.2;
-  }
-  .compact-list .project-tile-link {
-    display: block;
   }
 }
 .portfolio-site {
@@ -484,15 +464,6 @@ body:has(.simple-nav)
 }
 .olist-dash__paneltop label {
   max-width: 100%;
-}
-@media (max-width: 1060px) {
-  .role-fit .role-fit-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .role-fit .role-fit-tabs button {
-    white-space: normal;
-    min-width: 0;
-  }
 }
 .finder:hover {
   background: none;
@@ -532,12 +503,4 @@ body:has(.simple-nav)
   background: none;
   text-decoration: underline;
   text-underline-offset: 8px;
-}
-@media (max-width: 380px) {
-  .role-fit .role-fit-tabs button {
-    flex-direction: column;
-    align-items: start;
-    padding: 12px 8px;
-    font-size: 14px;
-  }
 }
