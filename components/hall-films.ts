@@ -74,8 +74,8 @@ function reel(...clips: { still: string; film?: string; from?: number }[]): Film
   return film;
 }
 
-/** Films drawn by hand, from what the site already says. `since` counts from the last change of mind. A photograph in it may arrive late. */
-function drawn(draw: (pen: Pen, seconds: number, pick: number, since: number) => void, photograph?: HTMLImageElement): Film {
+/** Films drawn by hand, from what the site already says. `since` counts from the last change of mind, and `ends` says when nothing moves any more. A photograph in it may arrive late. */
+function drawn(draw: (pen: Pen, seconds: number, pick: number, since: number) => void, ends: (pick: number) => number, photograph?: HTMLImageElement): Film {
   const canvas = document.createElement("canvas"),
     scale = innerWidth < 760 ? 0.6 : 1;
   canvas.width = wide * scale;
@@ -95,7 +95,7 @@ function drawn(draw: (pen: Pen, seconds: number, pick: number, since: number) =>
         start = seconds;
         held = pick;
         // Whatever changes still plays out when the films are stopped.
-      } else if (arrived === whole && (seconds - last < 1 / 24 || (!playing && last - start > 3))) return false;
+      } else if (arrived === whole && (seconds - last < 1 / 24 || last - start > (playing ? ends(pick) : 3))) return false;
       whole = arrived;
       last = seconds;
       pen.save();
@@ -154,7 +154,7 @@ function adverts() {
     write(pen, "Gable Cycle Studio", 64, 92, 34, { weight: 600, color: "#fff5df" });
     ["Ride to work", "for the", "first time."].forEach((line, i) => write(pen, line, 58, 330 + i * 116, 122, { color: "#fff5df", show: soft((since - 0.15 - i * 0.22) / 0.45) }));
     write(pen, "Plan your first commute with Gable.", 64, 650, 32, { weight: 600, color: "#fff5df" });
-  }, photograph);
+  }, () => Infinity, photograph);
 }
 
 // The two plans of the simulation side by side, once a visitor has moved the quote.
@@ -266,7 +266,7 @@ const morning = (pen: Pen, s: number, pick: number, since: number) => {
 /** One film for every stop, in the order of the hall. The camera of the shift works from inside the hall, so it is missing here. */
 export function cast(): (Film | null)[] {
   const app = reel({ still: "/media/route-and-margin-poster.webp", film: "/media/route-and-margin-demo.mp4", from: 8.4 }),
-    plans = drawn(decision);
+    plans = drawn(decision, () => 0.1);
   return [
     adverts(),
     reel({ still: "/covers/murmuration.webp", film: "/reel/murmuration.mp4" }, { still: "/og-members.jpg" }),
@@ -288,9 +288,9 @@ export function cast(): (Film | null)[] {
         plans.close();
       },
     } as Film & { quoted: boolean },
-    drawn(paths),
-    drawn(lateness),
-    drawn(morning),
+    drawn(paths, (people) => (people ? 1.4 : Infinity)),
+    drawn(lateness, () => 0.4),
+    drawn(morning, () => 1.2),
     null,
     reel({ still: "/media/gym-set.webp", film: "/media/gym-set.mp4" }, { still: "/media/gym-row.webp", film: "/media/gym-row.mp4" }),
   ];

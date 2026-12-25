@@ -1,3 +1,14 @@
+/** The eight kinds of work in the order of the band, each with the object that stands for it. */
+export const range = [
+  { kind: "campaigns", name: "Campaigns", shape: "first-commute" },
+  { kind: "websites", name: "Websites", shape: "murmuration" },
+  { kind: "apps", name: "Apps", shape: "route" },
+  { kind: "research", name: "Research", shape: "trust" },
+  { kind: "data", name: "Data", shape: "orders" },
+  { kind: "german", name: "German", shape: "spiegelruh" },
+  { kind: "shifts", name: "Shift work", shape: "torch" },
+  { kind: "camera", name: "On camera", shape: "clapper" },
+];
 export const kinds = ["Campaigns", "Websites", "Apps", "Research", "Data", "German"] as const;
 export type Kind = (typeof kinds)[number];
 // What one project of each kind is called, and other words people search for.

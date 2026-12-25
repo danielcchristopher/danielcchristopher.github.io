@@ -8,7 +8,9 @@
   --accent: light-dark(#315cff, #9abbff);
   --separator: color-mix(in srgb, var(--label) 20%, transparent);
   --folio-action-gradient: linear-gradient(#304fe1, #304fe1);
-  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  /* Two ways to move: what arrives slows down gently, and what changes its place sets off gently as well. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --swing: cubic-bezier(0.65, 0, 0.2, 1);
 }
 html {
   scroll-padding-top: 105px;
@@ -299,11 +301,9 @@ body:has(.simple-nav)
   font-size: 15px;
 }
 .portfolio-site :focus-visible {
-  outline: 3px solid #699eff;
+  outline: 3px solid #fff3d3;
   outline-offset: 3px;
-  box-shadow:
-    0 0 0 3px #111,
-    0 0 0 7px white;
+  box-shadow: 0 0 0 3px #0b0a09;
 }
 @media (max-width: 780px) {
   .end-links {
@@ -346,7 +346,6 @@ body:has(.simple-nav)
   @keyframes arrive {
     from {
       opacity: 0;
-      transform: translateY(12px);
     }
   }
 }
@@ -480,12 +479,6 @@ body:has(.simple-nav)
 }
 .portfolio-site .about-opening .portfolio-title {
   font-size: clamp(52px, 7vw, 115px);
-}
-.portfolio-site .portfolio-disclosure,
-.case-opening-artwork :is(img, video, .evidence-media),
-.case-video video,
-.about-opening img {
-  border-radius: 2px;
 }
 .portfolio-site .portfolio-button,
 .portfolio-site .copy-email {

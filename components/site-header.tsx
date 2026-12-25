@@ -6,14 +6,14 @@ import { usePathname } from "next/navigation";
 import { NativeLink as Link } from "./native-link";
 import { audible, cueFor, prime, listen, onSound, play, silence, toggleSound } from "@/lib/sound";
 import { Mark, Arrow, Blocks } from "./mark";
-import { portfolioProjects, matches } from "@/lib/portfolio-projects";
+import { portfolioProjects, matches, range } from "@/lib/portfolio-projects";
 const nav = [
   ["Home", "/"],
   ["Work", "/work"],
   ["About", "/profile"],
   ["CV", "/cv"],
 ];
-export function SiteHeader() {
+export function SiteHeader({ lost }: { lost?: boolean }) {
   useEffect(tilt, []);
   const path = usePathname()?.replace(/\/$/, "") || "/";
   const sound = useSyncExternalStore(onSound, audible, () => false);
@@ -31,7 +31,8 @@ export function SiteHeader() {
     });
     dialog.showModal();
     dialog.scrollTop = 0;
-    dialog.querySelector<HTMLElement>(isMenu ? "a" : "input")?.focus({ preventScroll: true });
+    // The menu itself takes the focus, so that no page in it looks chosen already.
+    (isMenu ? dialog : dialog.querySelector("input"))?.focus({ preventScroll: true });
   }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -108,7 +109,7 @@ export function SiteHeader() {
         path === url
           ? "page"
           : url === "/work" &&
-              !["/", "/profile", "/cv", "/contact"].includes(path)
+              !lost && !["/", "/profile", "/cv", "/contact"].includes(path)
             ? "location"
             : undefined
       }
@@ -171,6 +172,8 @@ export function SiteHeader() {
         aria-label={menu ? "Menu" : "Project finder"}
         id="site-menu"
         className="quick"
+        tabIndex={-1}
+        data-menu={menu || undefined}
         onClick={(e) => {
           if (e.target === panel.current) {
             play("close");
@@ -180,15 +183,22 @@ export function SiteHeader() {
       >
         <div>
           <div className="quick-head">
-            <strong>{menu ? "Menu" : "Find a project"}</strong>
-            <button onClick={() => panel.current?.close()}>Close ×</button>
+            {menu ? <Mark /> : <strong>Find a project</strong>}
+            <button onClick={() => panel.current?.close()}>
+              Close
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M2 2l10 10M12 2 2 12" />
+              </svg>
+            </button>
           </div>
           {menu && (
-            <nav>
+            <nav aria-label="Pages">
               {items}
               <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</Link>
-              <a href="mailto:dccchidera@gmail.com">Email me</a>
-              <Link href="/#play" onClick={() => panel.current?.close()}>Play a quick game</Link>
+              <Link href="/#play" className="toy" onClick={() => panel.current?.close()}>
+                <Blocks />
+                Play a quick game
+              </Link>
             </nav>
           )}
           <input
@@ -216,12 +226,23 @@ export function SiteHeader() {
             <button
               type="button"
               className="sound"
-              aria-pressed={sound}
+              role="switch"
+              aria-checked={sound}
               onClick={toggleSound}
             >
-              Sound {sound ? "on" : "off"}
+              Sound
             </button>
+            {menu && <a href="mailto:dccchidera@gmail.com">Email me</a>}
           </div>
+          {menu && (
+            <nav className="band" aria-label="Kinds of work">
+              {range.map(({ kind, name }) => (
+                <Link key={kind} href={"/#" + kind} data-kind={kind} onClick={() => panel.current?.close()}>
+                  {name}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
       </dialog>
       <noscript>

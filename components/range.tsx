@@ -164,6 +164,8 @@ export function Range({ kinds }: { kinds: { kind: string; name: string }[] }) {
       reach = 1,
       rows = false,
       frame = 0,
+      last = NaN,
+      across = 0,
       landed = false;
     const measure = () => {
       const o = sky.getBoundingClientRect(),
@@ -194,8 +196,10 @@ export function Range({ kinds }: { kinds: { kind: string; name: string }[] }) {
     const soft = (t: number) => Math.min(1, t) ** 2 * (3 - 2 * Math.min(1, t));
     const draw = () => {
       frame = 0;
-      const p = Math.min(1, Math.max(0, (scrollY - 40) / (reach - 40))),
-        ease = soft(p),
+      const p = Math.min(1, Math.max(0, (scrollY - 40) / (reach - 40)));
+      if (p === last) return;
+      last = p;
+      const ease = soft(p),
         bow = Math.sin(Math.PI * ease) * innerWidth * (rows ? 0.44 : 0.19),
         // two rows first slide past each other, then close up into one bar
         [long, wide] = rows ? [1 - (1 - p) ** 16, soft(p * 4)] : [1 - (1 - p) ** 2.4, 1 - (1 - p) ** 2.4],
@@ -205,6 +209,7 @@ export function Range({ kinds }: { kinds: { kind: string; name: string }[] }) {
       nav.toggleAttribute("data-away", p > 0);
       nav.style.setProperty("--here", String(Math.max(0, 1 - p * 40)));
       section.toggleAttribute("data-waiting", p < 1);
+      section.toggleAttribute("data-named", p > 0.9);
       section.style.setProperty("--land", String(Math.min(1, Math.max(0, (p - 0.97) / 0.03))));
       section.style.setProperty("--passed", String(Math.min(1, Math.max(0, (p - 0.5) / 0.2)))); // they wait until it has passed
       sky.style.visibility = up ? "visible" : "hidden"; // still measurable while out of sight
@@ -237,6 +242,10 @@ export function Range({ kinds }: { kinds: { kind: string; name: string }[] }) {
       frame ||= requestAnimationFrame(draw);
     };
     const resize = () => {
+      // On a phone the toolbar folds away while the band is in the air. That is no new window.
+      if (innerWidth === across && matchMedia("(pointer: coarse)").matches) return;
+      across = innerWidth;
+      last = NaN;
       nav.removeAttribute("data-away");
       measure();
       draw();
@@ -317,7 +326,7 @@ export function Range({ kinds }: { kinds: { kind: string; name: string }[] }) {
       </div>
       <div className="range-play">
         <p>And yes, the piano works. Press a key.</p>
-        <button type="button" className="act" data-quiet="" onClick={play} aria-pressed={playing}>
+        <button type="button" className="act" data-quiet="" onClick={play}>
           {playing ? "Stop" : "Let it play Bach"}
         </button>
         <p className="note" role="status">

@@ -58,12 +58,12 @@
 .quick .matches a {
   border-radius: 8px;
   transition:
-    padding 0.34s var(--ease-out),
+    translate 0.34s var(--ease-out),
     background 0.2s;
 }
 .quick .matches a:where(:hover),
 .quick nav a:where(:hover) {
-  padding-left: 14px;
+  translate: 6px 0;
   outline: none;
   box-shadow: none;
   background: #ffffff10;
@@ -213,14 +213,6 @@
   filter: none;
   scale: 1.028;
 }
-.planning-choices button[aria-pressed="true"] {
-  background: var(--tint);
-  box-shadow: var(--edge);
-  color: white;
-  padding: 12px 18px;
-  border-color: transparent;
-  border-radius: 32px;
-}
 /* Distinct project surfaces */
 .case-opening .instrument,
 .case-opening .planning-comparison,
@@ -239,29 +231,6 @@
       transparent 68%
     ),
     var(--card);
-}
-.instrument .dial {
-  margin-top: 13px;
-  gap: 6px;
-}
-.instrument .dial button {
-  padding: 7px 12px;
-  line-height: 1.28;
-  transition:
-    background 0.34s,
-    box-shadow 0.34s;
-  outline-offset: 2px;
-}
-.instrument .dial button:hover {
-  background: #8080801f;
-  border-radius: 26px;
-}
-.instrument .dial [aria-pressed="true"] {
-  background: #ffffff13;
-  color: var(--tint);
-  text-decoration: none;
-  box-shadow: var(--edge);
-  border-radius: 26px;
 }
 .lab-churn {
   --card: #2a195c;
@@ -382,20 +351,6 @@
   align-items: center;
   margin: 10px 0 22px;
 }
-.pulse .month-buttons button {
-  background: transparent;
-  color: var(--tint);
-  font-size: 14px;
-  min-height: 44px;
-  cursor: pointer;
-  padding: 6px 11px;
-  border-radius: 24px;
-  border: 1px solid #ffffff44;
-}
-.pulse .month-buttons button:disabled {
-  opacity: 0.56;
-  cursor: default;
-}
 .map-stops {
   width: 100%;
   height: auto;
@@ -410,9 +365,6 @@
 .map-stops text {
   font: 700 13px var(--font-brand);
   fill: #0b0a09;
-}
-.planning-comparison .planning-choices button {
-  min-height: 44px;
 }
 .portfolio-site .case-opening[data-edition="dispatch"] .road {
   filter: drop-shadow(0 0 3px #b2ffc6aa);
@@ -763,7 +715,7 @@ body:has(.simple-nav) :is(.deck, .month-buttons) {
     opacity: 1;
     transform: none;
     transition-duration: 220ms;
-    transition-timing-function: cubic-bezier(.2,.75,.25,1);
+    transition-timing-function: var(--ease-out);
   }
   .quick:not([open]), .quick:not([open])::backdrop { pointer-events: none; }
   @starting-style {

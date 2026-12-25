@@ -1,3 +1,4 @@
+import { CommuteSlotPreview } from "@/components/commute-slot-preview";
 import { FirstCommuteArtwork,GablePhoto } from "@/components/campaign-creative";
 import { CaseOpening, NextCase } from "@/components/case-opening";
 import { Lens } from "@/components/lens";
@@ -57,6 +58,13 @@ export default function FirstCommutePage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="shell campaign-section" id="booking" aria-labelledby="first-commute-booking">
+          <h2 id="first-commute-booking">Where both ads land</h2>
+          <p>The ads and the email open the same page. Pick a time and go through the three steps. Gable is a fictional studio, so nothing is reserved.</p>
+          <div className="gable"><CommuteSlotPreview /></div>
+          <NativeLink className="portfolio-text-link" href={demoPath}>Open the whole page</NativeLink>
         </section>
 
         <section className="shell campaign-section" id="email" aria-labelledby="first-commute-email">

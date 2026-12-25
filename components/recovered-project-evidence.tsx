@@ -17,10 +17,6 @@ export function RecoveredProjectEvidence({ slug }: { slug: string }) {
           promotions were absent in 890 records (89.0%). These are findings about
           the coursework dataset, not claims about Uber Eats’ production systems.
         </p>
-        <div className="visual-result-strip visual-result-strip--two">
-          <div><span>Delivery fee values missing</span><strong>99.7%</strong></div>
-          <div><span>Promotion values missing</span><strong>89.0%</strong></div>
-        </div>
         <h3>What the proposed schema addressed</h3>
         <p>
           The team proposed separating merchant identity from changing operational
@@ -65,11 +61,6 @@ export function RecoveredProjectEvidence({ slug }: { slug: string }) {
           products, sellers, category translation and geolocation. A DAX date
           table completed the nine table Power BI model.
         </p>
-        <div className="visual-result-strip">
-          <div><span>Source tables</span><strong>8</strong></div>
-          <div><span>Orders</span><strong>98,582</strong></div>
-          <div><span>Order item rows</span><strong>110,929</strong></div>
-        </div>
         <details className="case-model-disclosure">
           <summary>Workbook inventory</summary>
           <ol className="implication-list">
@@ -87,29 +78,6 @@ export function RecoveredProjectEvidence({ slug }: { slug: string }) {
     );
   }
 
-  if (slug === 'predictive-analytics') {
-    return (
-      <figure className="case-visual" aria-label="Verified evidence from the submitted gym churn presentation">
-        <figcaption>
-          <span>From the original SAS presentation</span>
-          <strong>Validation results, not a deployed churn system.</strong>
-        </figcaption>
-        <p>
-          I trained and compared decision tree, logistic regression and neural
-          network classifiers on 4,000 gym membership records using a
-          40% training, 30% validation and 30% test split. The slides also contain separate
-          train, validate and test ROC plots and a lift chart; these do not establish
-          a separately reported numerical test accuracy.
-        </p>
-        <p className="visual-caveat">
-          Source: Predicting Gym Membership Churn, individual MSc presentation,
-          slides 6 to 10. The proposed retention and cost reductions in later slides
-          were forecasts, not achieved outcomes.
-        </p>
-      </figure>
-    );
-  }
-
   if (slug === 'customer-intelligence') {
     return (
       <figure className="case-visual" aria-label="Verified dissertation statistics and interpretation">
@@ -122,11 +90,6 @@ export function RecoveredProjectEvidence({ slug }: { slug: string }) {
           using Python for supporting analysis and figures. The final
           dissertation reports the following estimates:
         </p>
-        <div className="visual-result-strip">
-          <div><span>Indirect association via trust</span><strong>.303</strong></div>
-          <div><span>95% bootstrap interval</span><strong>[.199, .422]</strong></div>
-          <div><span>Direct coefficient · p</span><strong>.048 · .552</strong></div>
-        </div>
         <p>
           The estimated indirect association through trust was statistically
           supported, while the direct personalisation coefficient in the joint

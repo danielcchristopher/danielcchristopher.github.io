@@ -43,7 +43,7 @@ const exhibits: Exhibit[] = [
   { id: "orders", size: 6.7, along: 0, out: 1.1, turn: 0 },
   { id: "spiegelruh", size: 1.9, along: 2.5, out: 1.4, turn: -0.4 },
   { id: "torch", size: 0.9, along: 3, out: 0.75, turn: -1.1 },
-  { id: "clapper", size: 1.5, along: 3.35, out: 1.1, turn: -0.35 },
+  { id: "clapper", size: 1.5, along: 2.8, out: 1.1, turn: -0.35 },
 ];
 
 const light = /* glsl */ `
@@ -539,7 +539,8 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
       letter = new T.Mesh(shape, metal);
     letter.position.x = -edge;
     hinge.add(letter);
-    return put(hinge, edge, 2.15, -3);
+    hinge.position.x = edge;
+    return hinge;
   });
   const grain = { uGather: { value: 0 }, uGlow: { value: 1 } },
     grains = new T.BufferGeometry(),
@@ -552,8 +553,9 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     }).flat();
   grains.setAttribute("position", new T.Float32BufferAttribute(homes, 3));
   grains.setAttribute("aSeed", new T.BufferAttribute(Float32Array.from(homes, () => Math.random()), 3));
-  const cloud = put(new T.Points(grains, new T.ShaderMaterial({ vertexShader: gather, fragmentShader: dust.fragmentShader, uniforms: { ...shared, ...eyeAt, ...grain }, ...add })), 0, 2.15, -3);
+  const cloud = new T.Points(grains, new T.ShaderMaterial({ vertexShader: gather, fragmentShader: dust.fragmentShader, uniforms: { ...shared, ...eyeAt, ...grain }, ...add }));
   cloud.frustumCulled = false;
+  const door = put(new T.Group().add(left, right, cloud), 0, 2.15, -3);
   const lamps = [0, 1].map(() => put(new T.PointLight(0xffffff, 0, 16, 1.6), 0, 3, 0));
 
   // Whoever is being watched on the seventh screen stands where the visitor does.
@@ -599,7 +601,23 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     const object = { group, model: made, act: 0, ready: false };
     objects[i] = object;
     group.visible = false;
-    void warm(group).then(() => (object.ready = true));
+    // Its shapes go to the graphics chip now, in a corner that nobody sees, and not in the moment it comes into view.
+    void warm(group).then(() => {
+      work.push(() => {
+        const parts: T.Object3D[] = [];
+        group.traverse((part) => part.frustumCulled && parts.push(part));
+        parts.forEach((part) => (part.frustumCulled = false));
+        mirror.scissor.set(0, 0, 8, 8);
+        group.visible = mirror.scissorTest = true;
+        renderer.setRenderTarget(mirror);
+        renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        group.visible = mirror.scissorTest = false;
+        parts.forEach((part) => (part.frustumCulled = true));
+        object.ready = anew = true;
+      });
+      if (!working) next();
+    });
   }
 
   // Where the visitor stands at every stop, worked out from the shape of the window.
@@ -635,13 +653,16 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
       across = tall * aspect,
       eye = upright ? 2.7 : 1.7;
     const points: T.Vector3[] = [new T.Vector3(0, eye, upright ? 13 : 8.5), new T.Vector3(0, eye, -2)];
-    views = [{ yaw: 0, pitch: upright ? 0.02 : 0.05 }];
+    views = [{ yaw: 0, pitch: upright ? -0.16 : 0.05 }];
+    // The whole logo fits into an upright window.
+    door.scale.setScalar(upright ? 0.66 : 1);
     screens.forEach(({ at, w, h, turn, hand, along, out }, i) => {
       const end = i === stage,
-        // The name lies clear of the words at the side.
-        a = 2.7 - w / 2 + (upright ? 0.4 : 1.1);
-      walls[i].label.position.set(at.x + out.x * 2.1 + along.x * a, 0.012, at.z + out.z * 2.1 + along.z * a);
-      const far = max(w / 2 / ((upright ? (end ? 0.84 : min(1.02, 0.63 / aspect)) : end ? 0.4 : 0.54) * across), h / 2 / ((upright ? 0.46 : end ? 0.76 : 0.56) * tall)),
+        // The name lies clear of the words at the side. On a phone it is smaller, nearer and never cut off.
+        [size, near, a] = upright ? [0.78, 2.45, 2.1 - w / 2 + (hand > 0 ? 1.1 : 0.5)] : [1, 2.1, 3.8 - w / 2];
+      walls[i].label.scale.setScalar(size);
+      walls[i].label.position.set(at.x + out.x * near + along.x * a, 0.012, at.z + out.z * near + along.z * a);
+      const far = max(w / 2 / ((upright ? (end ? 0.84 : min(0.95, 0.63 / aspect)) : end ? 0.4 : 0.54) * across), h / 2 / ((upright ? 0.46 : end ? 0.76 : 0.56) * tall)),
         from = turn * 0.7,
         [px, pz] = [at.x + far * sin(from), at.z + far * cos(from)];
       const [dx, dy, dz] = [at.x - px, at.y - eye, at.z - pz];
@@ -671,6 +692,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     const share = (phone ? 0.42 : 0.5) * renderer.getPixelRatio();
     mirror.setSize(round(width * share), round(height * share));
     eyeAt.uSize.value = height * renderer.getPixelRatio() * 0.055;
+    anew = true;
   }
   /** The place on the route for a walk at an even pace. */
   const stride = (at: number) => {
@@ -822,7 +844,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
       marks[k] = [(foot[0] + head[0]) / 2, (foot[1] + head[1]) / 2, tall * 0.34, tall * 1.08];
     }
   }
-  function watchOver(pick: number, clock: number, still: boolean, calm: boolean) {
+  function watchOver(pick: number, clock: number, still: boolean, calm: boolean, busy: boolean) {
     const seen = walls[watch].show.uniforms;
     if (pick !== chosen) {
       chosen = pick;
@@ -843,7 +865,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
       alone = pick - 1;
       filmed = 0;
     }
-    if (clock - filmed > (still ? 1 : (alone < 0 ? 0.9 : 1.8) / (phone ? 30 : 60))) {
+    if (!busy && clock - filmed > (still ? 1 : (alone < 0 ? 0.9 : 1.8) / (phone ? 30 : 60))) {
       // The two with somebody in them come round more often. A calm visitor jumps from stop to stop, so there all four follow at once.
       if (alone >= 0) observe(alone);
       else if (filmed && !calm) observe([1, 3, 0, 1, 3, 2][tick++ % 6]);
@@ -869,7 +891,9 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     filmed = 0,
     clap = 0,
     melting = -1,
-    melt = 0;
+    melt = 0,
+    anew = true,
+    odd = false;
   const warming = Array<number>(total).fill(0),
     held = Array<number>(total).fill(NaN);
   const white = new T.Color(1, 1, 1),
@@ -894,6 +918,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     enter(-9);
     films.forEach((film) => film?.rest?.());
     filmed = 0;
+    anew = true;
   }
 
   /** Draws the hall for a place on the page, on a canvas that begins that far over the window. A calm visitor is not walked through it: the view changes from stop to stop. */
@@ -908,13 +933,18 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     was = clock;
     now += step;
     if (!calm && !paused) shared.uTime.value += step;
+    // The floor is blurred, so nobody sees that its picture is one behind: it is drawn every second time.
+    odd = !odd;
+    const floors = anew || calm || odd;
+    anew = false;
     // Which words are on, and which screen can be pressed.
     const last = tops.findLastIndex((top) => top - down < height * 0.46);
-    enter(last < 0 ? (down < tops[0] - height * 0.95 ? -1 : -9) : last === stage || tops[last + 1] - down > height * 0.95 ? last : -9);
+    enter(last < 0 ? (down < tops[0] - height * 0.95 ? -1 : -9) : last === stage || tops[last + 1] - down > height * (height > width ? 0.82 : 0.95) ? last : -9);
     // A long way is not walked but cut, like in a film.
     if (Number.isNaN(t) || abs(want - t) > 2.4) {
       t = want - sign(want - t || 0) * (Number.isNaN(t) ? 0 : 0.9);
       speed = 0;
+      anew = true;
     }
     if (calm) t = last < 0 ? -1 : last;
     else {
@@ -928,7 +958,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     // It stays at a stop until the words have gone, and never quite stands still while you scroll.
     const whole = clamp(Math.floor(t), -1, total - 1),
       part = t - whole,
-      at = whole + (whole === total - 1 ? part : 0.16 * part + 0.84 * soft((part - 0.16) / 0.84)),
+      at = whole + (whole === total - 1 ? part : 0.16 * part + 0.84 * soft((part - 0.16) / (height > width ? 0.56 : 0.84))),
       /** Moves a value on by one picture, or all the way for a calm visitor. */
       ease = (from: number, to: number, pace: number) => (calm ? to : from + (to - from) * (1 - Math.exp(-step * pace)));
 
@@ -955,7 +985,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
         if (i === stage) clap = 1;
       }
       held[i] = picks[i];
-      const changed = film ? film.run(now, picks[i], !calm && !paused && abs(i - at) < 1.15) : fresh;
+      const changed = film ? film.run(now, picks[i], !calm && !paused && i > at - 0.9 && i < at + 1.15) : fresh;
       if (changed) {
         // Words that would come up one by one are simply there.
         if (calm) film?.run(now + 9, picks[i], false);
@@ -989,10 +1019,10 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     camera.updateMatrixWorld();
     eyeAt.uEye.value.copy(camera.position);
 
-    // The security cameras watch while the visitor is near their screen.
-    if (abs(at - watch) < 1.1) {
+    // The security cameras watch while the visitor is near their screen. From afar one picture a second will do.
+    if (at > watch - 1.1 && at < watch + 0.9) {
       visitor.walk(corner.distanceTo(camera.position), step);
-      watchOver(picks[watch], clock, calm || paused, calm);
+      watchOver(picks[watch], clock, calm || paused || at < watch - 0.75, calm, phone && !calm && floors);
     }
     walls.forEach(({ label }, i) => (label.visible = i > at - 1.2 && i < at + 2.4));
     // The words of the last stop stand where its name lies, so the name goes out on the way there.
@@ -1040,25 +1070,27 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     });
 
     // The hall upside down, for the floor.
-    ghost.projectionMatrix.copy(camera.projectionMatrix);
-    ghost.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
-    ghost.position.copy(camera.position).setY(-camera.position.y);
-    turned.extractRotation(camera.matrixWorld);
-    ghost.up.set(0, 1, 0).applyMatrix4(turned);
-    ghost.up.y *= -1;
-    ahead.set(0, 0, -1).applyMatrix4(turned);
-    ahead.y *= -1;
-    ghost.lookAt(ahead.add(ghost.position));
-    ghost.updateMatrixWorld();
-    floorAt.uMirrorAt.value.copy(bias).multiply(ghost.projectionMatrix).multiply(ghost.matrixWorldInverse);
-    floor.visible = air.visible = false;
-    walls.forEach(({ label }) => (label.userData.shown = label.visible) && (label.visible = false));
-    shared.uMirrored.value = 1;
-    renderer.setRenderTarget(mirror);
-    renderer.render(scene, ghost);
-    shared.uMirrored.value = 0;
-    floor.visible = air.visible = true;
-    walls.forEach(({ label }) => (label.visible = label.userData.shown));
+    if (floors) {
+      ghost.projectionMatrix.copy(camera.projectionMatrix);
+      ghost.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+      ghost.position.copy(camera.position).setY(-camera.position.y);
+      turned.extractRotation(camera.matrixWorld);
+      ghost.up.set(0, 1, 0).applyMatrix4(turned);
+      ghost.up.y *= -1;
+      ahead.set(0, 0, -1).applyMatrix4(turned);
+      ahead.y *= -1;
+      ghost.lookAt(ahead.add(ghost.position));
+      ghost.updateMatrixWorld();
+      floorAt.uMirrorAt.value.copy(bias).multiply(ghost.projectionMatrix).multiply(ghost.matrixWorldInverse);
+      floor.visible = air.visible = false;
+      walls.forEach(({ label }) => (label.userData.shown = label.visible) && (label.visible = false));
+      shared.uMirrored.value = 1;
+      renderer.setRenderTarget(mirror);
+      renderer.render(scene, ghost);
+      shared.uMirrored.value = 0;
+      floor.visible = air.visible = true;
+      walls.forEach(({ label }) => (label.visible = label.userData.shown));
+    }
 
     renderer.setRenderTarget(null);
     const upper = max(0, box.top - over),
@@ -1116,7 +1148,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
 
   // Everything is made ready on the way here, one thing at a time, so that nobody trips over the work.
   let working = 0;
-  const work = [
+  const work: (() => void)[] = [
     ...screens.flatMap((_, i) => [
       () => renderer.initTexture(names[i]),
       () => {
@@ -1133,7 +1165,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
   ];
   const next = () => {
     work.shift()?.();
-    if (work.length) working = window.setTimeout(next, 40);
+    working = work.length ? window.setTimeout(next, 40) : 0;
   };
   measure();
   // These are only put in place while they are used, so they are prepared apart from the hall.
@@ -1149,9 +1181,12 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     draw,
     rest,
     measure,
-    ready: Promise.all([warm(scene), ...spare]).then(next),
+    ready: Promise.all([warm(scene), ...spare]).then(() => {
+      if (!working) next();
+    }),
     close() {
       clearTimeout(working);
+      working = -1; // whatever is still being prepared may not start the queue again
       delete section.dataset.live;
       section.removeEventListener("focusin", follow);
       looks[watch]?.removeEventListener("click", closer);

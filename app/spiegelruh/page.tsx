@@ -204,7 +204,7 @@ export default function SpiegelruhPage() {
           </dl>
         </section>
         <details className="shell credits"><summary>Image credits</summary><p>The mirror image is generated artwork for this fictional launch.</p></details>
-        <NextCase href="/cotton-and-crumb" />
+        <NextCase href="/murmuration-redesign" />
       </main>
       <PageFooter />
     </>

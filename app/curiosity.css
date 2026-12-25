@@ -363,7 +363,7 @@
   transform-origin: top;
   transform-style: preserve-3d;
   transform: rotateX(119deg);
-  transition: transform 0.84s cubic-bezier(0.6, 0, 0.23, 1);
+  transition: transform 0.84s var(--swing);
 }
 .lid-face,
 .liner {
@@ -459,10 +459,13 @@
   font-weight: 700;
 }
 .parcel .seal {
+  min-height: 46px;
+  border-radius: 99px;
   background: #c63208;
   color: white;
   padding: 0 24px;
   margin-top: 22px;
+  font-size: 16px;
 }
 .case-opening[data-edition="cycle"] .portfolio-title {
   font:
@@ -725,27 +728,6 @@ body:has(.simple-nav) :is(.repair) {
   --card: #103b33;
   --tint: #d3f78a;
 }
-.instrument .dial {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 18px;
-}
-.instrument .dial button {
-  font: inherit;
-  font-size: 14px;
-  background: none;
-  color: inherit;
-  min-height: 44px;
-  border: 0;
-  cursor: pointer;
-  padding: 0;
-}
-.instrument .dial [aria-pressed="true"] {
-  color: var(--tint);
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  font-weight: 700;
-}
 .instrument h3,
 .instrument p {
   margin: 0;
@@ -935,7 +917,7 @@ body:has(.simple-nav) :is(.repair) {
     grid-template-columns: 1.12fr 1fr;
   }
 }
-body:has(.simple-nav) .instrument .dial,
+body:has(.simple-nav) .instrument .switch,
 body:has(.simple-nav) .pulse input {
   display: none;
 }

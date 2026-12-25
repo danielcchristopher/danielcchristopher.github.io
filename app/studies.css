@@ -83,7 +83,7 @@ dialog.sample {
 }
 @media (prefers-reduced-motion: no-preference) {
   .sample[open] {
-    animation: show-study 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: show-study 0.32s var(--ease-out);
   }
   @keyframes show-study {
     from {

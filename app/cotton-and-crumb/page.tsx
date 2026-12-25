@@ -34,10 +34,50 @@ export default function CottonAndCrumbPage() {
           artwork={<ProjectVisual kind="bakery" priority />}
           action={{ href: preorder, label: "Try the preorder demo", describedBy: "preorder-demo-note" }}
           contribution={<>
-            <p>I created the brand and built the preorder journey. I added a finished social post, a welcome email and a plan to measure where customers might get stuck.</p>
+            <p className="mine">I created the brand and built the preorder journey.</p>
+            <p>I added a finished social post, a welcome email and a plan to measure where customers might get stuck.</p>
             <p className="campaign-note" id="preorder-demo-note">Use fictional details. Demo reservations stay in your browser.</p>
           </>}
         />
+
+        {/* The website itself, before the posts and emails that lead to it. */}
+        <section className="shell campaign-section" aria-labelledby="bakery-site">
+          <h2 id="bakery-site">A fictional business, built properly</h2>
+          <p>
+            The bakery is fictional, but the ordering works: pick a day and a 30 minute slot. No money changes hands. I took it end to end, from the brand and its tone of voice to the ordering rules, motion and accessibility.
+          </p>
+          <figure className="reel">
+            <video
+              src={publicPath("/media/cotton-and-crumb-demo.mp4")}
+              poster={publicPath("/previews/cotton-and-crumb.webp")}
+              controls
+              muted
+              playsInline
+              preload="metadata"
+              width={960}
+              height={600}
+              aria-label="Cotton and Crumb: the home page, the bake process section, adding a loaf to the basket and choosing a collection slot"
+            />
+          </figure>
+          <p className="case-text">
+            The demo shows how someone can choose a bake, pick a slot and get a receipt. Shared stock, payments and email confirmations would need a backend.
+          </p>
+          <NativeLink className="portfolio-button" href="/bakery/">Explore the bakery website</NativeLink>
+        </section>
+
+        <section className="shell campaign-section" aria-labelledby="bakery-build">
+          <h2 id="bakery-build">How I built it</h2>
+          <dl className="campaign-plan">
+            <dt>The shop counter</dt>
+            <dd>The first version looked like every other bakery template, so I rebuilt it around a shop counter: a striped awning, a red ticket machine showing what is now baking, a split flap stock board and loaves on wooden shelves with kraft paper price tags.</dd>
+            <dt>Ordering with real rules</dt>
+            <dd>Customers choose a collection day and a 30 minute slot, with an 8pm cutoff in UK time that stays correct across clock changes. Stock and slot limits, a receipt style confirmation with a calendar download and an owner Kitchen view complete the flow. Orders are kept in the browser, so there is nothing to run or pay for.</dd>
+            <dt>Static pages, then hydrated</dt>
+            <dd>Built with Vite, React 19, TypeScript, Tailwind CSS v4, React Router, GSAP ScrollTrigger and Lenis. Pages are prerendered to static HTML and then hydrated, and the ordering and time rules are pure functions covered by 171 automated tests.</dd>
+            <dt>Accessible and fast on mobile</dt>
+            <dd>Measured locally on the production build, Lighthouse on mobile scored 100 for accessibility, best practices and SEO on the home and order pages. The whole flow works by keyboard and every motion has a reduced motion fallback.</dd>
+          </dl>
+        </section>
 
         <Parcel />
         <section className="shell campaign-section" aria-labelledby="bakery-assets">
@@ -92,102 +132,8 @@ export default function CottonAndCrumbPage() {
             <dd>Share of sessions that start a preorder and hit a missing or unavailable slot error. Use a separate preorder_slot_error event and count each impacted session once. Check that the rate stays level or falls.</dd>
           </dl>
         </section>
-        <section className="shell" aria-label="Site preview">
-          <figure className="case-visual">
-            <figcaption>
-              <span>Demo recording · desktop width</span>
-              <strong>A bakery counter on screen.</strong>
-            </figcaption>
-            <video
-              src={publicPath("/media/cotton-and-crumb-demo.mp4")}
-              poster={publicPath("/previews/cotton-and-crumb.webp")}
-              controls
-              muted
-              playsInline
-              preload="metadata"
-              aria-label="Cotton and Crumb: the home page, the bake process section, adding a loaf to the basket and choosing a collection slot"
-              style={{ width: "100%", height: "auto", display: "block" }}
-            />
-          </figure>
-        </section>
-        <section
-          className="shell site-build-intro"
-          aria-label="Project details"
-        >
-          <p className="overline">Type / ownership</p>
-          <div>
-            <h2>A fictional business, built properly.</h2>
-            <p>
-              The bakery is fictional, but the ordering works: pick a day and a
-              30 minute slot. No money changes hands. I took it end to end, from
-              the brand and its tone of voice to the ordering rules, motion and
-              accessibility.
-            </p>
-          </div>
-        </section>
-        <section
-          className="shell site-build-grid"
-          aria-label="Website build details"
-        >
-          <article>
-            <span>Brand</span>
-            <h2>Designing the shop counter.</h2>
-            <p>
-              The first version looked like every other bakery template, so I
-              rebuilt it around a shop counter: a striped awning, a red ticket
-              machine showing what is now baking, a split flap stock board and
-              loaves on wooden shelves with kraft paper price tags.
-            </p>
-          </article>
-          <article>
-            <span>Ordering</span>
-            <h2>A preorder flow with real rules.</h2>
-            <p>
-              Customers choose a collection day and a 30 minute slot, with an
-              8pm cutoff in UK time that stays correct across clock changes.
-              Stock and slot limits, a receipt style confirmation with a
-              calendar download and an owner Kitchen view complete the flow.
-              Orders are kept in the browser, so there is nothing to run or pay
-              for.
-            </p>
-          </article>
-          <article>
-            <span>Engineering</span>
-            <h2>Static pages, then hydrated.</h2>
-            <p>
-              Built with Vite, React 19, TypeScript, Tailwind CSS v4, React
-              Router, GSAP ScrollTrigger and Lenis. Pages are prerendered to
-              static HTML and then hydrated, and the ordering and time rules
-              are pure functions covered by 171 automated tests.
-            </p>
-          </article>
-          <article>
-            <span>Quality</span>
-            <h2>Accessible and fast on mobile.</h2>
-            <p>
-              Measured locally on the production build, Lighthouse on mobile
-              scored 100 for accessibility, best practices and SEO on the home
-              and order pages. The whole flow works by keyboard and every
-              motion has a reduced motion fallback.
-            </p>
-          </article>
-        </section>
-        <section className="shell site-build-close">
-          <p className="overline">Demo scope</p>
-          <h2>Reservations stay in your browser.</h2>
-          <p>
-            The demo shows how someone can choose a bake, pick a slot and get a receipt.
-            Shared stock, payments and email confirmations would need a backend.
-          </p>
-          <NativeLink href="/bakery/" className="arrow-link">
-            Explore the bakery website
-          </NativeLink>
-          <NativeLink href="/contact" className="arrow-link">
-            Talk to me about a project
-          </NativeLink>
-        </section>
         <details className="shell credits"><summary>Image credits</summary><p>The bag scene and pastries are generated artwork. The shop demo uses photography from Unsplash.</p></details>
-        <NextCase href="/dissertation" />
+        <NextCase href="/projects/route-and-margin" />
       </main>
       <PageFooter />
     </>

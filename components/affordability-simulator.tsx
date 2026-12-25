@@ -104,7 +104,7 @@ export function AffordabilitySimulator() {
             </label>
           ))}
 
-          <div className="afford-sim__choices" role="group" aria-label="Home ownership">
+          <div className="switch" role="group" aria-label="Home ownership">
             {(['rent', 'mortgage', 'own'] as const).map((option) => (
               <button
                 key={option}
@@ -116,7 +116,7 @@ export function AffordabilitySimulator() {
               </button>
             ))}
           </div>
-          <div className="afford-sim__choices" role="group" aria-label="Other borrower details">
+          <div className="switch" role="group" aria-label="Other borrower details">
             <button type="button" aria-pressed={medical} onClick={() => setMedical(!medical)}>
               Medical loan
             </button>

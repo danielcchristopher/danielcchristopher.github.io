@@ -13,6 +13,8 @@ import {
   operationalProjects,
 } from "@/lib/operational-projects";
 import { pageMetadata } from "@/lib/page-metadata";
+import { publicPath } from "@/lib/paths";
+import Image from "next/image";
 
 type PageProps = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -33,7 +35,6 @@ export default async function OperationalProjectPage({ params }: PageProps) {
   const project = getOperationalProject(slug);
   if (!project) notFound();
   const isRoute = slug === "route-and-margin";
-  const other = operationalProjects.find((item) => item.slug !== slug)!;
   const takeaways = isRoute
     ? [
         {
@@ -88,6 +89,8 @@ export default async function OperationalProjectPage({ params }: PageProps) {
             ? { href: project.demo, label: isRoute ? "Explore the live demo ↗" : "Open the route planner ↗", newTab: true }
             : { href: "#planning-demo", label: "Try the illustrative comparison ↑" }}
           contribution={<>
+            {/* The first sentence of what I did. The rest is further down. */}
+            <p className="mine">{project.contribution.split(/(?<=\.) /)[0]}</p>
             <p>{project.basis}</p>
             <p>{isRoute
               ? "The orders, costs and timings are simulated. The useful part is the tipping point: below a quote of £304.38, hire the carrier. Above it, send the reserve."
@@ -97,7 +100,14 @@ export default async function OperationalProjectPage({ params }: PageProps) {
             <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence</a>
           </>}
         />
-        {isRoute && <div className="shell demo-reel"><RouteDemoVideo /></div>}
+        {isRoute ? <div className="shell demo-reel"><RouteDemoVideo /></div> : (
+          <figure className="shell screens planner">
+            <Image src={publicPath("/previews/planner-map.webp")} width={1600} height={1001} loading="lazy" alt="The planner’s map around Manchester. Coloured arcs show the routes of eight technicians, and a list beside them gives each one’s jobs and distance." />
+            <Image src={publicPath("/previews/planner-technician.webp")} width={660} height={1254} loading="lazy" alt="The technician view of the same day: stop 3 of 5, when to leave, when to arrive, the booked slot and a button to navigate." />
+            <Image src={publicPath("/previews/planner-day.webp")} width={716} height={626} loading="lazy" alt="One day compared. With reshared visits, 8 technicians cover the same 40 visits in an estimated 280 kilometres, 75 fewer than recorded." />
+            <figcaption>The public planner, on made up data. Map by OpenFreeMap and OpenMapTiles, data from OpenStreetMap.</figcaption>
+          </figure>
+        )}
         <section
           className="visual-project-overview shell"
           id="project-overview"
@@ -259,7 +269,7 @@ export default async function OperationalProjectPage({ params }: PageProps) {
             </div>
           </details>
         </section>
-        <NextCase href={`/projects/${other.slug}`} />
+        <NextCase href={isRoute ? "/projects/mobile-route-planner" : "/dissertation"} />
       </main>
       <PageFooter />
     </>

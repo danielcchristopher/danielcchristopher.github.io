@@ -76,7 +76,7 @@ export function PlanningComparison() {
     >
       <strong className="planning-heading">Four visits, two technicians</strong>
       <div
-        className="planning-choices"
+        className="switch"
         role="group"
         aria-label="Choose a planning approach"
       >

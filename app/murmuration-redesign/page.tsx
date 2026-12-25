@@ -5,6 +5,7 @@ import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
 import { pageMetadata } from "@/lib/page-metadata";
+import Image from "next/image";
 import { publicPath } from "@/lib/paths";
 
 const changes = [
@@ -61,6 +62,12 @@ export default function MurmurationRedesignPage() {
 
         <section className="shell campaign-section" aria-labelledby="murmuration-changes">
           <h2 id="murmuration-changes">What I changed</h2>
+          <figure className="screens">
+            <Image src={publicPath("/previews/murmuration-jamie.webp")} width={1580} height={952} loading="lazy" alt="Step 2 of Jamie’s journey: identity and address checks have passed and the decision is with the credit union’s team." />
+            <Image src={publicPath("/previews/murmuration-figures.webp")} width={1100} height={663} loading="lazy" alt="Sector figures from the Bank of England, with the source named underneath and the members of each nation as bars." />
+            <Image src={publicPath("/previews/murmuration-dark.webp")} width={1100} height={663} loading="lazy" alt="The first screen in the dark theme, with two buttons and the starlings over the pier." />
+            <figcaption>Jamie’s journey, the sourced figures and the dark theme</figcaption>
+          </figure>
           <dl className="campaign-plan">
             {changes.map(([lead, text]) => (
               <Fragment key={lead}>

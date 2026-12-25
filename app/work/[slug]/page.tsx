@@ -6,10 +6,12 @@ import { CaseEvidenceVisual } from "@/components/case-evidence-visual";
 import { AffordabilitySimulator } from "@/components/affordability-simulator";
 import { RecoveredProjectEvidence } from "@/components/recovered-project-evidence";
 import { OriginalProjectFigures } from "@/components/original-project-figures";
+import { Cover } from "@/components/cover";
 import { NativeLink } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
 import { SiteHeader } from "@/components/site-header";
 import { cases, getCase } from "@/lib/cases";
+import { portfolioProjects } from "@/lib/portfolio-projects";
 import { projectSummaries } from "@/lib/project-summaries";
 import { casePath } from "@/lib/case-links";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -131,8 +133,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </p>
         </section>
         <section className="shell campaign-section" id="question" aria-labelledby="question-title">
-          <h2 id="question-title">The question</h2>
-          <p>{project.question}</p>
+          <h2 id="question-title"><small>The question</small> {project.question}</h2>
           <h3>{caseStories[slug][0]}</h3>
           <p className="case-text">{caseStories[slug][1]}</p>
           <h3>{caseStories[slug][2]}</h3>
@@ -151,13 +152,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <h2 id="evidence-title">What the analysis showed</h2>
           <p>{project.evidence}</p>
           <div className="case-evidence">
-            <CaseEvidenceVisual slug={slug} />
+            {slug !== "ecommerce-bi" && <CaseEvidenceVisual slug={slug} />}
             {slug === "loan-affordability" && <AffordabilitySimulator />}
             {slug === "ecommerce-bi" && (
-              <NativeLink
-                href="/olist-reconstruction"
-                className="portfolio-button"
-              >
+              <NativeLink href="/olist-reconstruction" className="rebuild">
+                <Cover project={portfolioProjects.find((p) => p.id === "olist")!} />
                 Explore the independent dashboard rebuild
               </NativeLink>
             )}

@@ -55,7 +55,7 @@ export function Parcel() {
           order, open the preorder demo.
         </p>
         <div
-          className="bake-types"
+          className="bake-types switch"
           role="group"
           aria-label="Choose a pair of bakes"
         >

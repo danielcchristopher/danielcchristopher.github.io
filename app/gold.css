@@ -162,9 +162,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .opening .lettering {
-    transition: margin 0.72s var(--ease-out);
-  }
   .plate img,
   .project-tile .project-photo img,
   .scene.spiegelruh img {
