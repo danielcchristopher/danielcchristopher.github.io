@@ -27,13 +27,20 @@ const smooth = <M extends T.Texture>(map: M) => Object.assign(map, { generateMip
 function reel(...clips: { still: string; film?: string; from?: number }[]): Film {
   let fresh = true,
     seen = -1;
-  const loader = new T.TextureLoader();
-  const takes = clips.map((clip) => ({
-    ...clip,
-    picture: smooth(loader.load(publicPath(clip.still), () => (fresh = true))),
-    video: null as HTMLVideoElement | null,
-    moving: null as T.VideoTexture | null,
-  }));
+  const takes = clips.map((clip) => {
+    const picture = smooth(new T.Texture<HTMLImageElement>()),
+      image = new Image();
+    image.src = publicPath(clip.still);
+    // Unpacked before it is needed, so that the page does not wait for it.
+    void image.decode().then(
+      () => {
+        picture.image = image;
+        picture.needsUpdate = fresh = true;
+      },
+      () => {},
+    );
+    return { ...clip, picture, video: null as HTMLVideoElement | null, moving: null as T.VideoTexture | null };
+  });
   const film: Film = {
     map: takes[0].picture,
     run(_, pick, playing) {
@@ -289,32 +296,72 @@ export function cast(): (Film | null)[] {
   ];
 }
 
-/** What a security camera adds to its picture: its name, the time, and a box round whoever is in it. */
+/** What the security monitor adds to its pictures: the name of every camera, the time, and a frame round whoever is in them. */
 export function monitor() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 576;
+  const canvas = document.createElement("canvas"),
+    phone = innerWidth < 900,
+    scale = phone ? 0.75 : 1,
+    size = phone ? 42 : 25;
+  canvas.width = wide * scale;
+  canvas.height = high * scale;
   const pen = canvas.getContext("2d")!,
-    map = new T.CanvasTexture(canvas);
-  const clock = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "medium" });
+    map = new T.CanvasTexture(canvas),
+    // On a small screen the date would run over the lorry.
+    clock = new Intl.DateTimeFormat("en-GB", { dateStyle: phone ? undefined : "medium", timeStyle: "medium" });
+  pen.scale(scale, scale);
+  let drawn = -9;
   return {
     map,
-    draw(name: string, x: number, y: number, tall: number, steady: boolean) {
-      pen.clearRect(0, 0, 1024, 576);
-      write(pen, name, 36, 66, 40);
-      write(pen, clock.format(new Date()), 36, 544, 34, { weight: 600 });
-      pen.fillStyle = `rgba(255,80,50,${steady || floor(performance.now() / 700) % 2 ? 1 : 0.25})`;
-      pen.beginPath();
-      pen.arc(972, 52, 13, 0, 2 * PI);
-      pen.fill();
-      if (x > 0 && x < 1 && y > 0 && y < 1) {
-        const [h, w] = [tall * 576, tall * 300],
-          [left, top] = [x * 1024 - w / 2, (1 - y) * 576 - h];
-        pen.strokeStyle = "#ffd07a";
-        pen.lineWidth = 5;
-        pen.strokeRect(left, top, w, h);
-        write(pen, "You", left, top - 14, 38, { color: "#ffd07a" });
-      }
+    /** The view is the part of the four pictures that fills the monitor: its corner and its size. */
+    draw({ x, y, z }: T.Vector3, marks: number[][], seconds: number, moving: boolean, still: boolean) {
+      if (!moving && seconds - drawn < (still ? 0.9 : 1 / 28)) return;
+      drawn = seconds;
+      pen.clearRect(0, 0, wide, high);
+      pen.shadowColor = "#000d";
+      pen.shadowBlur = size * 0.5;
+      ["Entrance", "Hall", "Loading bay", "Control room"].forEach((name, k) => {
+        const [w, h] = [wide / 2 / z, high / 2 / z],
+          left = ((k % 2) / 2 - x) * w * 2,
+          top = high - ((k > 1 ? 0.5 : 1) - y) * h * 2;
+        if (left > wide - 9 || top > high - 9 || left + w < 9 || top + h < 9) return;
+        pen.save();
+        pen.beginPath();
+        pen.rect(left, top, w, h);
+        pen.clip();
+        // A plate with a light that blinks, the number and the name.
+        const [l, t] = [left + size * 0.6, top + size * 0.6];
+        write(pen, "", 0, 0, size, { weight: 650 });
+        pen.fillStyle = "#0b0a09c4";
+        pen.beginPath();
+        pen.roundRect(l, t, size * 3 + pen.measureText(name).width, size * 1.7, size * 0.85);
+        pen.fill();
+        pen.fillStyle = "#ff5a3c";
+        pen.globalAlpha = still || floor(seconds * 1.4) % 2 ? 1 : 0.35;
+        pen.beginPath();
+        pen.arc(l + size * 0.85, t + size * 0.85, size * 0.26, 0, 2 * PI);
+        pen.fill();
+        pen.globalAlpha = 1;
+        write(pen, String(k + 1), l + size * 1.4, t + size * 1.2, size, { weight: 750, color: "#ffd07a" });
+        write(pen, name, l + size * 2.25, t + size * 1.2, size, { weight: 650 });
+        if (marks[k]) {
+          const [middle, up, across, tall] = marks[k],
+            [l, t, r, b] = [left + (middle - across / 2) * w, top + (1 - up - tall / 2) * h, left + (middle + across / 2) * w, top + (1 - up + tall / 2) * h],
+            arm = (r - l) * 0.3;
+          pen.strokeStyle = "#ffd07a";
+          pen.lineWidth = size * 0.13;
+          pen.beginPath();
+          for (const [cx, cy, dx, dy] of [[l, t, 1, 1], [r, t, -1, 1], [r, b, -1, -1], [l, b, 1, -1]]) {
+            pen.moveTo(cx + dx * arm, cy);
+            pen.lineTo(cx, cy);
+            pen.lineTo(cx, cy + dy * arm);
+          }
+          pen.stroke();
+          pen.textAlign = "center";
+          write(pen, "You", (l + r) / 2, t - size * 0.45, size, { color: "#ffd07a" });
+        }
+        pen.restore();
+      });
+      write(pen, clock.format(new Date()), size, high - size * 0.95, size * 0.84, { weight: 600 });
       map.needsUpdate = true;
     },
   };

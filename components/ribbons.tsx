@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { firstMove } from "@/lib/gsap";
 
 /* Adapted from Ribbon Field in ThreeUI Community, https://github.com/MengTo/threeui
    MIT License. Copyright (c) 2026 Meng To. Recoloured, made transparent, and it now comes to rest. */
@@ -30,6 +29,19 @@ void main() {
   float alpha = clamp(glow * dots * edges * 1.25, 0.0, 1.0);
   gl_FragColor = vec4(colour * alpha, alpha);
 }`;
+
+// Nothing is drawn until somebody moves, so it never slows the first view.
+const firstMove = () =>
+  new Promise<void>((go) => {
+    const wanted = ["scroll", "pointermove", "pointerdown", "keydown", "wake"];
+    const start = () => {
+      if (document.documentElement.dataset.gate) return;
+      wanted.forEach((name) => removeEventListener(name, start));
+      go();
+    };
+    wanted.forEach((name) => addEventListener(name, start, { passive: true }));
+    if (scrollY) start();
+  });
 
 export function Ribbons() {
   const canvas = useRef<HTMLCanvasElement>(null);

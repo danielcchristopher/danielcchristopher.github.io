@@ -9,7 +9,7 @@ const tell = (control: HTMLElement, pick: number) => {
 };
 
 /** Every option comes with what the screen then shows, for whoever cannot see it. */
-export function Pick({ label, shown, options, lang }: { label: string; shown?: boolean; options: [name: string, screen: ReactNode][]; lang?: string }) {
+export function Pick({ label, shown, options, lang }: { label: string; shown?: boolean; options: [name: ReactNode, screen: ReactNode][]; lang?: string }) {
   const [pick, choose] = useState(0);
   return (
     <>
@@ -18,7 +18,7 @@ export function Pick({ label, shown, options, lang }: { label: string; shown?: b
         {options.map(([name], i) => (
           <button
             type="button"
-            key={name}
+            key={i}
             lang={lang}
             aria-pressed={pick === i}
             onClick={(e) => {

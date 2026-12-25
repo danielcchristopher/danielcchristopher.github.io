@@ -103,8 +103,8 @@ const done = /* glsl */ `
   gl_FragColor = vec4(c, mix(1., vW.y, uMirrored));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
-  // A grain finer than one step of brightness, so that dark gradients show no steps.
-  gl_FragColor.rgb += (hash(gl_FragCoord.xy) - .5) / 255.;
+  // A grain finer than one step of brightness, so that dark gradients show no steps. Only on the page itself.
+  gl_FragColor.rgb += (1. - uMirrored) * (hash(gl_FragCoord.xy) - .5) / 255.;
 }`;
 
 /** The ribbed gold wall of the opening photograph, worked out rib by rib in the light of the screens. */
@@ -189,22 +189,62 @@ void main() {
   c += uTint * uWash * exp((vW.y - ${roof}) * .5) * .12;
   ${done}`;
 
-/** A film. The picture opens from a line when the screen switches on. */
+/** The floor for the security cameras is stone under lamps, because what the lacquer mirrors is only right for the visitor. */
+const stone = /* glsl */ `
+void main() {
+  vec2 lamp = vec2(vW.x * .15, (fract(vW.z / 8.) - .5) * 1.2);
+  vec3 c = vec3(1., .82, .6) * (.03 + .15 * exp(-dot(lamp, lamp) * 6.));
+  int s = stopAt(vW.z);
+  for (int i = max(s - 1, 0); i <= min(s + 1, 7); i++) c += spill(i, vW, vec3(0, 1, 0)) * .4;
+  vec2 slab = abs(fract(vW.xz / 2.05 + .5) - .5) * 2.05, seam = smoothstep(.034, .01, slab);
+  c *= (.78 + .22 * cloud(vW.xz * 1.7)) * (1. - .4 * max(seam.x, seam.y));
+  ${done}`;
+
+/** A film. The picture opens from a line when the screen switches on, and a new one melts into the last. The security screen is a window onto a sheet of four pictures. */
 const picture = /* glsl */ `
-uniform sampler2D uMap, uOver;
-uniform float uSwitch, uFeed, uDim;
+uniform sampler2D uMap, uOver, uBefore;
+uniform float uSwitch, uFeed, uDim, uFade;
+uniform vec3 uView;
 void main() {
   vec3 c;
   if (uFeed > .5) {
-    c = texture(uMap, vUv).rgb;
-    c = vec3(1., .82, .55) * pow(dot(c, vec3(.3, .6, .1)) * 2.4, .62) * .8 + (hash(vUv * 400. + uTime) - .5) * .05;
-    c *= .82 + .18 * sin(vUv.y * 560.);
+    vec2 q = uView.xy + vUv * uView.z, cell = fract(q * uFeed), e = min(cell, 1. - cell) / uFeed / uView.z;
+    c = pow(texture(uMap, q).rgb, vec3(2.2));
+    // The sweep of the monitor, and a gap between the pictures.
+    c *= 1. + .1 * exp(-pow((fract(vUv.y + uTime * .11) - .5) * 14., 2.));
+    if (uFeed > 1.5) c *= smoothstep(.0028, .0052, min(e.x * 1.78, e.y));
     vec4 over = texture(uOver, vUv);
-    c = mix(max(c, 0.), pow(over.rgb, vec3(2.2)), over.a);
-  } else c = pow(texture(uMap, vUv).rgb, vec3(2.2));
+    c = mix(c, pow(over.rgb, vec3(2.2)), over.a);
+  } else c = pow(mix(texture(uMap, vUv).rgb, texture(uBefore, vUv).rgb, uFade), vec3(2.2));
   float y = abs(vUv.y - .5) * 2., line = smoothstep(uSwitch, uSwitch - .03, y);
   c = mix(vec3(0), c + (1. - smoothstep(0., .9, uSwitch)) * .8, line) * smoothstep(0., .12, uSwitch) * uDim;
   ${done}`;
+/** A security camera sees wide, bends what is at the edge, and turns up the light. */
+const bend = 0.34;
+const lens = /* glsl */ `
+uniform sampler2D uMap;
+uniform vec2 uPart;
+uniform float uTime;
+varying vec2 vUv;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+  vec2 d = vUv - .5;
+  float r = dot(d, d);
+  vec3 c = texture(uMap, (.5 + d * (1. + ${bend} * r) / ${1 + bend / 2}) * uPart).rgb;
+  c = mix(vec3(dot(c, vec3(.3, .6, .1))), c, .62) * vec3(.97, 1., .99) * (1. - r * .9);
+  c = pow(1. - exp(-c * 3.4), vec3(.4545));
+  gl_FragColor = vec4(c * .95 + .03 + (hash(floor(vUv * vec2(480, 270)) + fract(uTime * 7.) * 91.) - .5) * .022, 1.);
+}`;
+/** Darkness behind the words, so that they can be read whatever plays. It is part of the picture: an iPhone paints the strips behind its bars in the colour of any backing that sticks to the window. */
+const hush = /* glsl */ `
+uniform vec2 uSize;
+uniform vec4 uBox;
+uniform float uSoft, uDark;
+varying vec2 vUv;
+void main() {
+  vec2 o = max(abs(vUv * uSize - uBox.xy) - uBox.zw, 0.) / uSoft;
+  gl_FragColor = vec4(.02, .016, .012, uDark * exp(-3.2 * dot(o, o)));
+}`;
 /** Haze round a screen. */
 const haze = /* glsl */ `
 uniform int uI;
@@ -220,8 +260,9 @@ void main() {
 const name = /* glsl */ `
 uniform sampler2D uMap;
 uniform int uI;
+uniform float uShow;
 void main() {
-  float a = texture(uMap, vUv).a;
+  float a = texture(uMap, vUv).a * uShow;
   if (a < .01) discard;
   vec3 c = spill(uI, vW, vec3(0, 1, 0)) * 5.5 + uKey[uI] * uOn[uI] * .16;
   gl_FragColor = vec4(c, a * .94);
@@ -238,7 +279,7 @@ void main() {
 const beam = /* glsl */ `
 void main() {
   float far = 1. - vUv.y, wide = (vUv.x - .5) * 2. / (.09 + .8 * far);
-  vec3 c = vec3(1., .84, .58) * uOn[6] * (exp(-wide * wide * 7.) + .3 * exp(-wide * wide * 1.6)) * smoothstep(0., .02, far) * pow(1. - far, 1.5) * .2 / (.22 + far) * smoothstep(1., .8, abs(vUv.x - .5) * 2.);
+  vec3 c = vec3(1., .84, .58) * uOn[6] * (exp(-wide * wide * 7.) + .3 * exp(-wide * wide * 1.6)) * smoothstep(0., .02, far) * pow(max(1. - far, 0.), 1.5) * .2 / (.22 + far) * smoothstep(1., .8, abs(vUv.x - .5) * 2.);
   ${done}`;
 const dust = {
   vertexShader: /* glsl */ `${light}
@@ -342,17 +383,60 @@ function letters() {
   });
 }
 
+/** Somebody in a coat, who stands for the visitor in the pictures of the security cameras. */
+function somebody() {
+  const [coat, dark, skin] = [0xc29452, 0x2b2622, 0xb98d6d].map((color) => new T.MeshStandardMaterial({ color, roughness: 0.85 })),
+    body = new T.Group();
+  const add = (shape: T.BufferGeometry, cloth: T.Material, x: number, y: number, z = 0, on: T.Object3D = body) => {
+    const part = new T.Mesh(shape, cloth);
+    part.position.set(x, y, z);
+    on.add(part);
+    return part;
+  };
+  const cut = [[0.25, 0.6], [0.215, 0.9], [0.19, 1.08], [0.215, 1.28], [0.205, 1.4], [0.15, 1.47], [0.07, 1.5], [0.055, 1.56]];
+  add(new T.LatheGeometry(new T.SplineCurve(cut.map(([r, y]) => new T.Vector2(r, y))).getPoints(24), 24), coat, 0, 0).scale.z = 0.66;
+  add(new T.SphereGeometry(0.105, 20, 16), skin, 0, 1.655).scale.set(0.9, 1.18, 1);
+  add(new T.SphereGeometry(0.115, 20, 16), dark, 0, 1.685, 0.022).scale.set(0.92, 1.1, 0.98);
+  // Legs and arms hang from joints.
+  const limbs = [[0.092, 0.78], [-0.092, 0.78], [0.212, 1.385], [-0.212, 1.385]].map(([x, y], i) => {
+    const joint = new T.Group(),
+      leg = i < 2;
+    joint.position.set(x, y, 0);
+    add(new T.CapsuleGeometry(leg ? 0.072 : 0.056, leg ? 0.6 : 0.46, 6, 14), leg ? dark : coat, 0, leg ? -0.36 : -0.25, 0, joint);
+    if (leg) add(new T.CapsuleGeometry(0.052, 0.13, 6, 12).rotateX(PI / 2), dark, 0, -0.73, -0.045, joint);
+    else add(new T.SphereGeometry(0.05, 12, 10), skin, 0, -0.56, 0, joint);
+    joint.rotation.z = leg ? 0 : sign(x) * 0.09;
+    body.add(joint);
+    return joint;
+  });
+  let pace = 0,
+    swing = 0;
+  /** Walks on by so many metres. Nobody runs, however fast the page scrolls. */
+  const walk = (metres: number, seconds: number) => {
+    pace += min(metres * 4, seconds * 11);
+    swing += (min(1, metres / max(seconds, 0.001)) - swing) * (1 - Math.exp(-seconds * 8));
+    limbs.forEach((limb, i) => (limb.rotation.x = sin(pace) * swing * (i < 2 ? 0.55 : 0.45) * (i % 3 ? -1 : 1)));
+    body.position.y = abs(cos(pace)) * swing * 0.03;
+  };
+  return { body, walk };
+}
+
 export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | null, section: HTMLElement) {
   const doorway = section.querySelector<HTMLElement>("header")!,
     stops = [...section.querySelectorAll<HTMLElement>("article")],
     looks = stops.map((stop) => stop.querySelector<HTMLElement>(".hall-look"));
   const scene = new T.Scene();
   scene.environment = reflections;
-  const phone = innerWidth < 760;
+  const phone = innerWidth < 760,
+    // There the words scroll with the page, and bring their own shade.
+    low = matchMedia("(max-height: 500px)");
   const half = renderer.extensions.has("EXT_color_buffer_float") || renderer.extensions.has("EXT_color_buffer_half_float") ? T.HalfFloatType : T.UnsignedByteType;
   const cards = new T.WebGLRenderTarget(256, 36, { type: half, depthBuffer: false });
   const mirror = new T.WebGLRenderTarget(8, 8, { type: half, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
-  const feed = new T.WebGLRenderTarget(640, 360, { type: half });
+  // What the security cameras see: one picture at a time, pasted on a sheet of four. And the film that was on before a switch.
+  const [sheetWide, sheetHigh] = phone ? [960, 540] : [1280, 720],
+    shot = new T.WebGLRenderTarget(sheetWide, sheetHigh, { type: half, samples: phone ? 0 : 4 }),
+    [feed, before] = [0, 1].map(() => new T.WebGLRenderTarget(sheetWide, sheetHigh, { depthBuffer: false }));
   const shared = {
     uC: { value: screens.map(({ at }) => at) },
     uR: { value: screens.map(({ along, w }) => along.clone().multiplyScalar(w / 2)) },
@@ -385,7 +469,8 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
   }
   put(new T.Mesh(new T.PlaneGeometry(side * 2, roof), paint(ribs, { uA: { value: new T.Vector3(1, 0, 0) }, uOut: { value: new T.Vector3(0, 0, 1) } })), 0, roof / 2, back + 0.138);
   const floorAt = { uMirror: { value: mirror.texture }, uMirrorAt: { value: new T.Matrix4() } };
-  const floor = put(new T.Mesh(new T.PlaneGeometry(side * 2, long).rotateX(-PI / 2), paint(lacquer, floorAt)), 0, 0, middle);
+  const lacquered = paint(lacquer, floorAt),
+    floor = put(new T.Mesh(new T.PlaneGeometry(side * 2, long).rotateX(-PI / 2), lacquered), 0, 0, middle);
   const black = paint(plain, { uTint: { value: new T.Color(0x14110e) }, uRough: { value: 0.3 } });
   put(new T.Mesh(new T.PlaneGeometry(side * 2, long).rotateX(PI / 2), black), 0, roof, middle);
   const beams = new T.InstancedMesh(new T.BoxGeometry(side * 2, 0.55, 0.34), black, Math.floor(long / 4));
@@ -405,7 +490,16 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     const film = films[i],
       show = paint(
         picture,
-        { uMap: { value: film?.map ?? feed.texture }, uOver: { value: watching.map }, uSwitch: { value: 0 }, uDim: { value: 1 }, uFeed: { value: film ? 0 : 1 } },
+        {
+          uMap: { value: film?.map ?? feed.texture },
+          uOver: { value: watching.map },
+          uBefore: { value: before.texture },
+          uSwitch: { value: 0 },
+          uDim: { value: 1 },
+          uFade: { value: 0 },
+          uFeed: { value: film ? 0 : 2 },
+          uView: { value: new T.Vector3(0, 0, 1) },
+        },
         // Films keep their own colours. Only what they light goes through the lens.
         { toneMapped: false },
       );
@@ -419,7 +513,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     [x, z] = behind(0.5);
     put(new T.Mesh(new T.PlaneGeometry(w + 10, h + 10), paint(haze, { uI: { value: i }, uHalf: { value: new T.Vector2(w / 2, h / 2) } }, { ...add, depthTest: true })), x, at.y, z, turn);
     // Stretched like the words on a road, because it is read from far away.
-    const label = new T.Mesh(new T.PlaneGeometry(5.4, 2.5).rotateX(-PI / 2), paint(name, { uMap: { value: names[i] }, uI: { value: i } }, { transparent: true, depthWrite: false }));
+    const label = new T.Mesh(new T.PlaneGeometry(5.4, 2.5).rotateX(-PI / 2), paint(name, { uMap: { value: names[i] }, uI: { value: i }, uShow: { value: 1 } }, { transparent: true, depthWrite: false }));
     put(label, 0, 0.012, 0, turn);
     return { show, label };
   });
@@ -462,10 +556,12 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
   cloud.frustumCulled = false;
   const lamps = [0, 1].map(() => put(new T.PointLight(0xffffff, 0, 16, 1.6), 0, 3, 0));
 
-  // Whoever is being watched on the seventh screen: a gold piece, on the spot where the visitor stands.
-  const piece = put(new T.Mesh(new T.LatheGeometry([[0, 0], [0.42, 0], [0.42, 0.1], [0.26, 0.22], [0.13, 0.9], [0.2, 1.02], [0.13, 1.1], [0.27, 1.3], [0.24, 1.52], [0.1, 1.68], [0, 1.7]].map(([x, y]) => new T.Vector2(x, y)), 32), metal), 0, 0, 0);
-  piece.visible = false;
-  const guard = new T.PerspectiveCamera(58, 16 / 9, 0.3, 60);
+  // Whoever is being watched on the seventh screen stands where the visitor does.
+  const visitor = somebody();
+  visitor.body.visible = false;
+  scene.add(visitor.body);
+  const guard = new T.PerspectiveCamera(50, 16 / 9, 0.3, 70),
+    matt = paint(stone);
 
   const shadow = paint(shade, {}, { transparent: true, depthWrite: false }),
     ray = paint(beam, {}, { ...add }),
@@ -510,6 +606,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
   const camera = new T.PerspectiveCamera(45, 1, 0.12, 170),
     ghost = camera.clone();
   let route = new T.CatmullRomCurve3(),
+    strides: number[][] = [],
     views: { yaw: number; pitch: number }[] = [],
     tops: number[] = [],
     end = 1,
@@ -528,7 +625,9 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     renderer.getSize(size);
     [width, height] = [size.x, size.y];
     const aspect = width / height,
-      upright = aspect < 0.9;
+      upright = aspect < 0.9,
+      // In an upright window the screen hangs right under the header, wherever the canvas begins.
+      brow = (2 * (76 - parseFloat(getComputedStyle(renderer.domElement).top))) / height;
     camera.aspect = aspect;
     camera.fov = upright ? 62 : aspect > 2 ? 40 : 45;
     camera.updateProjectionMatrix();
@@ -542,13 +641,13 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
         // The name lies clear of the words at the side.
         a = 2.7 - w / 2 + (upright ? 0.4 : 1.1);
       walls[i].label.position.set(at.x + out.x * 2.1 + along.x * a, 0.012, at.z + out.z * 2.1 + along.z * a);
-      const far = max(w / 2 / ((upright ? (end ? 0.84 : 1.02) : end ? 0.4 : 0.54) * across), h / 2 / ((upright ? 0.46 : end ? 0.76 : 0.56) * tall)),
+      const far = max(w / 2 / ((upright ? (end ? 0.84 : min(1.02, 0.63 / aspect)) : end ? 0.4 : 0.54) * across), h / 2 / ((upright ? 0.46 : end ? 0.76 : 0.56) * tall)),
         from = turn * 0.7,
         [px, pz] = [at.x + far * sin(from), at.z + far * cos(from)];
       const [dx, dy, dz] = [at.x - px, at.y - eye, at.z - pz];
       views.push({
         yaw: atan2(-dx, -dz) + atan((upright ? 0 : 0.22) * across),
-        pitch: atan2(dy, hypot(dx, dz)) - atan((upright ? (end ? 0.3 : 0.44) : end ? 0.06 : 0.2) * tall),
+        pitch: atan2(dy, hypot(dx, dz)) - atan(upright ? (1 - brow) * tall - (0.53 * h) / far : (end ? 0.06 : 0.2) * tall),
       });
       points.push(new T.Vector3(px, eye, pz));
       // Past the inner edge of the screen, then on to the next.
@@ -560,14 +659,27 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     points.push(new T.Vector3((points[points.length - 1].x + last.x) / 2, mix(eye, last.y, 0.6), (points[points.length - 1].z + last.z + near) / 2), new T.Vector3(last.x, last.y, last.z + near));
     views.push({ yaw: 0, pitch: 0 });
     route = new T.CatmullRomCurve3(points);
+    // The points do not lie evenly, so every stretch between two stops notes how far along it the visitor is after each part of it.
+    strides = Array.from({ length: total + 1 }, (_, s) => {
+      const way = Array.from({ length: 25 }, (_, j) => route.getPoint((s + j / 24) / (total + 1)));
+      let sum = 0;
+      return way.map((p, j) => (sum += j ? p.distanceTo(way[j - 1]) : 0)).map((n) => n / sum);
+    });
     objects.forEach((object, i) => object && place(object.group, i));
     tops = stops.map((stop) => stop.offsetTop);
     end = max(1, section.offsetHeight - height - tops[stage]);
-    renderer.getDrawingBufferSize(size);
-    const share = phone ? 0.42 : 0.5;
-    mirror.setSize(round(size.x * share), round(size.y * share));
-    eyeAt.uSize.value = size.y * 0.055;
+    const share = (phone ? 0.42 : 0.5) * renderer.getPixelRatio();
+    mirror.setSize(round(width * share), round(height * share));
+    eyeAt.uSize.value = height * renderer.getPixelRatio() * 0.055;
   }
+  /** The place on the route for a walk at an even pace. */
+  const stride = (at: number) => {
+    const s = clamp(Math.floor(at + 1), 0, total),
+      part = clamp(at + 1 - s),
+      way = strides[s],
+      j = clamp(way.findIndex((n) => n >= part), 1, 24);
+    return (s + (j - 1 + (part - way[j - 1]) / (way[j] - way[j - 1])) / 24) / (total + 1);
+  };
   // From minus one at the entrance through 0 to 7 at the screens, and on to 8 behind the last.
   const progress = (down: number) => {
     if (down < tops[0]) return max(-1, down / tops[0] - 1);
@@ -577,47 +689,188 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
   };
 
   const flat = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1),
-    sheet = new T.Scene(),
-    copy = new T.ShaderMaterial({
+    page = new T.Mesh<T.PlaneGeometry, T.ShaderMaterial>(new T.PlaneGeometry(2, 2)),
+    sheet = new T.Scene().add(page);
+  const develops = (fragmentShader: string, uniforms: Record<string, T.IUniform>, more: T.ShaderMaterialParameters = {}) =>
+    new T.ShaderMaterial({
       vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }",
+      fragmentShader,
+      uniforms: { uMap: { value: null as T.Texture | null }, ...uniforms },
+      depthTest: false,
+      depthWrite: false,
+      ...more,
+    });
+  const copy = develops(
       // Every hall keeps something of its own colour, whatever plays.
-      fragmentShader: `uniform sampler2D uMap; uniform vec3 uTint; uniform float uLod; varying vec2 vUv;
+      `uniform sampler2D uMap; uniform vec3 uTint; uniform float uLod, uShare; varying vec2 vUv;
         void main() {
           vec3 c = pow(textureLod(uMap, vUv, uLod).rgb, vec3(2.2)), all = pow(textureLod(uMap, vec2(.5), 9.).rgb, vec3(2.2));
           float level = dot(all, vec3(.3, .6, .1)) + .06;
-          gl_FragColor = vec4(mix(c / level * .4, uTint * (.45 + .55 * dot(c, vec3(.3, .6, .1)) / level), .66) * (1. + level), 1.);
+          gl_FragColor = vec4(mix(c / level * .4, uTint * (.45 + .55 * dot(c, vec3(.3, .6, .1)) / level), .66) * (1. + level), uShare);
         }`,
-      uniforms: { uMap: { value: null as T.Texture | null }, uTint: { value: new T.Color() }, uLod: { value: 5 } },
-      depthTest: false,
-      depthWrite: false,
-    });
-  sheet.add(new T.Mesh(new T.PlaneGeometry(2, 2), copy));
-  /** Keeps two small copies of a film, which light the hall. */
-  function develop(i: number) {
-    copy.uniforms.uMap.value = films[i]?.map ?? blank;
+      { uTint: { value: new T.Color() }, uLod: { value: 5 }, uShare: { value: 1 } },
+      { transparent: true },
+    ),
+    keep = develops("uniform sampler2D uMap; varying vec2 vUv; void main() { gl_FragColor = vec4(texture(uMap, vUv).rgb, 1.); }", {}),
+    glass = develops(lens, { uPart: { value: new T.Vector2(1, 1) }, uTime: shared.uTime }),
+    backing = { uSize: { value: size }, uBox: { value: new T.Vector4() }, uSoft: { value: 1 }, uDark: { value: 0 } },
+    behind = develops(hush, backing, { transparent: true });
+  /** Runs one picture through a shader, into a part of a sheet. */
+  function pour(look: T.ShaderMaterial, map: T.Texture, onto: T.WebGLRenderTarget, x: number, y: number, w: number, h: number) {
+    page.material = look;
+    look.uniforms.uMap.value = map;
+    onto.viewport.set(x, y, w, h);
+    onto.scissor.set(x, y, w, h);
+    onto.scissorTest = true;
+    renderer.autoClear = false;
+    renderer.setRenderTarget(onto);
+    renderer.render(sheet, flat);
+    renderer.autoClear = true;
+    renderer.setRenderTarget(null);
+  }
+  /** Keeps two small copies of a film, which light the hall. A new film changes the light little by little. */
+  function develop(i: number, share: number) {
     copy.uniforms.uTint.value = shared.uKey.value[i];
+    copy.uniforms.uShare.value = share;
     [5, 8.4].forEach((lod, row) => {
       copy.uniforms.uLod.value = films[i] ? lod - (phone ? 0.7 : 0) : 0;
-      cards.viewport.set(i * 32, row * 18, 32, 18);
-      cards.scissor.set(i * 32, row * 18, 32, 18);
-      cards.scissorTest = true;
-      renderer.setRenderTarget(cards);
-      renderer.render(sheet, flat);
+      pour(copy, films[i]?.map ?? blank, cards, i * 32, row * 18, 32, 18);
     });
   }
 
+  // The security screen is a window onto the sheet of four pictures. A camera that is chosen comes closer, and then has the sheet to itself.
+  const view = new T.Vector3(0, 0, 1),
+    left3 = view.clone(),
+    dials = walls.flatMap(({ show }) => [show.uniforms.uSwitch, show.uniforms.uDim]),
+    marks: number[][] = [];
+  let chosen = 0,
+    since = -9,
+    alone = -1,
+    tick = 0;
+  /** Where a point of the hall ends up in a picture, once the lens has bent it. */
+  const spotted = (x: number, y: number, z: number) => {
+    corner.set(x, y, z).project(guard);
+    const [a, b] = [corner.x / 2, corner.y / 2];
+    let [u, v] = [a, b];
+    for (let i = 0; i < 5; i++) {
+      const pull = (1 + bend / 2) / (1 + bend * (u * u + v * v));
+      [u, v] = [a * pull, b * pull];
+    }
+    return [u + 0.5, v + 0.5];
+  };
+  /** One picture from one of the four cameras: the entrance, the hall, the loading bay and the control room. */
+  function observe(k: number) {
+    const { x, z } = camera.position,
+      there = [0, watch, 2, watch][k],
+      { at, out } = screens[there],
+      // Where nobody is, the camera pans to and fro.
+      pan = k % 2 ? 0 : sin(shared.uTime.value * 0.3 + k) * 0.7;
+    // Where it hangs, where it looks, and how many metres of height it sees there.
+    const [from, to, sees] = [
+      [[5.4, 5.6, 8.4], [-0.3 + pan, 2.5, -3], 8.4],
+      [[side - 1.2, 5, z + 6.4], [x + 1.5, 1.6, z - 1.6], 6],
+      [[-5.5, 4.4, at.z + 6.5], [4.9 + pan, 1.7, at.z + 2.2], 5],
+      [[at.x - 2.4, 4.2, at.z + 2.2], [x + 0.5, 1.6, z], 5],
+    ][k] as [number[], number[], number];
+    guard.position.fromArray(from);
+    corner.fromArray(to);
+    guard.fov = (atan(sees / 2 / corner.distanceTo(guard.position)) * 360) / PI;
+    guard.updateProjectionMatrix();
+    guard.lookAt(corner);
+    guard.updateMatrixWorld();
+    // All of this is set again for the visitor afterwards.
+    objects.forEach((object, i) => object && (object.group.visible = object.ready && i === there));
+    walls.forEach(({ label }, i) => (label.visible = k % 2 > 0 && i === there));
+    left.visible = right.visible = !k;
+    if (!k) {
+      left.rotation.y = right.rotation.y = 0;
+      right.position.x = -(left.position.x = -3.4);
+      metal.opacity = 1;
+      metal.emissiveIntensity = 0;
+    }
+    lamps[0].color.copy(k ? shared.uKey.value[there] : white).lerp(white, 0.4);
+    lamps[0].intensity = 60;
+    if (k) lamps[0].position.copy(at).addScaledVector(out, 1.4);
+    else lamps[0].position.set(3, 5, 3);
+    visitor.body.visible = k % 2 > 0;
+    visitor.body.position.set(x, visitor.body.position.y, z);
+    visitor.body.rotation.y = camera.rotation.y;
+    floor.material = matt;
+    air.visible = false;
+    shared.uMirrored.value = 1;
+    // For them every light is on, and every screen.
+    const [wash, lights, levels] = [shared.uWash.value, [...on], dials.map((dial) => dial.value)];
+    shared.uWash.value = 0.9;
+    on.fill(1);
+    dials.forEach((dial) => (dial.value = 1));
+    const [w, h] = alone < 0 ? [sheetWide / 2, sheetHigh / 2] : [sheetWide, sheetHigh];
+    shot.viewport.set(0, 0, w, h);
+    renderer.setRenderTarget(shot);
+    renderer.render(scene, guard);
+    visitor.body.visible = false;
+    floor.material = lacquered;
+    air.visible = true;
+    shared.uMirrored.value = 0;
+    shared.uWash.value = wash;
+    lights.forEach((light, i) => (on[i] = light));
+    dials.forEach((dial, i) => (dial.value = levels[i]));
+    glass.uniforms.uPart.value.set(w / sheetWide, h / sheetHigh);
+    pour(glass, shot.texture, feed, alone < 0 ? (k % 2) * w : 0, alone < 0 && k < 2 ? h : 0, w, h);
+    if (k % 2) {
+      const [foot, head] = [spotted(x, -0.05, z), spotted(x, 1.9, z)],
+        tall = head[1] - foot[1];
+      marks[k] = [(foot[0] + head[0]) / 2, (foot[1] + head[1]) / 2, tall * 0.34, tall * 1.08];
+    }
+  }
+  function watchOver(pick: number, clock: number, still: boolean, calm: boolean) {
+    const seen = walls[watch].show.uniforms;
+    if (pick !== chosen) {
+      chosen = pick;
+      since = clock;
+      left3.copy(view);
+      // The others are back on the wall before the view leaves the one that was alone.
+      if (alone >= 0) {
+        alone = -1;
+        [0, 1, 2, 3].forEach(observe);
+      }
+    }
+    const by = calm ? 1 : soft((clock - since) / 0.75);
+    if (pick) view.set(((pick - 1) % 2) / 2, pick > 2 ? 0 : 0.5, 0.5);
+    else view.set(0, 0, 1);
+    view.lerpVectors(left3, view, by);
+    const moving = by < 1;
+    if (!moving && pick && alone < 0) {
+      alone = pick - 1;
+      filmed = 0;
+    }
+    if (clock - filmed > (still ? 1 : (alone < 0 ? 0.9 : 1.8) / (phone ? 30 : 60))) {
+      // The two with somebody in them come round more often. A calm visitor jumps from stop to stop, so there all four follow at once.
+      if (alone >= 0) observe(alone);
+      else if (filmed && !calm) observe([1, 3, 0, 1, 3, 2][tick++ % 6]);
+      else [0, 1, 2, 3].forEach(observe);
+      filmed = clock;
+    }
+    seen.uFeed.value = alone < 0 ? 2 : 1;
+    if (alone < 0) seen.uView.value.copy(view);
+    else seen.uView.value.set(0, 0, 1);
+    watching.draw(view, marks, clock, moving, still);
+  }
+
   let t = NaN,
+    speed = 0,
     now = 0,
     gathered = 0,
     awake = 0,
     here = -9,
+    talk: HTMLElement | null = null,
     away = true,
     was = 0,
     lit = 0.3,
     filmed = 0,
-    built = 0,
-    clap = 0;
-  const cut = Array<number>(total).fill(0),
+    clap = 0,
+    melting = -1,
+    melt = 0;
+  const warming = Array<number>(total).fill(0),
     held = Array<number>(total).fill(NaN);
   const white = new T.Color(1, 1, 1),
     corner = new T.Vector3(),
@@ -632,6 +885,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     stops[next]?.setAttribute("data-here", "");
     doorway.toggleAttribute("data-here", next === -1);
     here = next;
+    if (next > -2) talk = (stops[next] ?? doorway).querySelector(".words");
   };
   /** The visitor has left the hall: no screen lies over the page, and no film runs on. */
   function rest() {
@@ -639,10 +893,11 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     away = true;
     enter(-9);
     films.forEach((film) => film?.rest?.());
+    filmed = 0;
   }
 
-  /** Draws the hall for a place on the page. A calm visitor is not walked through it: the view changes from stop to stop. */
-  function draw(box: { top: number; bottom: number }, step: number, eye: { x: number; y: number }, calm: boolean) {
+  /** Draws the hall for a place on the page, on a canvas that begins that far over the window. A calm visitor is not walked through it: the view changes from stop to stop. */
+  function draw(box: { top: number; bottom: number }, over: number, step: number, eye: { x: number; y: number }, calm: boolean) {
     const down = -box.top,
       want = progress(down),
       paused = section.dataset.films === "off",
@@ -657,9 +912,19 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     const last = tops.findLastIndex((top) => top - down < height * 0.46);
     enter(last < 0 ? (down < tops[0] - height * 0.95 ? -1 : -9) : last === stage || tops[last + 1] - down > height * 0.95 ? last : -9);
     // A long way is not walked but cut, like in a film.
-    if (Number.isNaN(t) || abs(want - t) > 2.4) t = want - sign(want - t || 0) * (Number.isNaN(t) ? 0 : 0.9);
+    if (Number.isNaN(t) || abs(want - t) > 2.4) {
+      t = want - sign(want - t || 0) * (Number.isNaN(t) ? 0 : 0.9);
+      speed = 0;
+    }
     if (calm) t = last < 0 ? -1 : last;
-    else t += (want - t) * (1 - Math.exp(-step * 5.5));
+    else {
+      // The visitor has some weight: no jolt when the page starts to move, and none when it stops.
+      const pull = 11 * step,
+        fade = 1 / (1 + pull + 0.48 * pull ** 2 + 0.235 * pull ** 3),
+        push = (speed + 11 * (t - want)) * step;
+      speed = (speed - 11 * push) * fade;
+      t = want + (t - want + push) * fade;
+    }
     // It stays at a stop until the words have gone, and never quite stands still while you scroll.
     const whole = clamp(Math.floor(t), -1, total - 1),
       part = t - whole,
@@ -681,39 +946,57 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
       const film = films[i],
         fresh = Number.isNaN(held[i]);
       if (picks[i] !== held[i] && !fresh && !calm) {
-        // A switch cuts the picture for a moment, and the hall blinks with it. A slider does not.
-        if (![2, 4, morning].includes(i)) cut[i] = 1;
+        // What was on melts into the new film. A slider only moves what is there.
+        if (![2, 4, watch].includes(i)) {
+          pour(keep, walls[i].show.uniforms.uMap.value, before, 0, 0, sheetWide, sheetHigh);
+          melting = i;
+          melt = 1;
+        }
         if (i === stage) clap = 1;
       }
-      if (i === watch && picks[i] !== held[i]) filmed = 0;
       held[i] = picks[i];
-      if (film ? film.run(now, picks[i], !calm && !paused && abs(i - at) < 1.15) : fresh) {
+      const changed = film ? film.run(now, picks[i], !calm && !paused && abs(i - at) < 1.15) : fresh;
+      if (changed) {
         // Words that would come up one by one are simply there.
         if (calm) film?.run(now + 9, picks[i], false);
         if (film) walls[i].show.uniforms.uMap.value = film.map;
-        develop(i);
+        warming[i] = 1;
       }
-      cut[i] = max(0, cut[i] - step * 4.5);
+      if (changed || warming[i] > 0) develop(i, fresh || calm ? 1 : 1 - Math.exp(-step * 5));
+      warming[i] -= step;
+      walls[i].show.uniforms.uFade.value = i === melting ? soft(melt) : 0;
       // One after the other the screens light up while you come in.
-      const open = clamp((at + 0.66 - i * 0.052) / 0.13) * (1 - soft(cut[i] * 1.4)) * soft((awake - 0.25 - 0.15 * abs(i - round(at))) / 0.4),
+      const open = clamp((at + 0.66 - i * 0.052) / 0.13) * soft((awake - 0.25 - 0.1 * min(3.5, abs(i - round(at)))) / 0.4),
         // The one in front of the visitor has the hall to itself.
         dim = i === min(round(at), stage) || at < -0.4 ? 1 : 1 - 0.62 * soft(1.35 - abs(at - round(at)) * 3);
       walls[i].show.uniforms.uSwitch.value = open;
       walls[i].show.uniforms.uDim.value = dim * (i === morning ? 1 : 1 - 0.8 * night);
       on[i] = soft(open) * dim * (i === morning ? 1 : 1 - 0.95 * night);
-      walls[i].label.visible = i > at - 1.2 && i < at + 2.4;
     });
+    melt = max(0, melt - step * 1.7);
 
     // Where the visitor stands and looks.
-    route.getPoint(clamp((at + 1) / (total + 1)), camera.position);
+    corner.copy(camera.position);
+    route.getPoint(stride(at), camera.position);
     const k = clamp(whole + 1, 0, views.length - 2),
       by = soft(at - whole),
-      sway = height > width ? 0.3 : 1;
+      sway = height > width ? 0.3 : 1,
+      // At a stop an upright window looks down, to leave room for the words. On the way it looks up again, and the hall fills it.
+      nod = height > width && whole >= 0 && whole < stage ? 0.72 * by * (1 - by) : 0;
     camera.position.x += eye.x * 0.22 * sway;
     camera.position.y += eye.y * 0.1 * sway;
-    camera.rotation.set(mix(views[k].pitch, views[k + 1].pitch, by) + eye.y * 0.014, mix(views[k].yaw, views[k + 1].yaw, by) - eye.x * 0.035 * sway, 0, "YXZ");
+    camera.rotation.set(mix(views[k].pitch, views[k + 1].pitch, by) + nod + eye.y * 0.014, mix(views[k].yaw, views[k + 1].yaw, by) - eye.x * 0.035 * sway, 0, "YXZ");
     camera.updateMatrixWorld();
     eyeAt.uEye.value.copy(camera.position);
+
+    // The security cameras watch while the visitor is near their screen.
+    if (abs(at - watch) < 1.1) {
+      visitor.walk(corner.distanceTo(camera.position), step);
+      watchOver(picks[watch], clock, calm || paused, calm);
+    }
+    walls.forEach(({ label }, i) => (label.visible = i > at - 1.2 && i < at + 2.4));
+    // The words of the last stop stand where its name lies, so the name goes out on the way there.
+    walls[stage].label.material.uniforms.uShow.value = soft((stage - at - 0.2) / 0.4);
 
     // Dust becomes the letters, and the letters swing open.
     gathered = calm ? 1 : clamp(gathered + passed * (box.top < height * 0.5 ? 0.5 : -1));
@@ -739,12 +1022,6 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
       lamp.intensity = on[i] * 46;
     });
 
-    // They are built one at a time, the nearest first, so that nobody trips over the building work.
-    if (clock - built > 0.12) {
-      const [nearest] = exhibits.map((_, i) => i).filter((i) => !objects[i]).sort((a, b) => abs(a - at) - abs(b - at));
-      if (nearest !== undefined) exhibit(nearest);
-      built = clock;
-    }
     exhibits.forEach(({ id, roll = 0 }, i) => {
       const object = objects[i];
       if (!object) return;
@@ -761,35 +1038,6 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
       if (id !== "murmuration") object.model.turn.children[0].rotation.set(0, 0, 0);
       object.model.turn.rotation.y = eye.x * 0.16 + pass * (roll ? 0.1 : 0.5);
     });
-
-    // The security camera sees the hall at its own, slower pace.
-    piece.visible = false;
-    if (abs(at - watch) < 1.1 && clock - filmed > (calm || paused ? 1 : 1 / 14)) {
-      filmed = clock;
-      if (picks[watch]) {
-        guard.position.set(-side + 0.9, 6.9, screens[watch].at.z - 7.5);
-        guard.lookAt(0.6, 0.8, camera.position.z);
-      } else {
-        guard.position.set(side - 0.9, 7.2, camera.position.z + 7.5);
-        guard.lookAt(1.9, 1.6, camera.position.z - 3.2);
-      }
-      guard.updateMatrixWorld();
-      piece.position.set(camera.position.x, 0, camera.position.z);
-      piece.visible = true;
-      floor.visible = false;
-      air.visible = false;
-      const seen = walls[watch].show.uniforms;
-      seen.uMap.value = blank;
-      renderer.setRenderTarget(feed);
-      renderer.render(scene, guard);
-      seen.uMap.value = feed.texture;
-      piece.visible = false;
-      floor.visible = air.visible = true;
-      corner.copy(piece.position).project(guard);
-      const [x, y] = [corner.x / 2 + 0.5, corner.y / 2 + 0.5];
-      corner.copy(piece.position).setY(1.9).project(guard);
-      watching.draw(picks[watch] ? "Camera 2, looking back" : "Camera 1, the hall", x, y - 0.02, corner.y / 2 + 0.52 - y, calm || paused);
-    }
 
     // The hall upside down, for the floor.
     ghost.projectionMatrix.copy(camera.projectionMatrix);
@@ -813,12 +1061,27 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     walls.forEach(({ label }) => (label.visible = label.userData.shown));
 
     renderer.setRenderTarget(null);
-    const upper = max(0, box.top),
-      lower = min(height, box.bottom);
+    const upper = max(0, box.top - over),
+      lower = min(height, box.bottom - over);
     renderer.setViewport(0, 0, width, height);
     renderer.setScissor(0, height - lower, width, lower - upper);
     renderer.setScissorTest(true);
     renderer.render(scene, camera);
+    backing.uDark.value = ease(backing.uDark.value, here > -2 && !low.matches ? 0.9 : 0, here > -2 ? 5 : 16);
+    if (talk && backing.uDark.value > 0.01) {
+      const words = talk.getBoundingClientRect(),
+        upright = camera.aspect < 0.9,
+        // Beside the words it stops where they do. In an upright window it goes on to the edges.
+        right = upright ? width * 2 : words.right - 60,
+        lowest = upright ? -height : height - words.bottom + over;
+      const highest = height - words.top + over - 20;
+      backing.uBox.value.set((right - width) / 2, (highest + lowest) / 2, (right + width) / 2, (highest - lowest) / 2);
+      backing.uSoft.value = upright ? 120 : 210;
+      page.material = behind;
+      renderer.autoClear = false;
+      renderer.render(sheet, flat);
+      renderer.autoClear = true;
+    }
 
     // The giant screen is a link, exactly as large as it looks, and never beyond the hall.
     const look = looks[here];
@@ -827,7 +1090,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
       look.style.clipPath = `polygon(${[[-1, 1], [1, 1], [1, -1], [-1, -1]]
         .map(([x, y]) => {
           corner.copy(centre).addScaledVector(along, (x * w) / 2).setY(centre.y + (y * h) / 2).project(camera);
-          return `${((corner.x + 1) / 2) * width}px ${clamp(((1 - corner.y) / 2) * height, upper, lower)}px`;
+          return `${((corner.x + 1) / 2) * width}px ${clamp(((1 - corner.y) / 2) * height, upper, lower) + over}px`;
         })
         .join()})`;
     }
@@ -835,20 +1098,63 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
 
   // Someone who moves on with the keyboard is taken to the stop, not left between two. In a low window the words are always there.
   const follow = (e: FocusEvent) => {
-    const stop = height > 500 && (e.target as Element).closest("article");
+    const stop = !low.matches && (e.target as Element).closest("article");
     if (stop && !stop.hasAttribute("data-here") && (e.target as Element).matches(":focus-visible")) stop.scrollIntoView();
   };
   section.addEventListener("focusin", follow);
+  // A press on one of the four pictures brings it closer, and another one puts it back.
+  const closer = (e: MouseEvent) => {
+    e.preventDefault();
+    const { at, along, out } = screens[watch],
+      frame = renderer.domElement.getBoundingClientRect();
+    corner.set(((e.clientX - frame.left) / width) * 2 - 1, 1 - ((e.clientY - frame.top) / height) * 2, 0.5).unproject(camera).sub(camera.position);
+    corner.multiplyScalar(ahead.copy(at).sub(camera.position).dot(out) / corner.dot(out)).add(camera.position).sub(at);
+    const pick = chosen ? 0 : 1 + Number(corner.dot(along) > 0) + 2 * Number(corner.y < 0);
+    stops[watch].querySelectorAll<HTMLButtonElement>(".switch button")[pick]?.click();
+  };
+  looks[watch]?.addEventListener("click", closer);
+
+  // Everything is made ready on the way here, one thing at a time, so that nobody trips over the work.
+  let working = 0;
+  const work = [
+    ...screens.flatMap((_, i) => [
+      () => renderer.initTexture(names[i]),
+      () => {
+        if (!films[i]?.run(0, Number(stops[i].dataset.pick ?? 0), false)) return;
+        walls[i].show.uniforms.uMap.value = films[i]!.map;
+        develop(i, 1);
+      },
+      () => exhibit(i),
+    ]),
+    // The first look through a security camera takes the longest, so nobody waits for it.
+    ...[0, 1, 2, 3].map((k) => () => {
+      if (alone < 0) observe(k);
+    }),
+  ];
+  const next = () => {
+    work.shift()?.();
+    if (work.length) working = window.setTimeout(next, 40);
+  };
   measure();
-  exhibit(0);
+  // These are only put in place while they are used, so they are prepared apart from the hall.
+  const spare = [copy, keep, glass, behind].map((look) => {
+    page.material = look;
+    renderer.setRenderTarget(look === behind ? null : mirror);
+    return renderer.compileAsync(sheet, flat);
+  });
+  floor.material = matt;
+  spare.push(warm(floor).then(() => sheet));
+  floor.material = lacquered;
   return {
     draw,
     rest,
     measure,
-    ready: warm(scene),
+    ready: Promise.all([warm(scene), ...spare]).then(next),
     close() {
+      clearTimeout(working);
       delete section.dataset.live;
       section.removeEventListener("focusin", follow);
+      looks[watch]?.removeEventListener("click", closer);
       films.forEach((film) => film?.close());
       [scene, sheet].forEach((all) =>
         all.traverse((m) => {
@@ -858,7 +1164,7 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
           }
         }),
       );
-      [cards, mirror, feed, blank, watching.map, ...names].forEach((thing) => thing.dispose());
+      [cards, mirror, shot, feed, before, matt, copy, keep, glass, behind, blank, watching.map, ...names].forEach((thing) => thing.dispose());
     },
   };
 }

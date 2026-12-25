@@ -39,8 +39,10 @@ export function CaseOpening({
 }) {
   const project = portfolioProjects.find((p) => p.id === projectFor[edition])!;
   return (
+    <>
+    {/* Beside the opening, not inside it: the canvas has to reach the objects further down the page too. */}
+    <Stage />
     <header data-edition={edition} data-project={project.id} className="case-opening">
-      <Stage />
       <div className="case-top">
         <Spot shape={shapeFor(project.id)} first />
         <div className="case-opening-intro">
@@ -71,6 +73,7 @@ export function CaseOpening({
         <div className="case-opening-contribution">{contribution}</div>
       )}
     </header>
+    </>
   );
 }
 

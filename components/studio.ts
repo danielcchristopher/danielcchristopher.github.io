@@ -43,6 +43,8 @@ export type Shot = {
   turn: number;
   // Fits this many units across and down. Without it the whole object fits at any angle.
   span?: number[];
+  // At 0 it is exactly as large as in its picture, at 1 it uses all the space it has.
+  own?: number;
   phase: number;
   x: number;
   y: number;
@@ -122,7 +124,7 @@ export function openStudio(canvas: HTMLCanvasElement) {
     return object;
   }
   // Poses the object and points the camera at it.
-  function aim({ id, box, turn, span, phase, x, y, act, pick, light, across = 0.5, middle: eye, far: back = 0, pan = 0, low = 0 }: Shot) {
+  function aim({ id, box, turn, span, own = 1, phase, x, y, act, pick, light, across = 0.5, middle: eye, far: back = 0, pan = 0, low = 0 }: Shot) {
     const object = get(id);
     cache.forEach((o) => (o.turn.visible = o === object));
     object.pose(phase, x, y, act, pick, light);
@@ -140,9 +142,13 @@ export function openStudio(canvas: HTMLCanvasElement) {
     const aspect = box.width / box.height,
       half = Math.tan((camera.fov * Math.PI) / 360);
     const lift = id === "tower" ? 0.2 : span ? 0.13 : 0.22 + 0.05 * y;
-    const far = span
-      ? back + Math.max(span[1], span[0] / aspect) / 2 / half
-      : Math.max((object.tall + object.radius * Math.sin(lift)) / half, (object.radius * 0.94) / half / aspect) + object.radius * (id === "trust" ? 0.8 : 0.45);
+    // How far back the camera must stand for the height and for the width, and how much further so that nothing is cut.
+    const [high, broad, more] = span
+      ? [span[1] / 2 / half, span[0] / 2 / half, back]
+      : [(object.tall + object.radius * Math.sin(lift)) / half, (object.radius * 0.94) / half, object.radius * (id === "trust" ? 0.8 : 0.45)];
+    // The pictures are square.
+    const pictured = (Math.max(high, broad) + more) / Math.min(1, aspect),
+      far = pictured + (Math.max(high, broad / aspect) + more - pictured) * own;
     camera.aspect = aspect;
     const middle = (eye ?? (span ? 0 : object.middle)) + low,
       aside = pan + (1 - 2 * across) * far * half * aspect;
@@ -161,7 +167,8 @@ export function openStudio(canvas: HTMLCanvasElement) {
       renderer.setPixelRatio(ratio);
       renderer.setSize(width, height, false);
     },
-    get,
+    /** Builds an object, and lets the graphics chip get ready for it without holding up the page. */
+    warm: (id: string) => renderer.compileAsync(get(id).turn, camera, scene),
     // How the camera must move from its place to take in blocks that have rolled away.
     fit({ box, turn, span = [1, 1], across = 0.5, middle = 0 }: Shot, blocks: { p: number[] }[]) {
       const tan = Math.tan((camera.fov * Math.PI) / 360),
