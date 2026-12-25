@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
-/** The eight keys wait at the edge of the page. Only a shortcut for the mouse: the band and the piano hold the same links for everyone. */
+/** The eight keys wait at the edge of the page, as a shortcut for the mouse, and lie at the foot of a phone, as a sign of place. The band and the piano hold the same links for everyone. */
 export function Rail({ kinds }: { kinds: { kind: string; name: string }[] }) {
   const [here, setHere] = useState("");
   useEffect(() => {
@@ -12,14 +12,21 @@ export function Rail({ kinds }: { kinds: { kind: string; name: string }[] }) {
     document.querySelectorAll("main > :not(.hall), .hall > [id], footer").forEach((part) => spy.observe(part));
     return () => spy.disconnect();
   }, []);
-  const shown = ["play", "hall", "jobs", "more"].includes(here) || kinds.some(({ kind }) => kind === here);
+  const at = kinds.findIndex(({ kind }) => kind === here),
+    hall = at >= 0 || here === "hall",
+    shown = hall || ["play", "jobs", "visit", "more"].includes(here);
   return (
-    <div className="rail" data-shown={shown || undefined} aria-hidden="true">
-      {kinds.map(({ kind, name }) => (
-        <a key={kind} href={"#" + kind} tabIndex={-1} data-kind={kind} data-here={kind === here || undefined}>
+    <div className="rail" data-shown={shown || undefined} data-hall={hall || undefined} aria-hidden="true">
+      {kinds.map(({ kind, name }, i) => (
+        <a key={kind} href={"#" + kind} tabIndex={-1} data-kind={kind} data-here={i === at || undefined} style={{ "--push": at < 0 ? 0 : Math.sign(i - at) } as CSSProperties}>
           {name}
         </a>
       ))}
+      {at >= 0 && (
+        <b data-kind={here} style={{ "--at": at } as CSSProperties}>
+          {kinds[at].name}
+        </b>
+      )}
     </div>
   );
 }

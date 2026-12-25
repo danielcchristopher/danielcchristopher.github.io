@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Cover } from "@/components/cover";
+import { Arrow } from "@/components/mark";
 import { NativeLink } from "@/components/native-link";
 import { Spot } from "@/components/spot";
 import { Stage } from "@/components/stage";
@@ -70,7 +71,7 @@ export function CaseOpening({
       </div>
       <div className="case-opening-artwork">{artwork}</div>
       {contribution && (
-        <div className="case-opening-contribution">{contribution}</div>
+        <div className="case-opening-contribution">{typeof contribution === "string" ? <p className="mine">{contribution}</p> : contribution}</div>
       )}
     </header>
     </>
@@ -78,13 +79,14 @@ export function CaseOpening({
 }
 
 export function NextCase({ href }: { href: string }) {
-  const project = portfolioProjects.find((p) => p.href === href)!;
+  const project = portfolioProjects.find((p) => p.href === href)!,
+    last = project.title.lastIndexOf(" ") + 1;
   return (
     <nav className="next-case" data-project={project.id} aria-label="Next project">
       <div>
         <p className="which">Next project</p>
         <p className="next-title">
-          <NativeLink href={href}>{project.title}</NativeLink>
+          <NativeLink href={href}>{project.title.slice(0, last)}<span>{project.title.slice(last)} <Arrow /></span></NativeLink>
         </p>
         <p>{project.summary}</p>
       </div>

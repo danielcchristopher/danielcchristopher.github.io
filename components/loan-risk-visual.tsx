@@ -20,12 +20,13 @@ export function LoanRiskVisual({ compact = false }: { compact?: boolean }) {
       <div className="pulls">
         {predictors.map((item) => (
           <div key={item.name} data-down={item.beta.startsWith('−') || undefined} data-weak={!item.significant || undefined}>
-            <span>{item.name}{item.significant ? '' : ', too small to tell apart from zero'}</span>
+            <span>{item.name}</span>
             <strong>{item.beta}</strong>
             <i style={{ '--pull': `max(${Math.abs(Number(item.beta.replace('−', '-'))) / 0.767}, 0.012)` } as CSSProperties} />
           </div>
         ))}
         <p><span>← Lowers the ratio</span><span>Raises it →</span></p>
+        <p>Interest rate and credit score are too small to tell apart from zero.</p>
       </div>
       <div className="visual-result-strip">
         <div><span>Model fit</span><strong>R² .617</strong></div>

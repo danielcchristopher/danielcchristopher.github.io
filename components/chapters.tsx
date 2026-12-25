@@ -45,10 +45,10 @@ const chapters = [
 ];
 /** Four white step edges, measured in the 1333 by 1520 photograph: both ends of the upper line, the lower right corner, and how far above it a press still counts. */
 const edges = [
-  [652, 1221, 840, 1127, 858, 1152, 1.3],
-  [470, 1412, 940, 1165, 965, 1195, 0.5],
-  [600, 1487, 1073, 1205, 1105, 1240, 0.5],
-  [920, 1510, 1283, 1270, 1322, 1315, 0.5],
+  [652, 1221, 840, 1127, 858, 1152, 2],
+  [470, 1412, 940, 1165, 965, 1195, 1],
+  [600, 1487, 1073, 1205, 1105, 1240, 1],
+  [920, 1510, 1283, 1270, 1322, 1315, 1],
 ];
 /** Lays a button along an edge. Lengths are hundredths of the photograph's width, so it fits at every size. */
 function along([x1, y1, x2, y2, x3, y3, above]: number[]) {
@@ -62,7 +62,7 @@ function along([x1, y1, x2, y2, x3, y3, above]: number[]) {
     width: size(length),
     height: size(depth * (1 + above)),
     paddingTop: size(depth * above),
-    fontSize: `max(12px, ${size(depth * 0.76)})`,
+    fontSize: `max(12px, ${size(Math.min(depth, 47) * 0.76)})`,
     transform: `matrix(${[(x2 - x1) / length, (y2 - y1) / length, dx / depth, dy / depth].map((n) => n.toFixed(4)).join()},0,0)`,
   };
 }

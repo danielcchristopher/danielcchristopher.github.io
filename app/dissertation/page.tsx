@@ -59,7 +59,7 @@ export default function DissertationPage() {
       </a>
       <Stage />
       <SiteHeader />
-      <main id="main-content" className="fx study">
+      <main id="main-content" className="fx study" data-project="trust">
         <section className="follow room" data-project="trust" data-scene="">
           <Steps>
             <header data-step="" data-act="0" data-turn="-0.45">

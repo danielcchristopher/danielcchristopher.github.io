@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import {
   categoryItemValues,
   customerStateBreakdown,
@@ -121,7 +121,7 @@ export function OlistReconstructionDashboard() {
         <div>
           <strong>Period</strong>
         </div>
-        <div className="olist-dash__period" role="group" aria-label="Select purchase year">
+        <div className="switch olist-dash__period" role="group" aria-label="Select purchase year">
           {(['all','2017','2018'] as const).map((value) => (
             <button key={value} type="button" aria-pressed={period === value}
               onClick={() => setPeriod(value)}>{value === 'all' ? 'All data' : value}</button>
@@ -162,7 +162,8 @@ export function OlistReconstructionDashboard() {
               </select>
             </label>
           </div>
-          <div className="olist-dash__trend" role="region" tabIndex={0}
+          <div className="olist-dash__trend" role="region" tabIndex={0} data-late={trendMetric === 'late' || undefined}
+            style={{ '--overall': `${100 * (lateRate ?? 0) / maxTrend}%` } as CSSProperties}
             aria-label={`Monthly ${trendLabels[trendMetric].toLowerCase()} comparison for ${period === 'all' ? 'all available periods' : period}. Exact values are in the monthly figures table.`}>
             {trend.map(({month,value,orders,late,eligible}) => {
               const label = value === null ? 'n/a' :
@@ -175,7 +176,9 @@ export function OlistReconstructionDashboard() {
                   role="img" aria-label={barLabel} title={barLabel}>
                   <span className="olist-dash__trendvalue" aria-hidden="true">{label}</span>
                   <span className="olist-dash__trendtrack" aria-hidden="true">
-                    <span className={aboveOverall ? 'olist-dash__trendabove' : undefined} style={{height:`${value === null ? 0 : 100 * value / maxTrend}%`}} />
+                    <span className={aboveOverall ? 'olist-dash__trendabove' : undefined} style={{height:`${value === null ? 0 : 100 * value / maxTrend}%`}}>
+                      {trendMetric === 'orders' && orders > 0 && <i style={{height:`${100 * late / orders}%`}} />}
+                    </span>
                   </span>
                   <span className="olist-dash__trendlabel" aria-hidden="true">{formatMonth(month, true)}</span>
                 </div>
@@ -207,7 +210,8 @@ export function OlistReconstructionDashboard() {
               </table>
             </div>
           </details>
-          {trendMetric === 'late' && <p className="olist-dash__legend"><span aria-hidden="true" />Striped bars show months above the period’s overall late delivery rate ({readableRate(lateRate)}).</p>}
+          {trendMetric === 'late' && <p className="olist-dash__legend"><span aria-hidden="true" />Gold months are above the overall late delivery rate of the period, {readableRate(lateRate)}. The dashed line marks it.</p>}
+          {trendMetric === 'orders' && <p className="olist-dash__legend"><span aria-hidden="true" />Gold is the part of each month’s orders that arrived after the estimate.</p>}
           <p className="olist-dash__footnote">A month is assigned by purchase date. The data begin and end with sparsely populated months; do not treat those edges as full trading periods. Delivery comparisons use only delivered orders with both delivery and estimated dates, and monthly rates are not shown for months with fewer than {MIN_RATED_DELIVERIES} eligible deliveries.</p>
         </section>
 
@@ -218,7 +222,7 @@ export function OlistReconstructionDashboard() {
             {categories.map(({label,value}) => (
               <div className="olist-dash__bar" key={label}>
                 <div><span>{label}</span><strong>{readableAmount(value)}</strong></div>
-                <span className="olist-dash__bartrack"><span style={{width:`${100*value/categoryMax}%`}} /></span>
+                <span className="olist-dash__bartrack"><span data-top={value === categoryMax || undefined} style={{width:`${100*value/categoryMax}%`}} /></span>
               </div>
             ))}
           </div>
@@ -242,10 +246,12 @@ export function OlistReconstructionDashboard() {
               <div className="olist-dash__bar" key={s.label} title={`${s.name} (${s.label}): ${fmtInt.format(s.orders)} orders, ${fmtInt.format(s.late)} delivered after estimate out of ${fmtInt.format(s.eligible)} eligible`}>
                 <div><span>{s.name} ({s.label}) <small>· {fmtInt.format(s.orders)} orders</small></span>
                   <strong>{stateMetric === 'orders' ? fmtInt.format(s.orders) : readableRate(s.rate)}</strong></div>
-                <span className="olist-dash__bartrack"><span style={{width:`${100*s.value/stateMax}%`}} /></span>
+                <span className="olist-dash__bartrack"><span data-top={(stateMetric === 'late' ? (s.rate ?? 0) > (lateRate ?? 0) : s.value === stateMax) || undefined} style={{width:`${100*s.value/stateMax}%`}} />
+                  {stateMetric === 'late' && <u style={{left:`${100*(lateRate ?? 0)/stateMax}%`}} />}</span>
               </div>
             ))}
           </div>
+          {stateMetric === 'late' && <p className="olist-dash__legend"><span aria-hidden="true" />Gold states are above the overall rate, {readableRate(lateRate)}. The mark on each line shows it.</p>}
           <p className="olist-dash__footnote">Top ten Brazilian states by order volume in the entire dataset. Grouping uses customer state, not seller state. Differences are descriptive and are not evidence of root causes or operational intervention.</p>
         </section>
       </div>

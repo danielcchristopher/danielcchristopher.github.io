@@ -13,7 +13,7 @@
   --motion-feedback: 150ms;
   --motion-state: 240ms;
   --motion-reveal: 460ms;
-  --motion-out: cubic-bezier(.16, 1, .3, 1);
+  --motion-out: var(--ease-out);
 }
 .portfolio-site .shell {
   width: min(var(--content), calc(100% - 2 * var(--gutter)));
@@ -693,28 +693,6 @@ button.portfolio-text-link { border: 0; padding: 0; background: transparent; cur
   font-size: var(--type-subhead);
   letter-spacing: -0.03em;
   line-height: 1.15;
-}
-.planning-choices {
-  display: flex;
-  gap: var(--space-1);
-  flex-wrap: wrap;
-  margin: var(--space-3) 0 var(--space-4);
-}
-.planning-choices button {
-  flex: 1;
-  padding: 6px;
-  min-height: 44px;
-  font: inherit;
-  font-weight: 650;
-  font-size: var(--type-caption);
-  border: 1px solid var(--separator);
-  border-radius: 32px;
-  background: transparent;
-  color: var(--label);
-  cursor: pointer;
-}
-.planning-choices button:hover {
-  border-color: var(--link);
 }
 .planning-lanes { display: grid; }
 .planning-lane {

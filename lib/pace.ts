@@ -13,8 +13,8 @@ export function pacer(sharpest: number) {
     // A tab that was away for a while says nothing about speed.
     if (seconds > 0.4) return state;
     if (times.push(seconds) < 40) return state;
-    // The usual picture counts, not the odd one that took long because something was being built.
-    const usual = times.sort((a, b) => a - b)[20];
+    // Three pictures in four have to be in time, so stutter at every second one shows. The odd slow one, because something was being built, does not count.
+    const usual = times.sort((a, b) => a - b)[30];
     times.length = 0;
     if (usual < 0.026 || settled) return state;
     if (before && usual > before * 0.85) {

@@ -89,8 +89,8 @@ export function Tower() {
       <p className="feel" aria-hidden="true" data-feel={lit < 0 ? undefined : tower.feel(lit)}>
         {lit >= 0 && feels[tower.feel(lit)]}
       </p>
-      <button type="button" className="hush" data-quiet="" aria-pressed={sound} onClick={toggleSound}>
-        Sound {sound ? "on" : "off"}
+      <button type="button" className="hush" data-quiet="" role="switch" aria-checked={sound} onClick={toggleSound}>
+        Sound
       </button>
       {/* The same game without a pointer. It appears when the keyboard reaches it. */}
       <form

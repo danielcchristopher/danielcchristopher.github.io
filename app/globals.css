@@ -277,12 +277,6 @@ html[data-scrolled] .site-header {
 .quick-index-row {
   padding: 1.5rem 0;
   border-top: 1px solid var(--paper-separator);
-  transition: border-color 0.2s ease, padding-inline 0.3s var(--ease);
-}
-
-.quick-index-row:hover {
-  padding-inline: 0.75rem;
-  border-color: #111111;
 }
 
 .quick-index-row a {
@@ -544,10 +538,10 @@ html[data-scrolled] .site-header {
 
 .lab-bar > i b {
   display: block;
-  width: var(--bar-width);
+  translate: calc(var(--bar-width) - 100%);
   height: 100%;
   background: var(--secondary-label);
-  transition: width 0.55s var(--ease);
+  transition: translate 0.55s var(--ease-out);
 }
 
 .lab-bar--best > i b {
@@ -1584,7 +1578,6 @@ dialog::backdrop { background: transparent; }
 .copy-email-wrap [role="status"] { display: block; margin-top: .75rem; font-size: .875rem; }
 /* Optional case study models retain the original page composition. */
 .case-model-disclosure { margin-top: 2rem; border-block: 1px solid var(--separator); padding-block: 1rem; }
-.case-model-disclosure > summary { cursor: pointer; font-size: 1rem; padding: .5rem 0; }
 .case-model-disclosure .model-explorer { margin-top: 1rem; border-radius: 0; box-shadow: none; }
 .model-explorer button { color: inherit; min-height: 44px; }
 .model-controls { flex-wrap: wrap; }
@@ -1600,8 +1593,6 @@ dialog::backdrop { background: transparent; }
 .olist-dash__toolbar { padding-bottom: 1.5rem; border-bottom: 1px solid var(--separator); }
 .olist-dash__toolbar strong { display: block; font: 600 clamp(1.2rem, 2.4vw, 1.7rem)/1.1 var(--display-serif); }
 .olist-dash__period { display: flex; gap: .35rem; flex-wrap: wrap; }
-.olist-dash__period button { min-width: 65px; min-height: 44px; padding: .55rem .95rem; border: 1px solid var(--separator); background: transparent; border-radius: 0; color: inherit; cursor: pointer; }
-.olist-dash__period button[aria-pressed="true"] { background: var(--folio-action-gradient); color: var(--accent-solid-text); border-color: var(--accent-solid); }
 .olist-dash__findings { padding-block: 1.5rem .5rem; }
 .olist-dash__findings h2 { margin: 0 0 1rem; font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.16 var(--display-serif); }
 .olist-dash__findings ul { display: grid; gap: .85rem; max-width: 85ch; margin: 0; padding-left: 1.2rem; line-height: 1.6; }
@@ -1632,18 +1623,22 @@ dialog::backdrop { background: transparent; }
 .olist-dash__table td { white-space: nowrap; }
 .olist-dash__trendvalue { height: 1.7rem; align-self: center; font-size: .72rem; white-space: nowrap; color: var(--secondary-label); }
 .olist-dash__trendtrack { position: relative; display: flex; flex: 1; align-items: flex-end; justify-content: center; width: 100%; min-height: 170px; border-bottom: 1px solid var(--separator); }
-.olist-dash__trendtrack > span { display: block; width: min(80%, 2rem); min-height: 0; background: var(--label); }
-.olist-dash__trendtrack > .olist-dash__trendabove { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 6px); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.olist-dash__trendtrack > span { position: relative; display: block; width: min(80%, 2rem); min-height: 0; background: var(--bar); }
+.olist-dash__trendtrack i { position: absolute; inset: auto 0 0; background: var(--lamp-gold); }
+.olist-dash__trendtrack > .olist-dash__trendabove { background: var(--lamp-gold); }
+.olist-dash__trend[data-late] .olist-dash__trendtrack::after { content: ""; position: absolute; inset: auto 0 var(--overall); border-top: 1px dashed #f6f1e8; }
 .olist-dash__legend { display: flex; align-items: baseline; gap: .5rem; margin-top: .75rem; font-size: .77rem; color: var(--secondary-label); }
-.olist-dash__legend > span { flex: none; width: .75rem; height: .75rem; background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 5px); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.olist-dash__legend > span { flex: none; width: .75rem; height: .75rem; border-radius: 3px; background: var(--lamp-gold); }
 .olist-dash__trendlabel { display: block; font-size: .68rem; white-space: nowrap; color: var(--secondary-label); transform: rotate(-45deg); transform-origin: 50% 50%; padding: .4rem 0 1rem; }
 .olist-dash__bars { display: grid; gap: 1.2rem; margin-top: 1.7rem; }
 .olist-dash__bar > div { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .4rem; font-size: .87rem; }
 .olist-dash__bar > div span { min-width: 0; }
 .olist-dash__bar strong { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
 .olist-dash__bar small { font-size: .74rem; color: var(--secondary-label); }
-.olist-dash__bartrack { display: block; width: 100%; height: 8px; background: var(--separator); }
-.olist-dash__bartrack > span { display: block; height: 100%; min-width: 0; background: var(--label); }
+.olist-dash__bartrack { position: relative; display: block; width: 100%; height: 8px; background: var(--separator); }
+.olist-dash__bartrack > span { display: block; height: 100%; min-width: 0; background: var(--bar); }
+.olist-dash__bartrack > [data-top] { background: var(--lamp-gold); }
+.olist-dash__bartrack > u { position: absolute; inset: -4px auto -4px; width: 2px; background: #f6f1e8; }
 .olist-dash__footnote { margin-top: 1.5rem; max-width: none !important; text-wrap: pretty; font-size: .77rem; color: var(--secondary-label); }
 .olist-dash__method { margin-top: clamp(3rem, 6vw, 6rem); padding: clamp(1.5rem, 3vw, 3rem); background: var(--paper); color: var(--paper-label); }
 .olist-dash__method > span { display: block; margin-bottom: 1.25rem; font-size: .7rem; letter-spacing: .13em; font-weight: 700; text-transform: uppercase; color: var(--paper-muted); }
@@ -1660,7 +1655,6 @@ dialog::backdrop { background: transparent; }
 @media (max-width: 550px) {
  .olist-dash__toolbar, .olist-dash__paneltop { flex-direction: column; }
  .olist-dash__period { width: 100%; }
- .olist-dash__period button { flex: 1; }
  .olist-dash__kpis > div { padding: 1rem; min-height: 130px; }
  .olist-dash__kpis strong { font-size: clamp(1.5rem, 7vw, 2rem); }
  .olist-dash__paneltop label { width: 100%; }
@@ -1692,9 +1686,6 @@ dialog::backdrop { background: transparent; }
 .afford-sim__slider > span { display: flex; justify-content: space-between; gap: 1rem; }
 .afford-sim__slider strong { color: var(--label); font-weight: 600; font-variant-numeric: tabular-nums; }
 .afford-sim__slider input { width: 100%; min-height: 32px; accent-color: var(--accent); cursor: pointer; }
-.afford-sim__choices { display: flex; flex-wrap: wrap; gap: .35rem; }
-.afford-sim__choices button { min-height: 44px; padding: .55rem 1.1rem; border: 1px solid var(--separator); border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: .84rem; cursor: pointer; }
-.afford-sim__choices button[aria-pressed="true"] { background: var(--label); color: var(--background); border-color: var(--label); }
 .afford-sim__output { display: grid; align-self: start; align-content: start; gap: 1px; border: 1px solid var(--separator); border-radius: 16px; overflow: clip; background: var(--separator); }
 .afford-sim__output > div { display: flex; flex-direction: column; gap: .3rem; padding: clamp(1rem, 2.2vw, 1.6rem); background: var(--background); }
 .afford-sim__output span, .afford-sim__eyebrow { font-size: .73rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--secondary-label); }

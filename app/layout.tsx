@@ -1,6 +1,7 @@
 import { coverTransitions } from "@/lib/cover-transitions";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { sharePictures } from "@/lib/page-metadata";
 import { publicPath } from "@/lib/paths";
 import "./globals.css";
 import "./bcu.css";
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     locale: "en_GB",
     images: [
       {
-        url: `${siteUrl}${publicPath("/identity/share.jpg")}`,
+        url: `${siteUrl}${publicPath("/identity/share.jpg")}${sharePictures}`,
         width: 1200,
         height: 630,
         alt: "Daniel Christopher · Selected work",
@@ -80,7 +81,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Daniel Christopher | Campaigns, websites, apps and data",
     description: siteDescription,
-    images: [`${siteUrl}${publicPath("/identity/share.jpg")}`],
+    images: [`${siteUrl}${publicPath("/identity/share.jpg")}${sharePictures}`],
   },
 };
 

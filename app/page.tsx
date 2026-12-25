@@ -15,21 +15,12 @@ import { Tower } from "@/components/tower";
 import { Visit } from "@/components/visit";
 import { publicPath } from "@/lib/paths";
 import { facts } from "@/lib/tower-facts";
-import { portfolioProjects } from "@/lib/portfolio-projects";
+import { kinds, portfolioProjects, range } from "@/lib/portfolio-projects";
 
 // Every kind of work on this page, in the order it comes, and an object that stands for it.
-const range = [
-  { kind: "campaigns", name: "Campaigns", shape: "first-commute" },
-  { kind: "websites", name: "Websites", shape: "murmuration" },
-  { kind: "apps", name: "Apps", shape: "route" },
-  { kind: "research", name: "Research", shape: "trust" },
-  { kind: "data", name: "Data", shape: "orders" },
-  { kind: "german", name: "German", shape: "spiegelruh" },
-  { kind: "shifts", name: "Shift work", shape: "torch" },
-  { kind: "camera", name: "On camera", shape: "clapper" },
-];
 const shown = ["trust", "first-commute", "murmuration", "spiegelruh", "olist", "route"];
-const more = portfolioProjects.filter((p) => !shown.includes(p.id));
+// In the order of the band, so that every kind of work stands together.
+const more = portfolioProjects.filter((p) => !shown.includes(p.id)).sort((a, b) => kinds.indexOf(a.kinds[0]) - kinds.indexOf(b.kinds[0]));
 
 export default function Home() {
   return (
@@ -164,6 +155,8 @@ export default function Home() {
           </div>
         </section>
 
+        <Visit />
+
         <section className="rest" id="more" aria-labelledby="more-title">
           <header>
             <h2 id="more-title">{more.length} more projects</h2>
@@ -173,17 +166,17 @@ export default function Home() {
           </header>
           <ul className="shelf small">
             {more.map((p) => (
-              <li key={p.id} data-project={p.id}>
-                <Spot shape={p.id} resting sizes="(max-width: 860px) 38vw, 22vw" />
+              <li key={p.id} data-project={p.id} data-kind={p.kinds[0].toLowerCase()}>
+                <Spot shape={p.id} resting sizes="(max-width: 860px) 38vw, 15vw" />
                 <h3>
                   <Link href={p.href}>{p.title}</Link>
                 </h3>
+                <p>{p.kinds.join(", ")}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <Visit />
       </main>
       <Rail kinds={range.map(({ kind, name }) => ({ kind, name }))} />
       <PageFooter />

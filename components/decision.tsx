@@ -64,10 +64,10 @@ export function Decision() {
           {[22, 467].map((x) => (
             <circle key={x} cx={x} cy={56} r={7} />
           ))}
-          <text x="125" y="49">
+          <text x="146" y="12">
             Reserve
           </text>
-          <text x="256" y="79">
+          <text x="146" y="111">
             Carrier
           </text>
         </g>

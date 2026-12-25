@@ -1,5 +1,5 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
 import { NativeLink as Link } from "./native-link";
 import { kinds, matches, oneOf, outsideUniversity, portfolioProjects, type PortfolioProject } from "@/lib/portfolio-projects";
 import { Cover } from "./cover";
@@ -15,20 +15,22 @@ const elsewhere = [
   { key: "camera", label: "On camera", href: "/profile#training" },
 ];
 const own = { key: "own", label: "Outside university", fits: outsideUniversity };
-/** The object that steps up behind each label. */
-const shapes: Record<string, string> = {
-  campaigns: "first-commute",
-  websites: "murmuration",
-  apps: "route",
-  research: "trust",
-  data: "orders",
-  german: "spiegelruh",
-  shifts: "torch",
-  camera: "clapper",
+/** The object that stands on each colour, and how far its foot is from the edge of its picture. */
+const shapes: Record<string, [string, number]> = {
+  campaigns: ["first-commute", 0.2],
+  websites: ["murmuration", 0.06], // it flies
+  apps: ["route", 0.155],
+  research: ["trust", 0.07],
+  data: ["orders", 0.31],
+  german: ["spiegelruh", 0.075],
+  shifts: ["torch", 0.3],
+  camera: ["clapper", 0.055],
 };
 const shape = (key: string) =>
-  // eslint-disable-next-line @next/next/no-img-element
-  shapes[key] && <img src={publicPath(`/objects/${shapes[key]}-450.avif`)} alt="" width={450} height={450} loading="lazy" />;
+  shapes[key] && (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={publicPath(`/objects/${shapes[key][0]}-450.avif`)} alt="" width={450} height={450} style={{ "--n": Object.keys(shapes).indexOf(key), "--foot": shapes[key][1] } as CSSProperties} />
+  );
 const ordered = [...portfolioProjects].sort(
   (a, b) => (a.priority ?? 99) - (b.priority ?? 99),
 );

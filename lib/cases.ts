@@ -167,7 +167,7 @@ export const cases: CaseStudy[] = [
       'Our MSc team cleaned the Olist ecommerce data and built a nine table Power BI model, eight linked source tables plus a DAX date table, to report on delivery performance, seller activity and customer satisfaction.',
     facts: [
       { value: '98,582', label: 'Cleaned order rows' },
-      { value: '8 + date', label: 'Source sheets + DAX date table' },
+      { value: '9', label: 'Linked tables: eight sources and a date table' },
       { value: '3', label: 'Reporting themes' },
     ],
     question:

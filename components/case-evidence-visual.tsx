@@ -61,23 +61,7 @@ export function CaseEvidenceVisual({ slug }: CaseEvidenceVisualProps) {
             </div>
           ))}
         </dl>
-        <p className="visual-caveat">Checked on the 1,198 members I kept back. The tree made the most mistakes of the three, but its rules are the easiest to read. The groups at the top of this page come from it.</p>
-      </figure>
-    );
-  }
-
-  if (slug === 'ecommerce-bi') {
-    return (
-      <figure className="case-visual" aria-labelledby="bi-caption">
-        <figcaption id="bi-caption">
-          <span>Ecommerce BI, team coursework</span>
-          <strong>Eight tables and a calendar became one report.</strong>
-        </figcaption>
-        <div className="visual-result-strip">
-          <div><span>Cleaned order rows</span><strong>98,582</strong></div>
-          <div><span>Source tables and a date table</span><strong>8 + 1</strong></div>
-          <div><span>Subjects: delivery, sellers, reviews</span><strong>3</strong></div>
-        </div>
+        <p className="visual-caveat">Checked on the 1,198 members I kept back. The tree made the most mistakes of the three, but its rules are the easiest to read. The groups at the top of this page come from it.</p>
       </figure>
     );
   }

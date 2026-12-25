@@ -1,8 +1,8 @@
 /* The active cover is the only shared artwork on a navigation. */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(folio-cover) {
-    animation-duration: 0.64s;
-    animation-timing-function: cubic-bezier(0.22, 0.69, 0.18, 1);
+    animation-duration: 0.5s;
+    animation-timing-function: var(--ease-out);
     z-index: 2;
   }
   ::view-transition-group(mast) {
@@ -21,21 +21,19 @@
     mix-blend-mode: normal;
   }
   ::view-transition-old(folio-cover) {
-    animation: cover-out 0.54s ease-in both;
+    animation: cover-out 0.18s ease-in both;
   }
   ::view-transition-new(folio-cover) {
-    animation: cover-in 0.5s 0.08s ease-out both;
+    animation: cover-in 0.42s 0.12s ease-out both;
   }
   @keyframes cover-out {
     to {
       opacity: 0;
-      scale: 1.06;
     }
   }
   @keyframes cover-in {
     from {
       opacity: 0;
-      scale: 1.06;
     }
   }
   .opening .flow:before {

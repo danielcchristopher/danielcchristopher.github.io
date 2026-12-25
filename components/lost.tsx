@@ -10,7 +10,7 @@ export default function Lost() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader lost />
 
       <main id="main-content">
         <section className="shell portfolio-page-intro">
@@ -34,7 +34,7 @@ export default function Lost() {
         </section>
       </main>
 
-      <PageFooter />
+      <PageFooter compact />
     </>
   );
 }

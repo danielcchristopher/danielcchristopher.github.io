@@ -28,56 +28,58 @@ export function Pulse() {
         </span>
         <strong>{formatDeliveryRate(late / n)} late</strong>
       </div>
-      <div className="pulse-chart" aria-hidden="true">
-        {months.map(([date, , l, count], index) => (
-          <i
-            onClick={() => pick(index)}
-            key={date}
-            data-picked={i === index}
-            style={{
-              height: (400 * l) / count + "%",
-              animationDelay: index * 22 + "ms",
-            }}
-          />
-        ))}
-      </div>
-      <input
-        type="range"
-        aria-label="Purchase month"
-        aria-valuetext={month}
-        value={i}
-        onChange={(e) => pick(+e.target.value)}
-        min={0}
-        max={months.length - 1}
-      />
-      <div className="axis">
-        <span>Jan 2017</span>
-        <span>Scale 0 to 25%</span>
-        <span>Aug 2018</span>
-      </div>
-      <div className="month-buttons" data-cue="filter">
-        <button
-          disabled={i === 0}
-          onClick={() => pick(i - 1)}
-          aria-label="Previous month"
-        >
-          ←
-        </button>
-        <button
-          onClick={() => pick(months.findIndex((m) => m[0] === "2018-03"))}
-        >
-          March peak
-        </button>
-        <button
-          disabled={i === months.length - 1}
-          onClick={() => pick(i + 1)}
-          aria-label="Next month"
-        >
-          →
-        </button>
+      <div className="instrument-face">
+        <div className="pulse-chart" aria-hidden="true">
+          {months.map(([date, , l, count], index) => (
+            <i
+              onClick={() => pick(index)}
+              key={date}
+              data-picked={i === index}
+              style={{
+                height: (400 * l) / count + "%",
+                animationDelay: index * 22 + "ms",
+              }}
+            />
+          ))}
+        </div>
+        <input
+          type="range"
+          aria-label="Purchase month"
+          aria-valuetext={month}
+          value={i}
+          onChange={(e) => pick(+e.target.value)}
+          min={0}
+          max={months.length - 1}
+        />
+        <div className="axis">
+          <span>Jan 2017</span>
+          <span>Scale 0 to 25%</span>
+          <span>Aug 2018</span>
+        </div>
+        <div className="switch month-buttons" data-cue="filter">
+          <button
+            disabled={i === 0}
+            onClick={() => pick(i - 1)}
+            aria-label="Previous month"
+          >
+            ←
+          </button>
+          <button
+            onClick={() => pick(months.findIndex((m) => m[0] === "2018-03"))}
+          >
+            March peak
+          </button>
+          <button
+            disabled={i === months.length - 1}
+            onClick={() => pick(i + 1)}
+            aria-label="Next month"
+          >
+            →
+          </button>
+        </div>
       </div>
       <h3 aria-level={2}>Largest customer states · all months</h3>
-      <div className="dial">
+      <div className="switch">
         {["São Paulo", "Rio de Janeiro", "Minas Gerais"].map((s, j) => (
           <button key={s} aria-pressed={j === k} onClick={() => select(j)}>
             {s}
@@ -161,7 +163,7 @@ export function Instrument({ kind }: { kind: Kind }) {
   return (
     <section className={"instrument lab-" + kind} aria-label={title}>
       <h3 aria-level={2}>{title}</h3>
-      <div className="dial">
+      <div className="switch">
         {options.map((o, j) => (
           <button key={o} onClick={() => select(j)} aria-pressed={i === j}>
             {o}

@@ -53,11 +53,12 @@ const kept = (): Stay[] | "off" | null => {
     return null;
   }
 };
-// A report of the visitor's own visit. It is counted and kept in this tab, and shown only when they ask.
+// A report of the visitor's own visit. It is counted, kept and shown in this tab only, and they can delete it.
 export function Visit() {
   const log = useRef<Stay[]>([]);
   const stop = useRef(() => {});
   const title = useRef<HTMLHeadingElement>(null);
+  const part = useRef<HTMLElement>(null);
   const [report, setReport] = useState<{ stays: Stay[]; tones: string[]; blocks: number; opened: string[] } | "deleted" | null>(null);
   const showing = report && report !== "deleted";
   const erase = () => {
@@ -122,19 +123,32 @@ export function Visit() {
     };
     return () => stop.current();
   }, []);
-  const show = () => {
-    const tones = rooms.map(({ at }) => {
-      const found = document.querySelector("main " + at);
-      return (found && getComputedStyle(found).getPropertyValue("--lit").trim()) || "";
-    });
-    setReport({ stays: log.current.map((stay) => ({ ...stay })), tones, blocks: look().best, opened: seen() });
-  };
-  // The stripe for this report keeps growing while it is being read.
+  // It is written shortly before it comes into view, and grows while it is being read.
   useEffect(() => {
-    if (!showing) return;
-    const beat = setInterval(show, 1000);
-    return () => clearInterval(beat);
-  }, [showing]);
+    let beat = 0;
+    const write = () => {
+      if (new Set(log.current.map(({ room }) => room)).size < 2) return;
+      const tones = rooms.map(({ at }) => {
+        const found = document.querySelector("main " + at);
+        return (found && getComputedStyle(found).getPropertyValue("--lit").trim()) || "";
+      });
+      setReport((now) => (now === "deleted" ? now : { stays: log.current.map((stay) => ({ ...stay })), tones, blocks: look().best, opened: seen() }));
+    };
+    const near = new IntersectionObserver(
+      ([{ isIntersecting }]) => {
+        clearInterval(beat);
+        if (!isIntersecting) return;
+        write();
+        beat = window.setInterval(write, 1000);
+      },
+      { rootMargin: "100% 0px" },
+    );
+    near.observe(part.current!);
+    return () => {
+      near.disconnect();
+      clearInterval(beat);
+    };
+  }, []);
   const forget = () => {
     erase();
     try {
@@ -159,7 +173,7 @@ export function Visit() {
       <>
         <div className="barcode" role="img" aria-label={"Your visit in order: " + report.stays.map(({ room, s }) => `${rooms[room].name}, ${time(s)}`).join("; ")}>
           {report.stays.map(({ room, s }, i) => (
-            <i key={i} data-here={room === rooms.length - 1 || undefined} title={`${rooms[room].name}, ${time(s)}`} style={{ flexGrow: s, "--lit": report.tones[room] || undefined } as CSSProperties}>
+            <i key={i} data-here={room === rooms.length - 1 || undefined} title={`${rooms[room].name}, ${time(s)}`} style={{ flexGrow: s, "--lit": report.tones[room] || undefined, "--n": Math.min(i, 24) } as CSSProperties}>
               {s > all / 9 && <span>{rooms[room].name}</span>}
             </i>
           ))}
@@ -196,28 +210,16 @@ export function Visit() {
     );
   }
   return (
-    <section className="visit" aria-labelledby="visit-title">
+    <section ref={part} className="visit" id="visit" aria-labelledby="visit-title">
       <h2 id="visit-title" ref={title} tabIndex={-1}>Your visit, as I would report it.</h2>
       <p aria-live="polite">
         {report === "deleted"
           ? "Deleted. This page has stopped keeping time."
-          : "While you read, this page kept time and noted which pages you opened. The record stays in your browser, so only you can see it, and it goes when you close the tab."}
+          : "This page kept time while you read and noted which pages you opened. Only you can see it, and it goes when you close the tab."}
       </p>
       {body}
       {report !== "deleted" && (
         <p className="ways">
-          {!showing && (
-            <button
-              type="button"
-              className="act"
-              onClick={() => {
-                show();
-                title.current?.focus({ preventScroll: true });
-              }}
-            >
-              Show my report
-            </button>
-          )}
           <button type="button" className="quiet" onClick={forget}>
             Delete it
           </button>
