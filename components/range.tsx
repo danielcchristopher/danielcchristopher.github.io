@@ -37,18 +37,18 @@ export function Range({ kinds }: { kinds: { kind: string; name: string }[] }) {
   const [playing, setPlaying] = useState(false),
     [played, setPlayed] = useState(false);
 
-  // a key lights up, a bar of its light slides away over the lid, and the name it passes answers
+  // a key lights up, a bar of its light slides over the lid as far as the name, and the name answers
   const light = useCallback((note: number) => {
     const g = notes.current;
     if (!g) return;
     const [a, b, front] = span(note),
       kind = stretchOf(note),
       [x, y] = at((a + b) / 2, 1),
-      [x2, y2] = at((a + b) / 2, 2.9);
+      [x2, y2] = at((a + b) / 2, 1.27);
     names.current?.children[kind]?.animate([{ fill: "#fff" }, {}], { duration: 600, easing: "ease-out" });
     for (const [name, shape] of [
       ["key", quad(a, b, front, 1.02)],
-      ["beam", quad(a + 0.08, b - 0.08, 1.03, 1.75)],
+      ["beam", quad(a + 0.08, b - 0.08, 1.03, 1.42)],
     ] as const) {
       const p = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
       p.setAttribute("points", points(shape));

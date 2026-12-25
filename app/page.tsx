@@ -98,25 +98,21 @@ export default function Home() {
             <p className="note tower-flat">This browser cannot draw the tower in 3D, so this is a picture of it.</p>
           </div>
           <Spot shape="tower" turn={-0.7} sizes="(max-width: 860px) 100vw, 60vw" />
-          <div>
-            <p className="note">
-              My team at Birmingham City University explained a Mailchimp
-              campaign idea with a tower of wooden blocks. This one you can play.
+          <details className="facts">
+            <summary>What is in the tower?</summary>
+            <p>
+              My team at Birmingham City University explained{" "}
+              <Link href="/bcu#mailchimp">a Mailchimp campaign idea</Link> with a
+              tower of wooden blocks. This one you can play.
             </p>
-            <details className="facts">
-              <summary>Read the blocks as a list</summary>
-              <ul>
-                {facts.map(([word, text, href]) => (
-                  <li key={word}>
-                    <Link href={href}>{text}</Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-            <Link href="/bcu#mailchimp" className="read">
-              See that project
-            </Link>
-          </div>
+            <ul>
+              {facts.map(([word, text, href]) => (
+                <li key={word}>
+                  <Link href={href}>{text}</Link>
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
 
         <Hall />
@@ -134,30 +130,30 @@ export default function Home() {
           </picture>
           <div>
             <p className="which">
-              <strong>Shift work</strong> Security, hospitality and food production
+              <strong>Shift work</strong> Security, hospitality, food
             </p>
             <h2 id="me-title">I write the report, so the next shift knows what happened.</h2>
             <ul>
               <li>
                 <Link href="/profile#experience">Security Officer</Link>
-                <span>Constant Security Services, October 2025 to now</span>
-                <p>I am SIA licensed and often work alone. I control access, watch the CCTV and help staff, students and visitors.</p>
+                <span>Constant Security Services, since October 2025</span>
+                <p>I am SIA licensed and often work alone. I control access, watch the CCTV and help people.</p>
               </li>
               <li>
                 <Link href="/profile#experience">Hospitality Host</Link>
-                <span>Manchester United, Old Trafford, August 2023 to February 2024</span>
-                <p>I looked after guests in the matchday hospitality suites, as part of the floor team.</p>
+                <span>Manchester United, 2023 to 2024</span>
+                <p>I looked after guests in the matchday suites at Old Trafford.</p>
               </li>
               <li>
                 <Link href="/profile#experience">Food Production Operative</Link>
-                <span>Greggs, Openshaw, August 2023 to December 2024</span>
-                <p>I worked shifts, picking and packing bread accurately.</p>
+                <span>Greggs, 2023 to 2024</span>
+                <p>I picked and packed bread on shifts.</p>
               </li>
             </ul>
             <p>
-              I grew up speaking German and moved to Manchester in Year 8. I made
-              the campaign, the website, the app and the German launch on this
-              page outside my degrees.
+              I grew up speaking German and moved to Manchester in Year 8. The
+              campaign, website, app and German launch above were all made
+              outside my degrees.
             </p>
             <p className="note">
               MSc Business Analytics, Merit. BA (Hons) Digital Marketing, 2:1.

@@ -15,12 +15,18 @@ type Stop = {
   still: string;
   links: [href: string, label: string][];
 };
+const camera = (n: number) => (
+  <>
+    <span className="visually-hidden">Camera </span>
+    {n}
+  </>
+);
 const stops: Stop[] = [
   {
     kind: "campaigns",
     name: "Campaigns",
     title: "First Commute",
-    text: "Two ads for people who rarely cycle to work, made for Gable, a fictional Manchester cycle studio.",
+    text: "Two ads for people who rarely cycle to work. Gable is a fictional cycle studio.",
     control: (
       <Pick
         label="Choose an ad"
@@ -37,7 +43,7 @@ const stops: Stop[] = [
     kind: "websites",
     name: "Websites",
     title: "Murmuration, reimagined",
-    text: "One website for credit unions, two ways in: one for staff, one for members. My independent redesign.",
+    text: "My independent redesign, with one way in for staff and one for members.",
     control: (
       <Pick
         label="Choose a landing page"
@@ -54,7 +60,7 @@ const stops: Stop[] = [
     kind: "apps",
     name: "Apps",
     title: <>Route &amp; Margin</>,
-    text: "A van breaks down with 26 orders still to go. Is outside help worth the price? The orders and costs are simulated.",
+    text: "A van breaks down with 26 orders to go. Is outside help worth it? All figures are simulated.",
     control: <Quote />,
     still: "A giant screen shows the Route & Margin app and its answer: Release the reserve vehicle. A lorry stands in front of it.",
     links: [["/projects/route-and-margin", "Decision case"], ["/demos/RouteAndMargin.html", "Full demo"]],
@@ -80,7 +86,7 @@ const stops: Stop[] = [
     kind: "data",
     name: "Data",
     title: "Olist, revisited",
-    text: "My MSc team cleaned 98,582 Olist orders for a Power BI report, then I rebuilt the analysis in Python. Each column is a month, and its gold cap is the share that came late.",
+    text: "My MSc team cleaned 98,582 orders, then I rebuilt the analysis in Python. Gold is the share that came late.",
     control: <Months />,
     pick: march,
     still: "A giant screen shows 21.4% late in March 2018, which is 1,496 of 7,003 eligible deliveries. A row of columns, one for each month, stands in front of it.",
@@ -90,7 +96,7 @@ const stops: Stop[] = [
     kind: "german",
     name: "German",
     title: <span lang="de">„Morgens ist es hier ziemlich dunkel.“</span>,
-    text: "“It’s quite dark here in the mornings.” That line opens my script for Spiegelruh, a fictional folding mirror. German is my first language.",
+    text: "“It’s quite dark here in the mornings.” My script for a fictional mirror, in my first language.",
     control: (
       <Pick
         label="Turn up the light"
@@ -110,24 +116,27 @@ const stops: Stop[] = [
     kind: "shifts",
     name: "Shift work",
     title: "Somebody has to watch the screens.",
-    text: "I work as a Security Officer, often alone. This is the hall you are standing in, and the pawn in the gold frame is you.",
+    text: "I work as a Security Officer, often alone. The person in the gold frame is you.",
     control: (
       <Pick
         label="Choose a camera"
         options={[
-          ["Camera 1", "The screen shows this hall from above, with a pawn in a gold frame marked You."],
-          ["Camera 2", "The screen looks back at the same pawn from the other end."],
+          ["All", "The screen shows four live pictures of this hall: the entrance, the hall, the loading bay and the control room. You are in two of them, in a gold frame."],
+          [camera(1), "The screen shows my logo in gold at the entrance."],
+          [camera(2), "The screen shows you from behind, on your way through the hall."],
+          [camera(3), "The screen shows a lorry at the loading bay."],
+          [camera(4), "The screen shows you from the front, looking at this screen."],
         ]}
       />
     ),
-    still: "A giant security monitor shows this hall from above, with a pawn in a gold frame marked You. A torch lies on the floor and lights the words Shift work.",
+    still: "A giant security monitor shows four pictures of this hall. Two of them show a person in a gold frame marked You. A torch lies on the floor and lights the words Shift work.",
     links: [["#jobs", "All my shifts"]],
   },
   {
     kind: "camera",
     name: "On camera",
     title: "Over seven years in the gym. Now with a camera.",
-    text: "I do skits there too, and this is me on set for one. Call it the soft launch of my modelling career.",
+    text: "This is me on set for a skit. Call it the soft launch of my modelling career.",
     control: (
       <Pick
         label="Choose a clip"

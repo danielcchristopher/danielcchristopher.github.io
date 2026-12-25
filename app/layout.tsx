@@ -1,6 +1,5 @@
-import { Headlines } from "@/components/headlines";
 import { coverTransitions } from "@/lib/cover-transitions";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { publicPath } from "@/lib/paths";
 import "./globals.css";
@@ -39,6 +38,9 @@ const siteUrl = "https://danielcchristopher.github.io";
 
 const siteDescription =
   "Daniel Christopher, Manchester. Campaigns, websites, apps, research, data work and German copy, with the evidence behind each project and a game to play.";
+
+// Dark from the very first moment, before any style has arrived.
+export const viewport: Viewport = { themeColor: "#0b0a09", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -122,7 +124,8 @@ const personSchema = {
 };
 
 // Pictures below the first screen (see stage.css) wait until it has loaded, or until someone scrolls.
-const firstThingsFirst = `{const go=()=>{document.documentElement.dataset.loaded=""};addEventListener("load",()=>setTimeout(go,300));addEventListener("scroll",go,{once:true})}`;
+// Safari that has just been started may load a page before its window has any height. The page grows afterwards, so a link to a section is followed again, for four seconds or until someone touches the page.
+const firstThingsFirst = `{const go=()=>{document.documentElement.dataset.loaded=""};addEventListener("load",()=>setTimeout(go,300));addEventListener("scroll",go,{once:true});if(!innerHeight&&location.hash){const land=()=>document.getElementById(location.hash.slice(1))?.scrollIntoView(),stop=()=>removeEventListener("resize",land);addEventListener("resize",land);addEventListener("pointerdown",stop,{once:true});setTimeout(stop,4000)}}`;
 
 export default function RootLayout({
   children,
@@ -146,7 +149,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         {children}
-        <Headlines />
         <ProjectCounts />
         <Seen />
       </body>

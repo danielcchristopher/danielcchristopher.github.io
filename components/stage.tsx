@@ -6,6 +6,8 @@ import type { Shot } from "./studio";
 
 type State = {
   arrived: number;
+  /** From 0, exactly as in its picture, to 1. */
+  own: number;
   turn: number;
   spin: number;
   speed: number;
@@ -15,6 +17,14 @@ type State = {
   far: number;
   pan: number;
   low: number;
+};
+
+const been = () => {
+  try {
+    return Boolean(sessionStorage.gate);
+  } catch {
+    return false;
+  }
 };
 
 // One canvas in front of the page draws every visible .spot in its own place, and the hall behind its words.
@@ -30,6 +40,14 @@ export function Stage() {
     if (section && thrifty) section.dataset.still = "";
     let live = true,
       close = () => {};
+    // Whoever presses a block while the tower is still a picture gets that block once the real one stands there.
+    let early: [x: number, y: number] | null = null;
+    const press = (e: PointerEvent) => {
+      const box = e.type === "pointerdown" && !e.button && !e.ctrlKey && e.isPrimary && (e.target as Element).closest('[data-shape="tower"]:not([data-live])')?.getBoundingClientRect();
+      early = box ? [e.clientX - box.left, e.clientY - box.top] : null;
+    };
+    addEventListener("pointerdown", press);
+    addEventListener("pointercancel", press);
 
     async function start() {
       const { openStudio } = await import("./studio");
@@ -37,7 +55,16 @@ export function Stage() {
       const studio = openStudio(stage);
       const spots = [...document.querySelectorAll<HTMLElement>(".spot")];
       const states = new Map<HTMLElement, State>();
-      const built = new Set<string>();
+      const asked = new Set<string>(),
+        ready = new Set<string>();
+      /** Until an object is ready its picture stands in, so that nobody trips over the work. */
+      const prepare = async (shape: string) => {
+        if (asked.has(shape)) return;
+        asked.add(shape);
+        await studio.warm(shape);
+        ready.add(shape);
+        if (live) wake();
+      };
       const finger = { x: 0, y: 0 },
         eye = { x: 0, y: 0 };
       let frame = 0,
@@ -89,8 +116,10 @@ export function Stage() {
           step = Math.min(0.05, Math.max(0, real));
         last = now;
         const still = calm.matches,
+          // The canvas reaches further than the window where a phone shows the page behind its bars.
+          { top: over, height: tall } = stage.getBoundingClientRect(),
           room = hall && section!.getBoundingClientRect(),
-          inside = room && room.bottom > 1 && room.top < innerHeight - 1,
+          inside = room && room.bottom > over + 1 && room.top < over + tall - 1,
           // With the films stopped and a visitor who only reads, a look now and then is enough. It says nothing about speed.
           reading = section?.dataset.films === "off" && now - stirred > 2500;
         if (inside && !still && !weak && !reading) {
@@ -113,32 +142,30 @@ export function Stage() {
         eye.x = follow(eye.x, still ? 0 : finger.x, 5);
         eye.y = follow(eye.y, still ? 0 : finger.y, 5);
         const shots: Shot[] = [];
-        let busy = false;
-        // Whatever is on screen when the studio opens is already in its place.
-        const first = !states.size;
         for (const spot of spots) {
           const { shape, turn, act, light, pick, span, roll, resting } = spot.dataset;
-          const box = spot.getBoundingClientRect();
-          if (resting || !box.width || box.bottom < 0 || box.top > innerHeight) {
+          const seen = spot.getBoundingClientRect(),
+            box = { left: seen.left, top: seen.top - over, width: seen.width, height: seen.height };
+          if (resting || !box.width || box.top + box.height < 0 || box.top > tall) {
             delete spot.dataset.live;
             continue;
           }
-          // Build one object per frame so the page never stalls.
-          if (!built.has(shape!)) {
-            if (busy) {
-              moving = true;
-              continue;
-            }
-            busy = true;
-            built.add(shape!);
-            studio.get(shape!);
-          }
           let s = states.get(spot);
           if (!s) {
-            s = { arrived: still || first ? 1 : 0, turn: +turn!, spin: 0, speed: 0, act: +act!, light: +light!, pick: pick ? +pick : -9, far: 0, pan: 0, low: 0 };
+            // It swings in when it enters with the scroll. Where its picture was already on screen,
+            // the object takes its place unnoticed and only then comes to life.
+            const middle = box.top + box.height / 2,
+              enters = ready.has(shape!) && (middle < 0 || middle > tall);
+            s = { arrived: still || !enters ? 1 : 0, own: shape === "tower" || enters ? 1 : 0, turn: +turn!, spin: 0, speed: 0, act: +act!, light: +light!, pick: pick ? +pick : -9, far: 0, pan: 0, low: 0 };
             states.set(spot, s);
           }
+          if (!ready.has(shape!)) {
+            void prepare(shape!);
+            continue;
+          }
           s.arrived = follow(s.arrived, 1, 2.6);
+          s.own = follow(s.own, still ? s.own : 1, 1.6);
+          const own = s.own * s.own * (3 - 2 * s.own);
           // A clapperboard snaps. Everything else takes its time.
           s.act = follow(s.act, +act!, shape === "clapper" ? 18 : 2.2);
           s.turn = follow(s.turn, +turn!, 2.4);
@@ -149,7 +176,7 @@ export function Stage() {
             s.speed = follow(s.speed, 0, 2.4);
           }
           // -1 as it enters from below, 1 as it leaves at the top.
-          const phase = still ? 0 : 1 - (2 * (box.top + box.height / 2)) / innerHeight;
+          const phase = still ? 0 : own * (1 - (2 * (box.top + box.height / 2)) / tall);
           const upright = shape === "orders",
             game = shape === "tower";
           if (game && tower.step(step, still)) moving = true;
@@ -164,6 +191,7 @@ export function Stage() {
             middle: game ? tower.height() * 0.42 + 0.2 : undefined,
             across: game && (box.width > 860 || innerHeight < 500) ? 0.68 : 0.5,
             phase: roll ? phase * 1.4 : 0,
+            own,
             x: eye.x,
             y: eye.y,
             act: s.act,
@@ -177,12 +205,17 @@ export function Stage() {
           shots.push(shot);
           taken.set(spot, shot);
           spot.dataset.live = "";
+          if (game && early) {
+            const hit = find(spot, { clientX: early[0] + seen.left, clientY: early[1] + seen.top });
+            early = null;
+            if (hit) tower.take(hit.id, hit.near);
+          }
         }
         studio.draw(shots);
-        if (inside) hall!.draw(room, step, eye, still || weak);
+        if (inside) hall!.draw(room, over, step, eye, still || weak);
         else hall?.rest();
         if (document.hidden) return;
-        if ((inside && !still && !weak && !reading) || (moving && shots.length + Number(busy))) wake();
+        if ((inside && !still && !weak && !reading) || (moving && shots.length)) wake();
         else if (inside) idle = window.setTimeout(wake, 250);
       }
       function wake() {
@@ -193,8 +226,13 @@ export function Stage() {
         stirred = performance.now();
         wake();
       };
+      let fitted = "";
       const fit = () => {
-        studio.size(stage.clientWidth, stage.clientHeight, ratio);
+        const { clientWidth, clientHeight } = stage,
+          next = [clientWidth, clientHeight, ratio].join();
+        // A canvas loses its picture when it is given a size, even the same one. The bars of a phone come and go without changing it.
+        if (next !== fitted) studio.size(clientWidth, clientHeight, ratio);
+        fitted = next;
         hall?.measure();
       };
       const size = () => {
@@ -202,7 +240,7 @@ export function Stage() {
         stir();
       };
       // The block under the pointer, when that is the tower.
-      const find = (spot: Element | null, { clientX, clientY }: PointerEvent) => {
+      const find = (spot: Element | null, { clientX, clientY }: Pick<PointerEvent, "clientX" | "clientY">) => {
         const shot = spot && taken.get(spot);
         return shot?.id === "tower" ? studio.point({ ...shot, box: spot!.getBoundingClientRect() }, clientX, clientY) : null;
       };
@@ -265,6 +303,10 @@ export function Stage() {
         spots.forEach((spot) => delete spot.dataset.live);
       };
       size();
+      // One after the other, before the visitor gets there.
+      void (async () => {
+        for (const { dataset } of [...spots]) if (live && !dataset.resting) await prepare(dataset.shape!);
+      })();
       const watch = new MutationObserver((changes) => {
         // Filtering the archive swaps its pictures.
         if (changes.some((c) => c.type === "childList")) spots.splice(0, spots.length, ...document.querySelectorAll<HTMLElement>(".spot"));
@@ -288,7 +330,8 @@ export function Stage() {
         [calm, "change", wake],
         [stage, "webglcontextlost", lost],
       ];
-      events.forEach(([target, name, act]) => target.addEventListener(name, act));
+      // The shelf of projects slides inside the page, and that is only heard on the way down to it.
+      events.forEach(([target, name, act]) => target.addEventListener(name, act, name === "scroll"));
       const quiet = tower.subscribe(wake);
       close = () => {
         cancelAnimationFrame(frame);
@@ -297,7 +340,7 @@ export function Stage() {
         quiet();
         watch.disconnect();
         door.disconnect();
-        events.forEach(([target, name, act]) => target.removeEventListener(name, act));
+        events.forEach(([target, name, act]) => target.removeEventListener(name, act, name === "scroll"));
         hall?.close();
         studio.close();
       };
@@ -305,25 +348,37 @@ export function Stage() {
     // The words and pictures come first. Nothing turns until someone moves, so the
     // studio waits for that, and a visitor who only reads the opening never downloads it.
     const wanted = thrifty ? ["pointerdown", "keydown"] : ["scroll", "pointermove", "pointerdown", "keydown", "wake"];
+    let soon = 0;
     const go = () => {
       // Loading while the doors swing would make them stutter. They send "wake" afterwards.
       if (document.documentElement.dataset.gate) return;
+      // Whoever scrolls before the timer runs out would otherwise get two studios on one canvas.
+      clearTimeout(soon);
       wanted.forEach((name) => removeEventListener(name, go));
       // No graphics chip, or the studio never arrived: the still pictures stay in place.
       if (live) start().catch(() => (document.documentElement.dataset.flat = ""));
     };
     const begin = () => {
       wanted.forEach((name) => addEventListener(name, go, { passive: true }));
-      if (scrollY && !thrifty) go();
+      if (thrifty) return;
+      if (scrollY) go();
+      // Whoever has been through the doors will need it, so it is there before they scroll.
+      else if (been()) soon = window.setTimeout(go, 400);
     };
     if (document.readyState === "complete") begin();
     else addEventListener("load", begin, { once: true });
     return () => {
       live = false;
+      removeEventListener("pointerdown", press);
+      removeEventListener("pointercancel", press);
       removeEventListener("load", begin);
       wanted.forEach((name) => removeEventListener(name, go));
       close();
     };
   }, []);
-  return <canvas ref={canvas} className="stage" aria-hidden="true" />;
+  return (
+    <div className="veil" aria-hidden="true">
+      <canvas ref={canvas} className="stage" />
+    </div>
+  );
 }

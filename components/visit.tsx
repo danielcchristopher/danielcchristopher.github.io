@@ -201,7 +201,7 @@ export function Visit() {
       <p aria-live="polite">
         {report === "deleted"
           ? "Deleted. This page has stopped keeping time."
-          : "While you read, this page kept time and noted which of my pages you opened. That record stays in your browser: nobody else can see it, and that includes me. It has no name, device or place in it, and it is gone when you close the tab."}
+          : "While you read, this page kept time and noted which pages you opened. The record stays in your browser, so only you can see it, and it goes when you close the tab."}
       </p>
       {body}
       {report !== "deleted" && (

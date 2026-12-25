@@ -285,17 +285,6 @@ html[data-scrolled] .site-header {
   border-color: #111111;
 }
 
-.quick-index-row div {
-  display: grid;
-  grid-template-columns: 1.7rem 1fr;
-  gap: 0.65rem;
-}
-
-.quick-index-row div > span {
-  color: var(--paper-subtle);
-  font-size: 0.59rem;
-}
-
 .quick-index-row a {
   font-size: 0.78rem;
   font-weight: 650;
@@ -1675,7 +1664,7 @@ dialog::backdrop { background: transparent; }
  .olist-dash__kpis > div { padding: 1rem; min-height: 130px; }
  .olist-dash__kpis strong { font-size: clamp(1.5rem, 7vw, 2rem); }
  .olist-dash__paneltop label { width: 100%; }
- .olist-dash__bar > div { font-size: .8rem; }
+ .olist-dash__bar > div { font-size: .9rem; }
 }
 @media (max-width: 600px) {
  .olist-dash__toolbar, .olist-dash__paneltop { flex-direction: column; }
@@ -1704,23 +1693,23 @@ dialog::backdrop { background: transparent; }
 .afford-sim__slider strong { color: var(--label); font-weight: 600; font-variant-numeric: tabular-nums; }
 .afford-sim__slider input { width: 100%; min-height: 32px; accent-color: var(--accent); cursor: pointer; }
 .afford-sim__choices { display: flex; flex-wrap: wrap; gap: .35rem; }
-.afford-sim__choices button { min-height: 44px; padding: .55rem .9rem; border: 1px solid var(--separator); border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: .84rem; cursor: pointer; }
+.afford-sim__choices button { min-height: 44px; padding: .55rem 1.1rem; border: 1px solid var(--separator); border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: .84rem; cursor: pointer; }
 .afford-sim__choices button[aria-pressed="true"] { background: var(--label); color: var(--background); border-color: var(--label); }
-.afford-sim__output { display: grid; align-self: start; align-content: start; gap: 1px; border: 1px solid var(--separator); background: var(--separator); }
+.afford-sim__output { display: grid; align-self: start; align-content: start; gap: 1px; border: 1px solid var(--separator); border-radius: 16px; overflow: clip; background: var(--separator); }
 .afford-sim__output > div { display: flex; flex-direction: column; gap: .3rem; padding: clamp(1rem, 2.2vw, 1.6rem); background: var(--background); }
 .afford-sim__output span, .afford-sim__eyebrow { font-size: .73rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--secondary-label); }
 .afford-sim__output strong { font: 600 clamp(2.2rem, 4.5vw, 3.3rem)/1.05 var(--display-serif); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .afford-sim__output small { font-size: .8rem; line-height: 1.45; color: var(--secondary-label); }
 .afford-sim__swings { display: grid; gap: .7rem; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--separator); }
 .afford-sim__swing { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 5rem; align-items: center; gap: .9rem; font-size: .86rem; }
-.afford-sim__swing strong { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.afford-sim__swing strong { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .afford-sim__track { display: block; height: 8px; background: var(--separator); }
 .afford-sim__track > span { display: block; height: 100%; background: var(--label); }
 .afford-sim__track > span.is-negative { background: var(--accent); }
 .afford-sim__note { margin-top: 1.5rem; max-width: none !important; }
 @media (max-width: 760px) {
  .afford-sim__grid { grid-template-columns: minmax(0, 1fr); }
- .afford-sim__swing { grid-template-columns: 6.5rem minmax(0, 1fr) 4.2rem; gap: .6rem; font-size: .8rem; }
+ .afford-sim__swing { grid-template-columns: 6.5rem minmax(0, 1fr) 4.8rem; gap: .6rem; font-size: .8rem; }
 }
 @media print { .afford-sim__inputs { display: none; } }
 

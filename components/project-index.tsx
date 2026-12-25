@@ -90,7 +90,7 @@ export function ProjectIndex() {
         <input
           type="search"
           aria-label="Search projects"
-          placeholder="Search, for example SPSS or German"
+          placeholder="Search, for example German"
           value={query}
           onChange={(e) => browse({ q: e.target.value }, true)}
         />
@@ -114,7 +114,7 @@ export function ProjectIndex() {
         <ul className="shelf">
           {projects.map((p, i) => (
             <li key={p.id} data-project={p.id}>
-              <Cover project={p} first={!i} />
+              <Cover project={p} first={!i} row={i > 1} />
               <p className="which">
                 {p.kinds.map((kind) => (
                   <span key={kind} className="kind" data-kind={kind.toLowerCase()}>
@@ -126,7 +126,7 @@ export function ProjectIndex() {
                 <Link href={p.href}>{p.title}</Link>
               </h3>
               <p>{p.summary}</p>
-              <p className="note">{p.basis}</p>
+              <p className="note">{p.basis.replace(" ·", "\u00a0·")}</p>
               {p.demo && (
                 <Link href={p.demo} className="read" aria-label={`Open the ${p.title} demo`}>
                   Open the demo

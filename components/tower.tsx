@@ -60,7 +60,7 @@ export function Tower() {
                   </>
                 ) : (
                   <>
-                    {down ? "It fell." : state === "falling" ? "There it goes." : `${moved === 1 ? "block" : "blocks"} moved. ${cheer(moved, goal)}`}
+                    {down ? "It fell." : state === "falling" ? "There it goes." : `${moved === 1 ? "block" : "blocks"} moved. ${cheer(moved, goal)}`.trim()}
                     <br />
                     {down ? moved > goal ? "Your best yet." : `Can you beat ${Math.max(10, best)}?` : moved <= goal && `Beat ${goal}.`} {down && found.length > 0 && `You read ${found.length} of ${facts.length} blocks.`}
                   </>
@@ -68,7 +68,7 @@ export function Tower() {
               </span>
             </>
           ) : (
-            "All 18 projects and three jobs are in here. Pull a block out to read about one, and it goes back on top. Start with the gold one."
+            "All 18 projects and three jobs are in here. Pull out a block to read one. Start with the gold one."
           )}
         </output>
         {down && (

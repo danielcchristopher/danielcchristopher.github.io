@@ -370,6 +370,7 @@
 .case-video figcaption { margin-top: 10px; color: var(--secondary-label); font-size: .95rem; }
 
 .first-commute-demo {
+  display: flow-root;
   font-family: var(--font-brand), system-ui, sans-serif;
   --gable-paper: #f7efe1;
   --gable-ink: #202e27;
