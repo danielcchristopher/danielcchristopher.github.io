@@ -8,11 +8,12 @@ import { NativeLink } from "@/components/native-link";
 import { OlistReconstructionDashboard } from "@/components/olist-reconstruction-dashboard";
 import { CaseOpening, NextCase } from "@/components/case-opening";
 import { march2018Deliveries, formatDeliveryRate } from "@/lib/olist-delivery-comparison";
-import { periodTotals } from "@/lib/olist-reconstruction-data";
+import { monthTrend, periodTotals } from "@/lib/olist-reconstruction-data";
 
 const [, , allLate, allEligible] = periodTotals.all;
 // Without March there is no story here, so the build should stop.
 const march = march2018Deliveries!;
+const january = monthTrend.find(([month]) => month === "2018-01")!;
 
 export const metadata: Metadata = {
   ...pageMetadata(
@@ -38,7 +39,7 @@ export default function OlistReconstructionPage() {
             "Some orders arrived later than customers were told. Was it just the busy months?",
             "I rebuilt my MSc team’s report in Python and set each month’s orders against its share of late deliveries.",
             <>
-              No. <strong>{formatDeliveryRate(march.late / march.eligible)}</strong> were late in March 2018, against {formatDeliveryRate(allLate / allEligible)} overall. November 2017 had more orders, and 14.3% were late.
+              No. <strong>{formatDeliveryRate(march.late / march.eligible)}</strong> were late in March 2018, against {formatDeliveryRate(allLate / allEligible)} overall. January 2018 had more orders, and only {formatDeliveryRate(january[2] / january[3])} were late.
             </>,
           ]}
           artwork={<Pulse/>}
