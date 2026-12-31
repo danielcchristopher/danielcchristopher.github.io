@@ -67,6 +67,7 @@ function Table({ game, kind, title, how, ends, deal, more, children }: { game: R
     next = done ? 0 : at + 1,
     other = range[(range.findIndex((job) => job.kind === kind) + 1) % range.length],
     table = useRef<HTMLElement>(null),
+    board = useRef<HTMLDivElement>(null),
     talk = useRef<HTMLDivElement>(null);
   // On a phone the score and the next button may still be below the edge.
   const follow = () => talk.current?.scrollIntoView({ block: "nearest" });
@@ -77,7 +78,7 @@ function Table({ game, kind, title, how, ends, deal, more, children }: { game: R
       follow();
       // The button that was pressed is gone, so whoever plays with the keyboard starts at the first thing to answer.
       if (next >= total) return;
-      table.current?.querySelector(".board")?.scrollIntoView({ block: "nearest" });
+      board.current?.scrollIntoView({ block: "nearest" });
       table.current?.querySelector<HTMLElement>(".ground button:not([data-depot]), input")?.focus({ preventScroll: true });
     });
   };
@@ -87,13 +88,29 @@ function Table({ game, kind, title, how, ends, deal, more, children }: { game: R
     // Enter leads straight on from an answer.
     talk.current?.querySelector("button")?.focus({ preventScroll: true });
   }, [told]);
+  useEffect(() => {
+    if (at < 0) return;
+    // Turned on its side, a phone has room for the board or for the words above it.
+    // This listens from the first round on, so it runs after KeepPlace has put the section back.
+    let width = document.documentElement.clientWidth;
+    const turn = () => {
+      if (width === document.documentElement.clientWidth) return;
+      width = document.documentElement.clientWidth;
+      const { top = 0, bottom = 0 } = table.current?.getBoundingClientRect() ?? {},
+        middle = innerHeight / 2;
+      // Whoever has scrolled on from the game stays where they are.
+      if (top < middle && bottom > middle) (told || done ? talk : board).current?.scrollIntoView({ block: "nearest" });
+    };
+    addEventListener("resize", turn);
+    return () => removeEventListener("resize", turn);
+  }, [at, told, done]);
   return (
     <section className="quick-game room" id="game" aria-labelledby="game-title" ref={table}>
       <div className="game-words">
         <h2 id="game-title">{title}</h2>
         <p>{how}</p>
       </div>
-      <div className="board">
+      <div className="board" ref={board}>
         <div className="ground" inert={at < 0}>
           {children}
         </div>
