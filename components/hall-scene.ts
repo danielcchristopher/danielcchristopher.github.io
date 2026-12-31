@@ -938,8 +938,9 @@ export function openHall(renderer: T.WebGLRenderer, reflections: T.Texture | nul
     const floors = anew || calm || odd;
     anew = false;
     // Which words are on, and which screen can be pressed.
-    const last = tops.findLastIndex((top) => top - down < height * 0.46);
-    enter(last < 0 ? (down < tops[0] - height * 0.95 ? -1 : -9) : last === stage || tops[last + 1] - down > height * (height > width ? 0.82 : 0.95) ? last : -9);
+    const near = height * min(1, (tops[1] - tops[0]) / height / 1.25),
+      last = tops.findLastIndex((top) => top - down < near * 0.46);
+    enter(last < 0 ? (down < tops[0] - height * 0.95 ? -1 : -9) : last === stage || tops[last + 1] - down > near * (height > width ? 0.82 : 0.95) ? last : -9);
     // A long way is not walked but cut, like in a film.
     if (Number.isNaN(t) || abs(want - t) > 2.4) {
       t = want - sign(want - t || 0) * (Number.isNaN(t) ? 0 : 0.9);

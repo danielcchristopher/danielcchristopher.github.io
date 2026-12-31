@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { look } from "@/lib/tower";
 import { NativeLink } from "./native-link";
 
 // The rooms of the home page, the kind of work each one shows and the case it leads to.
@@ -16,9 +15,8 @@ const rooms = [
   { at: "#german", name: "Spiegelruh", kind: "German", href: "/spiegelruh" },
   { at: "#shifts", name: "Shift work", kind: "shift work" },
   { at: "#camera", name: "The gym", kind: "skits" },
+  { at: "#keys", name: "The keys" },
   { at: "#jobs", name: "My job list" },
-  { at: ".rest", name: "The project list" },
-  { at: ".visit", name: "This report" },
 ];
 const kinds = rooms.filter(({ kind }) => kind);
 type Stay = { room: number; s: number };
@@ -35,16 +33,6 @@ const seen = () => {
     return [];
   }
 };
-// Every page notes that it was opened, for the report, unless the visitor has deleted it.
-export function Seen() {
-  useEffect(() => {
-    try {
-      const path = location.pathname.replace(/\/$/, "");
-      if (path && sessionStorage.getItem("visit") !== '"off"') sessionStorage.setItem("seen", [...seen(), path].join(" "));
-    } catch {}
-  }, []);
-  return null;
-}
 // What this tab has kept so far: the time in each room, or "off" once the visitor has deleted it.
 const kept = (): Stay[] | "off" | null => {
   try {
@@ -53,104 +41,95 @@ const kept = (): Stay[] | "off" | null => {
     return null;
   }
 };
-// A report of the visitor's own visit. It is counted, kept and shown in this tab only, and they can delete it.
-export function Visit() {
-  const log = useRef<Stay[]>([]);
-  const stop = useRef(() => {});
-  const title = useRef<HTMLHeadingElement>(null);
-  const part = useRef<HTMLElement>(null);
-  const [report, setReport] = useState<{ stays: Stay[]; tones: string[]; blocks: number; opened: string[] } | "deleted" | null>(null);
-  const showing = report && report !== "deleted";
-  const erase = () => {
-    stop.current();
-    log.current = [];
-    setReport("deleted");
+// Notes the time in every room of the home page, in this tab only.
+function watch() {
+  const before = kept();
+  if (before === "off") return;
+  let log = before ?? [],
+    room = -1,
+    since = 0;
+  const count = () => {
+    const now = performance.now();
+    // A phone that was locked wakes up with one very long second.
+    const s = document.hidden || room < 0 ? 0 : Math.min((now - since) / 1000, 2);
+    since = now;
+    const last = log.at(-1);
+    if (last?.room === room) last.s += s;
+    else if (s > 0.6) log.push({ room, s });
   };
+  // Whichever room crosses the middle of the screen is the one being read.
+  const middle = new IntersectionObserver(
+    (seen) =>
+      seen.forEach(({ isIntersecting, target }) => {
+        const at = rooms.findIndex(({ at }) => target.matches(at));
+        if (!isIntersecting && at !== room) return;
+        count();
+        room = isIntersecting ? at : -1;
+      }),
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  rooms.forEach(({ at }) => {
+    const found = document.querySelector("main " + at);
+    if (found) middle.observe(found);
+  });
+  const keep = () => {
+    count();
+    try {
+      if (kept() !== "off") sessionStorage.setItem("visit", JSON.stringify(log.slice(-400)));
+    } catch {}
+  };
+  // The Back button can bring this page back as it was, with a record that has since been deleted.
+  const back = ({ persisted }: PageTransitionEvent) => {
+    const now = persisted && kept();
+    if (now === "off") stop();
+    else if (now) log = now;
+  };
+  const beat = setInterval(count, 1000);
+  document.addEventListener("visibilitychange", count);
+  addEventListener("pagehide", keep);
+  addEventListener("pageshow", back);
+  const stop = () => {
+    clearInterval(beat);
+    middle.disconnect();
+    document.removeEventListener("visibilitychange", count);
+    removeEventListener("pagehide", keep);
+    removeEventListener("pageshow", back);
+  };
+  return stop;
+}
+// Every page notes that it was opened, for the report, unless the visitor has deleted it.
+export function Seen() {
   useEffect(() => {
-    const before = kept();
-    if (before === "off") {
-      const later = setTimeout(() => setReport("deleted"));
-      return () => clearTimeout(later);
-    }
-    if (before) log.current = before;
-    let room = -1,
-      since = 0;
-    const count = () => {
-      const now = performance.now();
-      // A phone that was locked wakes up with one very long second.
-      const s = document.hidden || room < 0 ? 0 : Math.min((now - since) / 1000, 2);
-      since = now;
-      const last = log.current.at(-1);
-      if (last?.room === room) last.s += s;
-      else if (s > 0.6) log.current.push({ room, s });
-    };
-    // Whichever room crosses the middle of the screen is the one being read.
-    const middle = new IntersectionObserver(
-      (seen) =>
-        seen.forEach(({ isIntersecting, target }) => {
-          if (!isIntersecting) return;
-          count();
-          room = rooms.findIndex(({ at }) => target.matches(at));
-        }),
-      { rootMargin: "-50% 0px -50% 0px" },
-    );
-    rooms.forEach(({ at }) => {
-      const found = document.querySelector("main " + at);
-      if (found) middle.observe(found);
-    });
-    const keep = () => {
-      count();
-      try {
-        if (kept() !== "off") sessionStorage.setItem("visit", JSON.stringify(log.current.slice(-400)));
-      } catch {}
-    };
-    // The Back button can bring this page back as it was, with a record that has since grown or been deleted.
-    const back = ({ persisted }: PageTransitionEvent) => {
-      const now = persisted && kept();
-      if (now === "off") erase();
-      else if (now) log.current = now;
-    };
-    const beat = setInterval(count, 1000);
-    document.addEventListener("visibilitychange", count);
-    addEventListener("pagehide", keep);
-    addEventListener("pageshow", back);
-    stop.current = () => {
-      clearInterval(beat);
-      middle.disconnect();
-      document.removeEventListener("visibilitychange", count);
-      removeEventListener("pagehide", keep);
-      removeEventListener("pageshow", back);
-    };
-    return () => stop.current();
+    const path = location.pathname.replace(/\/$/, "");
+    if (!path) return watch();
+    try {
+      if (sessionStorage.getItem("visit") !== '"off"') sessionStorage.setItem("seen", [...seen(), path].join(" "));
+    } catch {}
   }, []);
-  // It is written shortly before it comes into view, and grows while it is being read.
+  return null;
+}
+// A report of the visitor's own visit to the home page. It is kept and shown in this tab only, and they can delete it.
+export function Visit() {
+  const title = useRef<HTMLHeadingElement>(null);
+  const [report, setReport] = useState<{ stays: Stay[]; blocks: number; opened: string[] } | "deleted" | null>(null);
   useEffect(() => {
-    let beat = 0;
     const write = () => {
-      if (new Set(log.current.map(({ room }) => room)).size < 2) return;
-      const tones = rooms.map(({ at }) => {
-        const found = document.querySelector("main " + at);
-        return (found && getComputedStyle(found).getPropertyValue("--lit").trim()) || "";
-      });
-      setReport((now) => (now === "deleted" ? now : { stays: log.current.map((stay) => ({ ...stay })), tones, blocks: look().best, opened: seen() }));
+      const log = kept();
+      if (log === "off") return setReport("deleted");
+      const stays = (log ?? []).filter(({ room }) => rooms[room]);
+      if (new Set(stays.map(({ room }) => room)).size > 1) setReport({ stays, blocks: Number(sessionStorage.getItem("tower")), opened: seen() });
     };
-    const near = new IntersectionObserver(
-      ([{ isIntersecting }]) => {
-        clearInterval(beat);
-        if (!isIntersecting) return;
-        write();
-        beat = window.setInterval(write, 1000);
-      },
-      { rootMargin: "100% 0px" },
-    );
-    near.observe(part.current!);
+    const later = setTimeout(write);
+    // The Back button can bring this page back as it was, after another look at the home page.
+    const back = ({ persisted }: PageTransitionEvent) => persisted && write();
+    addEventListener("pageshow", back);
     return () => {
-      near.disconnect();
-      clearInterval(beat);
+      clearTimeout(later);
+      removeEventListener("pageshow", back);
     };
   }, []);
   const forget = () => {
-    erase();
+    setReport("deleted");
     try {
       sessionStorage.removeItem("seen");
       sessionStorage.setItem("visit", '"off"');
@@ -158,11 +137,13 @@ export function Visit() {
     title.current?.focus({ preventScroll: true });
   };
 
+  // Whoever comes straight to this page has no visit to report.
+  if (!report) return null;
   let body = null;
-  if (showing) {
+  if (report !== "deleted") {
     const total = rooms.map((_, room) => report.stays.reduce((sum, stay) => sum + (stay.room === room ? stay.s : 0), 0));
     const all = total.reduce((a, b) => a + b, 0);
-    const longest = total.slice(1, -1).reduce((best, s, i) => (s > total[best] ? i + 1 : best), 1);
+    const longest = total.slice(1).reduce((best, s, i) => (s > total[best] ? i + 1 : best), 1);
     const missed = kinds.filter((room) => !total[rooms.indexOf(room)] && !report.opened.includes(room.href ?? "none")).map(({ kind }) => kind!);
     // Shown longest and not opened yet comes first.
     const next = rooms
@@ -173,7 +154,7 @@ export function Visit() {
       <>
         <div className="barcode" role="img" aria-label={"Your visit in order: " + report.stays.map(({ room, s }) => `${rooms[room].name}, ${time(s)}`).join("; ")}>
           {report.stays.map(({ room, s }, i) => (
-            <i key={i} data-here={room === rooms.length - 1 || undefined} title={`${rooms[room].name}, ${time(s)}`} style={{ flexGrow: s, "--lit": report.tones[room] || undefined, "--n": Math.min(i, 24) } as CSSProperties}>
+            <i key={i} data-kind={rooms[room].kind && rooms[room].at.slice(1)} title={`${rooms[room].name}, ${time(s)}`} style={{ flexGrow: s, "--n": Math.min(i, 24) } as CSSProperties}>
               {s > all / 9 && <span>{rooms[room].name}</span>}
             </i>
           ))}
@@ -182,7 +163,7 @@ export function Visit() {
           <div>
             <dt>What happened</dt>
             <dd>
-              You have been on this page for {time(all)} and have seen {kinds.length - missed.length} of my {kinds.length} kinds of work.
+              You were on my home page for {time(all)} and saw {kinds.length - missed.length} of my {kinds.length} kinds of work.
               {total[longest] > 0 && ` After the first screen, ${rooms[longest].name.replace(/^(The|My)/, (word) => word.toLowerCase())} was on screen longest, for ${time(total[longest])}.`}
               {report.blocks > 0 && ` Your best tower is ${report.blocks} ${report.blocks === 1 ? "block" : "blocks"}.`}
             </dd>
@@ -201,7 +182,7 @@ export function Visit() {
               </dd>
             ) : (
               <dd>
-                Say hello. You have opened all six big projects on this page. <NativeLink href="/contact">Write to me</NativeLink>
+                Say hello. You have opened all six big projects. <NativeLink href="/contact">Write to me</NativeLink>
               </dd>
             )}
           </div>
@@ -210,12 +191,12 @@ export function Visit() {
     );
   }
   return (
-    <section ref={part} className="visit" id="visit" aria-labelledby="visit-title">
+    <section className="visit" id="visit" aria-labelledby="visit-title">
       <h2 id="visit-title" ref={title} tabIndex={-1}>Your visit, as I would report it.</h2>
       <p aria-live="polite">
         {report === "deleted"
-          ? "Deleted. This page has stopped keeping time."
-          : "This page kept time while you read and noted which pages you opened. Only you can see it, and it goes when you close the tab."}
+          ? "Deleted. The home page has stopped keeping time."
+          : "The home page kept time while you read and noted which pages you opened. Only you can see it, and it goes when you close the tab."}
       </p>
       {body}
       {report !== "deleted" && (

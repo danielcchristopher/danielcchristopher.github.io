@@ -14,7 +14,7 @@ export function Rail({ kinds }: { kinds: { kind: string; name: string }[] }) {
   }, []);
   const at = kinds.findIndex(({ kind }) => kind === here),
     hall = at >= 0 || here === "hall",
-    shown = hall || ["play", "jobs", "visit", "more"].includes(here);
+    shown = hall || ["play", "jobs"].includes(here);
   return (
     <div className="rail" data-shown={shown || undefined} data-hall={hall || undefined} aria-hidden="true">
       {kinds.map(({ kind, name }, i) => (

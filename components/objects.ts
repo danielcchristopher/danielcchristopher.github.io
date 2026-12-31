@@ -4,6 +4,7 @@ import { add, batch, gold, ink, kit, mint, pearl, tau } from "./object-kit";
 import type { Part, Pose } from "./object-kit";
 import { campaigns } from "./objects-campaigns";
 import { data } from "./objects-data";
+import { keys } from "./objects-keys";
 import { life } from "./objects-life";
 import { research } from "./objects-research";
 
@@ -12,7 +13,7 @@ export function model(id: string) {
   const root = new T.Group();
   const tools = kit(root);
   const { solid, box, disc, hoop } = tools;
-  const build = data[id] ?? campaigns[id] ?? research[id] ?? life[id];
+  const build = data[id] ?? campaigns[id] ?? research[id] ?? life[id] ?? keys[id];
   let pose: Pose;
   if (build) pose = build(tools);
   else if (id === "murmuration") {
