@@ -1,4 +1,4 @@
-// The quick games behind the keys: their sums are right, and every question has one right answer.
+// The quick games of the job pages: their sums are right, and every question has one right answer.
 import assert from "node:assert/strict";
 import { cloud, contrast, dice, lay, long, pills, shortest, words } from "../lib/games.ts";
 import { monthTrend } from "../lib/olist-reconstruction-data.ts";

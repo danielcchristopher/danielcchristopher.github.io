@@ -134,7 +134,7 @@ export function openStudio(canvas: HTMLCanvasElement) {
     floor.visible = id !== "murmuration";
     floor.position.y = object.low - 0.01;
     reach.value = object.radius * (id === "route" ? 1.05 : 1.7);
-    const wide = id === "tower" ? (back ? 7 : 4.6) : id.startsWith("keys") ? 7.6 : 3.4;
+    const wide = id === "tower" ? (back ? 7 : 4.6) : 3.4;
     if (key.shadow.camera.right !== wide) {
       Object.assign(key.shadow.camera, { left: -wide, right: wide, top: wide, bottom: -wide });
       key.shadow.camera.updateProjectionMatrix();

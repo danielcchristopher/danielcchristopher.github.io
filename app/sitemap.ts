@@ -1,5 +1,5 @@
 import { operationalProjects } from "@/lib/operational-projects";
-import { keys } from "@/lib/keys";
+import { jobs } from "@/lib/jobs";
 import type { MetadataRoute } from "next";
 import { publicPath } from "@/lib/paths";
 
@@ -28,7 +28,7 @@ const routes = [
   "/service-mix",
   "/olist-reconstruction",
   ...operationalProjects.map((project) => `/projects/${project.slug}`),
-  ...keys.map(({ kind }) => `/for/${kind}`),
+  ...jobs.map(({ kind }) => `/for/${kind}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
