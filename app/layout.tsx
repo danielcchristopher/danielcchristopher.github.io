@@ -25,6 +25,7 @@ import "./studies.css";
 import "./finish.css";
 import "./stage.css";
 import { Seen } from "@/components/visit";
+import { KeepPlace } from "@/components/keep-place";
 import { ProjectCounts } from "@/components/project-counts";
 
 const manrope = localFont({
@@ -152,6 +153,7 @@ export default function RootLayout({
         {children}
         <ProjectCounts />
         <Seen />
+        <KeepPlace />
       </body>
     </html>
   );
