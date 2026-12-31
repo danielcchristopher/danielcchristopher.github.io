@@ -81,9 +81,12 @@ export default async function OperationalProjectPage({ params }: PageProps) {
           back={{ href: "/work/?interest=apps#projects", label: "Apps" }}
           category={isRoute ? "Independent dispatch prototype" : "Independent planning prototype"}
           title={project.name}
-          brief={isRoute
-            ? "A vehicle breaks down. When does hiring a carrier beat calling out a spare? Try both quotes on the illustrated route."
-            : "Resequencing changes the visit order and keeps each technician’s assignments. Resharing moves visits between technicians."}
+          brief="Resequencing changes the visit order and keeps each technician’s assignments. Resharing moves visits between technicians."
+          short={isRoute ? [
+            "A vehicle breaks down on a shift with 26 deliveries. Send the reserve, or hire a carrier?",
+            "Arriving on time comes first. Of the plans that manage it, the one that keeps the most money wins.",
+            <>Below a quote of <strong>£304.38</strong>, hire the carrier. Above it, send the reserve. All figures are simulated.</>,
+          ] : undefined}
           artwork={isRoute ? <Decision /> : <div id="planning-demo"><PlanningComparison /></div>}
           action={project.demo
             ? { href: project.demo, label: isRoute ? "Explore the live demo ↗" : "Open the route planner ↗", newTab: true }
@@ -91,10 +94,8 @@ export default async function OperationalProjectPage({ params }: PageProps) {
           contribution={<>
             {/* The first sentence of what I did. The rest is further down. */}
             <p className="mine">{project.contribution.split(/(?<=\.) /)[0]}</p>
-            <p>{project.basis}</p>
-            <p>{isRoute
-              ? "The orders, costs and timings are simulated. The useful part is the tipping point: below a quote of £304.38, hire the carrier. Above it, send the reserve."
-              : "It grew out of an interview assessment. The public planner runs on made up data, and the assessment itself stays private."}</p>
+            {!isRoute && <p>{project.basis}</p>}
+            {!isRoute && <p>It grew out of an interview assessment. The public planner runs on made up data, and the assessment itself stays private.</p>}
             {!isRoute && <p><a className="portfolio-text-link" href="#planning-demo">Try the four visit comparison ↑</a></p>}
             {isRoute && <p>The demo includes a route schematic and run sheet. For a static view, see the comparison on this page or play the recording.</p>}
             <a className="portfolio-text-link" href="#project-evidence">Methods &amp; evidence</a>

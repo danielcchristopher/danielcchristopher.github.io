@@ -10,6 +10,8 @@ import { march2018Deliveries, formatDeliveryRate } from "@/lib/olist-delivery-co
 import { periodTotals } from "@/lib/olist-reconstruction-data";
 
 const [, , allLate, allEligible] = periodTotals.all;
+// Without March there is no story here, so the build should stop.
+const march = march2018Deliveries!;
 
 export const metadata: Metadata = {
   ...pageMetadata(
@@ -31,9 +33,13 @@ export default function OlistReconstructionPage() {
           back={{ href: "/work/?interest=data#projects", label: "Data" }}
           category="Independent rebuild · MSc team project data"
           title={<>Olist, <em>revisited</em></>}
-          brief={march2018Deliveries ? <>
-            <strong>{formatDeliveryRate(march2018Deliveries.late / march2018Deliveries.eligible)}</strong> of eligible March 2018 deliveries arrived after the estimate, compared with <strong>{formatDeliveryRate(allLate / allEligible)}</strong> across all months.
-          </> : "An independent Python rebuild of an ecommerce dashboard covering 98,582 orders."}
+          short={[
+            "Some orders arrived later than customers were told. Was it just the busy months?",
+            "I rebuilt my MSc team’s report in Python and set each month’s orders against its share of late deliveries.",
+            <>
+              No. <strong>{formatDeliveryRate(march.late / march.eligible)}</strong> were late in March 2018, against {formatDeliveryRate(allLate / allEligible)} overall. November 2017 had more orders, and 14.3% were late.
+            </>,
+          ]}
           artwork={<Pulse/>}
           action={{ href: "#olist-findings-title", label: "Explore the findings" }}
           contribution={<>

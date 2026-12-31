@@ -20,6 +20,7 @@ export function CaseOpening({
   category,
   title,
   brief,
+  short,
   artwork,
   action,
   contribution,
@@ -28,7 +29,9 @@ export function CaseOpening({
   back: { href: string; label: string };
   category: string;
   title: ReactNode;
-  brief: ReactNode;
+  brief?: ReactNode;
+  /** The whole case in one screen, in place of the brief: the problem, the decision and what came of it. */
+  short?: [problem: ReactNode, decision: ReactNode, result: ReactNode];
   artwork: ReactNode;
   action: {
     href: string;
@@ -48,7 +51,18 @@ export function CaseOpening({
         <Spot shape={shapeFor(project.id)} first />
         <div className="case-opening-intro">
           <h1>{title}</h1>
-          <p className="case-brief">{brief}</p>
+          {short ? (
+            <dl className="in-short">
+              {["The problem", "What I decided", "What came of it"].map((what, i) => (
+                <div key={what}>
+                  <dt>{what}</dt>
+                  <dd>{short[i]}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="case-brief">{brief}</p>
+          )}
           <p className="case-kind">{category}</p>
       <div className="case-opening-action" data-cue={({
         bake:"paper", thesis:"turn", cycle:"shift", pier:"flight", olist:"glass", meal:"confirm", mirror:"identity",

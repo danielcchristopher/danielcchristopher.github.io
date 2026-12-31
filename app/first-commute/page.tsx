@@ -24,7 +24,11 @@ export default function FirstCommutePage() {
           back={{ href: "/work/?interest=campaigns#projects", label: "Campaigns" }}
           category="Campaign for a fictional Manchester cycling studio"
           title={<>First <em>Commute</em></>}
-          brief="A campaign to help Manchester apprentices plan their first ride to work."
+          short={[
+            "How do you get apprentices who rarely cycle to work to try it? I assumed the planning puts them off: the route, the lock, the shift.",
+            "Two ads that lead to the same booking page, so a test would compare only the ads.",
+            "Two ads, an email and a booking you can try. Gable is fictional, so the campaign never ran.",
+          ]}
           artwork={<figure className="rider"><GablePhoto eager/><svg viewBox="0 0 400 80" aria-hidden="true">{[0,1,2].map(i=><path key={i} style={{animationDelay:i*130+"ms"}} d={`M${30+i*46} 6l35 34 -35 34h25l35-34L${55+i*46} 6Z`}/>)}</svg></figure>}
           action={{ href: `${demoPath}#workshop-sessions`, label: "Try the sample booking" }}
           contribution="I chose the audience, wrote two ads and an email, built the mobile booking journey and set out how I’d measure booking starts."
