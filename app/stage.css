@@ -1162,6 +1162,8 @@ html:has(main[data-room="gold"]) .bar::before { background: #f6e6c6; box-shadow:
 .gate button:hover .gate-shackle { transform: translateY(-1.5px); }
 @keyframes gate-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes gate-fill { from { transform: translateX(-100%); } }
+/* On a phone the photograph is there early, so the doors wait a second less. */
+@media (max-width: 860px) { .portfolio-site .gate button::before { animation-duration: 1.2s; animation-delay: 0.4s; } }
 /* Unlocked: every rib turns edge on, catches the light once and goes. */
 [data-gate="open"] .gate-ribs i { animation: none; translate: var(--away) 0; transition: transform 0.6s var(--swing) var(--wait), translate 0.7s cubic-bezier(0.6, 0, 0.6, 1) calc(var(--wait) + 0.22s); }
 [data-gate="open"] .gate-ribs b::before { animation: gate-catch 0.55s var(--wait) both; }
