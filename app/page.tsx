@@ -5,6 +5,7 @@ import { Opening } from "@/components/opening";
 import { PageFooter } from "@/components/page-footer";
 import { Rail } from "@/components/rail";
 import { Range } from "@/components/range";
+import { Said } from "@/components/said";
 import { SiteHeader } from "@/components/site-header";
 import { Gate } from "@/components/gate";
 import { Hall } from "@/components/hall";
@@ -81,6 +82,7 @@ export default function Home() {
                 <Link href="/profile#experience">Security Officer</Link>
                 <span>Constant Security Services, since October 2025</span>
                 <p>I am SIA licensed and often work alone. I control access, watch the CCTV and help people.</p>
+                <Said who="Security manager">I’ve never once had to chase Daniel to check something’s been done… Solid, polite, and genuinely switched on.</Said>
               </li>
               <li>
                 <Link href="/profile#experience">Hospitality Host</Link>

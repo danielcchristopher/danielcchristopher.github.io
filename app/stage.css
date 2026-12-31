@@ -1904,3 +1904,12 @@ button.act { border: 0; font-family: var(--font-brand), sans-serif; cursor: poin
   .case-top:has(.in-short) .spot { height: 24svh; }
   .portfolio-site .in-short { gap: 12px; font-size: 16px; }
 }
+
+/* What people who worked with me said. */
+.portfolio-site .said { display: grid; gap: 14px; margin: 0; }
+.portfolio-site .said blockquote { margin: 0; padding: 0; border: 0; background: none; }
+.portfolio-site .said p { max-width: 24em; margin: 0; font: 560 clamp(20px, 1.6vw, 26px)/1.3 var(--title-font); letter-spacing: -0.02em; color: var(--words); text-wrap: pretty; text-indent: -0.42em; }
+.portfolio-site .said figcaption { margin: 0; font-size: 16px; line-height: 1.4; color: var(--lamp-gold); }
+.portfolio-site li .said { gap: 6px; margin: 14px 0 6px; }
+.portfolio-site .said.wide { gap: 24px; padding: clamp(72px, 10vw, 150px) var(--edge-gap); }
+.portfolio-site .said.wide p { font-size: clamp(26px, 3.4vw, 56px); line-height: 1.14; letter-spacing: -0.035em; }

@@ -4,6 +4,7 @@ import { NativeLink as Link } from "@/components/native-link";
 import { OriginalProjectFigures } from "@/components/original-project-figures";
 import { PageFooter } from "@/components/page-footer";
 import { Steps } from "@/components/scenes";
+import { Said } from "@/components/said";
 import { SiteHeader } from "@/components/site-header";
 import { Spot } from "@/components/spot";
 import { Stage } from "@/components/stage";
@@ -142,6 +143,8 @@ export default function DissertationPage() {
           </Steps>
           <Spot shape="trust" turn={-0.45} first />
         </section>
+
+        <Said wide who="Dissertation supervisor">When the direct link between personalisation and loyalty faded once trust was accounted for, he reported that plainly rather than stretching the findings.</Said>
 
         <section className="advice" aria-labelledby="research-recommendation">
           <div>
