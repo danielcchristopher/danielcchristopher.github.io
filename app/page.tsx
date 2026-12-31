@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Blocks } from "@/components/mark";
 import { Lettering } from "@/components/flow";
 import { NativeLink as Link } from "@/components/native-link";
 import { PageFooter } from "@/components/page-footer";
@@ -56,15 +55,14 @@ export default function Home() {
             <p className="claim">
               I make things people can read, click, book and <span className="gold">play.</span>
             </p>
-            <p className="proof">In English and German. Based in Manchester, available immediately.</p>
+            <p className="proof">Looking for analyst, marketing and operations roles in Manchester or remote. Native German speaker, available immediately.</p>
             <div className="ways">
               <Link href="/cv" className="act">
                 View CV
               </Link>
-              <a href="#play" className="act play">
-                <Blocks />
-                Play a quick game
-              </a>
+              <Link href="/work" className="act play">
+                See my work
+              </Link>
             </div>
           </div>
           <nav className="band" aria-label="Kinds of work">
