@@ -109,7 +109,7 @@ export function SiteHeader({ lost }: { lost?: boolean }) {
         path === url
           ? "page"
           : url === "/work" &&
-              !lost && !["/", "/profile", "/cv", "/contact"].includes(path)
+              !lost && !["/", "/profile", "/cv", "/contact"].includes(path) && !path.startsWith("/for/")
             ? "location"
             : undefined
       }

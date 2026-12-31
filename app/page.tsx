@@ -1,26 +1,17 @@
 import Image from "next/image";
-import { Blocks } from "@/components/mark";
-import { Lettering } from "@/components/flow";
+import { KeyRack } from "@/components/key-rack";
 import { NativeLink as Link } from "@/components/native-link";
+import { Opening } from "@/components/opening";
 import { PageFooter } from "@/components/page-footer";
-import { Sheen } from "@/components/sheen";
 import { Rail } from "@/components/rail";
 import { Range } from "@/components/range";
 import { SiteHeader } from "@/components/site-header";
-import { Spot } from "@/components/spot";
 import { Gate } from "@/components/gate";
 import { Hall } from "@/components/hall";
 import { Stage } from "@/components/stage";
-import { Tower } from "@/components/tower";
-import { Visit } from "@/components/visit";
+import { TowerGame } from "@/components/tower-game";
 import { publicPath } from "@/lib/paths";
-import { facts } from "@/lib/tower-facts";
-import { kinds, portfolioProjects, range } from "@/lib/portfolio-projects";
-
-// Every kind of work on this page, in the order it comes, and an object that stands for it.
-const shown = ["trust", "first-commute", "murmuration", "spiegelruh", "olist", "route"];
-// In the order of the band, so that every kind of work stands together.
-const more = portfolioProjects.filter((p) => !shown.includes(p.id)).sort((a, b) => kinds.indexOf(a.kinds[0]) - kinds.indexOf(b.kinds[0]));
+import { range } from "@/lib/portfolio-projects";
 
 export default function Home() {
   return (
@@ -32,81 +23,42 @@ export default function Home() {
       <Stage />
       <SiteHeader />
       <main id="main-content" className="fx">
-        <section className="open">
-          <div className="open-photo">
-            <picture>
-              <source media="(max-width: 860px) and (min-height: 501px), (max-width: 860px) and (orientation: portrait)" type="image/avif" srcSet={publicPath("/photos/tux-fade-phone.avif")} width={860} height={1100} />
-              <source type="image/avif" srcSet={publicPath("/photos/tux-fade.avif")} />
-              <img
-                className="figure"
-                src={publicPath("/photos/tux-fade.webp")}
-                alt="Daniel Christopher in a dinner jacket on a staircase with a ribbed gold wall"
-                width={1400}
-                height={1568}
-                fetchPriority="high"
-              />
-            </picture>
-            <Sheen />
-          </div>
-          <div className="open-words">
-            <Lettering />
-            <h1>
-              <span className="visually-hidden">Daniel </span>Christopher
-            </h1>
-            <p className="claim">
+        <Opening
+          claim={
+            <>
               I make things people can read, click, book and <span className="gold">play.</span>
-            </p>
-            <p className="proof">In English and German. Based in Manchester, available immediately.</p>
-            <div className="ways">
+            </>
+          }
+          proof="Looking for analyst, marketing and operations roles in Manchester or remote. Native German speaker, available immediately."
+          ways={
+            <>
               <Link href="/cv" className="act">
                 View CV
               </Link>
-              <a href="#play" className="act play">
-                <Blocks />
-                Play a quick game
-              </a>
-            </div>
-          </div>
-          <nav className="band" aria-label="Kinds of work">
-            {range.map(({ kind, name, shape }) => (
-              <a key={kind} href={"#" + kind} data-kind={kind}>
-                <Image src={publicPath(`/objects/${shape}-450.avif`)} alt="" width={450} height={450} />
-                {name}
-              </a>
-            ))}
-          </nav>
-        </section>
+              <Link href="/work" className="act play">
+                See my work
+              </Link>
+            </>
+          }
+          band={
+            <nav className="band" aria-label="Kinds of work">
+              {range.map(({ kind, name, shape }) => (
+                <a key={kind} href={"#" + kind} data-kind={kind}>
+                  <Image src={publicPath(`/objects/${shape}-450.avif`)} alt="" width={450} height={450} />
+                  {name}
+                </a>
+              ))}
+            </nav>
+          }
+        />
 
         <Range kinds={range.map(({ kind, name }) => ({ kind, name }))} />
 
-        <section className="game room" id="play" aria-labelledby="play-title">
-          <div>
-            <p className="which">
-              <strong>The tower</strong> A game made of my work
-            </p>
-            <h2 id="play-title">Can you keep it standing?</h2>
-            <Tower />
-            <p className="note tower-flat">This browser cannot draw the tower in 3D, so this is a picture of it.</p>
-          </div>
-          <Spot shape="tower" turn={-0.7} sizes="(max-width: 860px) 100vw, 60vw" />
-          <details className="facts">
-            <summary>What is in the tower?</summary>
-            <p>
-              My team at Birmingham City University explained{" "}
-              <Link href="/bcu#mailchimp">a Mailchimp campaign idea</Link> with a
-              tower of wooden blocks. This one you can play.
-            </p>
-            <ul>
-              {facts.map(([word, text, href]) => (
-                <li key={word}>
-                  <Link href={href}>{text}</Link>
-                </li>
-              ))}
-            </ul>
-          </details>
-        </section>
+        <TowerGame />
 
         <Hall />
+
+        <KeyRack />
 
         <section className="me" data-kind="shifts" id="jobs" aria-labelledby="me-title">
           <picture>
@@ -154,29 +106,6 @@ export default function Home() {
             </Link>
           </div>
         </section>
-
-        <Visit />
-
-        <section className="rest" id="more" aria-labelledby="more-title">
-          <header>
-            <h2 id="more-title">{more.length} more projects</h2>
-            <Link href="/work" className="read">
-              See all {portfolioProjects.length} projects
-            </Link>
-          </header>
-          <ul className="shelf small">
-            {more.map((p) => (
-              <li key={p.id} data-project={p.id} data-kind={p.kinds[0].toLowerCase()}>
-                <Spot shape={p.id} resting sizes="(max-width: 860px) 38vw, 15vw" />
-                <h3>
-                  <Link href={p.href}>{p.title}</Link>
-                </h3>
-                <p>{p.kinds.join(", ")}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
       </main>
       <Rail kinds={range.map(({ kind, name }) => ({ kind, name }))} />
       <PageFooter />

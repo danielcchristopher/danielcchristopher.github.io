@@ -155,8 +155,9 @@ export function Stage() {
             // It swings in when it enters with the scroll. Where its picture was already on screen,
             // the object takes its place unnoticed and only then comes to life.
             const middle = box.top + box.height / 2,
+              rack = shape!.startsWith("keys"),
               enters = ready.has(shape!) && (middle < 0 || middle > tall);
-            s = { arrived: still || !enters ? 1 : 0, own: shape === "tower" || enters ? 1 : 0, turn: +turn!, spin: 0, speed: 0, act: +act!, light: +light!, pick: pick ? +pick : -9, far: 0, pan: 0, low: 0 };
+            s = { arrived: still || !enters ? 1 : 0, own: shape === "tower" || rack || enters ? 1 : 0, turn: +turn!, spin: 0, speed: 0, act: +act!, light: +light!, pick: pick ? +pick : -9, far: 0, pan: 0, low: 0 };
             states.set(spot, s);
           }
           if (!ready.has(shape!)) {
@@ -177,7 +178,7 @@ export function Stage() {
           }
           // -1 as it enters from below, 1 as it leaves at the top.
           const phase = still ? 0 : own * (1 - (2 * (box.top + box.height / 2)) / tall);
-          const upright = shape === "orders",
+          const upright = shape === "orders" || shape!.startsWith("keys"),
             game = shape === "tower";
           if (game && tower.step(step, still)) moving = true;
           const shot: Shot = {
