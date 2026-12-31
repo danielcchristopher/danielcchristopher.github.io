@@ -75,9 +75,8 @@ function reel(...clips: { still: string; film?: string; from?: number }[]): Film
 }
 
 /** Films drawn by hand, from what the site already says. `since` counts from the last change of mind, and `ends` says when nothing moves any more. A photograph in it may arrive late. */
-function drawn(draw: (pen: Pen, seconds: number, pick: number, since: number) => void, ends: (pick: number) => number, photograph?: HTMLImageElement): Film {
-  const canvas = document.createElement("canvas"),
-    scale = innerWidth < 760 ? 0.6 : 1;
+function drawn(draw: (pen: Pen, seconds: number, pick: number, since: number) => void, ends: (pick: number) => number, scale: number, photograph?: HTMLImageElement): Film {
+  const canvas = document.createElement("canvas");
   canvas.width = wide * scale;
   canvas.height = high * scale;
   const pen = canvas.getContext("2d", { alpha: false })!;
@@ -137,7 +136,7 @@ function photo(src: string) {
   return [image, show] as const;
 }
 
-function adverts() {
+function adverts(scale: number) {
   const [photograph, rider] = photo("/editions/commute1440.webp");
   return drawn((pen, s, pick, since) => {
     if (pick) {
@@ -154,7 +153,7 @@ function adverts() {
     write(pen, "Gable Cycle Studio", 64, 92, 34, { weight: 600, color: "#fff5df" });
     ["Ride to work", "for the", "first time."].forEach((line, i) => write(pen, line, 58, 330 + i * 116, 122, { color: "#fff5df", show: soft((since - 0.15 - i * 0.22) / 0.45) }));
     write(pen, "Plan your first commute with Gable.", 64, 650, 32, { weight: 600, color: "#fff5df" });
-  }, () => Infinity, photograph);
+  }, () => Infinity, scale, photograph);
 }
 
 // The two plans of the simulation side by side, once a visitor has moved the quote.
@@ -264,11 +263,11 @@ const morning = (pen: Pen, s: number, pick: number, since: number) => {
 };
 
 /** One film for every stop, in the order of the hall. The camera of the shift works from inside the hall, so it is missing here. */
-export function cast(): (Film | null)[] {
+export function cast(scale = innerWidth < 760 ? 0.6 : 1): (Film | null)[] {
   const app = reel({ still: "/media/route-and-margin-poster.webp", film: "/media/route-and-margin-demo.mp4", from: 8.4 }),
-    plans = drawn(decision, () => 0.1);
+    plans = drawn(decision, () => 0.1, scale);
   return [
-    adverts(),
+    adverts(scale),
     reel({ still: "/covers/murmuration.webp", film: "/reel/murmuration.mp4" }, { still: "/og-members.jpg" }),
     {
       ...app,
@@ -288,13 +287,72 @@ export function cast(): (Film | null)[] {
         plans.close();
       },
     } as Film & { quoted: boolean },
-    drawn(paths, (people) => (people ? 1.4 : Infinity)),
-    drawn(lateness, () => 0.4),
-    drawn(morning, () => 1.2),
+    drawn(paths, (people) => (people ? 1.4 : Infinity), scale),
+    drawn(lateness, () => 0.4, scale),
+    drawn(morning, () => 1.2, scale),
     null,
     reel({ still: "/media/gym-set.webp", film: "/media/gym-set.mp4" }, { still: "/media/gym-row.webp", film: "/media/gym-row.mp4" }),
   ];
 }
+
+// A round at night, drawn: the torch goes from door to door, rests on the last one and comes back.
+const rounds = [[-1, 0], [1, 0], [-1, 1], [1, 1], [-1, 2], [1, 2], [0, 3], [1, 1], [-1, 1]] as const;
+const corridor = (pen: Pen, s: number) => {
+  /** A point of the corridor: across, down and away. */
+  const at = (x: number, y: number, z: number) => [640 + (x * 640) / z, 320 + (y * 640) / z] as const;
+  const face = (color: string, ...points: (readonly [number, number])[]) => {
+    pen.fillStyle = color;
+    pen.beginPath();
+    points.forEach(([x, y]) => pen.lineTo(x, y));
+    pen.fill();
+  };
+  const [end, low, top] = [7.4, 1.05, -0.95],
+    near = 0.8;
+  pen.fillStyle = "#8a7152";
+  pen.fillRect(0, 0, wide, high);
+  face("#4a3d2f", at(-1.5, top, near), at(1.5, top, near), at(1.5, top, end), at(-1.5, top, end));
+  face("#5d4a34", at(-1.5, low, near), at(1.5, low, near), at(1.5, low, end), at(-1.5, low, end));
+  for (let z = 1.2; z < end; z += 0.62) face("#473826", at(-1.5, low, z), at(1.5, low, z), at(1.5, low, z + 0.02), at(-1.5, low, z + 0.02));
+  const door = (n: number) => 1.55 + n * 1.7;
+  for (const hand of [-1, 1]) {
+    // The rail along the wall, then three doors, each with its shine on the floor.
+    face("#b98f4d", at(hand * 1.5, 0.28, near), at(hand * 1.5, 0.28, end), at(hand * 1.5, 0.33, end), at(hand * 1.5, 0.33, near));
+    for (const n of [0, 1, 2]) {
+      const [a, b] = [door(n), door(n) + 0.75];
+      face("#d8b87e", at(hand * 1.5, -0.62, a - 0.06), at(hand * 1.5, -0.62, b + 0.06), at(hand * 1.5, low, b + 0.06), at(hand * 1.5, low, a - 0.06));
+      face("#6d3f22", at(hand * 1.5, -0.56, a), at(hand * 1.5, -0.56, b), at(hand * 1.5, low, b), at(hand * 1.5, low, a));
+      face("#7d6141", at(hand * 1.5, low, a), at(hand * 1.5, low, b), at(hand * 0.95, low, b), at(hand * 0.95, low, a));
+      face("#ffe3a6", at(hand * 1.49, 0.2, a + 0.08), at(hand * 1.49, 0.2, a + 0.2), at(hand * 1.49, 0.25, a + 0.2), at(hand * 1.49, 0.25, a + 0.08));
+    }
+  }
+  face("#6d5a43", at(-1.5, top, end), at(1.5, top, end), at(1.5, low, end), at(-1.5, low, end));
+  face("#5a3520", at(-0.5, -0.6, end), at(0.5, -0.6, end), at(0.5, low, end), at(-0.5, low, end));
+  // Everything is dark but for what the torch finds.
+  const time = ((s % 14) / 14) * rounds.length,
+    target = (n: number) => {
+      const [hand, far] = rounds[n % rounds.length];
+      return hand ? [...at(hand * 1.45, 0.2, door(far) + 0.4), 330 / (1 + far * 0.62)] : [...at(0, 0.1, end), 120];
+    },
+    [from, to] = [target(floor(time)), target(floor(time) + 1)],
+    by = soft((time % 1) / 0.72),
+    [x, y, r] = from.map((n, k) => mix(n, to[k], by) + (k < 2 ? 5 * sin(s * (2.1 + k)) : 0));
+  const beam = pen.createRadialGradient(x, y, 0, x, y, r * 2.4);
+  beam.addColorStop(0, "#fff0c824");
+  beam.addColorStop(0.26, "#0b080500");
+  beam.addColorStop(0.44, "#080604a8");
+  beam.addColorStop(1, "#060504f0");
+  pen.fillStyle = beam;
+  pen.fillRect(0, 0, wide, high);
+  const [l, t] = at(-0.2, -0.42, end),
+    [right, b] = at(0.2, 0.02, end);
+  pen.fillStyle = "#ffd88f";
+  pen.shadowColor = "#ffb84d";
+  pen.shadowBlur = 40;
+  pen.fillRect(l, t, right - l, b - t);
+  pen.shadowBlur = 0;
+  write(pen, `02:14:${String(floor(s) % 60).padStart(2, "0")}`, 56, 84, 40, { weight: 600, color: "#e9dfcb" });
+};
+export const round = (scale: number) => drawn(corridor, () => Infinity, scale);
 
 /** What the security monitor adds to its pictures: the name of every camera, the time, and a frame round whoever is in them. */
 export function monitor() {

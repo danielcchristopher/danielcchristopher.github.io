@@ -27,7 +27,7 @@ const been = () => {
   }
 };
 
-// One canvas in front of the page draws every visible .spot in its own place, and the hall behind its words.
+// One canvas in front of the page draws every visible .spot in its own place, and the hall and the control room behind their words.
 // It only draws while something moves. The films in the hall are all that moves on its own, and they can be stopped.
 export function Stage() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -38,6 +38,7 @@ export function Stage() {
     // The hall is one large scene. It is fetched when a visitor comes near, unless they are saving data: then photographs do.
     const section = document.querySelector<HTMLElement>(".hall");
     if (section && thrifty) section.dataset.still = "";
+    const office = document.querySelector<HTMLElement>(".control-room");
     let live = true,
       close = () => {};
     // Whoever presses a block while the tower is still a picture gets that block once the real one stands there.
@@ -76,6 +77,7 @@ export function Stage() {
         hand: { x: number; y: number; at: number; from: number; dx: number; dy: number; near: number } | null = null;
       const taken = new Map<Element, Shot>();
       let hall: ReturnType<typeof import("./hall-scene").openHall> | undefined,
+        controls: ReturnType<typeof import("./control-room-scene").openControlRoom> | undefined,
         ratio = Math.min(devicePixelRatio, 2),
         weak = false;
       // A whole room costs more than one object, so it is drawn a little coarser.
@@ -106,6 +108,27 @@ export function Stage() {
         { rootMargin: "250% 0px" },
       );
       if (section && !thrifty) door.observe(section);
+      const chair = new IntersectionObserver(
+        async ([entry]) => {
+          if (!entry.isIntersecting) return;
+          chair.disconnect();
+          try {
+            const { openControlRoom } = await import("./control-room-scene");
+            if (!live) return;
+            const next = openControlRoom(studio.renderer, studio.reflections, office!, wake);
+            await next.ready;
+            if (!live) return next.close();
+            controls = next;
+            next.measure();
+            office!.dataset.live = "";
+            wake();
+          } catch {
+            // The stills stay on the wall.
+          }
+        },
+        { rootMargin: "150% 0px" },
+      );
+      if (office && !thrifty) chair.observe(office);
 
       function draw(now: number) {
         // When it is called directly, the next picture may already be on its way.
@@ -120,12 +143,15 @@ export function Stage() {
           { top: over, height: tall } = stage.getBoundingClientRect(),
           room = hall && section!.getBoundingClientRect(),
           inside = room && room.bottom > over + 1 && room.top < over + tall - 1,
+          desk = controls && office!.getBoundingClientRect(),
+          seated = desk && desk.bottom > over + 1 && desk.top < over + tall - 1,
           // With the films stopped and a visitor who only reads, a look now and then is enough. It says nothing about speed.
-          reading = section?.dataset.films === "off" && now - stirred > 2500;
-        if (inside && !still && !weak && !reading) {
+          stopped = (place: HTMLElement | null) => place?.dataset.films === "off",
+          reading = (!inside || stopped(section)) && (!seated || stopped(office)) && now - stirred > 2500 && !controls?.flying();
+        if ((inside || seated) && !still && !weak && !reading) {
           // Fewer pixels before fewer pictures a second, and no walk at all where even that is too much.
           const next = pace(real);
-          if ((weak = next.weak)) section!.dataset.weak = "";
+          if ((weak = next.weak)) for (const place of [section, office]) if (place) place.dataset.weak = "";
           if (next.ratio !== ratio) {
             ratio = next.ratio;
             fit();
@@ -155,9 +181,8 @@ export function Stage() {
             // It swings in when it enters with the scroll. Where its picture was already on screen,
             // the object takes its place unnoticed and only then comes to life.
             const middle = box.top + box.height / 2,
-              rack = shape!.startsWith("keys"),
-              enters = ready.has(shape!) && (middle < 0 || middle > tall);
-            s = { arrived: still || !enters ? 1 : 0, own: shape === "tower" || rack || enters ? 1 : 0, turn: +turn!, spin: 0, speed: 0, act: +act!, light: +light!, pick: pick ? +pick : -9, far: 0, pan: 0, low: 0 };
+                            enters = ready.has(shape!) && (middle < 0 || middle > tall);
+            s = { arrived: still || !enters ? 1 : 0, own: shape === "tower" || enters ? 1 : 0, turn: +turn!, spin: 0, speed: 0, act: +act!, light: +light!, pick: pick ? +pick : -9, far: 0, pan: 0, low: 0 };
             states.set(spot, s);
           }
           if (!ready.has(shape!)) {
@@ -178,7 +203,7 @@ export function Stage() {
           }
           // -1 as it enters from below, 1 as it leaves at the top.
           const phase = still ? 0 : own * (1 - (2 * (box.top + box.height / 2)) / tall);
-          const upright = shape === "orders" || shape!.startsWith("keys"),
+          const upright = shape === "orders",
             game = shape === "tower";
           if (game && tower.step(step, still)) moving = true;
           const shot: Shot = {
@@ -215,9 +240,11 @@ export function Stage() {
         studio.draw(shots);
         if (inside) hall!.draw(room, over, step, eye, still || weak);
         else hall?.rest();
+        if (seated) controls!.draw(desk, over, step, eye, still || weak);
+        else controls?.rest();
         if (document.hidden) return;
-        if ((inside && !still && !weak && !reading) || (moving && shots.length)) wake();
-        else if (inside) idle = window.setTimeout(wake, 250);
+        if (((inside || seated) && !still && !weak && !reading) || (moving && shots.length)) wake();
+        else if (inside || seated) idle = window.setTimeout(wake, 250);
       }
       function wake() {
         clearTimeout(idle);
@@ -235,6 +262,7 @@ export function Stage() {
         if (next !== fitted) studio.size(clientWidth, clientHeight, ratio);
         fitted = next;
         hall?.measure();
+        controls?.measure();
       };
       const size = () => {
         fit();
@@ -341,8 +369,10 @@ export function Stage() {
         quiet();
         watch.disconnect();
         door.disconnect();
+        chair.disconnect();
         events.forEach(([target, name, act]) => target.removeEventListener(name, act, name === "scroll"));
         hall?.close();
+        controls?.close();
         studio.close();
       };
     }

@@ -1,16 +1,16 @@
 "use client";
 import { useState } from "react";
 import { NativeLink } from "@/components/native-link";
-import { keys } from "@/lib/keys";
+import { jobs } from "@/lib/jobs";
 
 export function RoleFit() {
-  const [chosen, setChosen] = useState(keys[0].kind);
-  const { kind, question, skills, proofs } = keys.find((k) => k.kind === chosen)!;
+  const [chosen, setChosen] = useState(jobs[0].kind);
+  const { kind, question, skills, proofs } = jobs.find((k) => k.kind === chosen)!;
   return (
     <section className="fit" id="role-fit" aria-labelledby="role-fit-title">
       <h3 id="role-fit-title">Projects by kind of work</h3>
       <div className="band" role="group" aria-labelledby="role-fit-title">
-        {keys.map((w) => (
+        {jobs.map((w) => (
           <button key={w.kind} type="button" data-kind={w.kind} aria-pressed={w.kind === chosen} onClick={() => setChosen(w.kind)}>
             {w.label}
           </button>

@@ -548,7 +548,7 @@ function Readable() {
 }
 
 const games: Record<string, () => ReactNode> = { websites: Readable, apps: Route, research: Strength, data: Late, german: Friends, shifts: Watch, camera: Clap };
-/** The quick game behind a key. Campaigns have the tower instead. */
+/** The quick game on the page for a job. Campaigns have the tower instead. */
 export function Game({ kind }: { kind: string }) {
   const Play = games[kind];
   return <Play />;

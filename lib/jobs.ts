@@ -1,6 +1,6 @@
 /** One piece of evidence. `why` is what it should tell somebody who is hiring. */
 type Proof = { name: string; detail: string; why: string; whose: string; href: string; picture?: string; /** A film from the gym instead of the picture, on the page for that job. */ clip?: "set" | "bench" };
-type Key = {
+export type Job = {
   kind: string;
   label: string;
   question: string;
@@ -22,7 +22,7 @@ const firstCommute = { name: "First Commute", whose: "Own project, fictional stu
   spiegelruh = { name: "Spiegelruh", whose: "Own project, fictional brand", href: "/spiegelruh", picture: "spiegelruh" };
 
 // The same eight kinds of work as the band on the first screen. Each has a question it answers, a page for whoever is hiring, and three places to look.
-export const keys: Key[] = [
+export const jobs: Job[] = [
   {
     kind: "campaigns",
     label: "Campaigns",

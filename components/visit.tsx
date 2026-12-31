@@ -15,7 +15,7 @@ const rooms = [
   { at: "#german", name: "Spiegelruh", kind: "German", href: "/spiegelruh" },
   { at: "#shifts", name: "Shift work", kind: "shift work" },
   { at: "#camera", name: "The gym", kind: "skits" },
-  { at: "#keys", name: "The keys" },
+  { at: "#control-room", name: "The control room" },
   { at: "#jobs", name: "My job list" },
 ];
 const kinds = rooms.filter(({ kind }) => kind);

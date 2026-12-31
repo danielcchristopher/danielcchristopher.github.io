@@ -96,12 +96,12 @@ export function Months() {
   );
 }
 
-/** The films loop, so the way to stop them stays in the corner for as long as the hall is on screen. */
+/** The films loop, so the way to stop them stays in the corner for as long as their room is on screen. */
 export function Films() {
   const button = useRef<HTMLButtonElement>(null);
   const [off, set] = useState(false);
   useEffect(() => {
-    button.current!.closest<HTMLElement>(".hall")!.dataset.films = off ? "off" : "on";
+    button.current!.closest<HTMLElement>("section")!.dataset.films = off ? "off" : "on";
   }, [off]);
   const name = off ? "Play the films" : "Pause the films";
   return (

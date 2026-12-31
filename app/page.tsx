@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { KeyRack } from "@/components/key-rack";
+import { ControlRoom } from "@/components/control-room";
 import { NativeLink as Link } from "@/components/native-link";
 import { Opening } from "@/components/opening";
 import { PageFooter } from "@/components/page-footer";
@@ -58,7 +58,7 @@ export default function Home() {
 
         <Hall />
 
-        <KeyRack />
+        <ControlRoom />
 
         <section className="me" data-kind="shifts" id="jobs" aria-labelledby="me-title">
           <picture>

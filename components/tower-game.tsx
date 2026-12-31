@@ -3,7 +3,7 @@ import { NativeLink as Link } from "./native-link";
 import { Spot } from "./spot";
 import { Tower } from "./tower";
 
-/** The game of the homepage. It is the quick game behind the key for campaigns as well. */
+/** The game of the homepage. It is the quick game on the page for campaigns as well. */
 export function TowerGame() {
   return (
     <section className="game room" id="play" aria-labelledby="play-title">

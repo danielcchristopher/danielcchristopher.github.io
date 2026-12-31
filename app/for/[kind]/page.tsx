@@ -2,33 +2,33 @@ import { Game } from "@/components/games";
 import { Gate } from "@/components/gate";
 import { GymClip } from "@/components/gym-clip";
 import { Blocks } from "@/components/mark";
+import { Monitor } from "@/components/monitor";
 import { NativeLink as Link } from "@/components/native-link";
 import { Opening } from "@/components/opening";
 import { PageFooter } from "@/components/page-footer";
 import { Steps } from "@/components/scenes";
 import { SiteHeader } from "@/components/site-header";
-import { Spot } from "@/components/spot";
 import { Stage } from "@/components/stage";
 import { TowerGame } from "@/components/tower-game";
 import { Visit } from "@/components/visit";
-import { keys } from "@/lib/keys";
+import { jobs } from "@/lib/jobs";
 import { pageMetadata } from "@/lib/page-metadata";
 import { publicPath } from "@/lib/paths";
 
 type Params = { params: Promise<{ kind: string }> };
 const find = async ({ params }: Params) => {
   const { kind } = await params;
-  return keys.find((k) => k.kind === kind)!;
+  return jobs.find((k) => k.kind === kind)!;
 };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => keys.map(({ kind }) => ({ kind }));
+export const generateStaticParams = () => jobs.map(({ kind }) => ({ kind }));
 export async function generateMetadata(props: Params) {
   const { kind, job, proofs } = await find(props);
   return pageMetadata(`For ${job}`, `What Daniel Christopher would show you first for ${job}: ${proofs.map((p) => p.name).join(", ")}.`, `/for/${kind}/`);
 }
 
-export default async function KeyPage(props: Params) {
+export default async function JobPage(props: Params) {
   const { kind, job, claim, proofs, facts } = await find(props),
     tower = kind === "campaigns";
   return (
@@ -61,8 +61,8 @@ export default async function KeyPage(props: Params) {
             </>
           }
           band={
-            <nav className="band" aria-label="Keys for other jobs">
-              {keys.map((k) => (
+            <nav className="band" aria-label="Other jobs">
+              {jobs.map((k) => (
                 <Link key={k.kind} href={`/for/${k.kind}`} data-kind={k.kind} aria-current={k.kind === kind ? "page" : undefined}>
                   {k.label}
                 </Link>
@@ -71,12 +71,14 @@ export default async function KeyPage(props: Params) {
           }
         />
         <section className="proofs follow room" data-kind={kind} data-scene="" id="first" aria-labelledby="first-title">
+          {/* Before the words, so that its pause button is one step back from the proof it belongs to. */}
+          <Monitor kind={kind} proofs={proofs} />
           <Steps>
-            <header data-step="" data-act="0" data-turn="-0.45">
+            <header data-step="" data-pick="0">
               <h2 id="first-title">What I would show you first</h2>
             </header>
             {proofs.map(({ name, why, whose, href, picture, clip }, i) => (
-              <article key={name} data-step="" data-act={0.15 + i * 0.2} data-turn={i % 2 ? 0.4 : -0.45}>
+              <article key={name} data-step="" data-pick={i + 1}>
                 {clip && <GymClip name={clip} />}
                 {/* eslint-disable-next-line @next/next/no-img-element -- already the size it is shown at */}
                 {picture && !clip && <img src={publicPath(`/covers/small/${picture}.webp`)} alt="" width={900} height={600} loading="lazy" />}
@@ -87,8 +89,8 @@ export default async function KeyPage(props: Params) {
                 <small>{whose}</small>
               </article>
             ))}
-            <div data-step="" data-act="1" data-turn="0.35">
-              <h2>It fits.</h2>
+            <div data-step="" data-pick="0">
+              <h2>Seen enough?</h2>
               <dl>
                 {facts.map(([what, text]) => (
                   <div key={what}>
@@ -107,7 +109,6 @@ export default async function KeyPage(props: Params) {
               </div>
             </div>
           </Steps>
-          <Spot shape={"lock-" + kind} span={[3.2, 7.3]} turn={-0.45} />
         </section>
         {tower ? <TowerGame /> : <Game kind={kind} />}
         {kind === "data" && <Visit />}
