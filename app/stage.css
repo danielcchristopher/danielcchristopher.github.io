@@ -1876,7 +1876,8 @@ button.act { border: 0; font-family: var(--font-brand), sans-serif; cursor: poin
 @media (scripting: none) { .quick-game, main:has(.quick-game) .open .play { display: none !important; } }
 /* A phone held sideways: the whole board fits under the header. */
 @media (max-height: 480px) {
-  .board { width: 100%; max-width: max(240px, 100svh - 92px); }
+  /* The page already keeps 105px clear above whatever it scrolls to; the board needs only 84px. */
+  .board { width: 100%; max-width: max(240px, 100svh - 92px); scroll-margin-block: -21px 8px; }
   .board:has(.friend, .versus, .pills) { max-width: 560px; height: max(240px, 100svh - 92px); aspect-ratio: auto; }
   .board:has(.cameras) { max-width: calc((100svh - 92px) * 1.4); }
   .quick-game .friend { grid-template: 1fr / 1fr 1fr; }
