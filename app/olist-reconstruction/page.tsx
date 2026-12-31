@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { Pulse } from "@/components/instruments";
+import { Said } from "@/components/said";
 import { SiteHeader } from "@/components/site-header";
 import { PageFooter } from "@/components/page-footer";
 import { NativeLink } from "@/components/native-link";
@@ -52,6 +53,7 @@ export default function OlistReconstructionPage() {
         >
           <OlistReconstructionDashboard />
         </section>
+        <Said wide who="Teammate on the original Olist dashboard">He kept reminding us to check for duplicates and make sure the underlying data held together before we got carried away with the charts in Power BI.</Said>
         <section className="shell olist-reconstruction__closing">
           <p className="overline">What I would test next</p>
           <h2>Order volume alone does not explain March.</h2>
