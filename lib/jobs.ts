@@ -202,11 +202,11 @@ export const jobs: Job[] = [
     kind: "camera",
     label: "On camera",
     question: "What do seven years in the gym look like?",
-    skills: "Training clips, and skits.",
+    skills: "Training clips, and the odd skit.",
     job: "jobs on camera",
     claim: ["Put me in front of a camera and I get on with", "it."],
     proofs: [
-      { name: "On set for a skit", detail: "Skits in the gym", why: "I do skits in the gym. This is me on set for one.", whose: "In front of the camera", href: "/profile#training", picture: "set", clip: "set" },
+      { name: "On set for a skit", detail: "Skits in the gym", why: "Now and then I make a skit in the gym. This is me on set for one.", whose: "I write, act and produce", href: "/profile#training", picture: "set", clip: "set" },
       { name: "The gym", detail: "Clips from training", why: "Clips from normal sessions: a bench press, an overhead press and a quiet minute in between.", whose: "My own", href: "/profile#training", picture: "gym", clip: "bench" },
       { ...spiegelruh, detail: "A video script in German", why: "I write for the camera too. This campaign has a video script in German." },
     ],

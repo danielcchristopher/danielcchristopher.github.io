@@ -14,7 +14,7 @@ const rooms = [
   { at: "#data", name: "Olist", kind: "data", href: "/olist-reconstruction" },
   { at: "#german", name: "Spiegelruh", kind: "German", href: "/spiegelruh" },
   { at: "#shifts", name: "Shift work", kind: "shift work" },
-  { at: "#camera", name: "The gym", kind: "skits" },
+  { at: "#camera", name: "The gym", kind: "camera work" },
   { at: "#control-room", name: "The control room" },
   { at: "#jobs", name: "My job list" },
 ];

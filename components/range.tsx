@@ -264,7 +264,7 @@ export function Range({ kinds }: { kinds: { kind: string; name: string }[] }) {
     <section ref={root} className="range" id="range" aria-labelledby="range-title" data-playing={playing || undefined}>
       <div className="range-words">
         <h2 id="range-title">This is my&nbsp;range.</h2>
-        <p>Eight kinds of work, from campaigns to skits in the gym. Each name takes you there.</p>
+        <p>Eight kinds of work, from campaigns to security shifts. Each name takes you there.</p>
       </div>
       <div className="range-room">
         <div className="piano">

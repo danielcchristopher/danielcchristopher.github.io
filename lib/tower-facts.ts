@@ -14,7 +14,7 @@ export const facts: Fact[] = [
   ["SAS", "Three models that predict which gym members might leave.", "/churn"],
   ["SQL", "Six tables and seven queries, designed with three classmates.", "/sql"],
   ["SPSS", "Regression on 44,986 loan records, in a team of four.", "/credit-risk"],
-  ["SKITS", "I do skits in the gym. There is a clip of me on set for one.", "/profile#training"],
+  ["SKITS", "Now and then I make a skit in the gym. There is a clip of me on set for one.", "/profile#training"],
   ["MARGINS", "My team tested margins and store plans before recommending one.", "/decisions"],
   ["TWO ADS", "Two ads for one cycling workshop, so a test compares only the idea.", "/first-commute"],
   ["BILLS", "I compared 244 lunch and dinner bills from a public sample, in Python.", "/service-mix"],

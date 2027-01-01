@@ -1,6 +1,6 @@
 # Route & Margin
 
-Independent decision prototype for a simulated transport shift. It does not use real Kinaxia operating or customer data and does not establish actual customer profitability.
+Independent decision prototype for a simulated transport shift. It does not use real operating or customer data and does not establish actual customer profitability.
 
 ## Open the demonstration
 
