@@ -32,7 +32,7 @@ export default function ProfilePage() {
               I’m <em>Daniel.</em>
             </h1>
             <p className="about-lead">
-              I write campaigns in English and German, build websites and apps, and study how people make decisions. I also work security shifts and do skits on camera.
+              I write campaigns in English and German, build websites and apps, and study how people make decisions. I also work security shifts, and now and then I make a skit.
             </p>
             <p>
               For Spiegelruh, a fictional brand, I wrote a pitch and a video script in my first language. For my master’s dissertation, I asked 139 UK shoppers how they felt about personalisation and trust.
@@ -174,7 +174,7 @@ export default function ProfilePage() {
           <div className="training-set">
             <GymClip name="set" />
             <p>
-              I do skits in the gym too. This is me on set for one.
+              Now and then I make a skit in the gym too. I write, act and produce. This is me on set for one.
             </p>
           </div>
         </section>
